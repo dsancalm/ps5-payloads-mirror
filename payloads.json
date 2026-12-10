@@ -744,20 +744,6 @@
       "icon_key": "773bbf20ce184cad7fe08134e83220b8bc43079821c8f131df5c5d931a293219"
     },
     {
-      "id": "remoteplay_unlock",
-      "name": "remoteplay_unlock",
-      "filename": "remoteplay_unlock_latest-testing.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/remoteplay_unlock_latest-testing.elf",
-      "source": "https://github.com/earthonion/remoteplay_unlock/releases",
-      "source_direct": "https://github.com/earthonion/remoteplay_unlock/releases/download/latest-testing/remoteplay_unlock_offsets.elf",
-      "description": "",
-      "version": "latest-testing",
-      "last_update": "2026-11-01",
-      "category": "Utilities & Tools",
-      "checksum": "007c5a67d23483477bdc4eaaae831155cb21a3c2928cada9a9d6980530399c6f",
-      "author": "earthonion"
-    },
-    {
       "id": "ps5-smbd",
       "name": "ps5-smbd",
       "filename": "ps5-smbd_v0.3.0.elf",

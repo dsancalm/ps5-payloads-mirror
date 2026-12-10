@@ -29,7 +29,7 @@ Cada entrada lleva su SHA-256, así que Payload Manager rechaza cualquier descar
 ## Payloads
 
 <!-- STATS_START -->
-**102 payloads publicados** de 103 fuentes activas (6 excluidas). Categorías: Utilities & Tools 53, Networking & Servers 16, Games 10, System & Jailbreak 8, Files & Saves 5, Monitoring & Debugging 5, Loaders 5.
+**101 payloads publicados** de 101 fuentes activas (8 excluidas). Categorías: Utilities & Tools 52, Networking & Servers 16, Games 10, System & Jailbreak 8, Files & Saves 5, Monitoring & Debugging 5, Loaders 5.
 <!-- STATS_END -->
 
 <!-- PAYLOADS_START -->
@@ -85,7 +85,6 @@ Cada entrada lleva su SHA-256, así que Payload Manager rechaza cualquier descar
 | **ytps5-sponsorblock** | `v1.2.0` | YouTube ad blocker + SponsorBlock for the official PS5 video app (jailbroken FW 8.20). One ELF via Payload Manager, native settings, no app… | `2026-11-05` | atlas | [Fuente](https://github.com/mastershivnath007/ytps5-sponsorblock/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ytps5-sponsorblock_v1.2.0.elf) |
 | **hush** | `v1.1.1` | Turns off the PlayStation 5's continuous recent-gameplay recording. With nothing encoded, there is nothing for the console to save. | `2026-11-03` | atlas | [Fuente](https://github.com/disco-trooper/hush/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/hush_v1.1.1.elf) |
 | **CheatRunner** | `v0.18.1` | Web-based game cheat trainer | `2026-11-03` | original, yanlong1989, atlas | [Fuente](https://github.com/notmaj0r/CheatRunner/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/cheatrunner_v0.18.1.elf) |
-| **remoteplay_unlock** | `latest-testing` | — | `2026-11-01` | atlas | [Fuente](https://github.com/earthonion/remoteplay_unlock/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/remoteplay_unlock_latest-testing.elf) |
 | **ps5-smbd** | `v0.3.0` | SMB (Windows file sharing) server for /data and /mnt; login ps5/ps5 | `2026-10-31` | original, yanlong1989, atlas | [Fuente](https://github.com/Marice/ps5-smbd/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-smbd_v0.3.0.elf) |
 | **BlackwireSMB** | `v0.3.0-beta.3` | PS5 - PC SMB share. | `2026-10-28` | atlas | [Fuente](https://github.com/xxd3v3l0p3rxx/blackwiresmb/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/blackwiresmb_v0.3.0-beta.3.elf) |
 | **Breeze** | `v1.9.1` | Custom fan curve for the PS5: a payload with a web panel and a home screen app. Live CPU and GPU temps, 24-hour history and presets. | `2026-10-26` | atlas | [Fuente](https://github.com/miladrtx/breeze/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/breeze_v1.9.1.elf) |

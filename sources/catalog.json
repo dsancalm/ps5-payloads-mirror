@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10T09:11:14+00:00",
+  "generated": "2026-12-10T09:17:08+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -19,8 +19,8 @@
   ],
   "counts": {
     "total": 109,
-    "active": 103,
-    "excluded": 6
+    "active": 101,
+    "excluded": 8
   },
   "sources": [
     {
@@ -59,7 +59,8 @@
       "author": "earthonion",
       "source": "https://git.etawen.dev/earthonion/np-fake-signin/releases",
       "upstream_id": "np-fake-signin",
-      "status": "active",
+      "status": "excluded",
+      "reason": "git.etawen.dev devuelve HTTP 403 al descargar el binario desde GitHub Actions",
       "id": "np-fake-signin"
     },
     {
@@ -512,8 +513,8 @@
       "include_prereleases": true,
       "source": "https://github.com/earthonion/remoteplay_unlock/releases",
       "upstream_id": "remoteplay_unlock",
-      "asset_pattern": "^(?!.*offsets).*\\.elf$",
-      "status": "active",
+      "status": "excluded",
+      "reason": "su release latest-testing solo trae remoteplay_unlock_offsets.elf, que este mirror ya descartaba como payload",
       "id": "remoteplay_unlock"
     },
     {

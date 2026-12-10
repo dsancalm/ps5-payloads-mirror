@@ -1,18 +1,9 @@
 {
   "repository": "dsancalm/ps5-payloads-mirror",
-  "last_check": "2026-12-10T09:12:09+00:00",
+  "last_check": "2026-12-10T09:17:47+00:00",
   "sources_total": 109,
-  "sources_excluded": 6,
-  "payloads_published": 102,
-  "failed_last_run": 2,
-  "failures": [
-    {
-      "id": "np-fake-signin",
-      "reason": "HTTP 403 en https://git.etawen.dev/earthonion/np-fake-signin/releases/download/v1.4/np-fake-signin-ps5.elf: descarga"
-    },
-    {
-      "id": "remoteplay_unlock",
-      "reason": "ningún fichero de la release latest-testing encaja (remoteplay_unlock_offsets.elf)"
-    }
-  ]
+  "sources_excluded": 8,
+  "payloads_published": 101,
+  "failed_last_run": 0,
+  "failures": []
 }
