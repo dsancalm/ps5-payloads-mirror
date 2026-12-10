@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
+# Adaptado del paso de commit de lucaszhongsj/ps5-payloads-atlas
+# (https://github.com/lucaszhongsj/ps5-payloads-atlas), MIT License,
+# Copyright (c) 2026 lucaszhongsj. Ver el aviso completo en LICENSE.
 # Publica en main los ficheros generados. Si main avanzó mientras tanto (por
 # ejemplo, una edición manual de sources/manual/), rehace el commit encima del
 # main nuevo copiando los ficheros generados: son instantáneas, no diffs.
 set -euo pipefail
 message="$1"
-files=(payloads.json icons.json README.md SHA256SUMS mirror-health.json download_stats.json sources/catalog.json sources/state.json sources/icon-state.json sources/snapshots)
+files=(payloads.json icons.json README.md SHA256SUMS mirror-health.json download_stats.json sources/retired.json sources/catalog.json sources/state.json sources/icon-state.json sources/snapshots)
 
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

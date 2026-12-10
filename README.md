@@ -20,6 +20,12 @@ https://raw.githubusercontent.com/dsancalm/ps5-payloads-mirror/main/payloads.jso
 
 Cada entrada lleva su SHA-256, así que Payload Manager rechaza cualquier descarga alterada.
 
+### Compatibilidad probada
+
+| Consola | Firmware | Payload Manager | Resultado | Fecha |
+| --- | --- | --- | --- | --- |
+| PS5 | 13.60 | 0.6.6 | Funciona sin problemas | 2026-12-10 |
+
 ## Payloads
 
 <!-- STATS_START -->
@@ -139,9 +145,9 @@ Un workflow de GitHub Actions ([`hourly.yml`](.github/workflows/hourly.yml)) se 
 2. **icons** prepara [`icons.json`](icons.json), el catálogo de iconos que lee Payload Manager. Para cada payload usa, por este orden, el `icon` de `overrides.toml`, el icono que le da el mirror original (copiado aquí con la misma clave) o una imagen de su propio repo: el `icon0.png` de app de PS5 o un `icon`/`logo` cercano a la raíz, siempre casi cuadrada. Cada repo se vuelve a mirar una vez por semana.
 3. **sync** consulta la última release estable de cada autor, elige el fichero del payload, lo descarga, comprueba su SHA-256 con el que publica GitHub, lo sube a la Release y vuelve a comprobarlo. Solo entonces actualiza la entrada en `payloads.json`.
 4. **render** regenera la tabla de este README; después se hace el commit.
-5. **prune** borra de la Release los ficheros que el catálogo ya no usa, cuando el commit ya está publicado, y guarda sus descargas en `download_stats.json`.
+5. **prune** borra de la Release los ficheros que el catálogo lleva 24 horas sin usar (el catálogo se sirve con caché y la PS5 guarda el suyo), y guarda sus descargas en `download_stats.json`.
 
-Ficheros generados: `payloads.json` (catálogo para Payload Manager), `icons.json` (sus iconos), `sources/icon-state.json` (de dónde sale cada icono), `SHA256SUMS`, `mirror-health.json`, `sources/catalog.json` (todas las fuentes, también las excluidas) y `sources/state.json`.
+Ficheros generados: `payloads.json` (catálogo para Payload Manager), `icons.json` (sus iconos), `sources/icon-state.json` (de dónde sale cada icono), `SHA256SUMS`, `mirror-health.json`, `sources/catalog.json` (todas las fuentes, también las excluidas), `sources/state.json` y `sources/retired.json` (ficheros retirados a la espera de borrarse).
 
 Para probarlo en local (Python 3.11 o superior; el paso `icons` y sus tests necesitan además `git` y `pip install -r requirements.txt`):
 
@@ -154,10 +160,10 @@ python -m unittest discover -s tests     # tests
 
 ## Qué se publica
 
-Solo payloads `.elf` o `.bin` de código abierto con releases en GitHub o Gitea. No se publican herramientas orientadas a la piratería (descargar o instalar paquetes desde internet; convertir, reempaquetar o editar volcados de juegos) ni las que manipulan cuentas de PSN. Las exclusiones y su motivo están en [`sources/manual/overrides.toml`](sources/manual/overrides.toml).
+Solo payloads `.elf` o `.bin` de código abierto con releases en GitHub o Gitea. Las fuentes excluidas (duplicados o repos que ya no existen) y su motivo están en [`sources/manual/overrides.toml`](sources/manual/overrides.toml).
 
 Cada payload pertenece a su autor y conserva su propia licencia; el enlace «Fuente» de cada fila lleva a su código y a la release original. Lo mismo vale para los iconos: son el logo de cada proyecto, sacado de su propio repo o del mirror original, y solo se usan para identificarlo en Payload Manager. Si eres autor y prefieres otro icono o ninguno, abre una issue. Instalar contenido de terceros es responsabilidad de quien lo instala.
 
 ## Créditos y licencia
 
-El código de este repositorio es propio y se publica con licencia [MIT](LICENSE). La idea de un catálogo agregado con correcciones manuales y la protección contra catálogos que encogen vienen de [ps5-payloads-atlas](https://github.com/lucaszhongsj/ps5-payloads-atlas) (MIT); la publicación verificada en dos fases, de [yanlong1989/ps5-payloads-mirror](https://github.com/yanlong1989/ps5-payloads-mirror); y el formato del catálogo y los iconos, del mirror original de [itsPLK](https://github.com/itsPLK/ps5-payloads-mirror).
+El código de este repositorio es propio y se publica con licencia [MIT](LICENSE), salvo `scripts/commit-generated.sh`, adaptado de ps5-payloads-atlas con su aviso MIT. La idea de un catálogo agregado con correcciones manuales y la protección contra catálogos que encogen vienen de [ps5-payloads-atlas](https://github.com/lucaszhongsj/ps5-payloads-atlas) (MIT); la publicación verificada en dos fases, de [yanlong1989/ps5-payloads-mirror](https://github.com/yanlong1989/ps5-payloads-mirror); y el formato del catálogo y los iconos, del mirror original de [itsPLK](https://github.com/itsPLK/ps5-payloads-mirror).

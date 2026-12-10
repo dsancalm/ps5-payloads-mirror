@@ -49,6 +49,7 @@ PAYLOAD_EXTS = (".elf", ".bin")
 MAX_DOWNLOAD = 512 * 1024 * 1024  # límite de descarga de Payload Manager
 SHRINK_RATIO = 0.7  # un catálogo de origen que pierde más del 30 % se ignora
 SHRINK_FLOOR = 10
+PRUNE_GRACE_HOURS = 24  # margen antes de borrar: raw.githubusercontent y la PS5 cachean el catálogo
 HEALTH_REFRESH_DAYS = 7  # commit periódico: GitHub desactiva el cron tras 60 días sin actividad
 USER_AGENT = "ps5-payloads-mirror (+https://github.com/" + REPO + ")"
 
@@ -123,6 +124,10 @@ class Paths:
     @property
     def icon_checks(self) -> Path:
         return self.root / ".cache" / "icon-checks.json"
+
+    @property
+    def retired(self) -> Path:
+        return self.root / "sources" / "retired.json"
 
     @property
     def cache(self) -> Path:
@@ -538,6 +543,9 @@ def discover(paths: Paths, http: Http, open_issue: bool = False) -> dict:
         },
         "sources": [{k: v for k, v in s.items() if k != "new"} for s in merged.values()],
     }
+    if previous_doc and {k: v for k, v in previous_doc.items() if k != "generated"} == \
+            {k: v for k, v in document.items() if k != "generated"}:
+        document["generated"] = previous_doc.get("generated", document["generated"])  # sin cambios, sin commit
     write_json(paths.catalog, document)
     log(f"discover: {document['counts']['total']} fuentes "
         f"({document['counts']['active']} activas, {document['counts']['excluded']} excluidas), "
@@ -582,7 +590,7 @@ def latest_release(http: Http, key: str, include_prereleases: bool) -> dict:
     y no el endpoint `latest`, que algunos Forgejo no tienen y que en GitHub
     puede apuntar a una release antigua marcada a mano."""
     kind, base = api_base(key)
-    url = f"{base}/releases?per_page=10" if kind == "github" else f"{base}/releases?limit=10"
+    url = f"{base}/releases?per_page=30" if kind == "github" else f"{base}/releases?limit=30"
     releases = http.get_json(url)
     if not isinstance(releases, list):
         raise LookupError("respuesta inesperada de la API de releases")
@@ -1240,9 +1248,11 @@ def render(paths: Paths) -> bool:
 # ─── prune ──────────────────────────────────────────────────────────
 
 
-def prune(paths: Paths, http: Http, apply: bool) -> list[str]:
-    """Borra de la Release los ficheros que `payloads.json` ya no usa.
-    Debe ejecutarse después de publicar el commit del catálogo."""
+def prune(paths: Paths, http: Http, apply: bool, grace_hours: float = PRUNE_GRACE_HOURS) -> list[str]:
+    """Borra de la Release los ficheros que `payloads.json` ya no usa, pero solo
+    cuando llevan `grace_hours` sin usarse: raw.githubusercontent sirve el
+    catálogo con caché y la PS5 guarda el suyo, así que un fichero recién
+    retirado aún puede pedirse. Debe ejecutarse después de publicar el commit."""
     document = read_json(paths.payloads, {"payloads": []})
     wanted = {item["filename"] for item in document["payloads"]}
     if not wanted:
@@ -1253,18 +1263,32 @@ def prune(paths: Paths, http: Http, apply: bool) -> list[str]:
     if not release.release:
         return []
     stats = read_json(paths.stats, {})
-    removed = []
+    retired_before = read_json(paths.retired, {})
+    retired: dict[str, str] = {}
+    now = now_utc()
+    removed, waiting = [], []
     for name, asset in sorted(release.assets.items()):
         if name in wanted:
+            continue
+        since = retired_before.get(name, now.isoformat())
+        if (now - datetime.fromisoformat(since)).total_seconds() < grace_hours * 3600:
+            retired[name] = since
+            waiting.append(name)
             continue
         removed.append(name)
         if apply:
             stats[name] = {"download_count": asset.get("download_count", 0),
-                           "deleted_at": now_utc().date().isoformat()}
+                           "deleted_at": now.date().isoformat()}
             release.delete(asset)
-    if apply and removed:
-        write_json(paths.stats, dict(sorted(stats.items())))
-    log(f"prune: {len(removed)} ficheros obsoletos" + ("" if apply else " (simulación)"))
+        else:
+            retired[name] = since
+    if apply:
+        if removed:
+            write_json(paths.stats, dict(sorted(stats.items())))
+        if retired or paths.retired.exists():
+            write_json(paths.retired, dict(sorted(retired.items())))
+    log(f"prune: {len(removed)} ficheros borrados, {len(waiting)} en espera de {grace_hours:g} h"
+        + ("" if apply else " (simulación)"))
     return removed
 
 
