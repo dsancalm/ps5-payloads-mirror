@@ -3,6 +3,7 @@
 import hashlib
 import io
 import json
+import random
 import shutil
 import sys
 import tempfile
@@ -101,7 +102,7 @@ class Workspace(unittest.TestCase):
         (self.tmp / "sources" / "manual" / "additional.json").write_text("[]")
         (self.tmp / "sources" / "upstreams.toml").write_text(
             '[[upstream]]\nname = "orig"\nlabel = "original"\ncatalog = "https://raw/orig.json"\n'
-            'priority = 1\nids_are_stable = true\nicons = true\n\n'
+            'priority = 1\nids_are_stable = true\nicons = "https://raw/orig-icons.json"\n\n'
             '[[upstream]]\nname = "atlas"\nlabel = "atlas"\ncatalog = "https://raw/atlas.json"\n'
             'hints = "https://raw/atlas.toml"\npriority = 3\nids_are_stable = true\n')
         (self.tmp / "sources" / "manual" / "overrides.toml").write_text(
@@ -362,6 +363,183 @@ class RenderTests(unittest.TestCase):
     def test_replace_block_appends_missing_markers(self):
         out = mirror.replace_block("# T\n", "<!-- A -->", "<!-- B -->", "body")
         self.assertIn("<!-- A -->\nbody\n<!-- B -->", out)
+
+
+try:
+    from PIL import Image
+except ImportError:  # el workflow instala Pillow; en local, sin él, se saltan estos tests
+    Image = None
+needs_pillow = unittest.skipUnless(Image, "requiere Pillow")
+
+
+def png(width, height, mode="RGB", noise=False) -> bytes:
+    if noise:
+        img = Image.frombytes(mode, (width, height), random.Random(1).randbytes(width * height * len(mode)))
+    else:
+        img = Image.new(mode, (width, height), (200, 30, 30, 0) if mode == "RGBA" else (200, 30, 30))
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    return buf.getvalue()
+
+
+def decode(data: str):
+    import base64
+    return Image.open(io.BytesIO(base64.b64decode(data.split(",", 1)[1])))
+
+
+class FakeRepo:
+    """Sustituye a GitRepo: ficheros en memoria y registro de qué repos se abren."""
+    repos: dict[str, dict[str, bytes]] = {}
+    opened: list[str] = []
+
+    def __init__(self, key, workdir):
+        FakeRepo.opened.append(key)
+        self.content = FakeRepo.repos[key]
+        self.files = {path: sha(data) for path, data in self.content.items()}
+
+    def read(self, path):
+        return self.content[path]
+
+
+class IconChoiceTests(unittest.TestCase):
+    def test_prefers_console_icon_then_logo_and_skips_foreign_art(self):
+        files = ["docs/logo.png", "ps5/icon0.png", "Cool.png", "README.md", "assets/banner.png",
+                 "docs/screenshot-1.png", "src/ui/icons/icon_close.png", "node_modules/x/logo.png",
+                 "external/ps5-payload-sdk/samples/app/icon0.png", ".idea/icon.png"]
+        # icon0 es el icono de app de PS5; el resto son de otros proyectos o no son iconos
+        self.assertEqual(mirror.icon_candidates(files, "github.com/a/cool"),
+                         ["ps5/icon0.png", "docs/logo.png", "Cool.png"])
+
+    def test_page_urls_become_raw_image_urls(self):
+        self.assertEqual(mirror.raw_image_url("https://github.com/quer3q/kraken-mount/blob/main/docs/logo.png"),
+                         "https://raw.githubusercontent.com/quer3q/kraken-mount/main/docs/logo.png")
+        self.assertEqual(mirror.raw_image_url("https://codeberg.org/a/b/src/branch/main/icon.png"),
+                         "https://codeberg.org/a/b/raw/branch/main/icon.png")
+        self.assertEqual(mirror.raw_image_url("https://example.com/i.png"), "https://example.com/i.png")
+
+
+@needs_pillow
+class IconImageTests(unittest.TestCase):
+    def assert_payload_manager_icon(self, data):
+        # límites de CUSTOM_REPOSITORIES.md de Payload Manager: si no se cumplen, rechaza el icons.json
+        self.assertTrue(data.startswith(mirror.ICON_PREFIXES))
+        self.assertLessEqual(len(data), 12288)
+
+    def test_large_photo_is_shrunk_under_the_limit(self):
+        data = mirror.image_to_icon(png(512, 512, noise=True))
+        self.assert_payload_manager_icon(data)
+        self.assertLessEqual(max(decode(data).size), 128)
+
+    def test_transparency_stays_png(self):
+        data = mirror.image_to_icon(png(256, 256, "RGBA"))
+        self.assertTrue(data.startswith("data:image/png;base64,"))
+        self.assertEqual(decode(data).mode, "RGBA")
+
+    def test_webp_is_converted(self):
+        buf = io.BytesIO()
+        Image.new("RGB", (64, 64), (0, 0, 255)).save(buf, format="WEBP")
+        self.assert_payload_manager_icon(mirror.image_to_icon(buf.getvalue()))
+
+    def test_automatic_search_rejects_banners_and_favicons(self):
+        for size in ((600, 100), (32, 32)):
+            with self.assertRaises(ValueError):
+                mirror.image_to_icon(png(*size), strict=True)
+        self.assert_payload_manager_icon(mirror.image_to_icon(png(600, 100)))  # a mano sí vale
+
+    def test_svg_is_kept_as_svg(self):
+        svg = b'<?xml version="1.0"?>\n<!-- c -->\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10">\n  <rect/>\n</svg>'
+        data = mirror.image_to_icon(svg, strict=True)
+        self.assertTrue(data.startswith("data:image/svg+xml;base64,"))
+        with self.assertRaises(ValueError):
+            mirror.image_to_icon(svg.replace(b"0 0 10 10", b"0 0 100 10"), strict=True)
+
+
+@needs_pillow
+class IconPipelineTests(Workspace):
+    def setUp(self):
+        super().setUp()
+        with open(self.paths.overrides, "a", encoding="utf-8") as out:
+            out.write('\n["github.com/m/manual"]\nicon = "https://github.com/m/manual/blob/main/docs/logo.png"\n'
+                      '\n["github.com/n/nopic"]\nicon = false\n')
+        self.upstream_icon = mirror.image_to_icon(png(128, 128))
+        self.upstream_key = mirror.icon_key(self.upstream_icon)
+        orig = {"payloads": [
+            {"id": "cool", "name": "Cool", "source": "https://github.com/a/cool", "icon_key": self.upstream_key},
+            {"id": "found", "name": "Found", "source": "https://github.com/f/found"},
+            {"id": "manual", "name": "Manual", "source": "https://github.com/m/manual"},
+            {"id": "nopic", "name": "Nopic", "source": "https://github.com/n/nopic"},
+            {"id": "bare", "name": "Bare", "source": "https://codeberg.org/b/bare"},
+        ]}
+        mirror.discover(self.paths, FakeHttp(json_routes={"https://raw/orig.json": orig,
+                                                          "https://raw/atlas.json": {"payloads": []}}))
+        self.found_png = png(512, 512, "RGBA")
+        FakeRepo.opened = []
+        FakeRepo.repos = {
+            "github.com/a/cool": {"icon0.png": png(256, 256)},
+            "github.com/f/found": {"README.md": b"#", "assets/banner.png": png(900, 200),
+                                   "assets/icon0.png": self.found_png},
+            "github.com/m/manual": {"icon0.png": png(256, 256)},
+            "github.com/n/nopic": {"icon0.png": png(256, 256)},
+            "codeberg.org/b/bare": {"src/main.c": b"int main;"},
+        }
+        self.manual_png = png(300, 300, noise=True)
+
+    def http(self, upstream_ok=True):
+        routes = {"https://raw/orig-icons.json": {"icons": {self.upstream_key: self.upstream_icon,
+                                                            "unused": self.upstream_icon}}}
+        if not upstream_ok:
+            routes = {"https://raw/orig-icons.json": mirror.HttpError(503, "https://raw/orig-icons.json")}
+        return FakeHttp(json_routes=routes, files={
+            "https://raw.githubusercontent.com/m/manual/main/docs/logo.png": self.manual_png})
+
+    def publish(self):
+        ids = [s["id"] for s in json.loads(self.paths.catalog.read_text())["sources"] if s["status"] == "active"]
+        mirror.write_json(self.paths.state, {i: {"filename": f"{i}.elf", "source_direct": "https://x/" + i,
+                                                 "version": "v1", "last_update": "2026-12-01", "checksum": "0" * 64}
+                                             for i in ids})
+        doc = mirror.build_outputs(self.paths)
+        return {p["id"]: p for p in doc["payloads"]}, json.loads(self.paths.icons.read_text())["icons"]
+
+    def test_icons_are_hosted_here_and_found_in_each_repo(self):
+        counts = mirror.icons(self.paths, self.http(), open_repo=FakeRepo)
+        self.assertEqual(counts, {"with_icon": 3, "without_icon": 2, "upstream": 1, "auto": 1, "manual": 1})
+        by_id, hosted = self.publish()
+
+        # El catálogo apunta a nuestro icons.json, no al del original.
+        doc = json.loads(self.paths.payloads.read_text())
+        self.assertEqual(doc["icons_url"], "icons.json")
+        # El icono del original se copia tal cual y conserva su clave (caché de Payload Manager).
+        self.assertEqual(by_id["cool"]["icon_key"], self.upstream_key)
+        self.assertEqual(hosted[self.upstream_key], self.upstream_icon)
+        # Sin icono en el original: se usa el del repo del payload, no su banner.
+        self.assertEqual(decode(hosted[by_id["found"]["icon_key"]]).size, (128, 128))
+        state = mirror.read_json(self.paths.icon_state, {})
+        self.assertEqual(state["github.com/f/found"]["path"], "assets/icon0.png")
+        # overrides.toml gana a lo que haya en el repo; `icon = false` lo quita.
+        self.assertEqual(state["github.com/m/manual"]["origin"], "manual")
+        self.assertNotIn("icon_key", by_id["nopic"])
+        self.assertNotIn("icon_key", by_id["bare"])
+        # icons.json solo lleva lo que el catálogo usa y cumple los límites.
+        self.assertEqual(set(hosted), {p["icon_key"] for p in by_id.values() if "icon_key" in p})
+        self.assertTrue(all(mirror.valid_icon(v) for v in hosted.values()))
+        self.assertNotIn("github.com/a/cool", FakeRepo.opened)  # con icono del original no se busca
+
+    def test_repos_are_not_reopened_within_a_week_and_upstream_outage_keeps_copies(self):
+        mirror.icons(self.paths, self.http(), open_repo=FakeRepo)
+        first = mirror.read_json(self.paths.icon_state, {})
+        FakeRepo.opened = []
+        mirror.icons(self.paths, self.http(upstream_ok=False), open_repo=FakeRepo)
+        self.assertEqual(FakeRepo.opened, [])
+        self.assertEqual(mirror.read_json(self.paths.icon_state, {}), first)
+        self.assertIn(self.upstream_key, json.loads(self.paths.icons.read_text())["icons"])
+
+    def test_recheck_after_a_week_picks_up_a_new_logo(self):
+        mirror.icons(self.paths, self.http(), open_repo=FakeRepo)
+        checks = mirror.read_json(self.paths.icon_checks, {})
+        mirror.write_json(self.paths.icon_checks, {k: "2000-01-01" for k in checks})
+        FakeRepo.repos["codeberg.org/b/bare"]["logo.png"] = png(200, 200)
+        mirror.icons(self.paths, self.http(), open_repo=FakeRepo)
+        self.assertEqual(mirror.read_json(self.paths.icon_state, {})["codeberg.org/b/bare"]["path"], "logo.png")
 
 
 if __name__ == "__main__":

@@ -136,16 +136,18 @@ Cada entrada lleva su SHA-256, así que Payload Manager rechaza cualquier descar
 Un workflow de GitHub Actions ([`hourly.yml`](.github/workflows/hourly.yml)) se ejecuta cada hora, en el minuto 23:
 
 1. **discover** lee los catálogos de los repos de origen ([`sources/upstreams.toml`](sources/upstreams.toml)), los une por repositorio (`host/owner/repo`) y aplica las correcciones de [`sources/manual/overrides.toml`](sources/manual/overrides.toml). Si un catálogo de origen falla o pierde más del 30 % de sus entradas, se usa su última copia buena.
-2. **sync** consulta la última release estable de cada autor, elige el fichero del payload, lo descarga, comprueba su SHA-256 con el que publica GitHub, lo sube a la Release y vuelve a comprobarlo. Solo entonces actualiza la entrada en `payloads.json`.
-3. **render** regenera la tabla de este README; después se hace el commit.
-4. **prune** borra de la Release los ficheros que el catálogo ya no usa, cuando el commit ya está publicado, y guarda sus descargas en `download_stats.json`.
+2. **icons** prepara [`icons.json`](icons.json), el catálogo de iconos que lee Payload Manager. Para cada payload usa, por este orden, el `icon` de `overrides.toml`, el icono que le da el mirror original (copiado aquí con la misma clave) o una imagen de su propio repo: el `icon0.png` de app de PS5 o un `icon`/`logo` cercano a la raíz, siempre casi cuadrada. Cada repo se vuelve a mirar una vez por semana.
+3. **sync** consulta la última release estable de cada autor, elige el fichero del payload, lo descarga, comprueba su SHA-256 con el que publica GitHub, lo sube a la Release y vuelve a comprobarlo. Solo entonces actualiza la entrada en `payloads.json`.
+4. **render** regenera la tabla de este README; después se hace el commit.
+5. **prune** borra de la Release los ficheros que el catálogo ya no usa, cuando el commit ya está publicado, y guarda sus descargas en `download_stats.json`.
 
-Ficheros generados: `payloads.json` (catálogo para Payload Manager), `SHA256SUMS`, `mirror-health.json`, `sources/catalog.json` (todas las fuentes, también las excluidas) y `sources/state.json`.
+Ficheros generados: `payloads.json` (catálogo para Payload Manager), `icons.json` (sus iconos), `sources/icon-state.json` (de dónde sale cada icono), `SHA256SUMS`, `mirror-health.json`, `sources/catalog.json` (todas las fuentes, también las excluidas) y `sources/state.json`.
 
-Para probarlo en local (Python 3.11 o superior, sin dependencias):
+Para probarlo en local (Python 3.11 o superior; el paso `icons` y sus tests necesitan además `git` y `pip install -r requirements.txt`):
 
 ```bash
 python scripts/mirror.py discover        # une los catálogos de origen
+python scripts/mirror.py icons           # copia y busca los iconos
 python scripts/mirror.py sync            # simulación: qué se actualizaría
 python -m unittest discover -s tests     # tests
 ```
@@ -154,7 +156,7 @@ python -m unittest discover -s tests     # tests
 
 Solo payloads `.elf` o `.bin` de código abierto con releases en GitHub o Gitea. No se publican herramientas orientadas a la piratería (descargar o instalar paquetes desde internet; convertir, reempaquetar o editar volcados de juegos) ni las que manipulan cuentas de PSN. Las exclusiones y su motivo están en [`sources/manual/overrides.toml`](sources/manual/overrides.toml).
 
-Cada payload pertenece a su autor y conserva su propia licencia; el enlace «Fuente» de cada fila lleva a su código y a la release original. Instalar contenido de terceros es responsabilidad de quien lo instala.
+Cada payload pertenece a su autor y conserva su propia licencia; el enlace «Fuente» de cada fila lleva a su código y a la release original. Lo mismo vale para los iconos: son el logo de cada proyecto, sacado de su propio repo o del mirror original, y solo se usan para identificarlo en Payload Manager. Si eres autor y prefieres otro icono o ninguno, abre una issue. Instalar contenido de terceros es responsabilidad de quien lo instala.
 
 ## Créditos y licencia
 
