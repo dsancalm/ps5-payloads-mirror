@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10T08:59:36+00:00",
+  "generated": "2026-12-10T09:11:14+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -19,8 +19,8 @@
   ],
   "counts": {
     "total": 109,
-    "active": 102,
-    "excluded": 7
+    "active": 103,
+    "excluded": 6
   },
   "sources": [
     {
@@ -59,8 +59,7 @@
       "author": "earthonion",
       "source": "https://git.etawen.dev/earthonion/np-fake-signin/releases",
       "upstream_id": "np-fake-signin",
-      "status": "excluded",
-      "reason": "manipulación de cuenta: falsea el inicio de sesión en PSN",
+      "status": "active",
       "id": "np-fake-signin"
     },
     {
@@ -513,6 +512,7 @@
       "include_prereleases": true,
       "source": "https://github.com/earthonion/remoteplay_unlock/releases",
       "upstream_id": "remoteplay_unlock",
+      "asset_pattern": "^(?!.*offsets).*\\.elf$",
       "status": "active",
       "id": "remoteplay_unlock"
     },
@@ -646,8 +646,7 @@
       "author": "elripalda",
       "source": "https://github.com/elripalda/recompstore/releases",
       "upstream_id": "recompstore",
-      "status": "excluded",
-      "reason": "piratería: tienda que descarga e instala ports de juegos desde internet",
+      "status": "active",
       "id": "recompstore"
     },
     {
@@ -777,8 +776,7 @@
       "author": "gcoding97",
       "source": "https://github.com/gcoding97/ps5-game-compressor/releases",
       "upstream_id": "ps5-game-compressor",
-      "status": "excluded",
-      "reason": "piratería: comprime, desempaqueta y repara volcados de juegos",
+      "status": "active",
       "id": "ps5-game-compressor"
     },
     {
@@ -1150,7 +1148,8 @@
       "author": "itsplk",
       "source": "https://github.com/itsplk/ps5-payload-manager/releases",
       "upstream_id": "ps5-payload-manager",
-      "status": "active",
+      "status": "excluded",
+      "reason": "duplicado de itsPLK/pldmgr (es el mismo repo renombrado y el mismo binario)",
       "id": "ps5-payload-manager"
     },
     {
@@ -1325,8 +1324,7 @@
       "author": "knutwurst",
       "source": "https://github.com/knutwurst/ps5-patchdl/releases",
       "upstream_id": "ps5-patchdl",
-      "status": "excluded",
-      "reason": "piratería: descarga actualizaciones de juegos desde internet",
+      "status": "active",
       "id": "ps5-patchdl"
     },
     {
@@ -2621,7 +2619,8 @@
       "author": "theghostonline",
       "source": "https://theghostonline.dev/theghostonline/007-first-light-ps5/releases",
       "upstream_id": "007-first-light-ps5",
-      "status": "active",
+      "status": "excluded",
+      "reason": "alojado en theghostonline.dev, que devuelve HTTP 500 al descargar desde GitHub Actions",
       "id": "007-first-light-ps5"
     },
     {
@@ -2641,7 +2640,8 @@
       "author": "theghostonline",
       "source": "https://theghostonline.dev/theghostonline/nuvio-ps5/releases",
       "upstream_id": "nuvio-ps5",
-      "status": "active",
+      "status": "excluded",
+      "reason": "alojado en theghostonline.dev, que devuelve HTTP 500 al descargar desde GitHub Actions",
       "id": "nuvio-ps5"
     },
     {
@@ -2662,7 +2662,7 @@
       "source": "https://theghostonline.dev/theghostonline/ps5-game-updater/releases",
       "upstream_id": "ps5-game-updater",
       "status": "excluded",
-      "reason": "piratería: descarga e instala actualizaciones de juegos desde internet",
+      "reason": "alojado en theghostonline.dev, que devuelve HTTP 500 al descargar desde GitHub Actions",
       "id": "ps5-game-updater"
     },
     {
@@ -2683,7 +2683,7 @@
       "source": "https://theghostonline.dev/theghostonline/ps5-lz4-compression/releases",
       "upstream_id": "lz4-compression-for-ps5",
       "status": "excluded",
-      "reason": "piratería: reempaqueta juegos con compresión LZ4/.ffpfsc",
+      "reason": "alojado en theghostonline.dev, que devuelve HTTP 500 al descargar desde GitHub Actions",
       "id": "lz4-compression-for-ps5"
     }
   ]

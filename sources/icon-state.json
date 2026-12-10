@@ -77,6 +77,12 @@
     "blob": "c06842cdc3488cb6a797213fb5b800f06833578d",
     "key": "c41bdaa505d7d830cad4918a2123c04ca2d6d6dd60179aef6d863e85905eee06"
   },
+  "github.com/elripalda/recompstore": {
+    "origin": "auto",
+    "path": "app/sce_sys/icon0.png",
+    "blob": "c1f2dfad32d0c6dbe8f7179f0c8d1dc395699c10",
+    "key": "e4cf0aa66cff2a01f3d156bed92b3df3822c6a578d3b3fdd1241bf55600c359d"
+  },
   "github.com/etahen/etahen": {
     "origin": "upstream",
     "key": "6f211e808fe2ea7408186264fe3c7afe5f0d69b236bcb7d697f2ca48a8ddebcd"
@@ -88,6 +94,12 @@
   "github.com/gasb07/ps4mount": {
     "origin": "upstream",
     "key": "de625d7674459fd12f00e334b2f97dcc10eca0667e4b349b67dc5882050889a8"
+  },
+  "github.com/gcoding97/ps5-game-compressor": {
+    "origin": "auto",
+    "path": "assets-app/icon0.png",
+    "blob": "f2df00cb7a1cbcd10addff894f68a3386d0b4383",
+    "key": "c2dd09c690638a7e2e4cd585e875bf5f8455e456124fae981f8602f528c7149d"
   },
   "github.com/ghost1372/welcomehubactivator": {
     "origin": "upstream",
@@ -143,12 +155,6 @@
     "origin": "upstream",
     "key": "450a56e0558f8df054e4b51487e370a87e88e139b354d435c64bb4eeaf593346"
   },
-  "github.com/itsplk/ps5-payload-manager": {
-    "origin": "auto",
-    "path": "assets/icon0.png",
-    "blob": "2e0f0297b105385bf858ddb23a6d8d0846b4246c",
-    "key": "43856f4e4b1d4a8353b7b00f9bbbfa02202a055fcbbe15e3cb3e4801a7b8fe86"
-  },
   "github.com/itsplk/ps5-pkg-manager": {
     "origin": "upstream",
     "key": "cf00f6f4c5d15c190c59cce408f0eae1da80b0f8bd5a3a1cdc28be9a7aacd2db"
@@ -166,6 +172,12 @@
   "github.com/kerrdec97/ps5-date-time-sync": {
     "origin": "upstream",
     "key": "0dd16a96b5d67ffa328df5e08c4ca2ce78c5d5e634975930980193fb7c6174aa"
+  },
+  "github.com/knutwurst/ps5-patchdl": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "4f2f066bcefc0051f10ed8c3b54e38b9230fc6b2",
+    "key": "1c4ac040504d89e16705bff96a0f10eeba0c8d074fc5c2053b1747bcce210dc6"
   },
   "github.com/marice/ps5-exporter": {
     "origin": "upstream",
@@ -324,17 +336,5 @@
   "github.com/zizc3/liveshell": {
     "origin": "upstream",
     "key": "4d4df486b46aab47c53d2afe83c17e96d9b6e74edf6cf4d51f9528ae417d1c19"
-  },
-  "theghostonline.dev/theghostonline/007-first-light-ps5": {
-    "origin": "auto",
-    "path": "app/bond-server/sce_sys/icon0.png",
-    "blob": "f83f67c529928636b795ab88757cb2356ef01018",
-    "key": "4b6cfd0790b5f3662468ae63d7edbe8696f14bc46b8142f7f000c57c2350d268"
-  },
-  "theghostonline.dev/theghostonline/nuvio-ps5": {
-    "origin": "auto",
-    "path": "app/sce_sys/icon0.png",
-    "blob": "abbcc9a1640d4f9638b529b2a390321ee1e90499",
-    "key": "cd2fb7263fce40ce922766c38c7701cf04d97fe0048328cd3fb9b0a1f82ab7c1"
   }
 }

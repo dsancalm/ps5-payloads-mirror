@@ -18,6 +18,21 @@
       "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0"
     },
     {
+      "id": "ps5-patchdl",
+      "name": "ps5-patchdl",
+      "filename": "ps5-patchdl_v0.3.15.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-patchdl_v0.3.15.elf",
+      "source": "https://github.com/knutwurst/ps5-patchdl/releases",
+      "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.15/patchdl_0.3.15.elf",
+      "description": "Official updates for your PS5 and PS4 games, from any browser. PatchDL runs on the PS5, finds the newest update for every installed game, downloads it with parallel connections and resume, and installs it on the console. Web UI for phone, laptop and TV, plus a home-screen tile. Runs on firmware 1.00 to 13.60.",
+      "version": "v0.3.15",
+      "last_update": "2026-12-10",
+      "category": "Utilities & Tools",
+      "checksum": "c992687dab04802df887213a745aa52035e62f31fa78f99b1b0dda1ac141c8ed",
+      "author": "knutwurst",
+      "icon_key": "1c4ac040504d89e16705bff96a0f10eeba0c8d074fc5c2053b1747bcce210dc6"
+    },
+    {
       "id": "ps5-web-file-manager",
       "name": "ps5-web-file-manager",
       "filename": "ps5-web-file-manager_v1.16.elf",
@@ -298,21 +313,6 @@
       "icon_key": "cc34cc096ba6e53246b559a489ce9b8f6cf4c07d182e6ed152beefab9128f0b8"
     },
     {
-      "id": "ps5-payload-manager",
-      "name": "ps5-payload-manager",
-      "filename": "ps5-payload-manager_v0.6.6.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-payload-manager_v0.6.6.elf",
-      "source": "https://github.com/itsplk/ps5-payload-manager/releases",
-      "source_direct": "https://github.com/itsPLK/ps5-payload-manager/releases/download/v0.6.6/pldmgr_v0.6.6.elf",
-      "description": "A modern, web-based dashboard to easily manage, import, and automatically load payloads on your PS5.",
-      "version": "v0.6.6",
-      "last_update": "2026-12-05",
-      "category": "Utilities & Tools",
-      "checksum": "43817f3d8bc7ab7fde0d38b042b16bd5593999ffca00cbcceef0d9efde087e43",
-      "author": "itsplk",
-      "icon_key": "43856f4e4b1d4a8353b7b00f9bbbfa02202a055fcbbe15e3cb3e4801a7b8fe86"
-    },
-    {
       "id": "pldmgr",
       "name": "pldmgr",
       "filename": "pldmgr_v0.6.6.elf",
@@ -415,6 +415,21 @@
       "checksum": "196d13b899063901ddad9fa0b9f571a6db9c363874feceb2bbada1ad7b91e820",
       "author": "quer3q",
       "icon_key": "2f3e6724de008b9a5db8d6ec44a976be35a30aa17cad7788a5e8a469f87f6a7e"
+    },
+    {
+      "id": "recompstore",
+      "name": "RecompStore",
+      "filename": "recompstore_v3.0.0.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/recompstore_v3.0.0.elf",
+      "source": "https://github.com/elripalda/recompstore/releases",
+      "source_direct": "https://github.com/elripalda/RecompStore/releases/download/v3.0.0/RecompStore-Installer.elf",
+      "description": "RecompStore: the free homebrew app store for jailbroken PS5. Installs and updates recompiled game ports, emulators, apps and tools from the console. Bring your own disc.",
+      "version": "v3.0.0",
+      "last_update": "2026-11-30",
+      "category": "Utilities & Tools",
+      "checksum": "daa791f5cec0db4f259f30f5d8f951619deaf029acf5a656c1786d8427b35345",
+      "author": "elripalda",
+      "icon_key": "e4cf0aa66cff2a01f3d156bed92b3df3822c6a578d3b3fdd1241bf55600c359d"
     },
     {
       "id": "ps5save",
@@ -1132,6 +1147,21 @@
       "checksum": "c850f1df6f2787824d6ddeeed69ce4144e00569b32135973401c2985cfb0345b",
       "author": "echostretch",
       "icon_key": "bfb17e40ad9e638c1eaae93bc8d9a336dab35fd51eaeb7251f122e0b1fd53f8b"
+    },
+    {
+      "id": "ps5-game-compressor",
+      "name": "PS5-Game-Compressor",
+      "filename": "ps5-game-compressor_v1.1.1.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-game-compressor_v1.1.1.elf",
+      "source": "https://github.com/gcoding97/ps5-game-compressor/releases",
+      "source_direct": "https://github.com/gcoding97/PS5-Game-Compressor/releases/download/v1.1.1/game-compressor.elf",
+      "description": "Standalone PS5 payload for compressing, unpacking, validating, and repairing ShadowMountPlus-mounted games",
+      "version": "v1.1.1",
+      "last_update": "2026-10-02",
+      "category": "Utilities & Tools",
+      "checksum": "5fec05b8a3cb89bafbc97970d5d68d9f31e6fcde873b5523243890e50836592b",
+      "author": "gcoding97",
+      "icon_key": "c2dd09c690638a7e2e4cd585e875bf5f8455e456124fae981f8602f528c7149d"
     },
     {
       "id": "kstuff-lite",

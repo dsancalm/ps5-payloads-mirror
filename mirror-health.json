@@ -1,18 +1,18 @@
 {
   "repository": "dsancalm/ps5-payloads-mirror",
-  "last_check": "2026-12-10T08:37:26+00:00",
+  "last_check": "2026-12-10T09:12:09+00:00",
   "sources_total": 109,
-  "sources_excluded": 7,
-  "payloads_published": 100,
+  "sources_excluded": 6,
+  "payloads_published": 102,
   "failed_last_run": 2,
   "failures": [
     {
-      "id": "007-first-light-ps5",
-      "reason": "HTTP 500 en https://theghostonline.dev/theghostonline/007-First-Light-PS5/releases/download/v0.4.1/bond-server-0.4.1.elf: descarga"
+      "id": "np-fake-signin",
+      "reason": "HTTP 403 en https://git.etawen.dev/earthonion/np-fake-signin/releases/download/v1.4/np-fake-signin-ps5.elf: descarga"
     },
     {
-      "id": "nuvio-ps5",
-      "reason": "HTTP 500 en https://theghostonline.dev/theghostonline/Nuvio-PS5/releases/download/v1.9.1/nuvio-ps5.elf: descarga"
+      "id": "remoteplay_unlock",
+      "reason": "ningún fichero de la release latest-testing encaja (remoteplay_unlock_offsets.elf)"
     }
   ]
 }

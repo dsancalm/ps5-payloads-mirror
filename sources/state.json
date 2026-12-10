@@ -1138,6 +1138,23 @@
     },
     "prerelease": false
   },
+  "ps5-game-compressor": {
+    "id": "ps5-game-compressor",
+    "version": "v1.1.1",
+    "filename": "ps5-game-compressor_v1.1.1.elf",
+    "checksum": "5fec05b8a3cb89bafbc97970d5d68d9f31e6fcde873b5523243890e50836592b",
+    "size": 1306064,
+    "last_update": "2026-10-02",
+    "source_asset": "game-compressor.elf",
+    "source_direct": "https://github.com/gcoding97/PS5-Game-Compressor/releases/download/v1.1.1/game-compressor.elf",
+    "fingerprint": {
+      "asset_id": 604994932,
+      "size": 1306064,
+      "updated_at": "2026-10-02T06:39:42Z",
+      "url": "https://github.com/gcoding97/PS5-Game-Compressor/releases/download/v1.1.1/game-compressor.elf"
+    },
+    "prerelease": false
+  },
   "ps5-homeassistant": {
     "id": "ps5-homeassistant",
     "version": "v0.3.0",
@@ -1189,20 +1206,20 @@
     },
     "prerelease": false
   },
-  "ps5-payload-manager": {
-    "id": "ps5-payload-manager",
-    "version": "v0.6.6",
-    "filename": "ps5-payload-manager_v0.6.6.elf",
-    "checksum": "43817f3d8bc7ab7fde0d38b042b16bd5593999ffca00cbcceef0d9efde087e43",
-    "size": 2845144,
-    "last_update": "2026-12-05",
-    "source_asset": "pldmgr_v0.6.6.elf",
-    "source_direct": "https://github.com/itsPLK/ps5-payload-manager/releases/download/v0.6.6/pldmgr_v0.6.6.elf",
+  "ps5-patchdl": {
+    "id": "ps5-patchdl",
+    "version": "v0.3.15",
+    "filename": "ps5-patchdl_v0.3.15.elf",
+    "checksum": "c992687dab04802df887213a745aa52035e62f31fa78f99b1b0dda1ac141c8ed",
+    "size": 10478696,
+    "last_update": "2026-12-10",
+    "source_asset": "patchdl_0.3.15.elf",
+    "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.15/patchdl_0.3.15.elf",
     "fingerprint": {
-      "asset_id": 834589994,
-      "size": 2845144,
-      "updated_at": "2026-12-05T00:31:06Z",
-      "url": "https://github.com/itsPLK/ps5-payload-manager/releases/download/v0.6.6/pldmgr_v0.6.6.elf"
+      "asset_id": 859441380,
+      "size": 10478696,
+      "updated_at": "2026-12-10T08:39:10Z",
+      "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.15/patchdl_0.3.15.elf"
     },
     "prerelease": false
   },
@@ -1458,6 +1475,23 @@
       "size": 154304,
       "updated_at": "2026-10-10T17:34:14Z",
       "url": "https://github.com/armanate/rdr2-60fps-runtime-patcher/releases/download/v2.0/RedDead2.60FPS_v2.0.elf"
+    },
+    "prerelease": false
+  },
+  "recompstore": {
+    "id": "recompstore",
+    "version": "v3.0.0",
+    "filename": "recompstore_v3.0.0.elf",
+    "checksum": "daa791f5cec0db4f259f30f5d8f951619deaf029acf5a656c1786d8427b35345",
+    "size": 26827528,
+    "last_update": "2026-11-30",
+    "source_asset": "RecompStore-Installer.elf",
+    "source_direct": "https://github.com/elripalda/RecompStore/releases/download/v3.0.0/RecompStore-Installer.elf",
+    "fingerprint": {
+      "asset_id": 813460640,
+      "size": 26827528,
+      "updated_at": "2026-11-30T16:20:39Z",
+      "url": "https://github.com/elripalda/RecompStore/releases/download/v3.0.0/RecompStore-Installer.elf"
     },
     "prerelease": false
   },
