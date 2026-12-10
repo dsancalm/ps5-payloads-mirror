@@ -1,0 +1,2658 @@
+{
+  "generated": "2026-12-10T08:00:28+00:00",
+  "upstreams": [
+    {
+      "upstream": "itsPLK-ps5-payloads-mirror",
+      "status": "ok",
+      "count": 42
+    },
+    {
+      "upstream": "yanlong1989-ps5-payloads-mirror",
+      "status": "ok",
+      "count": 43
+    },
+    {
+      "upstream": "lucaszhongsj-ps5-payloads-atlas",
+      "status": "ok",
+      "count": 105
+    }
+  ],
+  "counts": {
+    "total": 107,
+    "active": 101,
+    "excluded": 6
+  },
+  "sources": [
+    {
+      "key": "codeberg.org/elmonomalva0/any-pad-ps5",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "AnyPad-PS5-0.9.5-beta.elf",
+          "version": "v0.9.5-beta"
+        }
+      ],
+      "name": "Any-Pad-ps5",
+      "description": "Free your PS5 from the DualSense",
+      "category": "Utilities & Tools",
+      "author": "elmonomalva0",
+      "source": "https://codeberg.org/elmonomalva0/any-pad-ps5/releases",
+      "upstream_id": "anypad-ps5",
+      "status": "active",
+      "id": "anypad-ps5"
+    },
+    {
+      "key": "git.etawen.dev/earthonion/np-fake-signin",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "np-fake-signin-ps5.elf",
+          "version": "v1.4"
+        }
+      ],
+      "name": "np-fake-signin",
+      "category": "Utilities & Tools",
+      "author": "earthonion",
+      "source": "https://git.etawen.dev/earthonion/np-fake-signin/releases",
+      "upstream_id": "np-fake-signin",
+      "status": "excluded",
+      "reason": "manipulación de cuenta: falsea el inicio de sesión en PSN",
+      "id": "np-fake-signin"
+    },
+    {
+      "key": "github.com/abhi245y/spotless",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "Spotless.elf",
+          "version": "v0.2.0-beta"
+        }
+      ],
+      "name": "spotless",
+      "description": "Your music. Your console. No PSN required. Independent Spotify integration research for PS5.",
+      "category": "Utilities & Tools",
+      "author": "abhi245y",
+      "asset_pattern": "^Spotless\\.elf$",
+      "source": "https://github.com/abhi245y/spotless/releases",
+      "upstream_id": "spotless",
+      "status": "active",
+      "id": "spotless"
+    },
+    {
+      "key": "github.com/armanate/rdr2-60fps-runtime-patcher",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "RedDead2.60FPS_v2.0.elf",
+          "version": "v2.0"
+        }
+      ],
+      "name": "rdr2-60fps-runtime-patcher",
+      "description": "Unlocks 60 FPS in Red Dead Redemption 2 (PS4, v1.32) on a jailbroken PS5.",
+      "category": "Utilities & Tools",
+      "author": "armanate",
+      "source": "https://github.com/armanate/rdr2-60fps-runtime-patcher/releases",
+      "upstream_id": "rdr2-60fps-ps5-runtime-patcher",
+      "status": "active",
+      "id": "rdr2-60fps-ps5-runtime-patcher"
+    },
+    {
+      "key": "github.com/aydencharles/kylin-core-release",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "kylin-core.elf",
+          "version": "v2.0.0-community-lite"
+        }
+      ],
+      "name": "kylin-core-release",
+      "description": "kylin-core-release",
+      "category": "Utilities & Tools",
+      "author": "aydencharles",
+      "source": "https://github.com/aydencharles/kylin-core-release/releases",
+      "upstream_id": "kylin-core",
+      "status": "active",
+      "id": "kylin-core"
+    },
+    {
+      "key": "github.com/aydencharles/onionhen",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "OnionHEN.elf",
+          "version": "v1.0.0-beta3"
+        },
+        {
+          "asset": "OnionHEN.elf",
+          "version": "v1.0.0-beta4"
+        },
+        {
+          "asset": "OnionHEN.elf",
+          "version": "v1.0.0-beta4"
+        }
+      ],
+      "name": "onionHEN",
+      "description": "A homebrew enabler and Toolbox for jailbroken PS5 consoles, built on etaHEN",
+      "category": "System & Jailbreak",
+      "icon_key": "9c0353458e7f31df4fe6c588f15dbac7df982893b87cf9f84b472487e61a4576",
+      "source": "https://github.com/aydencharles/onionHEN/releases",
+      "upstream_id": "onionhen",
+      "author": "aydencharles",
+      "status": "active",
+      "id": "onionhen"
+    },
+    {
+      "key": "github.com/b4ckd0orl/davinci-core",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "Davinci-Core-v1.0.elf",
+          "version": "v1.0.1"
+        }
+      ],
+      "name": "davinci-core",
+      "description": "DAVVINCI-CORE-PS5-payload",
+      "category": "Utilities & Tools",
+      "author": "b4ckd0orl",
+      "source": "https://github.com/b4ckd0orl/davinci-core/releases",
+      "upstream_id": "davinci-core",
+      "status": "active",
+      "id": "davinci-core"
+    },
+    {
+      "key": "github.com/bestpig/backpork",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5-backpork.elf",
+          "version": "0.1"
+        },
+        {
+          "asset": "ps5-backpork.elf",
+          "version": "0.1"
+        },
+        {
+          "asset": "ps5-backpork.elf",
+          "version": "0.1"
+        }
+      ],
+      "name": "BackPork",
+      "description": "Lets you sideload system libraries into PS5 games",
+      "category": "Games",
+      "icon_key": "b4431c1161e6efaed2a3be0eb99564fa43ea894905737f7571b5585e0dc75bcf",
+      "source": "https://github.com/BestPig/BackPork/releases",
+      "upstream_id": "backpork",
+      "author": "bestpig",
+      "status": "active",
+      "id": "backpork"
+    },
+    {
+      "key": "github.com/bizkut/unrar-ps5",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "unrar_ps5.elf",
+          "version": "v1.4.0"
+        }
+      ],
+      "name": "unrar-ps5",
+      "description": "PS5 UnRAR payload for extracting homebrew archives",
+      "category": "Utilities & Tools",
+      "author": "bizkut",
+      "source": "https://github.com/bizkut/unrar-ps5/releases",
+      "upstream_id": "unrar_ps5",
+      "status": "active",
+      "id": "unrar_ps5"
+    },
+    {
+      "key": "github.com/coru182/ps5-control-hub",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5-control-hub-v021.elf",
+          "version": "v0.21"
+        }
+      ],
+      "name": "PS5-Control-Hub",
+      "description": "Mouse and keyboard support for unsupported PS5 games",
+      "category": "Utilities & Tools",
+      "author": "coru182",
+      "source": "https://github.com/coru182/ps5-control-hub/releases",
+      "upstream_id": "ps5-control-hub",
+      "status": "active",
+      "id": "ps5-control-hub"
+    },
+    {
+      "key": "github.com/dang3rzone/haul",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "haul.elf",
+          "version": "v0.6.5"
+        }
+      ],
+      "name": "Haul",
+      "description": "See every game on every drive of your jailbroken PS5 and move them safely between internal storage, M.2 and USB. Upgraded file management system.",
+      "category": "Utilities & Tools",
+      "author": "dang3rzone",
+      "source": "https://github.com/dang3rzone/haul/releases",
+      "upstream_id": "haul",
+      "status": "active",
+      "id": "haul"
+    },
+    {
+      "key": "github.com/diegobarbosaa/omnipad-ps5",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "OmniPad-PS5-1.0.4.elf",
+          "version": "v1.0.4-hotfix1"
+        }
+      ],
+      "name": "OmniPad-PS5",
+      "description": "Universal controller engine & Web Dashboard for PlayStation 5 (FW 7.00 - 13.60)",
+      "category": "Utilities & Tools",
+      "author": "diegobarbosaa",
+      "source": "https://github.com/diegobarbosaa/omnipad-ps5/releases",
+      "upstream_id": "omnipad-ps5",
+      "status": "active",
+      "id": "omnipad-ps5"
+    },
+    {
+      "key": "github.com/disco-trooper/hush",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "hush.elf",
+          "version": "v1.1.1"
+        }
+      ],
+      "name": "hush",
+      "description": "Turns off the PlayStation 5's continuous recent-gameplay recording. With nothing encoded, there is nothing for the console to save.",
+      "category": "Utilities & Tools",
+      "author": "disco-trooper",
+      "source": "https://github.com/disco-trooper/hush/releases",
+      "upstream_id": "hush",
+      "status": "active",
+      "id": "hush"
+    },
+    {
+      "key": "github.com/drakmor/ftpsrv",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ftpsrv-ps5.elf",
+          "version": "1.16-ng-stable"
+        },
+        {
+          "asset": "ftpsrv-ps5.elf",
+          "version": "1.16-ng-stable"
+        },
+        {
+          "asset": "ftpsrv-ps5.elf",
+          "version": "1.16-ng-stable"
+        }
+      ],
+      "name": "ftpsrv-drakmor",
+      "description": "drakmor's fork of ftpsrv",
+      "category": "Networking & Servers",
+      "icon_key": "f91480330373f6c7000f747adff3403d77660640911508519852561c3314205a",
+      "source": "https://github.com/drakmor/ftpsrv/releases",
+      "upstream_id": "ftpsrv-drakmor",
+      "author": "drakmor",
+      "status": "active",
+      "id": "ftpsrv-drakmor"
+    },
+    {
+      "key": "github.com/drakmor/kstuff-lite",
+      "seen_in": [
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "kstuff.elf",
+          "version": "1.2-dr-test2"
+        },
+        {
+          "asset": "kstuff.elf",
+          "version": "1.2-dr-test1"
+        }
+      ],
+      "name": "kstuff-lite-drakmor",
+      "description": "Drakmor's kstuff-lite variant (includes test builds)",
+      "category": "System & Jailbreak",
+      "asset_pattern": "^kstuff\\.elf$",
+      "include_prereleases": true,
+      "source": "https://github.com/drakmor/kstuff-lite/releases",
+      "author": "drakmor",
+      "upstream_id": "kstuff-lite-drakmor-fpkg-optimized",
+      "status": "active",
+      "id": "kstuff-lite-drakmor-fpkg-optimized"
+    },
+    {
+      "key": "github.com/drakmor/nanodns",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "nanodns.elf",
+          "version": "0.4"
+        },
+        {
+          "asset": "nanodns.elf",
+          "version": "0.4"
+        },
+        {
+          "asset": "nanodns.elf",
+          "version": "0.4"
+        }
+      ],
+      "name": "nanoDNS",
+      "description": "Local DNS proxy server",
+      "category": "Networking & Servers",
+      "icon_key": "f91480330373f6c7000f747adff3403d77660640911508519852561c3314205a",
+      "source": "https://github.com/drakmor/nanoDNS/releases",
+      "upstream_id": "nanodns",
+      "author": "drakmor",
+      "status": "active",
+      "id": "nanodns"
+    },
+    {
+      "key": "github.com/drakmor/shadowmountplus",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ShadowMountPlus_1.7beta12.zip",
+          "version": "1.7beta12"
+        },
+        {
+          "asset": "ShadowMountPlus_1.7beta12.zip",
+          "version": "1.7beta12"
+        },
+        {
+          "asset": "shadowmountplus.elf",
+          "version": "1.7beta12"
+        }
+      ],
+      "name": "ShadowMountPlus",
+      "description": "A fully automated, background 'Auto-Mounter' payload for Jailbroken PlayStation 5 consoles.",
+      "category": "Games",
+      "icon_key": "2d83b692b57d424d0165cad9be37d9e0abe47a17dca0d7c6b9c05c30c4a0ab90",
+      "extract_file": "shadowmountplus.elf",
+      "source": "https://github.com/drakmor/ShadowMountPlus/releases",
+      "upstream_id": "shadowmountplus",
+      "include_prereleases": true,
+      "author": "drakmor",
+      "status": "active",
+      "id": "shadowmountplus"
+    },
+    {
+      "key": "github.com/earthonion/garlic-savemgr",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "garlic-savemgr.elf",
+          "version": "v2.0.4"
+        },
+        {
+          "asset": "garlic-savemgr.elf",
+          "version": "v2.0.4"
+        },
+        {
+          "asset": "garlic-savemgr.elf",
+          "version": "v2.0.4"
+        }
+      ],
+      "name": "garlic-savemgr",
+      "description": "PS5 save decrypt/encrypt/browse with embedded web UI.",
+      "category": "Files & Saves",
+      "icon_key": "2cc3ca2be798749bb50ba4dc2afcb00a321542352e95087aa89b0e53c9b3e2ed",
+      "source": "https://github.com/earthonion/garlic-savemgr/releases",
+      "upstream_id": "garlic-savemgr",
+      "asset_pattern": "^garlic-savemgr\\.elf$",
+      "author": "earthonion",
+      "status": "active",
+      "id": "garlic-savemgr"
+    },
+    {
+      "key": "github.com/earthonion/garlic-worker",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "garlic-worker-ps5.elf",
+          "version": "v1.7.9"
+        }
+      ],
+      "name": "garlic-worker",
+      "description": "Help decrypt, encrypt, and resign PS4/PS5 saves",
+      "category": "Utilities & Tools",
+      "author": "earthonion",
+      "source": "https://github.com/earthonion/garlic-worker/releases",
+      "upstream_id": "garlic-worker",
+      "status": "active",
+      "id": "garlic-worker"
+    },
+    {
+      "key": "github.com/earthonion/remoteplay_unlock",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "remoteplay_unlock_offsets.elf",
+          "version": "latest-testing"
+        }
+      ],
+      "name": "remoteplay_unlock",
+      "category": "Utilities & Tools",
+      "author": "earthonion",
+      "include_prereleases": true,
+      "source": "https://github.com/earthonion/remoteplay_unlock/releases",
+      "upstream_id": "remoteplay_unlock",
+      "status": "active",
+      "id": "remoteplay_unlock"
+    },
+    {
+      "key": "github.com/echostretch/kstuff-lite",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "kstuff.elf",
+          "version": "v1.11"
+        },
+        {
+          "asset": "kstuff.elf",
+          "version": "v1.11"
+        },
+        {
+          "asset": "kstuff.elf",
+          "version": "v1.11"
+        }
+      ],
+      "name": "kstuff-lite",
+      "description": "Lite version of kstuff",
+      "category": "System & Jailbreak",
+      "icon_key": "bfb17e40ad9e638c1eaae93bc8d9a336dab35fd51eaeb7251f122e0b1fd53f8b",
+      "source": "https://github.com/EchoStretch/kstuff-lite/releases",
+      "upstream_id": "kstuff-lite",
+      "author": "echostretch",
+      "status": "active",
+      "id": "kstuff-lite"
+    },
+    {
+      "key": "github.com/echostretch/kstuff-ng",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "kstuff.elf",
+          "version": "v1.04"
+        },
+        {
+          "asset": "kstuff.elf",
+          "version": "v1.04"
+        },
+        {
+          "asset": "kstuff.elf",
+          "version": "v1.04"
+        }
+      ],
+      "name": "kstuff-ng",
+      "description": "Next-generation kstuff with FPKG support (FW 1.00-13.60)",
+      "category": "System & Jailbreak",
+      "icon_key": "bfb17e40ad9e638c1eaae93bc8d9a336dab35fd51eaeb7251f122e0b1fd53f8b",
+      "source": "https://github.com/EchoStretch/kstuff-ng/releases",
+      "upstream_id": "kstuff-ng",
+      "asset_pattern": "^kstuff\\.elf$",
+      "author": "echostretch",
+      "status": "active",
+      "id": "kstuff-ng"
+    },
+    {
+      "key": "github.com/echostretch/ps5-app-dumper",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5-app-dumper_v2.10.elf",
+          "version": "v2.10"
+        },
+        {
+          "asset": "ps5-app-dumper_v2.10.elf",
+          "version": "v2.10"
+        },
+        {
+          "asset": "ps5-app-dumper_v2.10.elf",
+          "version": "v2.10"
+        }
+      ],
+      "name": "ps5-app-dumper",
+      "description": "A small utility to dump PS5 application files from the console's pfsmnt to a connected USB storage device.",
+      "category": "Games",
+      "icon_key": "bfb17e40ad9e638c1eaae93bc8d9a336dab35fd51eaeb7251f122e0b1fd53f8b",
+      "source": "https://github.com/EchoStretch/ps5-app-dumper/releases",
+      "upstream_id": "ps5-app-dumper",
+      "author": "echostretch",
+      "status": "active",
+      "id": "ps5-app-dumper"
+    },
+    {
+      "key": "github.com/eladharels/ps5-60fps",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "fps60.elf",
+          "version": "v1.0.0"
+        }
+      ],
+      "name": "ps5-60FPS",
+      "category": "Utilities & Tools",
+      "author": "eladharels",
+      "source": "https://github.com/eladharels/ps5-60fps/releases",
+      "upstream_id": "ps5-60fps",
+      "status": "active",
+      "id": "ps5-60fps"
+    },
+    {
+      "key": "github.com/elripalda/recompstore",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "RecompStore-Installer.elf",
+          "version": "v3.0.0"
+        }
+      ],
+      "name": "RecompStore",
+      "description": "RecompStore: the free homebrew app store for jailbroken PS5. Installs and updates recompiled game ports, emulators, apps and tools from the console. Bring your own disc.",
+      "category": "Utilities & Tools",
+      "author": "elripalda",
+      "source": "https://github.com/elripalda/recompstore/releases",
+      "upstream_id": "recompstore",
+      "status": "excluded",
+      "reason": "piratería: tienda que descarga e instala ports de juegos desde internet",
+      "id": "recompstore"
+    },
+    {
+      "key": "github.com/epinorr/y2jb-update-blocker",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "YT-Blocker_v1.0.2.elf",
+          "version": "v1.0.2"
+        }
+      ],
+      "name": "y2jb-update-blocker",
+      "description": "A PlayStation 5 payload for blocking YouTube update metadata",
+      "category": "Utilities & Tools",
+      "author": "epinorr",
+      "source": "https://github.com/epinorr/y2jb-update-blocker/releases",
+      "upstream_id": "y2jb-update-blocker",
+      "status": "active",
+      "id": "y2jb-update-blocker"
+    },
+    {
+      "key": "github.com/etahen/etahen",
+      "seen_in": [
+        "original",
+        "yanlong"
+      ],
+      "hints": [
+        {
+          "asset": "etaHEN-2.5B.bin",
+          "version": "2.5B"
+        },
+        {
+          "asset": "etaHEN-2.5B.bin",
+          "version": "2.5B"
+        }
+      ],
+      "name": "etaHEN",
+      "description": "AIO HEN payload",
+      "category": "System & Jailbreak",
+      "icon_key": "6f211e808fe2ea7408186264fe3c7afe5f0d69b236bcb7d697f2ca48a8ddebcd",
+      "source": "https://github.com/etaHEN/etaHEN/releases",
+      "upstream_id": "etahen",
+      "status": "active",
+      "author": "etahen",
+      "id": "etahen"
+    },
+    {
+      "key": "github.com/gasb07/neoenabler",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "neo-manager.elf",
+          "version": "v0.8.0"
+        },
+        {
+          "asset": "neo-manager.elf",
+          "version": "v0.8.0"
+        },
+        {
+          "asset": "neo-manager.elf",
+          "version": "v0.8.0"
+        }
+      ],
+      "name": "NeoEnabler",
+      "description": "Allows PS4 games with no PS4 Support to receive patches via illusionyy's ps-patch-system that can unlock higher resolutions",
+      "category": "Games",
+      "icon_key": "faacbcbeedaf4e72af5398f611d4d5ff788dfddf8d4080b500492e6cf55cc35d",
+      "source": "https://github.com/gasb07/NeoEnabler/releases",
+      "upstream_id": "neoenabler",
+      "asset_pattern": "^neo-manager\\.elf$",
+      "author": "gasb07",
+      "status": "active",
+      "id": "neoenabler"
+    },
+    {
+      "key": "github.com/gasb07/ps4mount",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps4mount.elf",
+          "version": "v0.8.0"
+        },
+        {
+          "asset": "ps4mount.elf",
+          "version": "v0.8.0"
+        },
+        {
+          "asset": "ps4mount.elf",
+          "version": "v0.8.0"
+        }
+      ],
+      "name": "ps4mount",
+      "description": "Play PS4 fake PKGs on a jailbroken PS5 straight from a USB drive, without installing them.",
+      "category": "Games",
+      "icon_key": "de625d7674459fd12f00e334b2f97dcc10eca0667e4b349b67dc5882050889a8",
+      "source": "https://github.com/gasb07/ps4mount/releases",
+      "upstream_id": "ps4mount",
+      "asset_pattern": "^ps4mount\\.elf$",
+      "author": "gasb07",
+      "status": "active",
+      "id": "ps4mount"
+    },
+    {
+      "key": "github.com/gcoding97/ps5-game-compressor",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "game-compressor.elf",
+          "version": "v1.1.1"
+        }
+      ],
+      "name": "PS5-Game-Compressor",
+      "description": "Standalone PS5 payload for compressing, unpacking, validating, and repairing ShadowMountPlus-mounted games",
+      "category": "Utilities & Tools",
+      "author": "gcoding97",
+      "source": "https://github.com/gcoding97/ps5-game-compressor/releases",
+      "upstream_id": "ps5-game-compressor",
+      "status": "excluded",
+      "reason": "piratería: comprime, desempaqueta y repara volcados de juegos",
+      "id": "ps5-game-compressor"
+    },
+    {
+      "key": "github.com/ghost1372/welcomehubactivator",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "WelcomeHubActivator-v1.2.0.elf",
+          "version": "v1.2.0"
+        },
+        {
+          "asset": "WelcomeHubActivator-v1.2.0.elf",
+          "version": "v1.2.0"
+        },
+        {
+          "asset": "WelcomeHubActivator-v1.2.0.elf",
+          "version": "v1.2.0"
+        }
+      ],
+      "name": "WelcomeHubActivator",
+      "description": "A PS5 ELF payload that enables the Welcome Hub.",
+      "category": "Utilities & Tools",
+      "icon_key": "c056a87a3134ccd14cecb017514c0cfe39d75b66518bd1f22e4309f427ef6d8e",
+      "source": "https://github.com/ghost1372/WelcomeHubActivator/releases",
+      "upstream_id": "welcomehubactivator",
+      "asset_pattern": "^WelcomeHubActivator-v[^/]+\\.elf$",
+      "author": "ghost1372",
+      "status": "active",
+      "id": "welcomehubactivator"
+    },
+    {
+      "key": "github.com/gronedwaffel/etahen-11.00-13.60",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "etaHEN-11.00-13.60.elf",
+          "version": "v2.5B-unified.1"
+        }
+      ],
+      "name": "etahen-11.00-13.60",
+      "description": "Unofficial etaHEN 2.5B unified PS5 11.00-13.60 port: Toolbox, plugins and PS4/PS5 FPS. Original etaHEN by LightningMods and contributors.",
+      "category": "System & Jailbreak",
+      "author": "GronedWaffel",
+      "source": "https://github.com/gronedwaffel/etahen-11.00-13.60/releases",
+      "upstream_id": "etahen-2",
+      "status": "active",
+      "id": "etahen-2"
+    },
+    {
+      "key": "github.com/heni0xyz/ps5save",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "backup.elf",
+          "version": "v4"
+        },
+        {
+          "asset": "backup.elf",
+          "version": "v4"
+        },
+        {
+          "asset": "backup.elf",
+          "version": "v4"
+        }
+      ],
+      "name": "PS5Save",
+      "description": "USB save backup utility for jailbroken PS5’s",
+      "category": "Files & Saves",
+      "icon_key": "6b0563518b0f643c3123c8cd93b4fb329217b2433c92f75e58b71cf7e90a52e5",
+      "source": "https://github.com/heni0xyz/PS5Save/releases",
+      "upstream_id": "ps5save",
+      "asset_pattern": "^backup\\.elf$",
+      "author": "heni0xyz",
+      "status": "active",
+      "id": "ps5save"
+    },
+    {
+      "key": "github.com/holdmysocks/ps5-tailscale",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "tailscale-0.7.6.elf",
+          "version": "v0.7.6"
+        }
+      ],
+      "name": "ps5-tailscale",
+      "description": "Tailscale for jailbroken PS5: reach the console over your tailnet for Remote Play and stream to it with Moonlight/Sunshine (unofficial)",
+      "category": "Networking & Servers",
+      "author": "holdmysocks",
+      "source": "https://github.com/holdmysocks/ps5-tailscale/releases",
+      "upstream_id": "ps5-tailscale",
+      "status": "active",
+      "id": "ps5-tailscale"
+    },
+    {
+      "key": "github.com/hsgod/ps5-fpsunlocker-gta6",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ViceTuner_v2.2.0.elf",
+          "version": "v2.2.0"
+        }
+      ],
+      "name": "ps5-fpsunlocker-gta6",
+      "description": "ViceTuner - Unlock FPS/FrameGen/VRR LFC and explore Vice City in a different way on jailbroken PS5, better than ever before [.elf]",
+      "category": "Utilities & Tools",
+      "author": "HSgod",
+      "source": "https://github.com/hsgod/ps5-fpsunlocker-gta6/releases",
+      "upstream_id": "ps5-fpsunlocker-gta6",
+      "status": "active",
+      "id": "ps5-fpsunlocker-gta6"
+    },
+    {
+      "key": "github.com/igorwojda/ps5-disk-space-analyzer",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "disk-space-analyzer-v1.6.2.elf",
+          "version": "v1.6.2"
+        },
+        {
+          "asset": "disk-space-analyzer-v1.6.2.elf",
+          "version": "v1.6.2"
+        },
+        {
+          "asset": "disk-space-analyzer-v1.6.2.elf",
+          "version": "v1.6.2"
+        }
+      ],
+      "name": "Disk Space Analyzer",
+      "description": "Storage usage by folder, game and file; delete, move, export report",
+      "category": "Files & Saves",
+      "icon_key": "eb0f05499b78fb1c9713ac09908a7212db02a67aef37fa9de62c2817465720d6",
+      "source": "https://github.com/igorwojda/ps5-disk-space-analyzer/releases",
+      "upstream_id": "ps5-disk-space-analyzer",
+      "asset_pattern": "^disk-space-analyzer-[^/]+\\.elf$",
+      "author": "igorwojda",
+      "status": "active",
+      "id": "ps5-disk-space-analyzer"
+    },
+    {
+      "key": "github.com/illusionyy/ps-patch-system",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "patch-bundle-loader-prospero.elf",
+          "version": "48007192576"
+        },
+        {
+          "asset": "patch-bundle-loader-prospero.elf",
+          "version": "48007192576"
+        },
+        {
+          "asset": "patch-bundle-loader-prospero.elf",
+          "version": "48007192576"
+        }
+      ],
+      "name": "ps-patch-system",
+      "description": "App patching system",
+      "category": "Games",
+      "icon_key": "ab52d7d50f08caf2a18b0e8f001aa243ca4b81930a7576183fcb40491d9dac62",
+      "source": "https://github.com/illusionyy/ps-patch-system/releases",
+      "upstream_id": "ps-patch-system",
+      "author": "illusionyy",
+      "asset_pattern": "^patch-bundle-loader-prospero\\.elf$",
+      "status": "active",
+      "id": "ps-patch-system"
+    },
+    {
+      "key": "github.com/itsblurf/bfpilot",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "bfpilot.elf",
+          "version": "v0.4.4"
+        },
+        {
+          "asset": "bfpilot.elf",
+          "version": "v0.4.4"
+        },
+        {
+          "asset": "bfpilot.elf",
+          "version": "v0.4.4"
+        }
+      ],
+      "name": "BFpilot",
+      "description": "Lightweight PS5 file manager, browser based",
+      "category": "Files & Saves",
+      "icon_key": "a70cf8ec24e00969dc832395bd378be25ae43e54e3537450e3b599da68ad74a4",
+      "source": "https://github.com/ItsBlurf/BFpilot/releases",
+      "upstream_id": "bfpilot",
+      "author": "itsblurf",
+      "status": "active",
+      "id": "bfpilot"
+    },
+    {
+      "key": "github.com/itsblurf/bfplayer",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "bfplayer-standalone.elf",
+          "version": "v0.1.0-alpha.44"
+        }
+      ],
+      "name": "BFplayer",
+      "description": "A PS5 media and video player that also functions as a complete media library, with support for subtitles, multiple audio tracks, aspect-ratio adjustment, cropping, and many other playback settings.",
+      "category": "Utilities & Tools",
+      "author": "itsblurf",
+      "include_prereleases": true,
+      "source": "https://github.com/itsblurf/bfplayer/releases",
+      "upstream_id": "bfplayer",
+      "status": "active",
+      "id": "bfplayer"
+    },
+    {
+      "key": "github.com/itsblurf/poords4",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "PoorDS4.elf",
+          "version": "v0.2.0"
+        }
+      ],
+      "name": "PoorDS4",
+      "description": "Use a wireless DualShock 4 in native PS5 games on jailbroken consoles.",
+      "category": "Utilities & Tools",
+      "author": "itsblurf",
+      "asset_pattern": "^PoorDS4\\.elf$",
+      "source": "https://github.com/itsblurf/poords4/releases",
+      "upstream_id": "poords4",
+      "status": "active",
+      "id": "poords4"
+    },
+    {
+      "key": "github.com/itsjokerzz/nexhen",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "nexHEN-PS5.elf",
+          "version": "v1.05"
+        }
+      ],
+      "name": "nexHEN",
+      "description": "A homebrew enabler for PS4 and PS5 with various features built from the ground up thanks to open source projects.",
+      "category": "Utilities & Tools",
+      "author": "itsjokerzz",
+      "source": "https://github.com/itsjokerzz/nexhen/releases",
+      "upstream_id": "nexhen",
+      "status": "active",
+      "id": "nexhen"
+    },
+    {
+      "key": "github.com/itsplk/pldmgr",
+      "seen_in": [
+        "original",
+        "yanlong"
+      ],
+      "hints": [
+        {
+          "asset": "pldmgr_v0.6.6.elf",
+          "version": "v0.6.6"
+        },
+        {
+          "asset": "pldmgr_v0.6.6.elf",
+          "version": "v0.6.6"
+        }
+      ],
+      "name": "pldmgr",
+      "description": "A modern, web-based dashboard to easily manage, import, and automatically load payloads on your PS5.",
+      "category": "Utilities & Tools",
+      "icon_key": "450a56e0558f8df054e4b51487e370a87e88e139b354d435c64bb4eeaf593346",
+      "source": "https://github.com/itsPLK/pldmgr/releases",
+      "upstream_id": "pldmgr",
+      "status": "active",
+      "author": "itsplk",
+      "id": "pldmgr"
+    },
+    {
+      "key": "github.com/itsplk/ps5-lapy-jb-daemon",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "lapy_jb_daemon-v1.2.elf",
+          "version": "v1.2"
+        },
+        {
+          "asset": "lapy_jb_daemon-v1.2.elf",
+          "version": "v1.2"
+        },
+        {
+          "asset": "lapy_jb_daemon-v1.2.elf",
+          "version": "v1.2"
+        }
+      ],
+      "name": "Lapy-JB-Daemon",
+      "description": "Standalone homebrew jailbreak daemon for PS5. Mimics etaHEN's jailbreak-on-demand API.",
+      "category": "System & Jailbreak",
+      "source": "https://github.com/itsPLK/PS5-Lapy-JB-Daemon/releases",
+      "upstream_id": "lapy-jb-daemon",
+      "author": "itsplk",
+      "status": "active",
+      "id": "lapy-jb-daemon"
+    },
+    {
+      "key": "github.com/itsplk/ps5-payload-manager",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "pldmgr_v0.6.6.elf",
+          "version": "v0.6.6"
+        }
+      ],
+      "name": "ps5-payload-manager",
+      "description": "A modern, web-based dashboard to easily manage, import, and automatically load payloads on your PS5.",
+      "category": "Utilities & Tools",
+      "author": "itsplk",
+      "source": "https://github.com/itsplk/ps5-payload-manager/releases",
+      "upstream_id": "ps5-payload-manager",
+      "status": "active",
+      "id": "ps5-payload-manager"
+    },
+    {
+      "key": "github.com/itsplk/ps5-pkg-manager",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "pkg-manager_v1.5.1.elf",
+          "version": "v1.5.1"
+        },
+        {
+          "asset": "pkg-manager_v1.5.1.elf",
+          "version": "v1.5.1"
+        },
+        {
+          "asset": "pkg-manager_v1.5.1.elf",
+          "version": "v1.5.1"
+        }
+      ],
+      "name": "PKG-Manager",
+      "description": "Browse and install PKGs from USB, disc, or SMB shares directly on your PS5",
+      "category": "Games",
+      "icon_key": "cf00f6f4c5d15c190c59cce408f0eae1da80b0f8bd5a3a1cdc28be9a7aacd2db",
+      "source": "https://github.com/itsPLK/ps5-pkg-manager/releases",
+      "upstream_id": "pkg-manager",
+      "author": "itsplk",
+      "status": "active",
+      "id": "pkg-manager"
+    },
+    {
+      "key": "github.com/itsplk/ps5-webkit-autoloader",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "webkit-autoloader-installer_v0.9.0.elf",
+          "version": "v0.9.0"
+        },
+        {
+          "asset": "webkit-autoloader-installer_v0.9.0.elf",
+          "version": "v0.9.0"
+        },
+        {
+          "asset": "webkit-autoloader-installer_v0.9.0.elf",
+          "version": "v0.9.0"
+        }
+      ],
+      "name": "WebKit-Autoloader-Installer",
+      "description": "Installs WebKit Autoloader on homescreen (FW 7.00-13.60)",
+      "category": "Loaders",
+      "icon_key": "cf0638e2449462e5df0467fbebb46f4404b66374650ce0dec4457408252815c7",
+      "source": "https://github.com/itsPLK/ps5-webkit-autoloader/releases",
+      "upstream_id": "webkit-autoloader-installer",
+      "author": "itsplk",
+      "status": "active",
+      "id": "webkit-autoloader-installer"
+    },
+    {
+      "key": "github.com/jinxcase000/zsshd",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "zsshd-ps5-v0.8.1.elf",
+          "version": "v0.8.1"
+        }
+      ],
+      "name": "zsshd",
+      "description": "Minimal PS5 SSH server payload: root shell, built-in commands, scripting/automation, post-quantum KEX",
+      "category": "Networking & Servers",
+      "author": "jinxcase000",
+      "source": "https://github.com/jinxcase000/zsshd/releases",
+      "upstream_id": "zsshd",
+      "status": "active",
+      "id": "zsshd"
+    },
+    {
+      "key": "github.com/juma-sayeh/ps5-file-explorer",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "file-explorer.elf",
+          "version": "v0.2.1"
+        }
+      ],
+      "name": "PS5-File-Explorer",
+      "description": "Browser-based PS5 file explorer payload",
+      "category": "Utilities & Tools",
+      "author": "juma-sayeh",
+      "asset_pattern": "^file-explorer\\.elf$",
+      "source": "https://github.com/juma-sayeh/ps5-file-explorer/releases",
+      "upstream_id": "ps5-file-explorer",
+      "status": "active",
+      "id": "ps5-file-explorer"
+    },
+    {
+      "key": "github.com/junleb/ps5console",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "PS5_Console.elf",
+          "version": "6.5.1"
+        }
+      ],
+      "name": "PS5Console",
+      "description": "PS5 Console 一体化 PS5 本地控制中心，将游戏挂载、存档管理、USB 手柄兼容、FTP、风扇温控和 ELF 管理整合到一个 Payload 与 Web UI 中。  当前项目用于已具备 Payload 运行环境的 PS5。请仅处理你合法拥有的游戏与存档，并自行承担测试第三方 Payload、修改系统数据库和挂载镜像的风险。",
+      "category": "Networking & Servers",
+      "author": "junleb",
+      "source": "https://github.com/junleb/ps5console/releases",
+      "upstream_id": "ps5-console",
+      "status": "active",
+      "id": "ps5-console"
+    },
+    {
+      "key": "github.com/kerrdec97/ps5-date-time-sync",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5-date-time-sync.elf",
+          "version": "v1.0.0"
+        },
+        {
+          "asset": "ps5-date-time-sync.elf",
+          "version": "v1.0.0"
+        },
+        {
+          "asset": "ps5-date-time-sync.elf",
+          "version": "v1.0.0"
+        }
+      ],
+      "name": "ps5-date-time-sync",
+      "description": "Automatically restores the system date and time using public NTP servers",
+      "category": "Utilities & Tools",
+      "icon_key": "0dd16a96b5d67ffa328df5e08c4ca2ce78c5d5e634975930980193fb7c6174aa",
+      "source": "https://github.com/kerrdec97/ps5-date-time-sync/releases",
+      "upstream_id": "ps5-date-time-sync",
+      "asset_pattern": "^ps5-date-time-sync\\.elf$",
+      "author": "kerrdec97",
+      "status": "active",
+      "id": "ps5-date-time-sync"
+    },
+    {
+      "key": "github.com/knutwurst/ps5-patchdl",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "patchdl_0.3.14.elf",
+          "version": "v0.3.14"
+        }
+      ],
+      "name": "ps5-patchdl",
+      "description": "Official updates for your PS5 and PS4 games, from any browser. PatchDL runs on the PS5, finds the newest update for every installed game, downloads it with parallel connections and resume, and installs it on the console. Web UI for phone, laptop and TV, plus a home-screen tile. Runs on firmware 1.00 to 13.60.",
+      "category": "Utilities & Tools",
+      "author": "knutwurst",
+      "source": "https://github.com/knutwurst/ps5-patchdl/releases",
+      "upstream_id": "ps5-patchdl",
+      "status": "excluded",
+      "reason": "piratería: descarga actualizaciones de juegos desde internet",
+      "id": "ps5-patchdl"
+    },
+    {
+      "key": "github.com/lilpez/lpz-framegen",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "lpz_framegen.elf",
+          "version": "v1.3.6"
+        }
+      ],
+      "name": "LPZ-Framegen",
+      "description": "Frame generation for PPSA38500 on a jailbroken PS5: 30 -> 60 FPS with MihawkGen + Guard and Lossless Scaling!",
+      "category": "Utilities & Tools",
+      "author": "Lilpez",
+      "source": "https://github.com/lilpez/lpz-framegen/releases",
+      "upstream_id": "lpz-framegen",
+      "status": "active",
+      "id": "lpz-framegen"
+    },
+    {
+      "key": "github.com/marice/ps5-exporter",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5-exporter.elf",
+          "version": "v0.3.2"
+        },
+        {
+          "asset": "ps5-exporter.elf",
+          "version": "v0.3.2"
+        },
+        {
+          "asset": "ps5-exporter.elf",
+          "version": "v0.3.2"
+        }
+      ],
+      "name": "ps5-exporter",
+      "description": "Prometheus exporter for a jailbroken PS5",
+      "category": "Monitoring & Debugging",
+      "icon_key": "6625b3ac7758d58db0a59eb72c12909b0555c05d3fa59630b89fb1448f455c43",
+      "source": "https://github.com/Marice/ps5-exporter/releases",
+      "upstream_id": "ps5-exporter",
+      "asset_pattern": "^ps5-exporter\\.elf$",
+      "author": "marice",
+      "status": "active",
+      "id": "ps5-exporter"
+    },
+    {
+      "key": "github.com/marice/ps5-homeassistant",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5-homeassistant.elf",
+          "version": "v0.3.0"
+        },
+        {
+          "asset": "ps5-homeassistant.elf",
+          "version": "v0.3.0"
+        },
+        {
+          "asset": "ps5-homeassistant.elf",
+          "version": "v0.3.0"
+        }
+      ],
+      "name": "ps5-homeassistant",
+      "description": "Makes your PS5 a Home Assistant device over MQTT: sensors, notifications, controls",
+      "category": "Monitoring & Debugging",
+      "icon_key": "6625b3ac7758d58db0a59eb72c12909b0555c05d3fa59630b89fb1448f455c43",
+      "source": "https://github.com/Marice/ps5-homeassistant/releases",
+      "upstream_id": "ps5-homeassistant",
+      "asset_pattern": "^ps5-homeassistant\\.elf$",
+      "author": "marice",
+      "status": "active",
+      "id": "ps5-homeassistant"
+    },
+    {
+      "key": "github.com/marice/ps5-signal",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5-signal.elf",
+          "version": "v0.2.1"
+        }
+      ],
+      "name": "ps5-signal",
+      "description": "PS5 background payload that plays beep tunes and LED colour patterns for homebrew, through a small HTTP API on 127.0.0.1",
+      "category": "Networking & Servers",
+      "author": "Marice",
+      "asset_pattern": "^ps5-signal\\.elf$",
+      "source": "https://github.com/marice/ps5-signal/releases",
+      "upstream_id": "ps5-signal",
+      "status": "active",
+      "id": "ps5-signal"
+    },
+    {
+      "key": "github.com/marice/ps5-smbd",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5-smbd.elf",
+          "version": "v0.3.0"
+        },
+        {
+          "asset": "ps5-smbd.elf",
+          "version": "v0.3.0"
+        },
+        {
+          "asset": "ps5-smbd.elf",
+          "version": "v0.3.0"
+        }
+      ],
+      "name": "ps5-smbd",
+      "description": "SMB (Windows file sharing) server for /data and /mnt; login ps5/ps5",
+      "category": "Networking & Servers",
+      "icon_key": "6625b3ac7758d58db0a59eb72c12909b0555c05d3fa59630b89fb1448f455c43",
+      "source": "https://github.com/Marice/ps5-smbd/releases",
+      "upstream_id": "ps5-smbd",
+      "asset_pattern": "^ps5-smbd\\.elf$",
+      "author": "marice",
+      "status": "active",
+      "id": "ps5-smbd"
+    },
+    {
+      "key": "github.com/mastershivnath007/ytps5-sponsorblock",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ytps5.elf",
+          "version": "v1.2.0"
+        }
+      ],
+      "name": "ytps5-sponsorblock",
+      "description": "YouTube ad blocker + SponsorBlock for the official PS5 video app (jailbroken FW 8.20). One ELF via Payload Manager, native settings, no app packages, keys, or DRM tools. Research/educational. Tested with PPSA01652.",
+      "category": "Utilities & Tools",
+      "author": "MasterShivnath007",
+      "source": "https://github.com/mastershivnath007/ytps5-sponsorblock/releases",
+      "upstream_id": "ytps5-sponsorblock",
+      "status": "active",
+      "id": "ytps5-sponsorblock"
+    },
+    {
+      "key": "github.com/megacadedev/yetanothercontrollerenabler",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "YetAnotherControllerEnabler.elf",
+          "version": "v0.0.1"
+        }
+      ],
+      "name": "YetAnotherControllerEnabler",
+      "description": "YetAnotherControllerEnabler is a homebrew payload for a PS5. It lets a controller from another console play on the PS5 by publishing a virtual DualSense and filling that pad with the other controller's buttons and sticks. The console treats the virtual pad like a DualSense: it can be assigned to a player, and games read it as a normal controller.",
+      "category": "Utilities & Tools",
+      "author": "megacadedev",
+      "source": "https://github.com/megacadedev/yetanothercontrollerenabler/releases",
+      "upstream_id": "yetanothercontrollerenabler",
+      "status": "active",
+      "id": "yetanothercontrollerenabler"
+    },
+    {
+      "key": "github.com/michele-m-media/pizza-hen",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "PIZZA-HEN-v2.00.elf",
+          "version": "v2.00"
+        }
+      ],
+      "name": "PIZZA-HEN",
+      "category": "System & Jailbreak",
+      "author": "michele-m-media",
+      "source": "https://github.com/michele-m-media/pizza-hen/releases",
+      "upstream_id": "pizza-hen",
+      "status": "active",
+      "id": "pizza-hen"
+    },
+    {
+      "key": "github.com/miladrtx/breeze",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "breeze.elf",
+          "version": "v1.9.1"
+        }
+      ],
+      "name": "Breeze",
+      "description": "Custom fan curve for the PS5: a payload with a web panel and a home screen app. Live CPU and GPU temps, 24-hour history and presets.",
+      "category": "Utilities & Tools",
+      "author": "MiladRTX",
+      "source": "https://github.com/miladrtx/breeze/releases",
+      "upstream_id": "breeze",
+      "status": "active",
+      "id": "breeze"
+    },
+    {
+      "key": "github.com/mortyzip/keepawake",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "keepawake_ps5_v1.5.0.elf",
+          "version": "v1.5.0"
+        }
+      ],
+      "name": "KeepAwake",
+      "category": "Utilities & Tools",
+      "author": "mortyzip",
+      "source": "https://github.com/mortyzip/keepawake/releases",
+      "upstream_id": "keepawake",
+      "status": "active",
+      "id": "keepawake"
+    },
+    {
+      "key": "github.com/mounirhero/ps-play",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "PSPlay-2.1.elf",
+          "version": "2.1"
+        }
+      ],
+      "name": "PS-Play",
+      "category": "Utilities & Tools",
+      "author": "mounirhero",
+      "source": "https://github.com/mounirhero/ps-play/releases",
+      "upstream_id": "ps-play",
+      "status": "active",
+      "id": "ps-play"
+    },
+    {
+      "key": "github.com/mr-native/pswloader",
+      "seen_in": [
+        "original",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "PSWloader.elf",
+          "version": "v1.3.31"
+        },
+        {
+          "asset": "PSWloader.elf",
+          "version": "v1.3.31"
+        }
+      ],
+      "name": "PSWloader",
+      "description": "Boots a custom UEFI to run Windows 11 natively on PS5",
+      "category": "Loaders",
+      "icon_key": "332eb4f66315c3a1c74c98dac1ee0ca91783d4afb61854f2d0c83f107f2d0f65",
+      "source": "https://github.com/mr-Native/PSWloader/releases",
+      "upstream_id": "pswloader",
+      "author": "mr-native",
+      "status": "active",
+      "id": "pswloader"
+    },
+    {
+      "key": "github.com/neokuze/ps5-tailscale",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "tailscale-1.0.0.elf",
+          "version": "1.0.0"
+        }
+      ],
+      "name": "ps5-tailscale",
+      "description": "Tailscale for jailbroken PS5: reach the console over your tailnet for Remote Play",
+      "category": "Networking & Servers",
+      "author": "neokuze",
+      "source": "https://github.com/neokuze/ps5-tailscale/releases",
+      "upstream_id": "ps5-tailscale-2",
+      "status": "active",
+      "id": "ps5-tailscale-2"
+    },
+    {
+      "key": "github.com/notmaj0r/cheatrunner",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "CheatRunner.elf",
+          "version": "v0.18.1"
+        },
+        {
+          "asset": "CheatRunner.elf",
+          "version": "v0.18.1"
+        },
+        {
+          "asset": "CheatRunner.elf",
+          "version": "v0.18.1"
+        }
+      ],
+      "name": "CheatRunner",
+      "description": "Web-based game cheat trainer",
+      "category": "Games",
+      "icon_key": "773bbf20ce184cad7fe08134e83220b8bc43079821c8f131df5c5d931a293219",
+      "source": "https://github.com/notmaj0r/CheatRunner/releases",
+      "upstream_id": "cheatrunner",
+      "author": "notmaj0r",
+      "status": "active",
+      "id": "cheatrunner"
+    },
+    {
+      "key": "github.com/notmaj0r/prosperomgr",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ProsperoMgr.elf",
+          "version": "v1.2.1"
+        }
+      ],
+      "name": "ProsperoMgr",
+      "description": "All-In-One manager for your PS5!",
+      "category": "Utilities & Tools",
+      "author": "notmaj0r",
+      "source": "https://github.com/notmaj0r/prosperomgr/releases",
+      "upstream_id": "prosperomgr",
+      "status": "active",
+      "id": "prosperomgr"
+    },
+    {
+      "key": "github.com/owendswang/ps5-aria2",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "aria2-v1.37.0-3.elf",
+          "version": "v1.37.0-3"
+        }
+      ],
+      "name": "ps5-aria2",
+      "description": "aria2 for PS5",
+      "category": "Utilities & Tools",
+      "author": "owendswang",
+      "source": "https://github.com/owendswang/ps5-aria2/releases",
+      "upstream_id": "ps5-aria2",
+      "status": "active",
+      "id": "ps5-aria2"
+    },
+    {
+      "key": "github.com/owendswang/ps5-fan-control",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5-fan-control-v0.3.elf",
+          "version": "v0.3"
+        }
+      ],
+      "name": "ps5-fan-control",
+      "description": "Small PS5 daemon keeps applying fan temperature threshold.",
+      "category": "Utilities & Tools",
+      "author": "owendswang",
+      "source": "https://github.com/owendswang/ps5-fan-control/releases",
+      "upstream_id": "ps5-fan-control",
+      "status": "active",
+      "id": "ps5-fan-control"
+    },
+    {
+      "key": "github.com/owendswang/ps5-syslang",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "syslang-zh-Hans-v0.3.elf",
+          "version": "v0.3"
+        }
+      ],
+      "name": "ps5-syslang",
+      "description": "Small PS5 payload for switching the ShellUI system language.",
+      "category": "Utilities & Tools",
+      "author": "owendswang",
+      "asset_pattern": "^syslang-zh-Hans",
+      "source": "https://github.com/owendswang/ps5-syslang/releases",
+      "upstream_id": "ps5-syslang",
+      "status": "active",
+      "id": "ps5-syslang"
+    },
+    {
+      "key": "github.com/owendswang/ps5-web-browser-fullscreen",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "web-browser-fullscreen-v0.1b.elf",
+          "version": "v0.1b"
+        },
+        {
+          "asset": "web-browser-fullscreen-v0.1b.elf",
+          "version": "v0.1b"
+        },
+        {
+          "asset": "web-browser-restore-v0.1b.elf",
+          "version": "v0.1b"
+        }
+      ],
+      "name": "ps5-web-browser-fullscreen",
+      "description": "Make PS5 web browser opens in fullscreen mode",
+      "category": "Utilities & Tools",
+      "icon_key": "66ffd9e4a0164b333abd978c82c82eaf0c2081b6f17f618a10e3499384f50a97",
+      "asset_pattern": "fullscreen",
+      "source": "https://github.com/owendswang/ps5-web-browser-fullscreen/releases",
+      "upstream_id": "ps5-web-browser-fullscreen",
+      "author": "owendswang",
+      "status": "active",
+      "id": "ps5-web-browser-fullscreen"
+    },
+    {
+      "key": "github.com/owendswang/ps5-web-file-manager",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "web-file-mgr-v1.15b.elf",
+          "version": "v1.15b"
+        },
+        {
+          "asset": "web-file-mgr-v1.16.elf",
+          "version": "v1.16"
+        },
+        {
+          "asset": "web-file-mgr-v1.16.elf",
+          "version": "v1.16"
+        }
+      ],
+      "name": "ps5-web-file-manager",
+      "description": "A file manager for PS5 with a web UI",
+      "category": "Files & Saves",
+      "icon_key": "913addf010d2f20c451b452813163931b4635f45c3a0606120f15f22df6314dd",
+      "source": "https://github.com/owendswang/ps5-web-file-manager/releases",
+      "upstream_id": "ps5-web-file-manager",
+      "author": "owendswang",
+      "asset_pattern": "^web-file-mgr",
+      "status": "active",
+      "id": "ps5-web-file-manager"
+    },
+    {
+      "key": "github.com/owendswang/wfm-7zip-helper",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "wfm-7zip-helper-v26.06-0.elf",
+          "version": "v26.06-0"
+        }
+      ],
+      "name": "wfm-7zip-helper",
+      "description": "A separate extraction helper based on 7zip for PS5 Web File Manager.",
+      "category": "Utilities & Tools",
+      "author": "owendswang",
+      "source": "https://github.com/owendswang/wfm-7zip-helper/releases",
+      "upstream_id": "wfm-7-zip-helper",
+      "status": "active",
+      "id": "wfm-7-zip-helper"
+    },
+    {
+      "key": "github.com/phantomptr/ps5upload",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5upload-13.1.20.elf",
+          "version": "v13.1.20"
+        },
+        {
+          "asset": "ps5upload-13.1.23.elf",
+          "version": "v13.1.23"
+        },
+        {
+          "asset": "ps5upload-13.1.22.elf",
+          "version": "v13.1.22"
+        }
+      ],
+      "name": "ps5upload",
+      "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
+      "category": "Networking & Servers",
+      "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0",
+      "source": "https://github.com/phantomptr/ps5upload/releases",
+      "upstream_id": "ps5upload",
+      "author": "phantomptr",
+      "status": "active",
+      "id": "ps5upload"
+    },
+    {
+      "key": "github.com/pharaoh2k/ps5debug-ng",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5debug-NG_v1.3.3.elf",
+          "version": "1.3.3"
+        },
+        {
+          "asset": "ps5debug-NG_v1.3.3.elf",
+          "version": "1.3.3"
+        },
+        {
+          "asset": "ps5debug-NG_v1.3.3.elf",
+          "version": "1.3.3"
+        }
+      ],
+      "name": "ps5debug-NG",
+      "description": "PS5 debugger payload - userland TCP wire-protocol server hosted inside SceShellCore.",
+      "category": "Monitoring & Debugging",
+      "icon_key": "3b36ccc3ede9cf0aed3baea3cddc67d1df892ce9ef5a14104e275ef920270dd1",
+      "source": "https://github.com/Pharaoh2k/ps5debug-NG/releases",
+      "upstream_id": "ps5debug-ng",
+      "author": "pharaoh2k",
+      "status": "active",
+      "id": "ps5debug-ng"
+    },
+    {
+      "key": "github.com/plabs5/plinux5-ng",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "pLinux5-NG.elf",
+          "version": "v0.1.0"
+        }
+      ],
+      "name": "pLinux5-NG",
+      "description": "PS5 Linux for high FW's (8.xx, 9.xx, 10.xx, 11.xx, 12.xx, 13.xx)",
+      "category": "Utilities & Tools",
+      "author": "pLabs5",
+      "asset_pattern": "^pLinux5-NG\\.elf$",
+      "source": "https://github.com/plabs5/plinux5-ng/releases",
+      "upstream_id": "plinux5-ng",
+      "status": "active",
+      "id": "plinux5-ng"
+    },
+    {
+      "key": "github.com/ps5-linux/ps5-linux-loader",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5-linux-loader.elf",
+          "version": "v2.5"
+        },
+        {
+          "asset": "ps5-linux-loader.elf",
+          "version": "v2.5"
+        },
+        {
+          "asset": "ps5-linux-loader.elf",
+          "version": "v2.5"
+        }
+      ],
+      "name": "ps5-linux-loader",
+      "description": "Linux payload implementing HV exploits to run a custom bootloader",
+      "category": "Loaders",
+      "icon_key": "b3d73d513d62b4d6c880873e46cbea07b977c9bc03295c7e3a31e091fda7a8f7",
+      "source": "https://github.com/ps5-linux/ps5-linux-loader/releases",
+      "upstream_id": "ps5-linux-loader",
+      "author": "ps5-linux",
+      "status": "active",
+      "id": "ps5-linux-loader"
+    },
+    {
+      "key": "github.com/ps5-payload-dev/elfldr",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "elfldr-ps5.elf",
+          "version": "v0.28"
+        },
+        {
+          "asset": "elfldr-ps5.elf",
+          "version": "v0.28"
+        },
+        {
+          "asset": "elfldr-ps5.elf",
+          "version": "v0.28"
+        }
+      ],
+      "name": "elfldr",
+      "description": "An ELF loader for jailbroken PS5s that accepts payloads on port 9021",
+      "category": "Loaders",
+      "icon_key": "e26a527c03d4625ec7151301c5b79738ef031bb029d05a7dcded63f488caa7f4",
+      "source": "https://github.com/ps5-payload-dev/elfldr/releases",
+      "upstream_id": "elfldr",
+      "author": "ps5-payload-dev",
+      "status": "active",
+      "id": "elfldr"
+    },
+    {
+      "key": "github.com/ps5-payload-dev/ftpsrv",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ftpsrv-ps5.elf",
+          "version": "v0.22"
+        },
+        {
+          "asset": "ftpsrv-ps5.elf",
+          "version": "v0.22"
+        },
+        {
+          "asset": "ftpsrv-ps5.elf",
+          "version": "v0.22"
+        }
+      ],
+      "name": "ftpsrv",
+      "description": "A simple FTP server that accepts connections on port 2121",
+      "category": "Networking & Servers",
+      "icon_key": "4720d3f0f446dc4e8848351d922d3fa4c0ef2fe9267f6afd6f3865f9b14605e7",
+      "source": "https://github.com/ps5-payload-dev/ftpsrv/releases",
+      "upstream_id": "ftpsrv",
+      "author": "ps5-payload-dev",
+      "asset_pattern": "^ftpsrv-ps5\\.elf$",
+      "status": "active",
+      "id": "ftpsrv"
+    },
+    {
+      "key": "github.com/ps5-payload-dev/gdbsrv",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "gdbsrv-ps5.elf",
+          "version": "v0.9"
+        }
+      ],
+      "name": "gdbsrv",
+      "description": "A simple GDB server for jailbroken PS4s and PS5s",
+      "category": "Networking & Servers",
+      "author": "ps5-payload-dev",
+      "source": "https://github.com/ps5-payload-dev/gdbsrv/releases",
+      "upstream_id": "gdbsrv-ps5",
+      "status": "active",
+      "id": "gdbsrv-ps5"
+    },
+    {
+      "key": "github.com/ps5-payload-dev/klogsrv",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "klogsrv-ps5.elf",
+          "version": "v0.9"
+        },
+        {
+          "asset": "klogsrv-ps5.elf",
+          "version": "v0.9"
+        },
+        {
+          "asset": "klogsrv-ps5.elf",
+          "version": "v0.9"
+        }
+      ],
+      "name": "klogsrv",
+      "description": "A simple socket server that redirects /dev/klog to sockets connected on port 3232",
+      "category": "Monitoring & Debugging",
+      "icon_key": "e26a527c03d4625ec7151301c5b79738ef031bb029d05a7dcded63f488caa7f4",
+      "source": "https://github.com/ps5-payload-dev/klogsrv/releases",
+      "upstream_id": "klogsrv",
+      "author": "ps5-payload-dev",
+      "status": "active",
+      "id": "klogsrv"
+    },
+    {
+      "key": "github.com/ps5-payload-dev/shsrv",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "shsrv-ps5.elf",
+          "version": "v0.20"
+        },
+        {
+          "asset": "shsrv-ps5.elf",
+          "version": "v0.20"
+        },
+        {
+          "asset": "shsrv-ps5.elf",
+          "version": "v0.20"
+        }
+      ],
+      "name": "shsrv",
+      "description": "A simple telnet-like shell server for jailbroken PS5s that accepts connections on port 2323",
+      "category": "Networking & Servers",
+      "icon_key": "e26a527c03d4625ec7151301c5b79738ef031bb029d05a7dcded63f488caa7f4",
+      "source": "https://github.com/ps5-payload-dev/shsrv/releases",
+      "upstream_id": "shsrv",
+      "author": "ps5-payload-dev",
+      "status": "active",
+      "id": "shsrv"
+    },
+    {
+      "key": "github.com/ps5-payload-dev/websrv",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "websrv-ps5.elf",
+          "version": "v0.34"
+        },
+        {
+          "asset": "websrv-ps5.elf",
+          "version": "v0.34"
+        },
+        {
+          "asset": "websrv-ps5.elf",
+          "version": "v0.34"
+        }
+      ],
+      "name": "websrv",
+      "description": "A simple web server that accepts connections on port 8080",
+      "category": "Networking & Servers",
+      "icon_key": "071962d27a706dfa602cd64c2f5cffa9aed238574f55d35be4989e8e65ab8618",
+      "source": "https://github.com/ps5-payload-dev/websrv/releases",
+      "upstream_id": "websrv",
+      "author": "ps5-payload-dev",
+      "status": "active",
+      "id": "websrv"
+    },
+    {
+      "key": "github.com/quer3q/kraken-mount",
+      "seen_in": [
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "kraken-mount.elf",
+          "version": "v0.4.4"
+        },
+        {
+          "asset": "kraken-mount.elf",
+          "version": "v0.4.4"
+        }
+      ],
+      "name": "kraken-mount",
+      "description": "Mounts PS5 game dumps from PKG, folders, and compressed images.",
+      "category": "Games",
+      "asset_pattern": "^kraken-mount\\.elf$",
+      "source": "https://github.com/quer3q/kraken-mount/releases",
+      "author": "quer3q",
+      "upstream_id": "kraken-mount",
+      "status": "active",
+      "id": "kraken-mount"
+    },
+    {
+      "key": "github.com/quer3q/ps5-dump-forge",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5-dump-forge-0.6.2-ps5.elf",
+          "version": "v0.6.2"
+        },
+        {
+          "asset": "ps5-dump-forge-0.6.3-ps5.elf",
+          "version": "v0.6.3"
+        },
+        {
+          "asset": "ps5-dump-forge-0.6.3-ps5.elf",
+          "version": "v0.6.3"
+        }
+      ],
+      "name": "ps5-dump-forge",
+      "description": "A toolkit for working with PS5 game dumps",
+      "category": "Games",
+      "icon_key": "5ab5a0df9580b7ed460face021e302fe2c4496183699aeffc891232046288261",
+      "source": "https://github.com/quer3q/ps5-dump-forge/releases",
+      "upstream_id": "ps5-dump-forge",
+      "asset_pattern": "^ps5-dump-forge-[^/]+-ps5\\.elf$",
+      "author": "quer3q",
+      "status": "active",
+      "id": "ps5-dump-forge"
+    },
+    {
+      "key": "github.com/ramalhoboss/browserps5",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "BrowserPS5.elf",
+          "version": "v1.0.0-rc17"
+        }
+      ],
+      "name": "BrowserPS5",
+      "description": "A real, full web browser for the PS5: a port of current WebKit with the JavaScript JIT, drawn on the console's GPU and driven with the DualSense.",
+      "category": "Utilities & Tools",
+      "author": "ramalhoboss",
+      "asset_pattern": "^BrowserPS5\\.elf$",
+      "source": "https://github.com/ramalhoboss/browserps5/releases",
+      "upstream_id": "browserps5",
+      "status": "active",
+      "id": "browserps5"
+    },
+    {
+      "key": "github.com/rodri0x/ps5-airplay",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "airplay-installer.elf",
+          "version": "v0.1.2"
+        }
+      ],
+      "name": "ps5-airplay",
+      "description": "AirPlay screen-mirroring receiver for jailbroken PS5: mirror an iPhone, iPad or Mac to your TV with sound, as a payload (not official)",
+      "category": "Utilities & Tools",
+      "author": "rodri0x",
+      "source": "https://github.com/rodri0x/ps5-airplay/releases",
+      "upstream_id": "ps5-airplay",
+      "status": "active",
+      "id": "ps5-airplay"
+    },
+    {
+      "key": "github.com/ruinelson/ftpsrv-streamextract",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ftpsrv-se-ps5.elf",
+          "version": "1.0.1"
+        }
+      ],
+      "name": "ftpsrv-streamextract",
+      "description": "A simple FTP server for jailbroken PS4s and PS5s",
+      "category": "Networking & Servers",
+      "author": "RuiNelson",
+      "source": "https://github.com/ruinelson/ftpsrv-streamextract/releases",
+      "upstream_id": "ftpsrv-streamextract",
+      "status": "active",
+      "id": "ftpsrv-streamextract"
+    },
+    {
+      "key": "github.com/saawant12/orbit-play-ps5",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "orbit-play-0.8.1-ps5.elf",
+          "version": "v0.8.1"
+        },
+        {
+          "asset": "orbit-play-0.8.1-ps5.elf",
+          "version": "v0.8.1"
+        },
+        {
+          "asset": "orbit-play-0.8.1-ps5.elf",
+          "version": "v0.8.1"
+        }
+      ],
+      "name": "orbit-play-ps5",
+      "description": "Remote Play helper for jailbroken PS5s (requires PC app)",
+      "category": "Networking & Servers",
+      "icon_key": "a034c5341fb8048dbf310ddf93e3bd0d43223c73594898807e30d44f043682f3",
+      "source": "https://github.com/saawant12/orbit-play-ps5/releases",
+      "upstream_id": "orbit-play-ps5",
+      "asset_pattern": "^orbit-play-[^/]+-ps5\\.elf$",
+      "author": "saawant12",
+      "status": "active",
+      "id": "orbit-play-ps5"
+    },
+    {
+      "key": "github.com/seregonwar/memdbg",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "MemDBG-ps5.elf",
+          "version": "nightly-20261112-g6e31144"
+        }
+      ],
+      "name": "MemDBG",
+      "description": "MemDBG is a high-performance memory debugging and inspection suite designed for PlayStation 4 and PlayStation 5 homebrew research environments.",
+      "category": "Utilities & Tools",
+      "author": "seregonwar",
+      "source": "https://github.com/seregonwar/memdbg/releases",
+      "upstream_id": "memdbg",
+      "status": "active",
+      "id": "memdbg"
+    },
+    {
+      "key": "github.com/seregonwar/zftpd",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "zftpd-ps5-zhttp-v1.7.1.elf",
+          "version": "v1.7.1"
+        },
+        {
+          "asset": "zftpd-ps5-zhttp-v1.7.1.elf",
+          "version": "v1.7.1"
+        },
+        {
+          "asset": "zftpd-ps5-zhttp-v1.7.1.elf",
+          "version": "v1.7.1"
+        }
+      ],
+      "name": "zftpd",
+      "description": "Zero-copy FTP/HTTP Server",
+      "category": "Networking & Servers",
+      "icon_key": "bd943d614d5d000c34a8bd4e1c00df0bbb9881907accaabe58aab384711abb6c",
+      "asset_pattern": "zhttp",
+      "source": "https://github.com/seregonwar/zftpd/releases",
+      "upstream_id": "zftpd",
+      "author": "seregonwar",
+      "status": "active",
+      "id": "zftpd"
+    },
+    {
+      "key": "github.com/stonedmodder/chronicloader-ps5-payload",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "chronicloader.elf",
+          "version": "0.1"
+        }
+      ],
+      "name": "ChronicLoader-PS5-Payload",
+      "description": "Payload Updater & autoload.txt manager",
+      "category": "Loaders",
+      "author": "StonedModder",
+      "source": "https://github.com/stonedmodder/chronicloader-ps5-payload/releases",
+      "upstream_id": "chronicloader-ps5-payload",
+      "status": "active",
+      "id": "chronicloader-ps5-payload"
+    },
+    {
+      "key": "github.com/stupiditytries/kabuki-ps5",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "kabuki-ps5.elf",
+          "version": "v0.2.0-rc.1"
+        }
+      ],
+      "name": "kabuki-ps5",
+      "description": "Kabuki: a native ShellUI control-centre overlay for the PS5 that homebrew can add tiles to",
+      "category": "Utilities & Tools",
+      "author": "stupiditytries",
+      "source": "https://github.com/stupiditytries/kabuki-ps5/releases",
+      "upstream_id": "kabuki-ps5",
+      "status": "active",
+      "id": "kabuki-ps5"
+    },
+    {
+      "key": "github.com/swordpdf/ps5-mvfg",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "fwprobe.elf",
+          "version": "v0.9"
+        }
+      ],
+      "name": "ps5-mvfg",
+      "description": "Frame generation for PS5 games on a jailbroken PS5 or PS5 Pro: 30 → 60 and 40 → 120 fps, with an in-game menu",
+      "category": "Utilities & Tools",
+      "author": "Swordpdf",
+      "source": "https://github.com/swordpdf/ps5-mvfg/releases",
+      "upstream_id": "ps5-mvfg",
+      "status": "active",
+      "id": "ps5-mvfg"
+    },
+    {
+      "key": "github.com/techsociology/ps5_appcache_remove",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "Browser_appCache_remove.elf",
+          "version": "v1.0.0"
+        }
+      ],
+      "name": "ps5_appcache_remove",
+      "description": "A PS5 payload that wipes WebKit browser cache, cookies, appcache, localstorage, and resource-load-statistics for every user account on the console.",
+      "category": "Utilities & Tools",
+      "author": "Techsociology",
+      "source": "https://github.com/techsociology/ps5_appcache_remove/releases",
+      "upstream_id": "ps5_appcache_remove",
+      "status": "active",
+      "id": "ps5_appcache_remove"
+    },
+    {
+      "key": "github.com/tojala1998/ps5diag",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5diag.elf",
+          "version": "v1.0.1"
+        }
+      ],
+      "name": "PS5Diag",
+      "description": "Read-only PlayStation 5 hardware diagnostics, live system monitoring, and DxDiag-style reporting for jailbroken consoles.",
+      "category": "Utilities & Tools",
+      "author": "tojala1998",
+      "source": "https://github.com/tojala1998/ps5diag/releases",
+      "upstream_id": "ps5diag",
+      "status": "active",
+      "id": "ps5diag"
+    },
+    {
+      "key": "github.com/tsuramatsu1/apr-emu-updater",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "apr_emu_updater_v2.0.6.elf",
+          "version": "v2.0.6"
+        }
+      ],
+      "name": "apr-emu-updater",
+      "description": "PS5 payload that keeps APR Emu up to date on installed titles, from a web interface on the console.",
+      "category": "Utilities & Tools",
+      "author": "tsuramatsu1",
+      "source": "https://github.com/tsuramatsu1/apr-emu-updater/releases",
+      "upstream_id": "apr-emu-updater",
+      "status": "active",
+      "id": "apr-emu-updater"
+    },
+    {
+      "key": "github.com/x-f1reball-x/hearbridge-ps5",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "HearBridge-1.4.4.elf",
+          "version": "v1.4.4"
+        }
+      ],
+      "name": "HearBridge-PS5",
+      "description": "Play PS5 game audio on any Bluetooth headphones or earbuds. Payload for jailbroken PS5",
+      "category": "Utilities & Tools",
+      "author": "x-f1reball-x",
+      "source": "https://github.com/x-f1reball-x/hearbridge-ps5/releases",
+      "upstream_id": "hearbridge-ps5",
+      "status": "active",
+      "id": "hearbridge-ps5"
+    },
+    {
+      "key": "github.com/x1nons/prefbar",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "Prefbar_V0.3.1.elf",
+          "version": "v0.3.1"
+        },
+        {
+          "asset": "Prefbar_V0.3.1.elf",
+          "version": "v0.3.1"
+        },
+        {
+          "asset": "Prefbar_V0.3.1.elf",
+          "version": "v0.3.1"
+        }
+      ],
+      "name": "PrefBar",
+      "description": "On-screen performance overlay: FPS, CPU/GPU, temperatures, fan, memory",
+      "category": "Monitoring & Debugging",
+      "icon_key": "ce6f33eff9c54e5dbf7cd2955d2dc48b2f772666f04e07a73ed010244bb7c36a",
+      "source": "https://github.com/X1NONs/PrefBar/releases",
+      "upstream_id": "prefbar",
+      "asset_pattern": "^prefbar[^/]*\\.elf$",
+      "author": "x1nons",
+      "status": "active",
+      "id": "prefbar"
+    },
+    {
+      "key": "github.com/xvvulcanvx/ps5-tabshifter",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "TabShifter.elf",
+          "version": "v1.4.0"
+        }
+      ],
+      "name": "PS5-TabShifter",
+      "description": "Standalone PS5 on-console payload to move apps between Games/Media tabs and hide offline PSN bloatware (Universal FW 5.00 – 13.60)",
+      "category": "Utilities & Tools",
+      "author": "xvvulcanvx",
+      "source": "https://github.com/xvvulcanvx/ps5-tabshifter/releases",
+      "upstream_id": "ps5-tabshifter",
+      "status": "active",
+      "id": "ps5-tabshifter"
+    },
+    {
+      "key": "github.com/xxbneutzernamexx/ps5-cleanup",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5cleanup_v1.7.elf",
+          "version": "v1.7"
+        }
+      ],
+      "name": "PS5-Cleanup",
+      "description": "Clean up a jailbroken PS5 like new, no reinstall.",
+      "category": "Utilities & Tools",
+      "author": "xXBneutzerNameXx",
+      "asset_pattern": "^ps5cleanup_v[0-9.]+\\.elf$",
+      "source": "https://github.com/xxbneutzernamexx/ps5-cleanup/releases",
+      "upstream_id": "ps5-cleanup",
+      "status": "active",
+      "id": "ps5-cleanup"
+    },
+    {
+      "key": "github.com/xxd3v3l0p3rxx/blackwiresmb",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "Blackwire.elf",
+          "version": "v0.3.0-beta.3"
+        }
+      ],
+      "name": "BlackwireSMB",
+      "description": "PS5 - PC SMB share.",
+      "category": "Utilities & Tools",
+      "author": "XXD3V3L0P3RXX",
+      "include_prereleases": true,
+      "source": "https://github.com/xxd3v3l0p3rxx/blackwiresmb/releases",
+      "upstream_id": "blackwiresmb",
+      "status": "active",
+      "id": "blackwiresmb"
+    },
+    {
+      "key": "github.com/zerodayofficial/noupdate",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "NoUpdate.elf",
+          "version": "v1.0.0"
+        }
+      ],
+      "name": "NoUpdate",
+      "category": "Utilities & Tools",
+      "author": "zerodayofficial",
+      "source": "https://github.com/zerodayofficial/noupdate/releases",
+      "upstream_id": "noupdate",
+      "status": "active",
+      "id": "noupdate"
+    },
+    {
+      "key": "github.com/zizc3/liveshell",
+      "seen_in": [
+        "original",
+        "yanlong",
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "liveshell.elf",
+          "version": "v1.7.0"
+        },
+        {
+          "asset": "liveshell.elf",
+          "version": "v1.7.0"
+        },
+        {
+          "asset": "liveshell.elf",
+          "version": "v1.7.0"
+        }
+      ],
+      "name": "LiveShell",
+      "description": "Animated backgrounds for PS5 home screen.",
+      "category": "Utilities & Tools",
+      "icon_key": "4d4df486b46aab47c53d2afe83c17e96d9b6e74edf6cf4d51f9528ae417d1c19",
+      "source": "https://github.com/ZiZc3/LiveShell/releases",
+      "upstream_id": "liveshell",
+      "asset_pattern": "^liveshell\\.elf$",
+      "author": "zizc3",
+      "status": "active",
+      "id": "liveshell"
+    },
+    {
+      "key": "theghostonline.dev/theghostonline/007-first-light-ps5",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "bond-server-0.4.1.elf",
+          "version": "v0.4.1"
+        }
+      ],
+      "name": "007-First-Light-PS5",
+      "description": "007 First Light online on a jailbroken PS5, with the whole backend inside the payload. No PC needed.",
+      "category": "Utilities & Tools",
+      "author": "theghostonline",
+      "source": "https://theghostonline.dev/theghostonline/007-first-light-ps5/releases",
+      "upstream_id": "007-first-light-ps5",
+      "status": "active",
+      "id": "007-first-light-ps5"
+    },
+    {
+      "key": "theghostonline.dev/theghostonline/nuvio-ps5",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "nuvio-ps5.elf",
+          "version": "v1.9.1"
+        }
+      ],
+      "name": "Nuvio-PS5",
+      "description": "Nuvio as a PS5 app, with a native 4K HDR player built for the console's own video hardware.",
+      "category": "Utilities & Tools",
+      "author": "theghostonline",
+      "source": "https://theghostonline.dev/theghostonline/nuvio-ps5/releases",
+      "upstream_id": "nuvio-ps5",
+      "status": "active",
+      "id": "nuvio-ps5"
+    },
+    {
+      "key": "theghostonline.dev/theghostonline/ps5-game-updater",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "game-updater.elf",
+          "version": "v1.1.2"
+        }
+      ],
+      "name": "PS5-Game-Updater",
+      "description": "Update your installed PS5 games in a few taps, on the console. Finds the newest official update for each game and installs it, and applies a backport when an update needs a newer firmware than yours. No PC needed.",
+      "category": "Utilities & Tools",
+      "author": "theghostonline",
+      "source": "https://theghostonline.dev/theghostonline/ps5-game-updater/releases",
+      "upstream_id": "ps5-game-updater",
+      "status": "excluded",
+      "reason": "piratería: descarga e instala actualizaciones de juegos desde internet",
+      "id": "ps5-game-updater"
+    },
+    {
+      "key": "theghostonline.dev/theghostonline/ps5-lz4-compression",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "lz4-compression.elf",
+          "version": "v1.6.4"
+        }
+      ],
+      "name": "PS5-LZ4-Compression",
+      "description": "Shrink PS5 games on the console itself with LZ4 asset packs and .ffpfsc compression.",
+      "category": "Utilities & Tools",
+      "author": "theghostonline",
+      "source": "https://theghostonline.dev/theghostonline/ps5-lz4-compression/releases",
+      "upstream_id": "lz4-compression-for-ps5",
+      "status": "excluded",
+      "reason": "piratería: reempaqueta juegos con compresión LZ4/.ffpfsc",
+      "id": "lz4-compression-for-ps5"
+    }
+  ]
+}

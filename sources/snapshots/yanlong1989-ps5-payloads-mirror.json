@@ -1,0 +1,416 @@
+{
+  "upstream": "yanlong1989-ps5-payloads-mirror",
+  "catalog": "https://raw.githubusercontent.com/yanlong1989/ps5-payloads-mirror/main/payloads.json",
+  "count": 43,
+  "entries": [
+    {
+      "key": "github.com/aydencharles/onionhen",
+      "source": "https://github.com/aydencharles/onionHEN/releases",
+      "name": "onionHEN",
+      "description": "A homebrew enabler and Toolbox for jailbroken PS5 consoles, built on etaHEN",
+      "category": "System & Jailbreak",
+      "asset_hint": "OnionHEN.elf",
+      "version_hint": "v1.0.0-beta4"
+    },
+    {
+      "key": "github.com/bestpig/backpork",
+      "source": "https://github.com/BestPig/BackPork/releases",
+      "name": "BackPork",
+      "description": "Lets you sideload system libraries into PS5 games",
+      "category": "Games",
+      "asset_hint": "ps5-backpork.elf",
+      "version_hint": "0.1"
+    },
+    {
+      "key": "github.com/drakmor/ftpsrv",
+      "source": "https://github.com/drakmor/ftpsrv/releases",
+      "name": "ftpsrv-drakmor",
+      "description": "drakmor's fork of ftpsrv",
+      "category": "Networking & Servers",
+      "asset_hint": "ftpsrv-ps5.elf",
+      "version_hint": "1.16-ng-stable"
+    },
+    {
+      "key": "github.com/drakmor/kstuff-lite",
+      "source": "https://github.com/drakmor/kstuff-lite/releases",
+      "name": "kstuff-lite-drakmor",
+      "description": "Drakmor's kstuff-lite variant (includes test builds)",
+      "category": "System & Jailbreak",
+      "asset_pattern": "^kstuff\\.elf$",
+      "include_prereleases": true,
+      "asset_hint": "kstuff.elf",
+      "version_hint": "1.2-dr-test2"
+    },
+    {
+      "key": "github.com/drakmor/nanodns",
+      "source": "https://github.com/drakmor/nanoDNS/releases",
+      "name": "nanoDNS",
+      "description": "Local DNS proxy server",
+      "category": "Networking & Servers",
+      "asset_hint": "nanodns.elf",
+      "version_hint": "0.4"
+    },
+    {
+      "key": "github.com/drakmor/shadowmountplus",
+      "source": "https://github.com/drakmor/ShadowMountPlus/releases",
+      "name": "ShadowMountPlus",
+      "description": "A fully automated, background 'Auto-Mounter' payload for Jailbroken PlayStation 5 consoles.",
+      "category": "Games",
+      "extract_file": "shadowmountplus.elf",
+      "include_prereleases": true,
+      "asset_hint": "ShadowMountPlus_1.7beta12.zip",
+      "version_hint": "1.7beta12"
+    },
+    {
+      "key": "github.com/earthonion/garlic-savemgr",
+      "source": "https://github.com/earthonion/garlic-savemgr/releases",
+      "name": "garlic-savemgr",
+      "description": "PS5 save decrypt/encrypt/browse with embedded web UI.",
+      "category": "Files & Saves",
+      "asset_pattern": "^garlic-savemgr\\.elf$",
+      "asset_hint": "garlic-savemgr.elf",
+      "version_hint": "v2.0.4"
+    },
+    {
+      "key": "github.com/echostretch/kstuff-lite",
+      "source": "https://github.com/EchoStretch/kstuff-lite/releases",
+      "name": "kstuff-lite",
+      "description": "Lite version of kstuff",
+      "category": "System & Jailbreak",
+      "asset_hint": "kstuff.elf",
+      "version_hint": "v1.11"
+    },
+    {
+      "key": "github.com/echostretch/kstuff-ng",
+      "source": "https://github.com/EchoStretch/kstuff-ng/releases",
+      "name": "kstuff-ng",
+      "description": "Next-generation kstuff with FPKG support (FW 1.00-13.60)",
+      "category": "System & Jailbreak",
+      "asset_pattern": "^kstuff\\.elf$",
+      "asset_hint": "kstuff.elf",
+      "version_hint": "v1.04"
+    },
+    {
+      "key": "github.com/echostretch/ps5-app-dumper",
+      "source": "https://github.com/EchoStretch/ps5-app-dumper/releases",
+      "name": "ps5-app-dumper",
+      "description": "A small utility to dump PS5 application files from the console's pfsmnt to a connected USB storage device.",
+      "category": "Games",
+      "asset_hint": "ps5-app-dumper_v2.10.elf",
+      "version_hint": "v2.10"
+    },
+    {
+      "key": "github.com/etahen/etahen",
+      "source": "https://github.com/etaHEN/etaHEN/releases",
+      "name": "etaHEN",
+      "description": "AIO HEN payload",
+      "category": "System & Jailbreak",
+      "asset_hint": "etaHEN-2.5B.bin",
+      "version_hint": "2.5B"
+    },
+    {
+      "key": "github.com/gasb07/neoenabler",
+      "source": "https://github.com/gasb07/NeoEnabler/releases",
+      "name": "NeoEnabler",
+      "description": "Allows PS4 games with no PS4 Support to receive patches via illusionyy's ps-patch-system that can unlock higher resolutions",
+      "category": "Games",
+      "asset_pattern": "^neo-manager\\.elf$",
+      "asset_hint": "neo-manager.elf",
+      "version_hint": "v0.8.0"
+    },
+    {
+      "key": "github.com/gasb07/ps4mount",
+      "source": "https://github.com/gasb07/ps4mount/releases",
+      "name": "ps4mount",
+      "description": "Play PS4 fake PKGs on a jailbroken PS5 straight from a USB drive, without installing them.",
+      "category": "Games",
+      "asset_pattern": "^ps4mount\\.elf$",
+      "asset_hint": "ps4mount.elf",
+      "version_hint": "v0.8.0"
+    },
+    {
+      "key": "github.com/ghost1372/welcomehubactivator",
+      "source": "https://github.com/ghost1372/WelcomeHubActivator/releases",
+      "name": "WelcomeHubActivator",
+      "description": "A PS5 ELF payload that enables the Welcome Hub.",
+      "category": "Utilities & Tools",
+      "asset_pattern": "^WelcomeHubActivator-v[^/]+\\.elf$",
+      "asset_hint": "WelcomeHubActivator-v1.2.0.elf",
+      "version_hint": "v1.2.0"
+    },
+    {
+      "key": "github.com/heni0xyz/ps5save",
+      "source": "https://github.com/heni0xyz/PS5Save/releases",
+      "name": "PS5Save",
+      "description": "USB save backup utility for jailbroken PS5’s",
+      "category": "Files & Saves",
+      "asset_pattern": "^backup\\.elf$",
+      "asset_hint": "backup.elf",
+      "version_hint": "v4"
+    },
+    {
+      "key": "github.com/igorwojda/ps5-disk-space-analyzer",
+      "source": "https://github.com/igorwojda/ps5-disk-space-analyzer/releases",
+      "name": "ps5-disk-space-analyzer",
+      "description": "Storage usage by folder, game and file; delete, move, export report",
+      "category": "Files & Saves",
+      "asset_pattern": "^disk-space-analyzer-[^/]+\\.elf$",
+      "asset_hint": "disk-space-analyzer-v1.6.2.elf",
+      "version_hint": "v1.6.2"
+    },
+    {
+      "key": "github.com/illusionyy/ps-patch-system",
+      "source": "https://github.com/illusionyy/ps-patch-system/releases",
+      "name": "ps-patch-system",
+      "description": "App patching system",
+      "category": "Games",
+      "asset_hint": "patch-bundle-loader-prospero.elf",
+      "version_hint": "48007192576"
+    },
+    {
+      "key": "github.com/itsblurf/bfpilot",
+      "source": "https://github.com/ItsBlurf/BFpilot/releases",
+      "name": "BFpilot",
+      "description": "Lightweight PS5 file manager, browser based",
+      "category": "Files & Saves",
+      "asset_hint": "bfpilot.elf",
+      "version_hint": "v0.4.4"
+    },
+    {
+      "key": "github.com/itsplk/pldmgr",
+      "source": "https://github.com/itsPLK/pldmgr/releases",
+      "name": "pldmgr",
+      "description": "A modern, web-based dashboard to easily manage, import, and automatically load payloads on your PS5.",
+      "category": "Utilities & Tools",
+      "asset_hint": "pldmgr_v0.6.6.elf",
+      "version_hint": "v0.6.6"
+    },
+    {
+      "key": "github.com/itsplk/ps5-lapy-jb-daemon",
+      "source": "https://github.com/itsPLK/PS5-Lapy-JB-Daemon/releases",
+      "name": "Lapy-JB-Daemon",
+      "description": "Standalone homebrew jailbreak daemon for PS5. Mimics etaHEN's jailbreak-on-demand API.",
+      "category": "System & Jailbreak",
+      "asset_hint": "lapy_jb_daemon-v1.2.elf",
+      "version_hint": "v1.2"
+    },
+    {
+      "key": "github.com/itsplk/ps5-pkg-manager",
+      "source": "https://github.com/itsPLK/ps5-pkg-manager/releases",
+      "name": "PKG-Manager",
+      "description": "Browse and install PKGs from USB, disc, or SMB shares directly on your PS5",
+      "category": "Games",
+      "asset_hint": "pkg-manager_v1.5.1.elf",
+      "version_hint": "v1.5.1"
+    },
+    {
+      "key": "github.com/itsplk/ps5-webkit-autoloader",
+      "source": "https://github.com/itsPLK/ps5-webkit-autoloader/releases",
+      "name": "WebKit-Autoloader-Installer",
+      "description": "Installs WebKit Autoloader on homescreen (FW 7.00-13.60)",
+      "category": "Loaders",
+      "asset_hint": "webkit-autoloader-installer_v0.9.0.elf",
+      "version_hint": "v0.9.0"
+    },
+    {
+      "key": "github.com/kerrdec97/ps5-date-time-sync",
+      "source": "https://github.com/kerrdec97/ps5-date-time-sync/releases",
+      "name": "ps5-date-time-sync",
+      "description": "Automatically restores the system date and time using public NTP servers",
+      "category": "Utilities & Tools",
+      "asset_pattern": "^ps5-date-time-sync\\.elf$",
+      "asset_hint": "ps5-date-time-sync.elf",
+      "version_hint": "v1.0.0"
+    },
+    {
+      "key": "github.com/marice/ps5-exporter",
+      "source": "https://github.com/Marice/ps5-exporter/releases",
+      "name": "ps5-exporter",
+      "description": "Prometheus exporter for a jailbroken PS5",
+      "category": "Monitoring & Debugging",
+      "asset_pattern": "^ps5-exporter\\.elf$",
+      "asset_hint": "ps5-exporter.elf",
+      "version_hint": "v0.3.2"
+    },
+    {
+      "key": "github.com/marice/ps5-homeassistant",
+      "source": "https://github.com/Marice/ps5-homeassistant/releases",
+      "name": "ps5-homeassistant",
+      "description": "Makes your PS5 a Home Assistant device over MQTT: sensors, notifications, controls",
+      "category": "Monitoring & Debugging",
+      "asset_pattern": "^ps5-homeassistant\\.elf$",
+      "asset_hint": "ps5-homeassistant.elf",
+      "version_hint": "v0.3.0"
+    },
+    {
+      "key": "github.com/marice/ps5-smbd",
+      "source": "https://github.com/Marice/ps5-smbd/releases",
+      "name": "ps5-smbd",
+      "description": "SMB (Windows file sharing) server for /data and /mnt; login ps5/ps5",
+      "category": "Networking & Servers",
+      "asset_pattern": "^ps5-smbd\\.elf$",
+      "asset_hint": "ps5-smbd.elf",
+      "version_hint": "v0.3.0"
+    },
+    {
+      "key": "github.com/notmaj0r/cheatrunner",
+      "source": "https://github.com/notmaj0r/CheatRunner/releases",
+      "name": "CheatRunner",
+      "description": "Web-based game cheat trainer",
+      "category": "Games",
+      "asset_hint": "CheatRunner.elf",
+      "version_hint": "v0.18.1"
+    },
+    {
+      "key": "github.com/owendswang/ps5-web-browser-fullscreen",
+      "source": "https://github.com/owendswang/ps5-web-browser-fullscreen/releases",
+      "name": "ps5-web-browser-fullscreen",
+      "description": "Make PS5 web browser opens in fullscreen mode",
+      "category": "Utilities & Tools",
+      "asset_pattern": "^web-browser-fullscreen-[^/]+\\.elf$",
+      "asset_hint": "web-browser-fullscreen-v0.1b.elf",
+      "version_hint": "v0.1b"
+    },
+    {
+      "key": "github.com/owendswang/ps5-web-file-manager",
+      "source": "https://github.com/owendswang/ps5-web-file-manager/releases",
+      "name": "ps5-web-file-manager",
+      "description": "A file manager for PS5 with a web UI",
+      "category": "Files & Saves",
+      "asset_hint": "web-file-mgr-v1.16.elf",
+      "version_hint": "v1.16"
+    },
+    {
+      "key": "github.com/phantomptr/ps5upload",
+      "source": "https://github.com/phantomptr/ps5upload/releases",
+      "name": "ps5upload",
+      "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
+      "category": "Networking & Servers",
+      "asset_hint": "ps5upload-13.1.23.elf",
+      "version_hint": "v13.1.23"
+    },
+    {
+      "key": "github.com/pharaoh2k/ps5debug-ng",
+      "source": "https://github.com/Pharaoh2k/ps5debug-NG/releases",
+      "name": "ps5debug-NG",
+      "description": "PS5 debugger payload - userland TCP wire-protocol server hosted inside SceShellCore.",
+      "category": "Monitoring & Debugging",
+      "asset_hint": "ps5debug-NG_v1.3.3.elf",
+      "version_hint": "1.3.3"
+    },
+    {
+      "key": "github.com/ps5-linux/ps5-linux-loader",
+      "source": "https://github.com/ps5-linux/ps5-linux-loader/releases",
+      "name": "ps5-linux-loader",
+      "description": "Linux payload implementing HV exploits to run a custom bootloader",
+      "category": "Loaders",
+      "asset_hint": "ps5-linux-loader.elf",
+      "version_hint": "v2.5"
+    },
+    {
+      "key": "github.com/ps5-payload-dev/elfldr",
+      "source": "https://github.com/ps5-payload-dev/elfldr/releases",
+      "name": "elfldr",
+      "description": "An ELF loader for jailbroken PS5s that accepts payloads on port 9021",
+      "category": "Loaders",
+      "asset_hint": "elfldr-ps5.elf",
+      "version_hint": "v0.28"
+    },
+    {
+      "key": "github.com/ps5-payload-dev/ftpsrv",
+      "source": "https://github.com/ps5-payload-dev/ftpsrv/releases",
+      "name": "ftpsrv",
+      "description": "A simple FTP server that accepts connections on port 2121",
+      "category": "Networking & Servers",
+      "asset_hint": "ftpsrv-ps5.elf",
+      "version_hint": "v0.22"
+    },
+    {
+      "key": "github.com/ps5-payload-dev/klogsrv",
+      "source": "https://github.com/ps5-payload-dev/klogsrv/releases",
+      "name": "klogsrv",
+      "description": "A simple socket server that redirects /dev/klog to sockets connected on port 3232",
+      "category": "Monitoring & Debugging",
+      "asset_hint": "klogsrv-ps5.elf",
+      "version_hint": "v0.9"
+    },
+    {
+      "key": "github.com/ps5-payload-dev/shsrv",
+      "source": "https://github.com/ps5-payload-dev/shsrv/releases",
+      "name": "shsrv",
+      "description": "A simple telnet-like shell server for jailbroken PS5s that accepts connections on port 2323",
+      "category": "Networking & Servers",
+      "asset_hint": "shsrv-ps5.elf",
+      "version_hint": "v0.20"
+    },
+    {
+      "key": "github.com/ps5-payload-dev/websrv",
+      "source": "https://github.com/ps5-payload-dev/websrv/releases",
+      "name": "websrv",
+      "description": "A simple web server that accepts connections on port 8080",
+      "category": "Networking & Servers",
+      "asset_hint": "websrv-ps5.elf",
+      "version_hint": "v0.34"
+    },
+    {
+      "key": "github.com/quer3q/kraken-mount",
+      "source": "https://github.com/quer3q/kraken-mount/releases",
+      "name": "kraken-mount",
+      "description": "Mounts PS5 game dumps from PKG, folders, and compressed images.",
+      "category": "Games",
+      "asset_pattern": "^kraken-mount\\.elf$",
+      "asset_hint": "kraken-mount.elf",
+      "version_hint": "v0.4.4"
+    },
+    {
+      "key": "github.com/quer3q/ps5-dump-forge",
+      "source": "https://github.com/quer3q/ps5-dump-forge/releases",
+      "name": "ps5-dump-forge",
+      "description": "A toolkit for working with PS5 game dumps",
+      "category": "Games",
+      "asset_pattern": "^ps5-dump-forge-[^/]+-ps5\\.elf$",
+      "asset_hint": "ps5-dump-forge-0.6.3-ps5.elf",
+      "version_hint": "v0.6.3"
+    },
+    {
+      "key": "github.com/saawant12/orbit-play-ps5",
+      "source": "https://github.com/saawant12/orbit-play-ps5/releases",
+      "name": "orbit-play-ps5",
+      "description": "Remote Play helper for jailbroken PS5s (requires PC app)",
+      "category": "Networking & Servers",
+      "asset_pattern": "^orbit-play-[^/]+-ps5\\.elf$",
+      "asset_hint": "orbit-play-0.8.1-ps5.elf",
+      "version_hint": "v0.8.1"
+    },
+    {
+      "key": "github.com/seregonwar/zftpd",
+      "source": "https://github.com/seregonwar/zftpd/releases",
+      "name": "zftpd",
+      "description": "Zero-copy FTP/HTTP Server",
+      "category": "Networking & Servers",
+      "asset_pattern": "zhttp",
+      "asset_hint": "zftpd-ps5-zhttp-v1.7.1.elf",
+      "version_hint": "v1.7.1"
+    },
+    {
+      "key": "github.com/x1nons/prefbar",
+      "source": "https://github.com/X1NONs/PrefBar/releases",
+      "name": "PrefBar",
+      "description": "On-screen performance overlay: FPS, CPU/GPU, temperatures, fan, memory",
+      "category": "Monitoring & Debugging",
+      "asset_pattern": "^prefbar[^/]*\\.elf$",
+      "asset_hint": "Prefbar_V0.3.1.elf",
+      "version_hint": "v0.3.1"
+    },
+    {
+      "key": "github.com/zizc3/liveshell",
+      "source": "https://github.com/ZiZc3/LiveShell/releases",
+      "name": "LiveShell",
+      "description": "Animated backgrounds for PS5 home screen.",
+      "category": "Utilities & Tools",
+      "asset_pattern": "^liveshell\\.elf$",
+      "asset_hint": "liveshell.elf",
+      "version_hint": "v1.7.0"
+    }
+  ]
+}

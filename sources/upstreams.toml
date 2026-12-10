@@ -1,0 +1,34 @@
+# Repos de origen que se vigilan cada hora. Solo se leen sus catálogos JSON
+# públicos (datos); no se copia su código.
+#
+#   label           nombre corto que aparece en la columna «Visto en» del README
+#   catalog         URL cruda del catálogo
+#   priority        1 = gana al combinar nombre, descripción, categoría y pistas
+#   ids_are_stable  sus `id` siguen el formato de Payload Manager y se reutilizan
+#   icons           sus `icon_key` existen en ICONS_URL (icons.json del original)
+#   hints           fichero opcional de correcciones al estilo de atlas (manual.toml)
+
+[[upstream]]
+name = "itsPLK-ps5-payloads-mirror"
+label = "original"
+repo = "https://github.com/itsPLK/ps5-payloads-mirror"
+catalog = "https://raw.githubusercontent.com/itsPLK/ps5-payloads-mirror/main/payloads_v2.json"
+priority = 1
+ids_are_stable = true
+icons = true
+
+[[upstream]]
+name = "yanlong1989-ps5-payloads-mirror"
+label = "yanlong"
+repo = "https://github.com/yanlong1989/ps5-payloads-mirror"
+catalog = "https://raw.githubusercontent.com/yanlong1989/ps5-payloads-mirror/main/payloads.json"
+priority = 2
+
+[[upstream]]
+name = "lucaszhongsj-ps5-payloads-atlas"
+label = "atlas"
+repo = "https://github.com/lucaszhongsj/ps5-payloads-atlas"
+catalog = "https://raw.githubusercontent.com/lucaszhongsj/ps5-payloads-atlas/main/payloads.json"
+hints = "https://raw.githubusercontent.com/lucaszhongsj/ps5-payloads-atlas/main/sources/manual/manual.toml"
+priority = 3
+ids_are_stable = true

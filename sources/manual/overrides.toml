@@ -1,0 +1,35 @@
+# Correcciones por fuente. La clave es host/owner/repo en minúsculas.
+# Campos admitidos:
+#   skip = true            no se publica; `reason` explica por qué
+#   asset_pattern          regex (sin distinguir mayúsculas) para elegir el fichero de la release
+#   extract_file           fichero a extraer cuando la release es un ZIP
+#   include_prereleases    true = seguir también las pre-releases
+#   id, name, description, category   sustituyen a lo que digan los repos de origen
+#
+# Política de contenido: no se publican herramientas orientadas a la piratería
+# (descargar, navegar o instalar paquetes desde internet; convertir, reempaquetar
+# o editar volcados de juegos) ni las que falsean el inicio de sesión en PSN.
+
+["github.com/gcoding97/ps5-game-compressor"]
+skip = true
+reason = "piratería: comprime, desempaqueta y repara volcados de juegos"
+
+["theghostonline.dev/theghostonline/ps5-lz4-compression"]
+skip = true
+reason = "piratería: reempaqueta juegos con compresión LZ4/.ffpfsc"
+
+["github.com/elripalda/recompstore"]
+skip = true
+reason = "piratería: tienda que descarga e instala ports de juegos desde internet"
+
+["theghostonline.dev/theghostonline/ps5-game-updater"]
+skip = true
+reason = "piratería: descarga e instala actualizaciones de juegos desde internet"
+
+["github.com/knutwurst/ps5-patchdl"]
+skip = true
+reason = "piratería: descarga actualizaciones de juegos desde internet"
+
+["git.etawen.dev/earthonion/np-fake-signin"]
+skip = true
+reason = "manipulación de cuenta: falsea el inicio de sesión en PSN"

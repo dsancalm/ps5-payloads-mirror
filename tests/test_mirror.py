@@ -1,0 +1,355 @@
+"""Tests sin red: un cliente HTTP falso sustituye a GitHub y a los repos de origen."""
+
+import hashlib
+import io
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import mirror  # noqa: E402
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+def sha(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+class FakeHttp(mirror.Http):
+    """Sirve JSON y ficheros desde diccionarios y simula la Release propia."""
+
+    def __init__(self, json_routes=None, text_routes=None, files=None):
+        super().__init__(token="test-token")
+        self.json_routes = json_routes or {}
+        self.text_routes = text_routes or {}
+        self.files = files or {}
+        self.release_assets: dict[str, dict] = {}
+        self.release_exists = False
+        self.next_id = 1000
+        self.posts: list[tuple[str, bytes]] = []
+        self.deleted: list[int] = []
+
+    def get_json(self, url, use_cache=True):
+        self.calls += 1
+        if url.endswith(f"/releases/tags/{mirror.RELEASE_TAG}"):
+            if not self.release_exists:
+                raise mirror.HttpError(404, url)
+            return {"id": 1, "tag_name": mirror.RELEASE_TAG}
+        if "/releases/1/assets" in url:
+            return list(self.release_assets.values())
+        if url not in self.json_routes:
+            raise mirror.HttpError(404, url)
+        value = self.json_routes[url]
+        if isinstance(value, Exception):
+            raise value
+        return json.loads(json.dumps(value))
+
+    def get_text(self, url):
+        if url not in self.text_routes:
+            raise mirror.HttpError(404, url)
+        return self.text_routes[url]
+
+    def download(self, url, dest, limit=mirror.MAX_DOWNLOAD):
+        data = self.files[url]
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(data)
+        return len(data), sha(data)
+
+    def request(self, method, url, data=None, headers=None, timeout=60):
+        self.calls += 1
+        if method == "POST" and url.endswith("/releases"):
+            self.release_exists = True
+            return 201, {}, json.dumps({"id": 1, "tag_name": mirror.RELEASE_TAG}).encode()
+        if method == "POST" and "uploads.github.com" in url:
+            name = url.split("name=", 1)[1]
+            self.next_id += 1
+            asset = {"id": self.next_id, "name": name, "size": len(data), "state": "uploaded",
+                     "digest": "sha256:" + sha(data), "download_count": 0}
+            self.release_assets[name] = asset
+            self.posts.append((name, data))
+            return 201, {}, json.dumps(asset).encode()
+        if method == "DELETE":
+            asset_id = int(url.rsplit("/", 1)[1])
+            self.deleted.append(asset_id)
+            self.release_assets = {k: v for k, v in self.release_assets.items() if v["id"] != asset_id}
+            return 204, {}, b""
+        if method == "POST" and url.endswith("/issues"):
+            self.posts.append(("issue", data))
+            return 201, {}, b"{}"
+        raise AssertionError(f"petición inesperada {method} {url}")
+
+
+def gh_release(tag, assets, prerelease=False):
+    return {"tag_name": tag, "published_at": "2026-12-01T10:00:00Z", "prerelease": prerelease,
+            "draft": False,
+            "assets": [{"id": i + 1, "name": n, "size": len(d), "updated_at": "2026-12-01T10:00:00Z",
+                        "digest": "sha256:" + sha(d),
+                        "browser_download_url": f"https://dl.example/{tag}/{n}"}
+                       for i, (n, d) in enumerate(assets)]}
+
+
+class Workspace(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        (self.tmp / "sources" / "manual").mkdir(parents=True)
+        shutil.copy(REPO_ROOT / "README.md", self.tmp / "README.md")
+        (self.tmp / "sources" / "manual" / "additional.json").write_text("[]")
+        (self.tmp / "sources" / "upstreams.toml").write_text(
+            '[[upstream]]\nname = "orig"\nlabel = "original"\ncatalog = "https://raw/orig.json"\n'
+            'priority = 1\nids_are_stable = true\nicons = true\n\n'
+            '[[upstream]]\nname = "atlas"\nlabel = "atlas"\ncatalog = "https://raw/atlas.json"\n'
+            'hints = "https://raw/atlas.toml"\npriority = 3\nids_are_stable = true\n')
+        (self.tmp / "sources" / "manual" / "overrides.toml").write_text(
+            '["github.com/bad/pirate"]\nskip = true\nreason = "piratería"\n')
+        self.paths = mirror.Paths(self.tmp)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+
+class IdentityTests(unittest.TestCase):
+    def test_source_key_normalizes(self):
+        self.assertEqual(mirror.source_key("https://GitHub.com/Owner/Repo/releases"), "github.com/owner/repo")
+        self.assertEqual(mirror.source_key("https://github.com/o/r.git"), "github.com/o/r")
+        self.assertEqual(mirror.source_key("https://codeberg.org/a/b"), "codeberg.org/a/b")
+        self.assertIsNone(mirror.source_key("https://raw.githubusercontent.com/a/b/main/x.json"))
+        self.assertIsNone(mirror.source_key("not a url"))
+
+    def test_slug_matches_payload_manager_charset(self):
+        self.assertEqual(mirror.slug("Disk Space Analyzer"), "disk-space-analyzer")
+        self.assertEqual(mirror.slug("..ps5_tool!!"), "ps5_tool")
+        self.assertRegex(mirror.slug("Ñandú v2.0"), r"^[a-z0-9._-]+$")
+
+    def test_hint_regex_follows_version(self):
+        rx = mirror.hint_regex("ps5upload-13.1.20.elf", "v13.1.20")
+        self.assertTrue(rx.match("ps5upload-13.1.23.elf"))
+        self.assertFalse(rx.match("ps5upload-13.1.23.zip"))
+
+
+class PickAssetTests(unittest.TestCase):
+    slot = {"key": "github.com/someone/coolpayload", "name": "coolpayload", "hints": []}
+
+    def names(self, *names):
+        return [{"name": n, "browser_download_url": "u/" + n} for n in names]
+
+    def test_prefers_ps5_elf_over_ps4_and_helpers(self):
+        assets = self.names("coolpayload-ps4.elf", "coolpayload-ps5.elf", "coolpayload-helper.elf", "src.tar.gz")
+        self.assertEqual(mirror.pick_asset(assets, self.slot)["name"], "coolpayload-ps5.elf")
+
+    def test_asset_pattern_wins_and_can_fail(self):
+        slot = dict(self.slot, asset_pattern=r"^special\.elf$")
+        self.assertEqual(mirror.pick_asset(self.names("a.elf", "special.elf"), slot)["name"], "special.elf")
+        self.assertIsNone(mirror.pick_asset(self.names("a.elf"), slot))
+
+    def test_previous_asset_name_is_followed_across_versions(self):
+        assets = self.names("other-ps5.elf", "cool-1.3.elf")
+        picked = mirror.pick_asset(assets, self.slot, previous_asset="cool-1.2.elf", previous_version="v1.2")
+        self.assertEqual(picked["name"], "cool-1.3.elf")
+
+    def test_no_payload_files(self):
+        self.assertIsNone(mirror.pick_asset(self.names("README.md", "source.tar.gz"), self.slot))
+
+
+class DiscoverTests(Workspace):
+    def http(self, orig=None, atlas=None):
+        orig = orig if orig is not None else {"payloads": [
+            {"id": "cool", "name": "Cool", "source": "https://github.com/A/Cool/releases",
+             "source_direct": "https://github.com/A/Cool/releases/download/v1/cool-v1.elf",
+             "version": "v1", "description": "desde el original", "category": "Loaders", "icon_key": "abc"},
+        ]}
+        atlas = atlas if atlas is not None else {"payloads": [
+            {"id": "cool", "name": "Cool atlas", "source": "https://github.com/a/cool",
+             "url": "https://github.com/a/cool/releases/download/v1/cool-v1.elf", "description": "atlas"},
+            {"id": "extra", "name": "Extra", "source": "https://github.com/b/extra",
+             "url": "https://github.com/b/extra/releases/download/v2/extra.elf"},
+            {"id": "pirate", "name": "Pirate", "source": "https://github.com/bad/pirate"},
+        ]}
+        return FakeHttp(json_routes={"https://raw/orig.json": orig, "https://raw/atlas.json": atlas},
+                        text_routes={"https://raw/atlas.toml":
+                                     '["https://github.com/b/extra"]\nasset_pattern = "^extra"\n'
+                                     'track_prerelease = true\n'})
+
+    def catalog(self):
+        return {s["key"]: s for s in json.loads(self.paths.catalog.read_text())["sources"]}
+
+    def test_merge_priority_dedupe_and_exclusions(self):
+        result = mirror.discover(self.paths, self.http())
+        self.assertEqual(result["total"], 3)
+        cat = self.catalog()
+        cool = cat["github.com/a/cool"]
+        self.assertEqual(cool["name"], "Cool")  # el original gana a atlas
+        self.assertEqual(cool["description"], "desde el original")
+        self.assertEqual(cool["seen_in"], ["original", "atlas"])
+        self.assertEqual(cool["icon_key"], "abc")
+        extra = cat["github.com/b/extra"]
+        self.assertEqual(extra["asset_pattern"], "^extra")
+        self.assertTrue(extra["include_prereleases"])
+        self.assertEqual(extra["category"], mirror.DEFAULT_CATEGORY)
+        self.assertEqual(cat["github.com/bad/pirate"]["status"], "excluded")
+
+    def test_ids_never_change_once_assigned(self):
+        mirror.discover(self.paths, self.http())
+        first = {k: v["id"] for k, v in self.catalog().items()}
+        renamed = {"payloads": [{"id": "cool-renamed", "name": "Cool 2", "source": "https://github.com/a/cool"}]}
+        mirror.discover(self.paths, self.http(orig=renamed))
+        self.assertEqual(self.catalog()["github.com/a/cool"]["id"], first["github.com/a/cool"])
+
+    def test_new_sources_open_one_issue_but_not_on_first_run(self):
+        http = self.http()
+        mirror.discover(self.paths, http, open_issue=True)
+        self.assertEqual([p for p in http.posts if p[0] == "issue"], [])
+        atlas = {"payloads": [{"name": "Brand new", "source": "https://github.com/c/new"},
+                              {"name": "Another", "source": "https://github.com/d/another"}]}
+        http2 = self.http(atlas=atlas)
+        result = mirror.discover(self.paths, http2, open_issue=True)
+        self.assertEqual(sorted(result["new"]), ["github.com/c/new", "github.com/d/another"])
+        issues = [json.loads(p[1]) for p in http2.posts if p[0] == "issue"]
+        self.assertEqual(len(issues), 1)
+        self.assertIn("(2)", issues[0]["title"])
+        # lo que ya conocíamos de atlas sigue aunque atlas lo quite
+        self.assertIn("github.com/b/extra", self.catalog())
+
+    def test_failed_or_shrunk_upstream_keeps_previous_snapshot(self):
+        big = {"payloads": [{"name": f"p{i}", "source": f"https://github.com/o/p{i}"} for i in range(20)]}
+        mirror.discover(self.paths, self.http(atlas=big))
+        small = {"payloads": big["payloads"][:5]}
+        mirror.discover(self.paths, self.http(atlas=small))
+        self.assertEqual(sum(1 for k in self.catalog() if k.startswith("github.com/o/")), 20)
+        report = json.loads(self.paths.catalog.read_text())["upstreams"]
+        self.assertEqual(report[1]["status"], "shrunk")
+        mirror.discover(self.paths, self.http(atlas=mirror.HttpError(500, "x")))
+        self.assertEqual(sum(1 for k in self.catalog() if k.startswith("github.com/o/")), 20)
+
+    def test_id_collisions_get_owner_suffix(self):
+        atlas = {"payloads": [{"name": "ftpsrv", "source": "https://github.com/one/ftpsrv"},
+                              {"name": "ftpsrv", "source": "https://github.com/two/ftpsrv"}]}
+        mirror.discover(self.paths, self.http(orig={"payloads": []}, atlas=atlas))
+        ids = sorted(s["id"] for s in self.catalog().values())
+        self.assertIn("ftpsrv", ids)
+        self.assertIn("ftpsrv-two", ids)
+
+
+class SyncTests(Workspace):
+    def setup_catalog(self):
+        orig = {"payloads": [
+            {"id": "cool", "name": "Cool", "source": "https://github.com/a/cool/releases",
+             "description": "Cool payload", "category": "Loaders"},
+            {"id": "zipped", "name": "Zipped", "source": "https://codeberg.org/z/zipped",
+             "extract_file": "inner.elf"},
+            {"id": "broken", "name": "Broken", "source": "https://github.com/x/broken"},
+        ]}
+        http = FakeHttp(json_routes={"https://raw/orig.json": orig, "https://raw/atlas.json": {"payloads": []}})
+        mirror.discover(self.paths, http)
+
+    def make_http(self, cool_version="v1.0", cool_bytes=b"\x7fELF-cool-1"):
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as zf:
+            zf.writestr("inner.elf", b"\x7fELF-zipped")
+            zf.writestr("readme.txt", b"hola")
+        zip_bytes = buf.getvalue()
+        cool = gh_release(cool_version, [(f"cool-{cool_version}.elf", cool_bytes), ("cool-ps4.elf", b"x")])
+        zipped = gh_release("2.0", [("zipped.zip", zip_bytes)])
+        for asset in zipped["assets"]:
+            del asset["digest"]  # Gitea no publica digest
+        files = {a["browser_download_url"]: d for rel, pairs in
+                 ((cool, [(f"cool-{cool_version}.elf", cool_bytes), ("cool-ps4.elf", b"x")]),
+                  (zipped, [("zipped.zip", zip_bytes)]))
+                 for a, (_, d) in zip(rel["assets"], pairs)}
+        return FakeHttp(json_routes={
+            "https://api.github.com/repos/a/cool/releases/latest": cool,
+            "https://codeberg.org/api/v1/repos/z/zipped/releases/latest": zipped,
+        }, files=files)
+
+    def test_dry_run_plans_without_writing(self):
+        self.setup_catalog()
+        http = self.make_http()
+        report = mirror.sync(self.paths, http, publish=False)
+        self.assertEqual(report["counts"]["planned"], 2)
+        self.assertEqual(report["counts"]["failed"], 1)
+        self.assertFalse(self.paths.payloads.exists())
+        self.assertEqual(http.posts, [])
+
+    def test_publish_then_unchanged_then_update_then_prune(self):
+        self.setup_catalog()
+        http = self.make_http()
+        report = mirror.sync(self.paths, http, publish=True)
+        self.assertEqual(report["counts"], {"unchanged": 0, "updated": 2, "planned": 0, "failed": 1, "excluded": 1})
+        doc = json.loads(self.paths.payloads.read_text())
+        by_id = {p["id"]: p for p in doc["payloads"]}
+        self.assertEqual(by_id["cool"]["filename"], "cool_v1.0.elf")
+        self.assertEqual(by_id["cool"]["checksum"], sha(b"\x7fELF-cool-1"))
+        self.assertTrue(by_id["cool"]["url"].endswith("/releases/download/payloads-mirror/cool_v1.0.elf"))
+        self.assertEqual(by_id["zipped"]["checksum"], sha(b"\x7fELF-zipped"))
+        self.assertNotIn("broken", by_id)
+        self.assertIn("cool_v1.0.elf", self.paths.sums.read_text())
+        mirror.render(self.paths)
+        readme = self.paths.readme.read_text()
+        self.assertIn("| **Cool** | `v1.0` | Cool payload |", readme)
+        self.assertIn("**2 payloads publicados**", readme)
+
+        # segunda pasada sin cambios: nada se descarga ni se sube
+        http2 = self.make_http()
+        http2.release_exists, http2.release_assets = True, http.release_assets
+        report = mirror.sync(self.paths, http2, publish=True)
+        self.assertEqual(report["counts"]["unchanged"], 2)
+        self.assertEqual(http2.posts, [])
+
+        # nueva versión: se sube la nueva y prune borra la vieja
+        http3 = self.make_http(cool_version="v1.1", cool_bytes=b"\x7fELF-cool-2")
+        http3.release_exists, http3.release_assets = True, dict(http.release_assets)
+        mirror.sync(self.paths, http3, publish=True)
+        self.assertIn("cool_v1.1.elf", http3.release_assets)
+        listed = mirror.prune(self.paths, http3, apply=False)
+        self.assertEqual(listed, ["cool_v1.0.elf"])
+        self.assertIn("cool_v1.0.elf", http3.release_assets)
+        mirror.prune(self.paths, http3, apply=True)
+        self.assertNotIn("cool_v1.0.elf", http3.release_assets)
+        self.assertIn("cool_v1.0.elf", json.loads(self.paths.stats.read_text()))
+
+    def test_reupload_with_same_version_gets_new_name(self):
+        self.setup_catalog()
+        http = self.make_http()
+        mirror.sync(self.paths, http, publish=True, only="cool")
+        http2 = self.make_http(cool_bytes=b"\x7fELF-cool-1-fixed")
+        http2.release_exists, http2.release_assets = True, dict(http.release_assets)
+        # el autor re-sube el fichero: cambia el id del asset
+        cool = http2.json_routes["https://api.github.com/repos/a/cool/releases/latest"]
+        cool["assets"][0]["id"] = 99
+        mirror.sync(self.paths, http2, publish=True, only="cool")
+        state = mirror.read_json(self.paths.state, {})
+        self.assertRegex(state["cool"]["filename"], r"^cool_v1\.0_[0-9a-f]{8}\.elf$")
+
+    def test_digest_mismatch_is_rejected(self):
+        self.setup_catalog()
+        http = self.make_http()
+        url = http.json_routes["https://api.github.com/repos/a/cool/releases/latest"]["assets"][0]["browser_download_url"]
+        http.files[url] = b"tampered"
+        report = mirror.sync(self.paths, http, publish=True, only="cool")
+        self.assertEqual(report["counts"]["failed"], 1)
+        self.assertNotIn("cool_v1.0.elf", http.release_assets)
+
+    def test_excluded_sources_are_never_synced(self):
+        orig = {"payloads": [{"name": "Pirate", "source": "https://github.com/bad/pirate"}]}
+        mirror.discover(self.paths, FakeHttp(json_routes={"https://raw/orig.json": orig,
+                                                          "https://raw/atlas.json": {"payloads": []}}))
+        report = mirror.sync(self.paths, FakeHttp(), publish=False)
+        self.assertEqual(report["counts"]["excluded"], 1)
+
+
+class RenderTests(unittest.TestCase):
+    def test_cell_escapes_pipes_and_truncates(self):
+        self.assertEqual(mirror.cell("a | b\nc"), "a \\| b c")
+        self.assertTrue(mirror.cell("x" * 300).endswith("…"))
+
+    def test_replace_block_appends_missing_markers(self):
+        out = mirror.replace_block("# T\n", "<!-- A -->", "<!-- B -->", "body")
+        self.assertIn("<!-- A -->\nbody\n<!-- B -->", out)
+
+
+if __name__ == "__main__":
+    unittest.main()
