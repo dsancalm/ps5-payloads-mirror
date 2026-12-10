@@ -43,3 +43,16 @@ include_prereleases = true
 ["github.com/aydencharles/kylin-core-release"]
 skip = true
 reason = "el repositorio ya no existe (GitHub 404 el 2026-12-10)"
+
+# Fuentes que no están en ningún repo de origen (alta en additional.json).
+["github.com/hadobedo/ps5-freesync-vrr-unlock"]
+id = "freesync-vrr-unlock"
+name = "FreeSync VRR Unlock"
+description = "Turns on VRR for FreeSync monitors over HDMI 2.0, also on firmware 5.00 and older, with built-in LFC. Memory only: a reboot undoes it."
+asset_pattern = '^vrr-on\.elf$'  # vrr-probe.elf es un diagnóstico de solo lectura
+
+["github.com/dsancalm/ps5-force-120hz"]
+id = "force-120hz"
+name = "Force 120Hz"
+description = "Forces 120 Hz video output in PS5 games when the display supports it. Does nothing else; not compatible with ps-patch-system running at the same time."
+asset_pattern = '^120hz-force\.elf$'  # sin la variante -debug
