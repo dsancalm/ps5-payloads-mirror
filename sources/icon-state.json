@@ -1,0 +1,340 @@
+{
+  "codeberg.org/elmonomalva0/any-pad-ps5": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "38d7f853d7bce199f6060e278d51e0e99425fcc2",
+    "key": "88384a9d46f5bd1341422be65c339647de824c9c55873fe09bef30d22f5e189a"
+  },
+  "github.com/abhi245y/spotless": {
+    "origin": "auto",
+    "path": "assets/spotless-icon.png",
+    "blob": "489764c955160a29a3c16e9aae7438db8b138064",
+    "key": "9f9571b38f4c7b45c588af2b8496a74b7d64e99d6bed85fdcf3b2cabdb0ee62a"
+  },
+  "github.com/aydencharles/onionhen": {
+    "origin": "upstream",
+    "key": "9c0353458e7f31df4fe6c588f15dbac7df982893b87cf9f84b472487e61a4576"
+  },
+  "github.com/b4ckd0orl/davinci-core": {
+    "origin": "auto",
+    "path": "ps5/icon0.png",
+    "blob": "85e3886e621fd9ec5a9a031116290d1e67be85ed",
+    "key": "7224602261ab61940e4d351567e15cc6af13202d19a55780ea0b22d6ba95f6c6"
+  },
+  "github.com/bestpig/backpork": {
+    "origin": "upstream",
+    "key": "b4431c1161e6efaed2a3be0eb99564fa43ea894905737f7571b5585e0dc75bcf"
+  },
+  "github.com/coru182/ps5-control-hub": {
+    "origin": "auto",
+    "path": "launcher/sce_sys/icon0.png",
+    "blob": "d125c3728adc9d3ad5e5be366e83cde716043033",
+    "key": "b86f1ac8922530153f361ebba7016ce4b04879aed5d08dc38f8664193f50f8f2"
+  },
+  "github.com/dang3rzone/haul": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "7f889d0fda3aad56b9cb97ce5ed48fb01d67e76b",
+    "key": "7a92134309b2d52f0cfd1d31f552f487a2f450c292dfaca3598f843cf0b0d84c"
+  },
+  "github.com/disco-trooper/hush": {
+    "origin": "auto",
+    "path": "assets/icon.png",
+    "blob": "942a87b1bb2b8bc8f28885875b8453eafe6f0477",
+    "key": "b635d4a28efadfa22cb627dd81eeb33223611d151097f39d61366839525ccf72"
+  },
+  "github.com/drakmor/ftpsrv": {
+    "origin": "upstream",
+    "key": "f91480330373f6c7000f747adff3403d77660640911508519852561c3314205a"
+  },
+  "github.com/drakmor/nanodns": {
+    "origin": "upstream",
+    "key": "f91480330373f6c7000f747adff3403d77660640911508519852561c3314205a"
+  },
+  "github.com/drakmor/shadowmountplus": {
+    "origin": "upstream",
+    "key": "2d83b692b57d424d0165cad9be37d9e0abe47a17dca0d7c6b9c05c30c4a0ab90"
+  },
+  "github.com/earthonion/garlic-savemgr": {
+    "origin": "upstream",
+    "key": "2cc3ca2be798749bb50ba4dc2afcb00a321542352e95087aa89b0e53c9b3e2ed"
+  },
+  "github.com/echostretch/kstuff-lite": {
+    "origin": "upstream",
+    "key": "bfb17e40ad9e638c1eaae93bc8d9a336dab35fd51eaeb7251f122e0b1fd53f8b"
+  },
+  "github.com/echostretch/kstuff-ng": {
+    "origin": "upstream",
+    "key": "bfb17e40ad9e638c1eaae93bc8d9a336dab35fd51eaeb7251f122e0b1fd53f8b"
+  },
+  "github.com/echostretch/ps5-app-dumper": {
+    "origin": "upstream",
+    "key": "bfb17e40ad9e638c1eaae93bc8d9a336dab35fd51eaeb7251f122e0b1fd53f8b"
+  },
+  "github.com/eladharels/ps5-60fps": {
+    "origin": "auto",
+    "path": "fps60/assets/icon0.png",
+    "blob": "c06842cdc3488cb6a797213fb5b800f06833578d",
+    "key": "c41bdaa505d7d830cad4918a2123c04ca2d6d6dd60179aef6d863e85905eee06"
+  },
+  "github.com/etahen/etahen": {
+    "origin": "upstream",
+    "key": "6f211e808fe2ea7408186264fe3c7afe5f0d69b236bcb7d697f2ca48a8ddebcd"
+  },
+  "github.com/gasb07/neoenabler": {
+    "origin": "upstream",
+    "key": "faacbcbeedaf4e72af5398f611d4d5ff788dfddf8d4080b500492e6cf55cc35d"
+  },
+  "github.com/gasb07/ps4mount": {
+    "origin": "upstream",
+    "key": "de625d7674459fd12f00e334b2f97dcc10eca0667e4b349b67dc5882050889a8"
+  },
+  "github.com/ghost1372/welcomehubactivator": {
+    "origin": "upstream",
+    "key": "c056a87a3134ccd14cecb017514c0cfe39d75b66518bd1f22e4309f427ef6d8e"
+  },
+  "github.com/gronedwaffel/etahen-11.00-13.60": {
+    "origin": "auto",
+    "path": "etaHEN-Icon.jpg",
+    "blob": "db16459b410b416afea599b58ca2842fc987509f",
+    "key": "e8f5cb64f98694da10193ccd60af6ba81f036c16d7609b0804a471ee05415fb6"
+  },
+  "github.com/heni0xyz/ps5save": {
+    "origin": "upstream",
+    "key": "6b0563518b0f643c3123c8cd93b4fb329217b2433c92f75e58b71cf7e90a52e5"
+  },
+  "github.com/holdmysocks/ps5-tailscale": {
+    "origin": "auto",
+    "path": "appicon/icon0.png",
+    "blob": "3193c55379eb1784f94ec244ab32b4118ef6ca40",
+    "key": "64596aaf75271263b835e633fc3c73636b908e61804069adbb22a458eca69edf"
+  },
+  "github.com/hsgod/ps5-fpsunlocker-gta6": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "c183dd68a57be16f7c46cd08eeea3a90bca240c1",
+    "key": "15077edac3d26a56e243b0cfd672d3308d3ff2f8e477cc97aa74704c5faf76d4"
+  },
+  "github.com/igorwojda/ps5-disk-space-analyzer": {
+    "origin": "upstream",
+    "key": "eb0f05499b78fb1c9713ac09908a7212db02a67aef37fa9de62c2817465720d6"
+  },
+  "github.com/illusionyy/ps-patch-system": {
+    "origin": "upstream",
+    "key": "ab52d7d50f08caf2a18b0e8f001aa243ca4b81930a7576183fcb40491d9dac62"
+  },
+  "github.com/itsblurf/bfpilot": {
+    "origin": "upstream",
+    "key": "a70cf8ec24e00969dc832395bd378be25ae43e54e3537450e3b599da68ad74a4"
+  },
+  "github.com/itsblurf/bfplayer": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "78370aa4ca483a65845b01e86482e87efbbc087b",
+    "key": "d70c2717774834f2c8a75558633b47da0bcbdd1e7ea22a481cbba90696efbde3"
+  },
+  "github.com/itsjokerzz/nexhen": {
+    "origin": "auto",
+    "path": "source/bootstrapper/assets/images/logo_sicon.png",
+    "blob": "c6fb3b3782345dd159348e18295308cacc527867",
+    "key": "0167b190bdd837e5493ca1808870a5de2b16e50eedece55f25db37e3621aa3fe"
+  },
+  "github.com/itsplk/pldmgr": {
+    "origin": "upstream",
+    "key": "450a56e0558f8df054e4b51487e370a87e88e139b354d435c64bb4eeaf593346"
+  },
+  "github.com/itsplk/ps5-payload-manager": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "2e0f0297b105385bf858ddb23a6d8d0846b4246c",
+    "key": "43856f4e4b1d4a8353b7b00f9bbbfa02202a055fcbbe15e3cb3e4801a7b8fe86"
+  },
+  "github.com/itsplk/ps5-pkg-manager": {
+    "origin": "upstream",
+    "key": "cf00f6f4c5d15c190c59cce408f0eae1da80b0f8bd5a3a1cdc28be9a7aacd2db"
+  },
+  "github.com/itsplk/ps5-webkit-autoloader": {
+    "origin": "upstream",
+    "key": "cf0638e2449462e5df0467fbebb46f4404b66374650ce0dec4457408252815c7"
+  },
+  "github.com/juma-sayeh/ps5-file-explorer": {
+    "origin": "auto",
+    "path": "assets-app/icon0.png",
+    "blob": "c47a59741e7cf14df8b9f2fa0819a9d5fd80964b",
+    "key": "735b0a4e312e36a46d12c43b8915144038e35e27b9ae4409b38a1a030784e856"
+  },
+  "github.com/kerrdec97/ps5-date-time-sync": {
+    "origin": "upstream",
+    "key": "0dd16a96b5d67ffa328df5e08c4ca2ce78c5d5e634975930980193fb7c6174aa"
+  },
+  "github.com/marice/ps5-exporter": {
+    "origin": "upstream",
+    "key": "6625b3ac7758d58db0a59eb72c12909b0555c05d3fa59630b89fb1448f455c43"
+  },
+  "github.com/marice/ps5-homeassistant": {
+    "origin": "upstream",
+    "key": "6625b3ac7758d58db0a59eb72c12909b0555c05d3fa59630b89fb1448f455c43"
+  },
+  "github.com/marice/ps5-smbd": {
+    "origin": "upstream",
+    "key": "6625b3ac7758d58db0a59eb72c12909b0555c05d3fa59630b89fb1448f455c43"
+  },
+  "github.com/mastershivnath007/ytps5-sponsorblock": {
+    "origin": "auto",
+    "path": "docs/icon.svg",
+    "blob": "bd3bc83000f85d65f386047fc934f79fb68c7618",
+    "key": "79484795d25b2249592dc78fa3bea03d6280e328756b78a6ef4521cd24e1d4ab"
+  },
+  "github.com/michele-m-media/pizza-hen": {
+    "origin": "auto",
+    "path": "BRANDING/PIZZA_HEN_FULL_LOGO.png",
+    "blob": "f1598872858590df3d2393e962dcad3cfa2ac11e",
+    "key": "f19114480358516c853905ad69f91f7fb35c8180fbee0a48e9d23184d2f3fa1a"
+  },
+  "github.com/miladrtx/breeze": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "0df76b27e438cbeea5382bba692a2754c1808f9e",
+    "key": "fb98fa1e4836b05400a0069ebc63084c7fd0ba2dc299368b48bd9acfaf9548b8"
+  },
+  "github.com/mounirhero/ps-play": {
+    "origin": "auto",
+    "path": "prospero_media_standalone/assets/icon0.png",
+    "blob": "67c8d31426b5d9b62c5588b267de73627bbaec43",
+    "key": "4914bf88b961b17a3d2181163e14bed037c53e4ef0280737f249249a46e5775e"
+  },
+  "github.com/mr-native/pswloader": {
+    "origin": "upstream",
+    "key": "332eb4f66315c3a1c74c98dac1ee0ca91783d4afb61854f2d0c83f107f2d0f65"
+  },
+  "github.com/neokuze/ps5-tailscale": {
+    "origin": "auto",
+    "path": "appicon/icon0.png",
+    "blob": "3193c55379eb1784f94ec244ab32b4118ef6ca40",
+    "key": "64596aaf75271263b835e633fc3c73636b908e61804069adbb22a458eca69edf"
+  },
+  "github.com/notmaj0r/cheatrunner": {
+    "origin": "upstream",
+    "key": "773bbf20ce184cad7fe08134e83220b8bc43079821c8f131df5c5d931a293219"
+  },
+  "github.com/notmaj0r/prosperomgr": {
+    "origin": "auto",
+    "path": "ProsperoMgr.png",
+    "blob": "26728e8b6546822bc9abb3489d73d0c1d7e7b43d",
+    "key": "03d660e623fc9a218311053121ed098ee7257cea306e9d4cfae83ef4d0e74dbb"
+  },
+  "github.com/owendswang/ps5-web-browser-fullscreen": {
+    "origin": "upstream",
+    "key": "66ffd9e4a0164b333abd978c82c82eaf0c2081b6f17f618a10e3499384f50a97"
+  },
+  "github.com/owendswang/ps5-web-file-manager": {
+    "origin": "upstream",
+    "key": "913addf010d2f20c451b452813163931b4635f45c3a0606120f15f22df6314dd"
+  },
+  "github.com/phantomptr/ps5upload": {
+    "origin": "upstream",
+    "key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0"
+  },
+  "github.com/pharaoh2k/ps5debug-ng": {
+    "origin": "upstream",
+    "key": "3b36ccc3ede9cf0aed3baea3cddc67d1df892ce9ef5a14104e275ef920270dd1"
+  },
+  "github.com/ps5-linux/ps5-linux-loader": {
+    "origin": "upstream",
+    "key": "b3d73d513d62b4d6c880873e46cbea07b977c9bc03295c7e3a31e091fda7a8f7"
+  },
+  "github.com/ps5-payload-dev/elfldr": {
+    "origin": "upstream",
+    "key": "e26a527c03d4625ec7151301c5b79738ef031bb029d05a7dcded63f488caa7f4"
+  },
+  "github.com/ps5-payload-dev/ftpsrv": {
+    "origin": "upstream",
+    "key": "4720d3f0f446dc4e8848351d922d3fa4c0ef2fe9267f6afd6f3865f9b14605e7"
+  },
+  "github.com/ps5-payload-dev/klogsrv": {
+    "origin": "upstream",
+    "key": "e26a527c03d4625ec7151301c5b79738ef031bb029d05a7dcded63f488caa7f4"
+  },
+  "github.com/ps5-payload-dev/shsrv": {
+    "origin": "upstream",
+    "key": "e26a527c03d4625ec7151301c5b79738ef031bb029d05a7dcded63f488caa7f4"
+  },
+  "github.com/ps5-payload-dev/websrv": {
+    "origin": "upstream",
+    "key": "071962d27a706dfa602cd64c2f5cffa9aed238574f55d35be4989e8e65ab8618"
+  },
+  "github.com/quer3q/kraken-mount": {
+    "origin": "auto",
+    "path": "ps5/icon0.png",
+    "blob": "4a72d1cbf830240d6d6f9a2e07484c1bab2df5af",
+    "key": "2f3e6724de008b9a5db8d6ec44a976be35a30aa17cad7788a5e8a469f87f6a7e"
+  },
+  "github.com/quer3q/ps5-dump-forge": {
+    "origin": "upstream",
+    "key": "5ab5a0df9580b7ed460face021e302fe2c4496183699aeffc891232046288261"
+  },
+  "github.com/ramalhoboss/browserps5": {
+    "origin": "auto",
+    "path": "poc/browser-rn/art/icon0.png",
+    "blob": "fd0fb448007c705e86c8e2fbf4a30f4e2f194fee",
+    "key": "9b2dab571bc788c9b372a0eab5067fd7a4d959a6be514d09636294d512440cbd"
+  },
+  "github.com/rodri0x/ps5-airplay": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "a27b70e152089f514ed225672bb03943914b0e9c",
+    "key": "c0afea137cea8cc920d2173b78f1a858739e6cf884242b449e2654e00e0edf06"
+  },
+  "github.com/saawant12/orbit-play-ps5": {
+    "origin": "upstream",
+    "key": "a034c5341fb8048dbf310ddf93e3bd0d43223c73594898807e30d44f043682f3"
+  },
+  "github.com/seregonwar/memdbg": {
+    "origin": "auto",
+    "path": "assets/logo.png",
+    "blob": "4633aa4baf637a6656cb5594a1b4d6c760979190",
+    "key": "751604ddb02f13918c1bea889d8c46fcbf084dfe836225f578cfceee21bd3cc9"
+  },
+  "github.com/seregonwar/zftpd": {
+    "origin": "upstream",
+    "key": "bd943d614d5d000c34a8bd4e1c00df0bbb9881907accaabe58aab384711abb6c"
+  },
+  "github.com/x-f1reball-x/hearbridge-ps5": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "f913b200b776f530590e63a5feeb4900ce465921",
+    "key": "cc34cc096ba6e53246b559a489ce9b8f6cf4c07d182e6ed152beefab9128f0b8"
+  },
+  "github.com/x1nons/prefbar": {
+    "origin": "upstream",
+    "key": "ce6f33eff9c54e5dbf7cd2955d2dc48b2f772666f04e07a73ed010244bb7c36a"
+  },
+  "github.com/xxbneutzernamexx/ps5-cleanup": {
+    "origin": "auto",
+    "path": "bilder/sce_sys/icon0.png",
+    "blob": "190e31985b4655f6aa13ceea3419ab816f0072cb",
+    "key": "50722831eb952aad6c4b291ffdc17d442240936f494f7c79a93692cbad2f540c"
+  },
+  "github.com/xxd3v3l0p3rxx/blackwiresmb": {
+    "origin": "auto",
+    "path": "src/blackwire/library/icon0.png",
+    "blob": "3b244054cd3e9cc273ca0b3ab6376728c709c391",
+    "key": "70787706a432cf3fd3809ed541fe27c47ce8c2e2b095d6158aa9507a06411f89"
+  },
+  "github.com/zizc3/liveshell": {
+    "origin": "upstream",
+    "key": "4d4df486b46aab47c53d2afe83c17e96d9b6e74edf6cf4d51f9528ae417d1c19"
+  },
+  "theghostonline.dev/theghostonline/007-first-light-ps5": {
+    "origin": "auto",
+    "path": "app/bond-server/sce_sys/icon0.png",
+    "blob": "f83f67c529928636b795ab88757cb2356ef01018",
+    "key": "4b6cfd0790b5f3662468ae63d7edbe8696f14bc46b8142f7f000c57c2350d268"
+  },
+  "theghostonline.dev/theghostonline/nuvio-ps5": {
+    "origin": "auto",
+    "path": "app/sce_sys/icon0.png",
+    "blob": "abbcc9a1640d4f9638b529b2a390321ee1e90499",
+    "key": "cd2fb7263fce40ce922766c38c7701cf04d97fe0048328cd3fb9b0a1f82ab7c1"
+  }
+}

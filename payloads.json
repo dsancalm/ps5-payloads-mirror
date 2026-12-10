@@ -1,6 +1,6 @@
 {
   "name": "PS5 Payloads Mirror (dsancalm)",
-  "icons_url": "https://raw.githubusercontent.com/itsPLK/ps5-payloads-mirror/main/icons.json",
+  "icons_url": "icons.json",
   "payloads": [
     {
       "id": "ps5upload",
@@ -44,7 +44,8 @@
       "last_update": "2026-12-09",
       "category": "Utilities & Tools",
       "checksum": "8a3ddf04cc24740feee3da2be12aae299b74ce308fcb3d97ab1fde409b9d9b46",
-      "author": "HSgod"
+      "author": "HSgod",
+      "icon_key": "15077edac3d26a56e243b0cfd672d3308d3ff2f8e477cc97aa74704c5faf76d4"
     },
     {
       "id": "ps5-exporter",
@@ -88,7 +89,8 @@
       "last_update": "2026-12-09",
       "category": "Utilities & Tools",
       "checksum": "4452070f4452f6fd5b8c7c91bf5132a2c5776515840915e35a0e5ea879ce55e2",
-      "author": "coru182"
+      "author": "coru182",
+      "icon_key": "b86f1ac8922530153f361ebba7016ce4b04879aed5d08dc38f8664193f50f8f2"
     },
     {
       "id": "ps5-cleanup",
@@ -102,7 +104,8 @@
       "last_update": "2026-12-09",
       "category": "Utilities & Tools",
       "checksum": "95805443e3a1bd5e4187dcdd4b30d6edab26e865b7d05590b9d98e1759cb0a3e",
-      "author": "xXBneutzerNameXx"
+      "author": "xXBneutzerNameXx",
+      "icon_key": "50722831eb952aad6c4b291ffdc17d442240936f494f7c79a93692cbad2f540c"
     },
     {
       "id": "onionhen",
@@ -131,7 +134,8 @@
       "last_update": "2026-12-09",
       "category": "Utilities & Tools",
       "checksum": "d4e5c8bcd550c7a7c23605956150e5b265505a59e83fde33406493e01676e7d1",
-      "author": "itsjokerzz"
+      "author": "itsjokerzz",
+      "icon_key": "0167b190bdd837e5493ca1808870a5de2b16e50eedece55f25db37e3621aa3fe"
     },
     {
       "id": "haul",
@@ -145,7 +149,8 @@
       "last_update": "2026-12-09",
       "category": "Utilities & Tools",
       "checksum": "affad7f124ff70399c670986bcd2f8a9a3192322ba78e3cfcc0eb02fb502fe9a",
-      "author": "dang3rzone"
+      "author": "dang3rzone",
+      "icon_key": "7a92134309b2d52f0cfd1d31f552f487a2f450c292dfaca3598f843cf0b0d84c"
     },
     {
       "id": "garlic-worker",
@@ -289,7 +294,8 @@
       "last_update": "2026-12-06",
       "category": "Utilities & Tools",
       "checksum": "25ae2e73a2ec0627c4d45f61a5f7c420fe688cbb4a7de2cf4167764d95d0f3d8",
-      "author": "x-f1reball-x"
+      "author": "x-f1reball-x",
+      "icon_key": "cc34cc096ba6e53246b559a489ce9b8f6cf4c07d182e6ed152beefab9128f0b8"
     },
     {
       "id": "ps5-payload-manager",
@@ -303,7 +309,8 @@
       "last_update": "2026-12-05",
       "category": "Utilities & Tools",
       "checksum": "43817f3d8bc7ab7fde0d38b042b16bd5593999ffca00cbcceef0d9efde087e43",
-      "author": "itsplk"
+      "author": "itsplk",
+      "icon_key": "43856f4e4b1d4a8353b7b00f9bbbfa02202a055fcbbe15e3cb3e4801a7b8fe86"
     },
     {
       "id": "pldmgr",
@@ -391,7 +398,8 @@
       "last_update": "2026-12-02",
       "category": "Networking & Servers",
       "checksum": "00bfee616f4969ed8dbbb456c43111a3ceac4929148da42130498dbe3de1f66a",
-      "author": "holdmysocks"
+      "author": "holdmysocks",
+      "icon_key": "64596aaf75271263b835e633fc3c73636b908e61804069adbb22a458eca69edf"
     },
     {
       "id": "kraken-mount",
@@ -405,7 +413,8 @@
       "last_update": "2026-12-02",
       "category": "Games",
       "checksum": "196d13b899063901ddad9fa0b9f571a6db9c363874feceb2bbada1ad7b91e820",
-      "author": "quer3q"
+      "author": "quer3q",
+      "icon_key": "2f3e6724de008b9a5db8d6ec44a976be35a30aa17cad7788a5e8a469f87f6a7e"
     },
     {
       "id": "ps5save",
@@ -449,7 +458,8 @@
       "last_update": "2026-11-29",
       "category": "Utilities & Tools",
       "checksum": "756ab6da634fe148f96d02ec0558a3283cc6304f834f1b90938f4d712ba0c505",
-      "author": "b4ckd0orl"
+      "author": "b4ckd0orl",
+      "icon_key": "7224602261ab61940e4d351567e15cc6af13202d19a55780ea0b22d6ba95f6c6"
     },
     {
       "id": "zftpd",
@@ -522,7 +532,8 @@
       "last_update": "2026-11-18",
       "category": "Utilities & Tools",
       "checksum": "61a5cb6848dcb3c145c22e24a1433b66801d7770b8331f00b25a2fea3f80a575",
-      "author": "ramalhoboss"
+      "author": "ramalhoboss",
+      "icon_key": "9b2dab571bc788c9b372a0eab5067fd7a4d959a6be514d09636294d512440cbd"
     },
     {
       "id": "prosperomgr",
@@ -536,7 +547,8 @@
       "last_update": "2026-11-15",
       "category": "Utilities & Tools",
       "checksum": "f9240e53ac5f035b36fb6eca2845dd49827eddfb133d1bbb2810b1a025db9c5b",
-      "author": "notmaj0r"
+      "author": "notmaj0r",
+      "icon_key": "03d660e623fc9a218311053121ed098ee7257cea306e9d4cfae83ef4d0e74dbb"
     },
     {
       "id": "orbit-play-ps5",
@@ -594,7 +606,8 @@
       "last_update": "2026-11-13",
       "category": "Utilities & Tools",
       "checksum": "d2d8565c7c83b1d1dfe5d66471b5941b164d21854eee6a1b2e1d945eed383cbb",
-      "author": "seregonwar"
+      "author": "seregonwar",
+      "icon_key": "751604ddb02f13918c1bea889d8c46fcbf084dfe836225f578cfceee21bd3cc9"
     },
     {
       "id": "ps5-web-browser-fullscreen",
@@ -682,7 +695,8 @@
       "last_update": "2026-11-05",
       "category": "Utilities & Tools",
       "checksum": "bbbf486e1e5c632916a22f86381e2948cbefd8d8bbd3ffa33978b954499b1036",
-      "author": "MasterShivnath007"
+      "author": "MasterShivnath007",
+      "icon_key": "79484795d25b2249592dc78fa3bea03d6280e328756b78a6ef4521cd24e1d4ab"
     },
     {
       "id": "hush",
@@ -696,7 +710,8 @@
       "last_update": "2026-11-03",
       "category": "Utilities & Tools",
       "checksum": "e58045cc39bb2301a4966e3c043eb75cabc45a0e5e39bb09b0b4151f57767f78",
-      "author": "disco-trooper"
+      "author": "disco-trooper",
+      "icon_key": "b635d4a28efadfa22cb627dd81eeb33223611d151097f39d61366839525ccf72"
     },
     {
       "id": "cheatrunner",
@@ -754,7 +769,8 @@
       "last_update": "2026-10-28",
       "category": "Utilities & Tools",
       "checksum": "8cebe80fa2510b581df5fa2602ce42bacdccc61cae82a21b3e699954248352a7",
-      "author": "XXD3V3L0P3RXX"
+      "author": "XXD3V3L0P3RXX",
+      "icon_key": "70787706a432cf3fd3809ed541fe27c47ce8c2e2b095d6158aa9507a06411f89"
     },
     {
       "id": "breeze",
@@ -768,7 +784,8 @@
       "last_update": "2026-10-26",
       "category": "Utilities & Tools",
       "checksum": "7f6720795036c51025ddaef5692f62cda3988c67c7c338e3b617b9c98d36cff3",
-      "author": "MiladRTX"
+      "author": "MiladRTX",
+      "icon_key": "fb98fa1e4836b05400a0069ebc63084c7fd0ba2dc299368b48bd9acfaf9548b8"
     },
     {
       "id": "ps5diag",
@@ -854,7 +871,8 @@
       "last_update": "2026-10-19",
       "category": "Utilities & Tools",
       "checksum": "6ba14304946055f556adc1e495ebc3439bab7b9b66376f59b6c2c33618c6ad16",
-      "author": "abhi245y"
+      "author": "abhi245y",
+      "icon_key": "9f9571b38f4c7b45c588af2b8496a74b7d64e99d6bed85fdcf3b2cabdb0ee62a"
     },
     {
       "id": "ps5_appcache_remove",
@@ -938,7 +956,8 @@
       "last_update": "2026-10-16",
       "category": "Utilities & Tools",
       "checksum": "5331ebf1b69cd272a0491f899b14ca5d59240adee2e69078631473070ddeca9b",
-      "author": "eladharels"
+      "author": "eladharels",
+      "icon_key": "c41bdaa505d7d830cad4918a2123c04ca2d6d6dd60179aef6d863e85905eee06"
     },
     {
       "id": "plinux5-ng",
@@ -966,7 +985,8 @@
       "last_update": "2026-10-14",
       "category": "Utilities & Tools",
       "checksum": "08ebdc013810d2a54f879ac3033a969c62280dccfc2a1ea4a04b161b891db816",
-      "author": "elmonomalva0"
+      "author": "elmonomalva0",
+      "icon_key": "88384a9d46f5bd1341422be65c339647de824c9c55873fe09bef30d22f5e189a"
     },
     {
       "id": "ps5-airplay",
@@ -980,7 +1000,8 @@
       "last_update": "2026-10-13",
       "category": "Utilities & Tools",
       "checksum": "70cd44bc1dbba4500ae6a9ff80b39046d8bf858a7ee275afc1b8dd36140824c7",
-      "author": "rodri0x"
+      "author": "rodri0x",
+      "icon_key": "c0afea137cea8cc920d2173b78f1a858739e6cf884242b449e2654e00e0edf06"
     },
     {
       "id": "rdr2-60fps-ps5-runtime-patcher",
@@ -1023,7 +1044,8 @@
       "last_update": "2026-10-09",
       "category": "Networking & Servers",
       "checksum": "77a1df19da8c269c4738dd9cffa054ce0a0a3993a8f3d8b3b9a10ea1f22d4d36",
-      "author": "neokuze"
+      "author": "neokuze",
+      "icon_key": "64596aaf75271263b835e633fc3c73636b908e61804069adbb22a458eca69edf"
     },
     {
       "id": "keepawake",
@@ -1079,7 +1101,8 @@
       "last_update": "2026-10-05",
       "category": "System & Jailbreak",
       "checksum": "46c161473b27d12f1fa5e2d1d10466ce587db841ed9e8d71a219424d8fcf637f",
-      "author": "GronedWaffel"
+      "author": "GronedWaffel",
+      "icon_key": "e8f5cb64f98694da10193ccd60af6ba81f036c16d7609b0804a471ee05415fb6"
     },
     {
       "id": "yetanothercontrollerenabler",
@@ -1210,7 +1233,8 @@
       "last_update": "2026-08-24",
       "category": "System & Jailbreak",
       "checksum": "8535d399612d61c50a528b2ae416f2fc3ccfb7480296df99c17302583fb3e345",
-      "author": "michele-m-media"
+      "author": "michele-m-media",
+      "icon_key": "f19114480358516c853905ad69f91f7fb35c8180fbee0a48e9d23184d2f3fa1a"
     },
     {
       "id": "ps-play",
@@ -1224,7 +1248,8 @@
       "last_update": "2026-08-14",
       "category": "Utilities & Tools",
       "checksum": "e3392379d5bc6ca4e44cb0d2a1d8921083b2c3ea480725f68378831874542d8d",
-      "author": "mounirhero"
+      "author": "mounirhero",
+      "icon_key": "4914bf88b961b17a3d2181163e14bed037c53e4ef0280737f249249a46e5775e"
     },
     {
       "id": "bfpilot",
@@ -1341,7 +1366,8 @@
       "last_update": "2026-07-31",
       "category": "Utilities & Tools",
       "checksum": "0d028deb145d6fc9a5b55d43a45e072919178fbb261c66cd914ebcfb0b3b05c0",
-      "author": "itsblurf"
+      "author": "itsblurf",
+      "icon_key": "d70c2717774834f2c8a75558633b47da0bcbdd1e7ea22a481cbba90696efbde3"
     },
     {
       "id": "ps5-file-explorer",
@@ -1355,7 +1381,8 @@
       "last_update": "2026-06-19",
       "category": "Utilities & Tools",
       "checksum": "1013c23b12980e1bc97decc150c8cd5abc8447dc03cf86dbd106266dd000a6e1",
-      "author": "juma-sayeh"
+      "author": "juma-sayeh",
+      "icon_key": "735b0a4e312e36a46d12c43b8915144038e35e27b9ae4409b38a1a030784e856"
     },
     {
       "id": "unrar_ps5",
