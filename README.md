@@ -160,7 +160,7 @@ python -m unittest discover -s tests     # tests
 
 ## Qué se publica
 
-Solo payloads `.elf` o `.bin` de código abierto con releases en GitHub o Gitea. No se publican herramientas orientadas a la piratería (descargar o instalar paquetes desde internet; convertir, reempaquetar o editar volcados de juegos) ni las que manipulan cuentas de PSN. Las exclusiones y su motivo están en [`sources/manual/overrides.toml`](sources/manual/overrides.toml).
+Solo payloads `.elf` o `.bin` de código abierto con releases en GitHub o Gitea. Las fuentes excluidas (duplicados o repos que ya no existen) y su motivo están en [`sources/manual/overrides.toml`](sources/manual/overrides.toml).
 
 Cada payload pertenece a su autor y conserva su propia licencia; el enlace «Fuente» de cada fila lleva a su código y a la release original. Lo mismo vale para los iconos: son el logo de cada proyecto, sacado de su propio repo o del mirror original, y solo se usan para identificarlo en Payload Manager. Si eres autor y prefieres otro icono o ninguno, abre una issue. Instalar contenido de terceros es responsabilidad de quien lo instala.
 
