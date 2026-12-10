@@ -4,7 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
-    paths: ['scripts/**', 'tests/**', '.github/workflows/**']
+    paths: ['scripts/**', 'tests/**', 'requirements.txt', '.github/workflows/**']
 
 permissions:
   contents: read
@@ -18,4 +18,5 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: '3.12'
+      - run: pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v

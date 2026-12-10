@@ -4,7 +4,7 @@
 # main nuevo copiando los ficheros generados: son instantáneas, no diffs.
 set -euo pipefail
 message="$1"
-files=(payloads.json README.md SHA256SUMS mirror-health.json download_stats.json sources/catalog.json sources/state.json sources/snapshots)
+files=(payloads.json icons.json README.md SHA256SUMS mirror-health.json download_stats.json sources/catalog.json sources/state.json sources/icon-state.json sources/snapshots)
 
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

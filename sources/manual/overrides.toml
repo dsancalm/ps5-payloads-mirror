@@ -5,6 +5,9 @@
 #   extract_file           fichero a extraer cuando la release es un ZIP
 #   include_prereleases    true = seguir también las pre-releases
 #   id, name, description, category   sustituyen a lo que digan los repos de origen
+#   icon                   URL de la imagen del icono (vale la de la página `blob` de GitHub);
+#                          gana al icono del original y al que se encuentre en el repo.
+#                          `icon = false` deja el payload sin icono.
 #
 # Política de contenido: no se publican herramientas orientadas a la piratería
 # (descargar, navegar o instalar paquetes desde internet; convertir, reempaquetar

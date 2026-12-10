@@ -15,6 +15,7 @@ on:
       - 'sources/upstreams.toml'
       - 'sources/manual/**'
       - 'scripts/**'
+      - 'requirements.txt'
       - '.github/workflows/hourly.yml'
 
 permissions:
@@ -42,13 +43,18 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Dependencias
+        run: pip install -r requirements.txt
+
       - name: Tests
         run: python -m unittest discover -s tests
 
       - name: Restaurar caché HTTP (ETag)
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: .cache/http-cache.json
+          path: |
+            .cache/http-cache.json
+            .cache/icon-checks.json
           key: http-cache-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: http-cache-
 
@@ -56,6 +62,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/mirror.py discover --issues
+
+      - name: 1b. icons (copiar y buscar iconos)
+        # Un fallo aquí no frena el mirror: se conservan los iconos anteriores.
+        continue-on-error: true
+        run: python scripts/mirror.py icons
 
       - name: 2. sync (descargar, verificar y publicar)
         id: sync
@@ -89,7 +100,9 @@ jobs:
         if: always()
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: .cache/http-cache.json
+          path: |
+            .cache/http-cache.json
+            .cache/icon-checks.json
           key: http-cache-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Guardar informe de la ejecución

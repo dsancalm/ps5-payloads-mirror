@@ -5,7 +5,7 @@
 #   catalog         URL cruda del catálogo
 #   priority        1 = gana al combinar nombre, descripción, categoría y pistas
 #   ids_are_stable  sus `id` siguen el formato de Payload Manager y se reutilizan
-#   icons           sus `icon_key` existen en ICONS_URL (icons.json del original)
+#   icons           URL de su icons.json; el paso `icons` copia de ahí los que usan sus `icon_key`
 #   hints           fichero opcional de correcciones al estilo de atlas (manual.toml)
 
 [[upstream]]
@@ -15,7 +15,7 @@ repo = "https://github.com/itsPLK/ps5-payloads-mirror"
 catalog = "https://raw.githubusercontent.com/itsPLK/ps5-payloads-mirror/main/payloads_v2.json"
 priority = 1
 ids_are_stable = true
-icons = true
+icons = "https://raw.githubusercontent.com/itsPLK/ps5-payloads-mirror/main/icons.json"
 
 [[upstream]]
 name = "yanlong1989-ps5-payloads-mirror"
