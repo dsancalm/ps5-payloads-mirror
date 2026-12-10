@@ -23,7 +23,7 @@ Cada entrada lleva su SHA-256, así que Payload Manager rechaza cualquier descar
 ## Payloads
 
 <!-- STATS_START -->
-**97 payloads publicados** de 101 fuentes activas (6 excluidas). Categorías: Utilities & Tools 48, Networking & Servers 16, Games 10, System & Jailbreak 8, Files & Saves 5, Monitoring & Debugging 5, Loaders 5.
+**98 payloads publicados** de 100 fuentes activas (7 excluidas). Categorías: Utilities & Tools 49, Networking & Servers 16, Games 10, System & Jailbreak 8, Files & Saves 5, Monitoring & Debugging 5, Loaders 5.
 <!-- STATS_END -->
 
 <!-- PAYLOADS_START -->
@@ -92,6 +92,7 @@ Cada entrada lleva su SHA-256, así que Payload Manager rechaza cualquier descar
 | **ps5-syslang** | `v0.3` | Small PS5 payload for switching the ShellUI system language. | `2026-10-18` | atlas | [Fuente](https://github.com/owendswang/ps5-syslang/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-syslang_v0.3.elf) |
 | **kabuki-ps5** | `v0.2.0-rc.1` | Kabuki: a native ShellUI control-centre overlay for the PS5 that homebrew can add tiles to | `2026-10-17` | atlas | [Fuente](https://github.com/stupiditytries/kabuki-ps5/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/kabuki-ps5_v0.2.0-rc.1.elf) |
 | **ps5-60FPS** | `v1.0.0` | — | `2026-10-16` | atlas | [Fuente](https://github.com/eladharels/ps5-60fps/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-60fps_v1.0.0.elf) |
+| **pLinux5-NG** | `v0.1.0` | PS5 Linux for high FW's (8.xx, 9.xx, 10.xx, 11.xx, 12.xx, 13.xx) | `2026-10-14` | atlas | [Fuente](https://github.com/plabs5/plinux5-ng/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/plinux5-ng_v0.1.0.elf) |
 | **Any-Pad-ps5** | `v0.9.5-beta` | Free your PS5 from the DualSense | `2026-10-14` | atlas | [Fuente](https://codeberg.org/elmonomalva0/any-pad-ps5/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/anypad-ps5_v0.9.5-beta.elf) |
 | **ps5-airplay** | `v0.1.2` | AirPlay screen-mirroring receiver for jailbroken PS5: mirror an iPhone, iPad or Mac to your TV with sound, as a payload (not official) | `2026-10-13` | atlas | [Fuente](https://github.com/rodri0x/ps5-airplay/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-airplay_v0.1.2.elf) |
 | **rdr2-60fps-runtime-patcher** | `v2.0` | Unlocks 60 FPS in Red Dead Redemption 2 (PS4, v1.32) on a jailbroken PS5. | `2026-10-10` | atlas | [Fuente](https://github.com/armanate/rdr2-60fps-runtime-patcher/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/rdr2-60fps-ps5-runtime-patcher_v2.0.elf) |

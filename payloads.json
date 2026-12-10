@@ -913,6 +913,20 @@
       "author": "eladharels"
     },
     {
+      "id": "plinux5-ng",
+      "name": "pLinux5-NG",
+      "filename": "plinux5-ng_v0.1.0.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/plinux5-ng_v0.1.0.elf",
+      "source": "https://github.com/plabs5/plinux5-ng/releases",
+      "source_direct": "https://github.com/pLabs5/pLinux5-NG/releases/download/v0.1.0/pLinux5-NG.elf",
+      "description": "PS5 Linux for high FW's (8.xx, 9.xx, 10.xx, 11.xx, 12.xx, 13.xx)",
+      "version": "v0.1.0",
+      "last_update": "2026-10-14",
+      "category": "Utilities & Tools",
+      "checksum": "f7f4872dd37d8f497c76a959d2e61a443a3948ca82a608325ed7dd0aa20f7853",
+      "author": "pLabs5"
+    },
+    {
       "id": "anypad-ps5",
       "name": "Any-Pad-ps5",
       "filename": "anypad-ps5_v0.9.5-beta.elf",

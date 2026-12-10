@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10T08:09:10+00:00",
+  "generated": "2026-12-10T08:10:56+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -19,8 +19,8 @@
   ],
   "counts": {
     "total": 107,
-    "active": 101,
-    "excluded": 6
+    "active": 100,
+    "excluded": 7
   },
   "sources": [
     {
@@ -121,7 +121,8 @@
       "author": "aydencharles",
       "source": "https://github.com/aydencharles/kylin-core-release/releases",
       "upstream_id": "kylin-core",
-      "status": "active",
+      "status": "excluded",
+      "reason": "el repositorio ya no existe (GitHub 404 el 2026-12-10)",
       "id": "kylin-core"
     },
     {
@@ -1874,6 +1875,7 @@
       "asset_pattern": "^pLinux5-NG\\.elf$",
       "source": "https://github.com/plabs5/plinux5-ng/releases",
       "upstream_id": "plinux5-ng",
+      "include_prereleases": true,
       "status": "active",
       "id": "plinux5-ng"
     },

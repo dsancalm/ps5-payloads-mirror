@@ -747,6 +747,23 @@
     },
     "prerelease": false
   },
+  "plinux5-ng": {
+    "id": "plinux5-ng",
+    "version": "v0.1.0",
+    "filename": "plinux5-ng_v0.1.0.elf",
+    "checksum": "f7f4872dd37d8f497c76a959d2e61a443a3948ca82a608325ed7dd0aa20f7853",
+    "size": 239576,
+    "last_update": "2026-10-14",
+    "source_asset": "pLinux5-NG.elf",
+    "source_direct": "https://github.com/pLabs5/pLinux5-NG/releases/download/v0.1.0/pLinux5-NG.elf",
+    "fingerprint": {
+      "asset_id": 639278117,
+      "size": 239576,
+      "updated_at": "2026-10-14T04:59:31Z",
+      "url": "https://github.com/pLabs5/pLinux5-NG/releases/download/v0.1.0/pLinux5-NG.elf"
+    },
+    "prerelease": true
+  },
   "poords4": {
     "id": "poords4",
     "version": "v0.2.0",

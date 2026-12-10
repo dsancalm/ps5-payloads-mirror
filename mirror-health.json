@@ -1,26 +1,18 @@
 {
   "repository": "dsancalm/ps5-payloads-mirror",
-  "last_check": "2026-12-10T08:09:46+00:00",
+  "last_check": "2026-12-10T08:11:51+00:00",
   "sources_total": 107,
-  "sources_excluded": 6,
-  "payloads_published": 97,
-  "failed_last_run": 4,
+  "sources_excluded": 7,
+  "payloads_published": 98,
+  "failed_last_run": 2,
   "failures": [
     {
-      "id": "kylin-core",
-      "reason": "HTTP 404 en https://api.github.com/repos/aydencharles/kylin-core-release/releases?per_page=10: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/releases/releases#list-releases\",\"status\":\"404\"}"
-    },
-    {
-      "id": "plinux5-ng",
-      "reason": "solo hay pre-releases (añade include_prereleases si se quieren)"
-    },
-    {
       "id": "007-first-light-ps5",
-      "reason": "HTTP Error 500: Internal Server Error"
+      "reason": "HTTP 500 en https://theghostonline.dev/theghostonline/007-First-Light-PS5/releases/download/v0.4.1/bond-server-0.4.1.elf: descarga"
     },
     {
       "id": "nuvio-ps5",
-      "reason": "HTTP Error 500: Internal Server Error"
+      "reason": "HTTP 500 en https://theghostonline.dev/theghostonline/Nuvio-PS5/releases/download/v1.9.1/nuvio-ps5.elf: descarga"
     }
   ]
 }
