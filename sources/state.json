@@ -237,6 +237,40 @@
     },
     "prerelease": false
   },
+  "force-120hz": {
+    "id": "force-120hz",
+    "version": "v1.6.7",
+    "filename": "force-120hz_v1.6.7.elf",
+    "checksum": "3c7e3351fd1c0af37225abe4a7950e0049f866e68c74f18f89a75f3e7e9f362c",
+    "size": 4051024,
+    "last_update": "2026-12-09",
+    "source_asset": "120hz-force.elf",
+    "source_direct": "https://github.com/dsancalm/ps5-force-120hz/releases/download/v1.6.7/120hz-force.elf",
+    "fingerprint": {
+      "asset_id": 855761501,
+      "size": 4051024,
+      "updated_at": "2026-12-09T14:33:47Z",
+      "url": "https://github.com/dsancalm/ps5-force-120hz/releases/download/v1.6.7/120hz-force.elf"
+    },
+    "prerelease": false
+  },
+  "freesync-vrr-unlock": {
+    "id": "freesync-vrr-unlock",
+    "version": "v1.3.2",
+    "filename": "freesync-vrr-unlock_v1.3.2.elf",
+    "checksum": "81c4e30f4306defc612d473c9323ba6a5c4e39564b1b1b4a43dafa5226f8e4fd",
+    "size": 163896,
+    "last_update": "2026-12-09",
+    "source_asset": "vrr-on.elf",
+    "source_direct": "https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases/download/v1.3.2/vrr-on.elf",
+    "fingerprint": {
+      "asset_id": 857113226,
+      "size": 163896,
+      "updated_at": "2026-12-09T20:25:36Z",
+      "url": "https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases/download/v1.3.2/vrr-on.elf"
+    },
+    "prerelease": false
+  },
   "ftpsrv": {
     "id": "ftpsrv",
     "version": "v0.22",

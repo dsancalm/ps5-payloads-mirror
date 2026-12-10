@@ -162,6 +162,34 @@
       "author": "earthonion"
     },
     {
+      "id": "freesync-vrr-unlock",
+      "name": "FreeSync VRR Unlock",
+      "filename": "freesync-vrr-unlock_v1.3.2.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/freesync-vrr-unlock_v1.3.2.elf",
+      "source": "https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases",
+      "source_direct": "https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases/download/v1.3.2/vrr-on.elf",
+      "description": "Turns on VRR for FreeSync monitors over HDMI 2.0, also on firmware 5.00 and older, with built-in LFC. Memory only: a reboot undoes it.",
+      "version": "v1.3.2",
+      "last_update": "2026-12-09",
+      "category": "Utilities & Tools",
+      "checksum": "81c4e30f4306defc612d473c9323ba6a5c4e39564b1b1b4a43dafa5226f8e4fd",
+      "author": "hadobedo"
+    },
+    {
+      "id": "force-120hz",
+      "name": "Force 120Hz",
+      "filename": "force-120hz_v1.6.7.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/force-120hz_v1.6.7.elf",
+      "source": "https://github.com/dsancalm/ps5-force-120hz/releases",
+      "source_direct": "https://github.com/dsancalm/ps5-force-120hz/releases/download/v1.6.7/120hz-force.elf",
+      "description": "Forces 120 Hz video output in PS5 games when the display supports it. Does nothing else; not compatible with ps-patch-system running at the same time.",
+      "version": "v1.6.7",
+      "last_update": "2026-12-09",
+      "category": "Utilities & Tools",
+      "checksum": "3c7e3351fd1c0af37225abe4a7950e0049f866e68c74f18f89a75f3e7e9f362c",
+      "author": "dsancalm"
+    },
+    {
       "id": "ps-patch-system",
       "name": "ps-patch-system",
       "filename": "ps-patch-system_48007192576.elf",

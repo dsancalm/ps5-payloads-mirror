@@ -23,7 +23,7 @@ Cada entrada lleva su SHA-256, así que Payload Manager rechaza cualquier descar
 ## Payloads
 
 <!-- STATS_START -->
-**98 payloads publicados** de 100 fuentes activas (7 excluidas). Categorías: Utilities & Tools 49, Networking & Servers 16, Games 10, System & Jailbreak 8, Files & Saves 5, Monitoring & Debugging 5, Loaders 5.
+**100 payloads publicados** de 102 fuentes activas (7 excluidas). Categorías: Utilities & Tools 51, Networking & Servers 16, Games 10, System & Jailbreak 8, Files & Saves 5, Monitoring & Debugging 5, Loaders 5.
 <!-- STATS_END -->
 
 <!-- PAYLOADS_START -->
@@ -40,6 +40,8 @@ Cada entrada lleva su SHA-256, así que Payload Manager rechaza cualquier descar
 | **nexHEN** | `v1.05` | A homebrew enabler for PS4 and PS5 with various features built from the ground up thanks to open source projects. | `2026-12-09` | atlas | [Fuente](https://github.com/itsjokerzz/nexhen/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/nexhen_v1.05.elf) |
 | **Haul** | `v0.6.5` | See every game on every drive of your jailbroken PS5 and move them safely between internal storage, M.2 and USB. Upgraded file management s… | `2026-12-09` | atlas | [Fuente](https://github.com/dang3rzone/haul/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/haul_v0.6.5.elf) |
 | **garlic-worker** | `v1.7.9` | Help decrypt, encrypt, and resign PS4/PS5 saves | `2026-12-09` | atlas | [Fuente](https://github.com/earthonion/garlic-worker/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/garlic-worker_v1.7.9.elf) |
+| **FreeSync VRR Unlock** | `v1.3.2` | Turns on VRR for FreeSync monitors over HDMI 2.0, also on firmware 5.00 and older, with built-in LFC. Memory only: a reboot undoes it. | `2026-12-09` | manual | [Fuente](https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/freesync-vrr-unlock_v1.3.2.elf) |
+| **Force 120Hz** | `v1.6.7` | Forces 120 Hz video output in PS5 games when the display supports it. Does nothing else; not compatible with ps-patch-system running at the… | `2026-12-09` | manual | [Fuente](https://github.com/dsancalm/ps5-force-120hz/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/force-120hz_v1.6.7.elf) |
 | **ps-patch-system** | `48007192576` | App patching system | `2026-12-08` | original, yanlong1989, atlas | [Fuente](https://github.com/illusionyy/ps-patch-system/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps-patch-system_48007192576.elf) |
 | **NeoEnabler** | `v0.8.0` | Allows PS4 games with no PS4 Support to receive patches via illusionyy's ps-patch-system that can unlock higher resolutions | `2026-12-08` | original, yanlong1989, atlas | [Fuente](https://github.com/gasb07/NeoEnabler/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/neoenabler_v0.8.0.elf) |
 | **LPZ-Framegen** | `v1.3.6` | Frame generation for PPSA38500 on a jailbroken PS5: 30 -> 60 FPS with MihawkGen + Guard and Lossless Scaling! | `2026-12-08` | atlas | [Fuente](https://github.com/lilpez/lpz-framegen/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/lpz-framegen_v1.3.6.elf) |
