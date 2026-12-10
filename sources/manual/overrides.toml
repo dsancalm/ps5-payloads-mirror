@@ -8,34 +8,7 @@
 #   icon                   URL de la imagen del icono (vale la de la página `blob` de GitHub);
 #                          gana al icono del original y al que se encuentre en el repo.
 #                          `icon = false` deja el payload sin icono.
-#
-# Política de contenido: no se publican herramientas orientadas a la piratería
-# (descargar, navegar o instalar paquetes desde internet; convertir, reempaquetar
-# o editar volcados de juegos) ni las que falsean el inicio de sesión en PSN.
 
-["github.com/gcoding97/ps5-game-compressor"]
-skip = true
-reason = "piratería: comprime, desempaqueta y repara volcados de juegos"
-
-["theghostonline.dev/theghostonline/ps5-lz4-compression"]
-skip = true
-reason = "piratería: reempaqueta juegos con compresión LZ4/.ffpfsc"
-
-["github.com/elripalda/recompstore"]
-skip = true
-reason = "piratería: tienda que descarga e instala ports de juegos desde internet"
-
-["theghostonline.dev/theghostonline/ps5-game-updater"]
-skip = true
-reason = "piratería: descarga e instala actualizaciones de juegos desde internet"
-
-["github.com/knutwurst/ps5-patchdl"]
-skip = true
-reason = "piratería: descarga actualizaciones de juegos desde internet"
-
-["git.etawen.dev/earthonion/np-fake-signin"]
-skip = true
-reason = "manipulación de cuenta: falsea el inicio de sesión en PSN"
 
 # Excepciones a «solo releases estables»: el autor solo publica pre-releases y
 # atlas ya lo publica así.
@@ -59,14 +32,6 @@ id = "force-120hz"
 name = "Force 120Hz"
 description = "Forces 120 Hz video output in PS5 games when the display supports it. Does nothing else; not compatible with ps-patch-system running at the same time."
 asset_pattern = '^120hz-force\.elf$'  # sin la variante -debug
-
-["github.com/quer3q/ps5-dump-forge"]
-skip = true
-reason = "piratería: convierte, edita y empaqueta volcados de juegos (también está en el mirror original)"
-
-["github.com/notmaj0r/prosperomgr"]
-skip = true
-reason = "piratería: instala paquetes desde una URL directa; además opera con cuentas"
 
 # Duplicados y ficheros equivocados.
 ["github.com/itsplk/ps5-payload-manager"]
