@@ -226,6 +226,12 @@ class DiscoverTests(Workspace):
         mirror.discover(self.paths, self.http(atlas=mirror.HttpError(500, "x")))
         self.assertEqual(sum(1 for k in self.catalog() if k.startswith("github.com/o/")), 20)
 
+    def test_unchanged_discover_keeps_generated_timestamp(self):
+        mirror.discover(self.paths, self.http())
+        first = self.paths.catalog.read_text()
+        mirror.discover(self.paths, self.http())
+        self.assertEqual(self.paths.catalog.read_text(), first)
+
     def test_id_collisions_get_owner_suffix(self):
         atlas = {"payloads": [{"name": "ftpsrv", "source": "https://github.com/one/ftpsrv"},
                               {"name": "ftpsrv", "source": "https://github.com/two/ftpsrv"}]}
@@ -262,8 +268,8 @@ class SyncTests(Workspace):
                   (zipped, [("zipped.zip", zip_bytes)]))
                  for a, (_, d) in zip(rel["assets"], pairs)}
         return FakeHttp(json_routes={
-            "https://api.github.com/repos/a/cool/releases?per_page=10": [cool],
-            "https://codeberg.org/api/v1/repos/z/zipped/releases?limit=10": [zipped],
+            "https://api.github.com/repos/a/cool/releases?per_page=30": [cool],
+            "https://codeberg.org/api/v1/repos/z/zipped/releases?limit=30": [zipped],
         }, files=files)
 
     def test_dry_run_plans_without_writing(self):
@@ -305,11 +311,16 @@ class SyncTests(Workspace):
         http3.release_exists, http3.release_assets = True, dict(http.release_assets)
         mirror.sync(self.paths, http3, publish=True)
         self.assertIn("cool_v1.1.elf", http3.release_assets)
-        listed = mirror.prune(self.paths, http3, apply=False)
+        # dentro del margen no se borra nada, solo se anota
+        self.assertEqual(mirror.prune(self.paths, http3, apply=True), [])
+        self.assertIn("cool_v1.0.elf", http3.release_assets)
+        self.assertIn("cool_v1.0.elf", json.loads(self.paths.retired.read_text()))
+        listed = mirror.prune(self.paths, http3, apply=False, grace_hours=0)
         self.assertEqual(listed, ["cool_v1.0.elf"])
         self.assertIn("cool_v1.0.elf", http3.release_assets)
-        mirror.prune(self.paths, http3, apply=True)
+        mirror.prune(self.paths, http3, apply=True, grace_hours=0)
         self.assertNotIn("cool_v1.0.elf", http3.release_assets)
+        self.assertEqual(json.loads(self.paths.retired.read_text()), {})
         self.assertIn("cool_v1.0.elf", json.loads(self.paths.stats.read_text()))
 
     def test_reupload_with_same_version_gets_new_name(self):
@@ -319,7 +330,7 @@ class SyncTests(Workspace):
         http2 = self.make_http(cool_bytes=b"\x7fELF-cool-1-fixed")
         http2.release_exists, http2.release_assets = True, dict(http.release_assets)
         # el autor re-sube el fichero: cambia el id del asset
-        cool = http2.json_routes["https://api.github.com/repos/a/cool/releases?per_page=10"][0]
+        cool = http2.json_routes["https://api.github.com/repos/a/cool/releases?per_page=30"][0]
         cool["assets"][0]["id"] = 99
         mirror.sync(self.paths, http2, publish=True, only="cool")
         state = mirror.read_json(self.paths.state, {})
@@ -328,7 +339,7 @@ class SyncTests(Workspace):
     def test_digest_mismatch_is_rejected(self):
         self.setup_catalog()
         http = self.make_http()
-        url = http.json_routes["https://api.github.com/repos/a/cool/releases?per_page=10"][0]["assets"][0]["browser_download_url"]
+        url = http.json_routes["https://api.github.com/repos/a/cool/releases?per_page=30"][0]["assets"][0]["browser_download_url"]
         http.files[url] = b"tampered"
         report = mirror.sync(self.paths, http, publish=True, only="cool")
         self.assertEqual(report["counts"]["failed"], 1)
@@ -344,7 +355,7 @@ class SyncTests(Workspace):
 
 class ReleaseChoiceTests(unittest.TestCase):
     def test_skips_drafts_and_prereleases_unless_tracked(self):
-        url = "https://api.github.com/repos/o/r/releases?per_page=10"
+        url = "https://api.github.com/repos/o/r/releases?per_page=30"
         releases = [{"tag_name": "v3", "draft": True}, {"tag_name": "v2-beta", "prerelease": True},
                     {"tag_name": "v1"}]
         http = FakeHttp(json_routes={url: releases})

@@ -59,3 +59,19 @@ id = "force-120hz"
 name = "Force 120Hz"
 description = "Forces 120 Hz video output in PS5 games when the display supports it. Does nothing else; not compatible with ps-patch-system running at the same time."
 asset_pattern = '^120hz-force\.elf$'  # sin la variante -debug
+
+["github.com/quer3q/ps5-dump-forge"]
+skip = true
+reason = "piratería: convierte, edita y empaqueta volcados de juegos (también está en el mirror original)"
+
+["github.com/notmaj0r/prosperomgr"]
+skip = true
+reason = "piratería: instala paquetes desde una URL directa; además opera con cuentas"
+
+# Duplicados y ficheros equivocados.
+["github.com/itsplk/ps5-payload-manager"]
+skip = true
+reason = "duplicado de itsPLK/pldmgr (es el mismo repo renombrado y el mismo binario)"
+
+["github.com/earthonion/remoteplay_unlock"]
+asset_pattern = '^(?!.*offsets).*\.elf$'
