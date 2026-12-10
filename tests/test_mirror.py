@@ -14,6 +14,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import mirror  # noqa: E402
 
+# Las pruebas provocan avisos a propósito. Sin el prefijo "::warning::" GitHub
+# Actions no los convierte en anotaciones del CI, que deben quedar para avisos reales.
+_log = mirror.log
+mirror.log = lambda *parts: _log(*(str(p).replace("::warning::", "aviso: ") for p in parts))
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 

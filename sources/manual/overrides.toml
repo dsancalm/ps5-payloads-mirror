@@ -38,8 +38,6 @@ asset_pattern = '^120hz-force\.elf$'  # sin la variante -debug
 skip = true
 reason = "duplicado de itsPLK/pldmgr (es el mismo repo renombrado y el mismo binario)"
 
-["github.com/earthonion/remoteplay_unlock"]
-asset_pattern = '^(?!.*offsets).*\.elf$'
 
 # Todo lo alojado en theghostonline.dev: su Forgejo devuelve HTTP 500 al
 # descargar los binarios desde GitHub Actions (2026-12-10).
@@ -58,3 +56,12 @@ reason = "alojado en theghostonline.dev, que devuelve HTTP 500 al descargar desd
 ["theghostonline.dev/theghostonline/ps5-lz4-compression"]
 skip = true
 reason = "alojado en theghostonline.dev, que devuelve HTTP 500 al descargar desde GitHub Actions"
+
+# Fuentes que dan avisos en el CI (ejecución 48511920310, 2026-12-10).
+["git.etawen.dev/earthonion/np-fake-signin"]
+skip = true
+reason = "git.etawen.dev devuelve HTTP 403 al descargar el binario desde GitHub Actions"
+
+["github.com/earthonion/remoteplay_unlock"]
+skip = true
+reason = "su release latest-testing solo trae remoteplay_unlock_offsets.elf, que este mirror ya descartaba como payload"
