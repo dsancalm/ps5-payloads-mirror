@@ -33,3 +33,13 @@ reason = "piratería: descarga actualizaciones de juegos desde internet"
 ["git.etawen.dev/earthonion/np-fake-signin"]
 skip = true
 reason = "manipulación de cuenta: falsea el inicio de sesión en PSN"
+
+# Excepciones a «solo releases estables»: el autor solo publica pre-releases y
+# atlas ya lo publica así.
+["github.com/plabs5/plinux5-ng"]
+include_prereleases = true
+
+# Fuentes que ya no existen.
+["github.com/aydencharles/kylin-core-release"]
+skip = true
+reason = "el repositorio ya no existe (GitHub 404 el 2026-12-10)"

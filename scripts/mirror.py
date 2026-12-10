@@ -274,6 +274,21 @@ class Http:
         """Descarga a `dest` y devuelve (bytes, sha256). Sin token: las URLs de
         descarga redirigen a otro host y no deben recibir credenciales."""
         dest.parent.mkdir(parents=True, exist_ok=True)
+        last: Exception | None = None
+        for attempt in range(1, self.attempts + 1):
+            try:
+                return self._download_once(url, dest, limit)
+            except urllib.error.HTTPError as err:
+                last = HttpError(err.code, url, "descarga")
+                if err.code < 500:
+                    break
+            except (urllib.error.URLError, TimeoutError, ConnectionError) as err:
+                last = HttpError(0, url, f"descarga: {err}")
+            if attempt < self.attempts:
+                time.sleep(3 * attempt)
+        raise last
+
+    def _download_once(self, url: str, dest: Path, limit: int) -> tuple[int, str]:
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         digest = hashlib.sha256()
         size = 0
