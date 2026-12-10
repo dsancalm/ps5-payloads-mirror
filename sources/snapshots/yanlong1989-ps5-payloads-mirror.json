@@ -286,8 +286,8 @@
       "name": "ps5upload",
       "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
       "category": "Networking & Servers",
-      "asset_hint": "ps5upload-13.1.23.elf",
-      "version_hint": "v13.1.23"
+      "asset_hint": "ps5upload-13.1.24.elf",
+      "version_hint": "v13.1.24"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",

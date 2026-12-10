@@ -1,7 +1,7 @@
 {
   "upstream": "lucaszhongsj-ps5-payloads-atlas",
   "catalog": "https://raw.githubusercontent.com/lucaszhongsj/ps5-payloads-atlas/main/payloads.json",
-  "count": 105,
+  "count": 106,
   "entries": [
     {
       "key": "codeberg.org/elmonomalva0/any-pad-ps5",
@@ -122,7 +122,7 @@
       "category": "Utilities & Tools",
       "author": "dang3rzone",
       "asset_hint": "haul.elf",
-      "version_hint": "v0.6.5"
+      "version_hint": "v0.6.6"
     },
     {
       "key": "github.com/diegobarbosaa/omnipad-ps5",
@@ -538,8 +538,8 @@
       "description": "Official updates for your PS5 and PS4 games, from any browser. PatchDL runs on the PS5, finds the newest update for every installed game, downloads it with parallel connections and resume, and installs it on the console. Web UI for phone, laptop and TV, plus a home-screen tile. Runs on firmware 1.00 to 13.60.",
       "category": "Utilities & Tools",
       "author": "knutwurst",
-      "asset_hint": "patchdl_0.3.14.elf",
-      "version_hint": "v0.3.14"
+      "asset_hint": "patchdl_0.3.15.elf",
+      "version_hint": "v0.3.15"
     },
     {
       "key": "github.com/lilpez/lpz-framegen",
@@ -672,6 +672,17 @@
       "version_hint": "v1.3.31"
     },
     {
+      "key": "github.com/muhammad939/shadowripper",
+      "source": "https://github.com/muhammad939/shadowripper",
+      "id": "shadowripper",
+      "name": "ShadowRipper",
+      "description": "A PS5 homebrew ELF payload to rip game discs and installed titles to an exFAT USB drive with SHA-256 verification and a console-style web UI. Outputs mount-ready backups and burnable disc images for PC Blu-ray burners (PS5 drive is read-only).",
+      "category": "Utilities & Tools",
+      "author": "Muhammad939",
+      "asset_hint": "shadowripper-v1.0.3.elf",
+      "version_hint": "v1.0.3"
+    },
+    {
       "key": "github.com/neokuze/ps5-tailscale",
       "source": "https://github.com/neokuze/ps5-tailscale",
       "id": "ps5-tailscale-2",
@@ -780,8 +791,8 @@
       "description": "Send games, apps and homebrew to a jailbroken PS5, and manage the console from your computer, phone or browser.",
       "category": "Networking & Servers",
       "author": "phantomptr",
-      "asset_hint": "ps5upload-13.1.22.elf",
-      "version_hint": "v13.1.22"
+      "asset_hint": "ps5upload-13.1.24.elf",
+      "version_hint": "v13.1.24"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",

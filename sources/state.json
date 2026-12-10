@@ -375,18 +375,18 @@
   },
   "haul": {
     "id": "haul",
-    "version": "v0.6.5",
-    "filename": "haul_v0.6.5.elf",
-    "checksum": "affad7f124ff70399c670986bcd2f8a9a3192322ba78e3cfcc0eb02fb502fe9a",
+    "version": "v0.6.6",
+    "filename": "haul_v0.6.6.elf",
+    "checksum": "b21607fb187ed726771538f60a7d21a7a2aafb1f9a1de308fdbb07842dd667f5",
     "size": 1017088,
-    "last_update": "2026-12-09",
+    "last_update": "2026-12-10",
     "source_asset": "haul.elf",
-    "source_direct": "https://github.com/Dang3rZone/Haul/releases/download/v0.6.5/haul.elf",
+    "source_direct": "https://github.com/Dang3rZone/Haul/releases/download/v0.6.6/haul.elf",
     "fingerprint": {
-      "asset_id": 854473666,
+      "asset_id": 859678827,
       "size": 1017088,
-      "updated_at": "2026-12-09T08:32:54Z",
-      "url": "https://github.com/Dang3rZone/Haul/releases/download/v0.6.5/haul.elf"
+      "updated_at": "2026-12-10T09:44:09Z",
+      "url": "https://github.com/Dang3rZone/Haul/releases/download/v0.6.6/haul.elf"
     },
     "prerelease": false
   },
@@ -1429,18 +1429,18 @@
   },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v13.1.23",
-    "filename": "ps5upload_v13.1.23.elf",
-    "checksum": "f599a2449969132ee32eb136e426d5384ce092738c3658ccb30f7916fc52c398",
-    "size": 14905064,
+    "version": "v13.1.24",
+    "filename": "ps5upload_v13.1.24.elf",
+    "checksum": "e9a936986d17b3aa0a6d016883b262c08f223550889d1d926ae31a4f19a34471",
+    "size": 14934104,
     "last_update": "2026-12-10",
-    "source_asset": "ps5upload-13.1.23.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.23/ps5upload-13.1.23.elf",
+    "source_asset": "ps5upload-13.1.24.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.24/ps5upload-13.1.24.elf",
     "fingerprint": {
-      "asset_id": 858715760,
-      "size": 14905064,
-      "updated_at": "2026-12-10T04:47:50Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.23/ps5upload-13.1.23.elf"
+      "asset_id": 859826164,
+      "size": 14934104,
+      "updated_at": "2026-12-10T10:23:03Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.24/ps5upload-13.1.24.elf"
     },
     "prerelease": false
   },
@@ -1512,6 +1512,23 @@
     },
     "prerelease": false,
     "extract_file": "shadowmountplus.elf"
+  },
+  "shadowripper": {
+    "id": "shadowripper",
+    "version": "v1.0.3",
+    "filename": "shadowripper_v1.0.3.elf",
+    "checksum": "71992fd5f8a5cfbcce6defa7b1c02766826d4ef5687ebeccee0962cc9b19db33",
+    "size": 223056,
+    "last_update": "2026-12-07",
+    "source_asset": "shadowripper-v1.0.3.elf",
+    "source_direct": "https://github.com/Muhammad939/ShadowRipper/releases/download/v1.0.3/shadowripper-v1.0.3.elf",
+    "fingerprint": {
+      "asset_id": 844964180,
+      "size": 223056,
+      "updated_at": "2026-12-07T10:08:50Z",
+      "url": "https://github.com/Muhammad939/ShadowRipper/releases/download/v1.0.3/shadowripper-v1.0.3.elf"
+    },
+    "prerelease": false
   },
   "shsrv": {
     "id": "shsrv",

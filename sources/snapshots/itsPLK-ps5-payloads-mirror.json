@@ -12,7 +12,7 @@
       "category": "System & Jailbreak",
       "icon_key": "9c0353458e7f31df4fe6c588f15dbac7df982893b87cf9f84b472487e61a4576",
       "asset_hint": "OnionHEN.elf",
-      "version_hint": "v1.0.0-beta3"
+      "version_hint": "v1.0.0-beta4"
     },
     {
       "key": "github.com/bestpig/backpork",
@@ -320,8 +320,8 @@
       "description": "A file manager for PS5 with a web UI",
       "category": "Files & Saves",
       "icon_key": "913addf010d2f20c451b452813163931b4635f45c3a0606120f15f22df6314dd",
-      "asset_hint": "web-file-mgr-v1.15b.elf",
-      "version_hint": "v1.15b"
+      "asset_hint": "web-file-mgr-v1.16.elf",
+      "version_hint": "v1.16"
     },
     {
       "key": "github.com/phantomptr/ps5upload",
@@ -331,8 +331,8 @@
       "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
       "category": "Networking & Servers",
       "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0",
-      "asset_hint": "ps5upload-13.1.20.elf",
-      "version_hint": "v13.1.20"
+      "asset_hint": "ps5upload-13.1.24.elf",
+      "version_hint": "v13.1.24"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -419,8 +419,8 @@
       "description": "A toolkit for working with PS5 game dumps",
       "category": "Games",
       "icon_key": "5ab5a0df9580b7ed460face021e302fe2c4496183699aeffc891232046288261",
-      "asset_hint": "ps5-dump-forge-0.6.2-ps5.elf",
-      "version_hint": "v0.6.2"
+      "asset_hint": "ps5-dump-forge-0.6.3-ps5.elf",
+      "version_hint": "v0.6.3"
     },
     {
       "key": "github.com/saawant12/orbit-play-ps5",

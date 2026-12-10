@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10T09:17:08+00:00",
+  "generated": "2026-12-10T13:40:13+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -14,12 +14,12 @@
     {
       "upstream": "lucaszhongsj-ps5-payloads-atlas",
       "status": "ok",
-      "count": 105
+      "count": 106
     }
   ],
   "counts": {
-    "total": 109,
-    "active": 101,
+    "total": 110,
+    "active": 102,
     "excluded": 8
   },
   "sources": [
@@ -135,7 +135,7 @@
       "hints": [
         {
           "asset": "OnionHEN.elf",
-          "version": "v1.0.0-beta3"
+          "version": "v1.0.0-beta4"
         },
         {
           "asset": "OnionHEN.elf",
@@ -255,7 +255,7 @@
       "hints": [
         {
           "asset": "haul.elf",
-          "version": "v0.6.5"
+          "version": "v0.6.6"
         }
       ],
       "name": "Haul",
@@ -1315,8 +1315,8 @@
       ],
       "hints": [
         {
-          "asset": "patchdl_0.3.14.elf",
-          "version": "v0.3.14"
+          "asset": "patchdl_0.3.15.elf",
+          "version": "v0.3.15"
         }
       ],
       "name": "ps5-patchdl",
@@ -1609,6 +1609,26 @@
       "id": "pswloader"
     },
     {
+      "key": "github.com/muhammad939/shadowripper",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "shadowripper-v1.0.3.elf",
+          "version": "v1.0.3"
+        }
+      ],
+      "name": "ShadowRipper",
+      "description": "A PS5 homebrew ELF payload to rip game discs and installed titles to an exFAT USB drive with SHA-256 verification and a console-style web UI. Outputs mount-ready backups and burnable disc images for PC Blu-ray burners (PS5 drive is read-only).",
+      "category": "Utilities & Tools",
+      "author": "Muhammad939",
+      "source": "https://github.com/muhammad939/shadowripper/releases",
+      "upstream_id": "shadowripper",
+      "status": "active",
+      "id": "shadowripper"
+    },
+    {
       "key": "github.com/neokuze/ps5-tailscale",
       "seen_in": [
         "atlas"
@@ -1781,8 +1801,8 @@
       ],
       "hints": [
         {
-          "asset": "web-file-mgr-v1.15b.elf",
-          "version": "v1.15b"
+          "asset": "web-file-mgr-v1.16.elf",
+          "version": "v1.16"
         },
         {
           "asset": "web-file-mgr-v1.16.elf",
@@ -1833,16 +1853,16 @@
       ],
       "hints": [
         {
-          "asset": "ps5upload-13.1.20.elf",
-          "version": "v13.1.20"
+          "asset": "ps5upload-13.1.24.elf",
+          "version": "v13.1.24"
         },
         {
-          "asset": "ps5upload-13.1.23.elf",
-          "version": "v13.1.23"
+          "asset": "ps5upload-13.1.24.elf",
+          "version": "v13.1.24"
         },
         {
-          "asset": "ps5upload-13.1.22.elf",
-          "version": "v13.1.22"
+          "asset": "ps5upload-13.1.24.elf",
+          "version": "v13.1.24"
         }
       ],
       "name": "ps5upload",
@@ -2150,8 +2170,8 @@
       ],
       "hints": [
         {
-          "asset": "ps5-dump-forge-0.6.2-ps5.elf",
-          "version": "v0.6.2"
+          "asset": "ps5-dump-forge-0.6.3-ps5.elf",
+          "version": "v0.6.3"
         },
         {
           "asset": "ps5-dump-forge-0.6.3-ps5.elf",
