@@ -40,3 +40,21 @@ reason = "duplicado de itsPLK/pldmgr (es el mismo repo renombrado y el mismo bin
 
 ["github.com/earthonion/remoteplay_unlock"]
 asset_pattern = '^(?!.*offsets).*\.elf$'
+
+# Todo lo alojado en theghostonline.dev: su Forgejo devuelve HTTP 500 al
+# descargar los binarios desde GitHub Actions (2026-12-10).
+["theghostonline.dev/theghostonline/007-first-light-ps5"]
+skip = true
+reason = "alojado en theghostonline.dev, que devuelve HTTP 500 al descargar desde GitHub Actions"
+
+["theghostonline.dev/theghostonline/nuvio-ps5"]
+skip = true
+reason = "alojado en theghostonline.dev, que devuelve HTTP 500 al descargar desde GitHub Actions"
+
+["theghostonline.dev/theghostonline/ps5-game-updater"]
+skip = true
+reason = "alojado en theghostonline.dev, que devuelve HTTP 500 al descargar desde GitHub Actions"
+
+["theghostonline.dev/theghostonline/ps5-lz4-compression"]
+skip = true
+reason = "alojado en theghostonline.dev, que devuelve HTTP 500 al descargar desde GitHub Actions"
