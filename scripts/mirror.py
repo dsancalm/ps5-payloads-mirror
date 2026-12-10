@@ -545,20 +545,21 @@ def api_base(key: str) -> tuple[str, str]:
 
 
 def latest_release(http: Http, key: str, include_prereleases: bool) -> dict:
+    """La release más reciente publicada. Se lee la lista (la más nueva primero)
+    y no el endpoint `latest`, que algunos Forgejo no tienen y que en GitHub
+    puede apuntar a una release antigua marcada a mano."""
     kind, base = api_base(key)
-    if include_prereleases:
-        url = f"{base}/releases?per_page=20" if kind == "github" else f"{base}/releases?limit=20"
-        releases = http.get_json(url)
-        for release in releases:
-            if not release.get("draft"):
-                return release
-        raise LookupError("no hay releases publicadas")
-    try:
-        return http.get_json(f"{base}/releases/latest")
-    except HttpError as err:
-        if err.status == 404:
-            raise LookupError("no hay ninguna release estable") from None
-        raise
+    url = f"{base}/releases?per_page=10" if kind == "github" else f"{base}/releases?limit=10"
+    releases = http.get_json(url)
+    if not isinstance(releases, list):
+        raise LookupError("respuesta inesperada de la API de releases")
+    published = [r for r in releases if isinstance(r, dict) and not r.get("draft")]
+    for release in published:
+        if include_prereleases or not release.get("prerelease"):
+            return release
+    if published:
+        raise LookupError("solo hay pre-releases (añade include_prereleases si se quieren)")
+    raise LookupError("no hay releases publicadas")
 
 
 def is_payload_name(name: str) -> bool:
@@ -983,6 +984,8 @@ def health(paths: Paths) -> bool:
         "sources_excluded": catalog["counts"].get("excluded"),
         "payloads_published": len(payloads["payloads"]),
         "failed_last_run": report["counts"].get("failed", 0),
+        "failures": [{"id": r["id"], "reason": r["reason"]}
+                     for r in report["results"] if r["status"] == "failed"],
     }
     same = {k: v for k, v in old.items() if k != "last_check"} == \
         {k: v for k, v in value.items() if k != "last_check"}

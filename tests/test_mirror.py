@@ -261,8 +261,8 @@ class SyncTests(Workspace):
                   (zipped, [("zipped.zip", zip_bytes)]))
                  for a, (_, d) in zip(rel["assets"], pairs)}
         return FakeHttp(json_routes={
-            "https://api.github.com/repos/a/cool/releases/latest": cool,
-            "https://codeberg.org/api/v1/repos/z/zipped/releases/latest": zipped,
+            "https://api.github.com/repos/a/cool/releases?per_page=10": [cool],
+            "https://codeberg.org/api/v1/repos/z/zipped/releases?limit=10": [zipped],
         }, files=files)
 
     def test_dry_run_plans_without_writing(self):
@@ -318,7 +318,7 @@ class SyncTests(Workspace):
         http2 = self.make_http(cool_bytes=b"\x7fELF-cool-1-fixed")
         http2.release_exists, http2.release_assets = True, dict(http.release_assets)
         # el autor re-sube el fichero: cambia el id del asset
-        cool = http2.json_routes["https://api.github.com/repos/a/cool/releases/latest"]
+        cool = http2.json_routes["https://api.github.com/repos/a/cool/releases?per_page=10"][0]
         cool["assets"][0]["id"] = 99
         mirror.sync(self.paths, http2, publish=True, only="cool")
         state = mirror.read_json(self.paths.state, {})
@@ -327,7 +327,7 @@ class SyncTests(Workspace):
     def test_digest_mismatch_is_rejected(self):
         self.setup_catalog()
         http = self.make_http()
-        url = http.json_routes["https://api.github.com/repos/a/cool/releases/latest"]["assets"][0]["browser_download_url"]
+        url = http.json_routes["https://api.github.com/repos/a/cool/releases?per_page=10"][0]["assets"][0]["browser_download_url"]
         http.files[url] = b"tampered"
         report = mirror.sync(self.paths, http, publish=True, only="cool")
         self.assertEqual(report["counts"]["failed"], 1)
@@ -339,6 +339,19 @@ class SyncTests(Workspace):
                                                           "https://raw/atlas.json": {"payloads": []}}))
         report = mirror.sync(self.paths, FakeHttp(), publish=False)
         self.assertEqual(report["counts"]["excluded"], 1)
+
+
+class ReleaseChoiceTests(unittest.TestCase):
+    def test_skips_drafts_and_prereleases_unless_tracked(self):
+        url = "https://api.github.com/repos/o/r/releases?per_page=10"
+        releases = [{"tag_name": "v3", "draft": True}, {"tag_name": "v2-beta", "prerelease": True},
+                    {"tag_name": "v1"}]
+        http = FakeHttp(json_routes={url: releases})
+        self.assertEqual(mirror.latest_release(http, "github.com/o/r", False)["tag_name"], "v1")
+        self.assertEqual(mirror.latest_release(http, "github.com/o/r", True)["tag_name"], "v2-beta")
+        only_pre = FakeHttp(json_routes={url: releases[:2]})
+        with self.assertRaisesRegex(LookupError, "pre-releases"):
+            mirror.latest_release(only_pre, "github.com/o/r", False)
 
 
 class RenderTests(unittest.TestCase):
