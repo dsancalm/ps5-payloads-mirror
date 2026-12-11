@@ -477,18 +477,18 @@
   },
   "kraken-mount": {
     "id": "kraken-mount",
-    "version": "v0.4.4",
-    "filename": "kraken-mount_v0.4.4.elf",
-    "checksum": "196d13b899063901ddad9fa0b9f571a6db9c363874feceb2bbada1ad7b91e820",
+    "version": "v0.4.5",
+    "filename": "kraken-mount_v0.4.5.elf",
+    "checksum": "aa60afbca183c9f3636a5a381e570af0feab6bb6d371f9acddd1220e8640460f",
     "size": 5948056,
-    "last_update": "2026-12-02",
+    "last_update": "2026-12-10",
     "source_asset": "kraken-mount.elf",
-    "source_direct": "https://github.com/quer3q/kraken-mount/releases/download/v0.4.4/kraken-mount.elf",
+    "source_direct": "https://github.com/quer3q/kraken-mount/releases/download/v0.4.5/kraken-mount.elf",
     "fingerprint": {
-      "asset_id": 822731716,
+      "asset_id": 860661358,
       "size": 5948056,
-      "updated_at": "2026-12-02T14:57:53Z",
-      "url": "https://github.com/quer3q/kraken-mount/releases/download/v0.4.4/kraken-mount.elf"
+      "updated_at": "2026-12-10T14:05:57Z",
+      "url": "https://github.com/quer3q/kraken-mount/releases/download/v0.4.5/kraken-mount.elf"
     },
     "prerelease": false
   },
@@ -698,18 +698,18 @@
   },
   "onionhen": {
     "id": "onionhen",
-    "version": "v1.0.0-beta4",
-    "filename": "onionhen_v1.0.0-beta4.elf",
-    "checksum": "3bc848afabb262ad35220dbe482bd5de16fbbf04c13369c1c5bfe1f3dffa68f0",
-    "size": 1687880,
-    "last_update": "2026-12-09",
+    "version": "v1.0.0-beta5",
+    "filename": "onionhen_v1.0.0-beta5.elf",
+    "checksum": "ee7335fc41cffdcd7702f0db141aaaba7c51fab96a1e485f6ec4f063e8bfa051",
+    "size": 1714744,
+    "last_update": "2026-12-10",
     "source_asset": "OnionHEN.elf",
-    "source_direct": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta4/OnionHEN.elf",
+    "source_direct": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta5/OnionHEN.elf",
     "fingerprint": {
-      "asset_id": 855856106,
-      "size": 1687880,
-      "updated_at": "2026-12-09T14:58:15Z",
-      "url": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta4/OnionHEN.elf"
+      "asset_id": 861123941,
+      "size": 1714744,
+      "updated_at": "2026-12-10T15:59:27Z",
+      "url": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta5/OnionHEN.elf"
     },
     "prerelease": false
   },
@@ -1192,17 +1192,17 @@
   "ps5-mvfg": {
     "id": "ps5-mvfg",
     "version": "v0.9",
-    "filename": "ps5-mvfg_v0.9.elf",
-    "checksum": "69b754e7c988f09a32b1cc53861460e375e034a3ec37cee9594d0b2173e64e58",
-    "size": 111944,
+    "filename": "ps5-mvfg_v0.9_b951778e.elf",
+    "checksum": "b951778e8807ce9f00bb077ce418446aa9c10b4f4e3f8f6ddc8b99704ecd514e",
+    "size": 23009112,
     "last_update": "2026-12-04",
-    "source_asset": "fwprobe.elf",
-    "source_direct": "https://github.com/Swordpdf/ps5-mvfg/releases/download/v0.9/fwprobe.elf",
+    "source_asset": "auto-mvfg120.elf",
+    "source_direct": "https://github.com/Swordpdf/ps5-mvfg/releases/download/v0.9/auto-mvfg120.elf",
     "fingerprint": {
-      "asset_id": 834277659,
-      "size": 111944,
-      "updated_at": "2026-12-04T22:41:47Z",
-      "url": "https://github.com/Swordpdf/ps5-mvfg/releases/download/v0.9/fwprobe.elf"
+      "asset_id": 834277663,
+      "size": 23009112,
+      "updated_at": "2026-12-04T22:43:09Z",
+      "url": "https://github.com/Swordpdf/ps5-mvfg/releases/download/v0.9/auto-mvfg120.elf"
     },
     "prerelease": false
   },
@@ -1259,18 +1259,18 @@
   },
   "ps5-syslang": {
     "id": "ps5-syslang",
-    "version": "v0.3",
-    "filename": "ps5-syslang_v0.3.elf",
-    "checksum": "9a5c270219aae9e3df64f03f487da2c3f1c5613026fb04ee6077cf75881874ba",
-    "size": 191840,
-    "last_update": "2026-10-18",
-    "source_asset": "syslang-zh-Hans-v0.3.elf",
-    "source_direct": "https://github.com/owendswang/ps5-syslang/releases/download/v0.3/syslang-zh-Hans-v0.3.elf",
+    "version": "v0.4",
+    "filename": "ps5-syslang_v0.4.elf",
+    "checksum": "21a76d605cc8637b4d7f12e4cbccd3b1e5a0edbdc3e10be0579819d6f5fdc19d",
+    "size": 192912,
+    "last_update": "2026-12-10",
+    "source_asset": "syslang-zh-Hans-v0.4.elf",
+    "source_direct": "https://github.com/owendswang/ps5-syslang/releases/download/v0.4/syslang-zh-Hans-v0.4.elf",
     "fingerprint": {
-      "asset_id": 653912069,
-      "size": 191840,
-      "updated_at": "2026-10-18T16:21:41Z",
-      "url": "https://github.com/owendswang/ps5-syslang/releases/download/v0.3/syslang-zh-Hans-v0.3.elf"
+      "asset_id": 860752460,
+      "size": 192912,
+      "updated_at": "2026-12-10T14:28:14Z",
+      "url": "https://github.com/owendswang/ps5-syslang/releases/download/v0.4/syslang-zh-Hans-v0.4.elf"
     },
     "prerelease": false
   },
@@ -1429,18 +1429,18 @@
   },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v13.1.24",
-    "filename": "ps5upload_v13.1.24.elf",
-    "checksum": "e9a936986d17b3aa0a6d016883b262c08f223550889d1d926ae31a4f19a34471",
-    "size": 14934104,
+    "version": "v13.1.26",
+    "filename": "ps5upload_v13.1.26.elf",
+    "checksum": "fdfd94e3ce1815476352b66e14280298053fa8e81c89e00716d1a81b6eec4191",
+    "size": 15011192,
     "last_update": "2026-12-10",
-    "source_asset": "ps5upload-13.1.24.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.24/ps5upload-13.1.24.elf",
+    "source_asset": "ps5upload-13.1.26.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.26/ps5upload-13.1.26.elf",
     "fingerprint": {
-      "asset_id": 859826164,
-      "size": 14934104,
-      "updated_at": "2026-12-10T10:23:03Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.24/ps5upload-13.1.24.elf"
+      "asset_id": 862566423,
+      "size": 15011192,
+      "updated_at": "2026-12-10T22:12:47Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.26/ps5upload-13.1.26.elf"
     },
     "prerelease": false
   },

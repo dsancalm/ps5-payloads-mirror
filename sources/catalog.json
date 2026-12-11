@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10T13:40:13+00:00",
+  "generated": "2026-12-11T01:39:00+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -139,11 +139,11 @@
         },
         {
           "asset": "OnionHEN.elf",
-          "version": "v1.0.0-beta4"
+          "version": "v1.0.0-beta5"
         },
         {
           "asset": "OnionHEN.elf",
-          "version": "v1.0.0-beta4"
+          "version": "v1.0.0-beta5"
         }
       ],
       "name": "onionHEN",
@@ -1746,8 +1746,8 @@
       ],
       "hints": [
         {
-          "asset": "syslang-zh-Hans-v0.3.elf",
-          "version": "v0.3"
+          "asset": "syslang-zh-Hans-v0.4.elf",
+          "version": "v0.4"
         }
       ],
       "name": "ps5-syslang",
@@ -1777,7 +1777,7 @@
           "version": "v0.1b"
         },
         {
-          "asset": "web-browser-restore-v0.1b.elf",
+          "asset": "web-browser-fullscreen-v0.1b.elf",
           "version": "v0.1b"
         }
       ],
@@ -1857,12 +1857,12 @@
           "version": "v13.1.24"
         },
         {
-          "asset": "ps5upload-13.1.24.elf",
-          "version": "v13.1.24"
+          "asset": "ps5upload-13.1.26.elf",
+          "version": "v13.1.26"
         },
         {
-          "asset": "ps5upload-13.1.24.elf",
-          "version": "v13.1.24"
+          "asset": "ps5upload-13.1.26.elf",
+          "version": "v13.1.26"
         }
       ],
       "name": "ps5upload",
@@ -2144,11 +2144,11 @@
       "hints": [
         {
           "asset": "kraken-mount.elf",
-          "version": "v0.4.4"
+          "version": "v0.4.5"
         },
         {
           "asset": "kraken-mount.elf",
-          "version": "v0.4.4"
+          "version": "v0.4.5"
         }
       ],
       "name": "kraken-mount",
@@ -2385,7 +2385,7 @@
       ],
       "hints": [
         {
-          "asset": "fwprobe.elf",
+          "asset": "auto-mvfg120.elf",
           "version": "v0.9"
         }
       ],
@@ -2393,6 +2393,7 @@
       "description": "Frame generation for PS5 games on a jailbroken PS5 or PS5 Pro: 30 → 60 and 40 → 120 fps, with an in-game menu",
       "category": "Utilities & Tools",
       "author": "Swordpdf",
+      "asset_pattern": "^auto-mvfg",
       "source": "https://github.com/swordpdf/ps5-mvfg/releases",
       "upstream_id": "ps5-mvfg",
       "status": "active",

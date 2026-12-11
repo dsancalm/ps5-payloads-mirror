@@ -5,17 +5,31 @@
     {
       "id": "ps5upload",
       "name": "ps5upload",
-      "filename": "ps5upload_v13.1.24.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5upload_v13.1.24.elf",
+      "filename": "ps5upload_v13.1.26.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5upload_v13.1.26.elf",
       "source": "https://github.com/phantomptr/ps5upload/releases",
-      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.24/ps5upload-13.1.24.elf",
+      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.26/ps5upload-13.1.26.elf",
       "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
-      "version": "v13.1.24",
+      "version": "v13.1.26",
       "last_update": "2026-12-10",
       "category": "Networking & Servers",
-      "checksum": "e9a936986d17b3aa0a6d016883b262c08f223550889d1d926ae31a4f19a34471",
+      "checksum": "fdfd94e3ce1815476352b66e14280298053fa8e81c89e00716d1a81b6eec4191",
       "author": "phantomptr",
       "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0"
+    },
+    {
+      "id": "ps5-syslang",
+      "name": "ps5-syslang",
+      "filename": "ps5-syslang_v0.4.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-syslang_v0.4.elf",
+      "source": "https://github.com/owendswang/ps5-syslang/releases",
+      "source_direct": "https://github.com/owendswang/ps5-syslang/releases/download/v0.4/syslang-zh-Hans-v0.4.elf",
+      "description": "Small PS5 payload for switching the ShellUI system language.",
+      "version": "v0.4",
+      "last_update": "2026-12-10",
+      "category": "Utilities & Tools",
+      "checksum": "21a76d605cc8637b4d7f12e4cbccd3b1e5a0edbdc3e10be0579819d6f5fdc19d",
+      "author": "owendswang"
     },
     {
       "id": "ps5-patchdl",
@@ -31,6 +45,36 @@
       "checksum": "c992687dab04802df887213a745aa52035e62f31fa78f99b1b0dda1ac141c8ed",
       "author": "knutwurst",
       "icon_key": "1c4ac040504d89e16705bff96a0f10eeba0c8d074fc5c2053b1747bcce210dc6"
+    },
+    {
+      "id": "onionhen",
+      "name": "onionHEN",
+      "filename": "onionhen_v1.0.0-beta5.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/onionhen_v1.0.0-beta5.elf",
+      "source": "https://github.com/aydencharles/onionHEN/releases",
+      "source_direct": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta5/OnionHEN.elf",
+      "description": "A homebrew enabler and Toolbox for jailbroken PS5 consoles, built on etaHEN",
+      "version": "v1.0.0-beta5",
+      "last_update": "2026-12-10",
+      "category": "System & Jailbreak",
+      "checksum": "ee7335fc41cffdcd7702f0db141aaaba7c51fab96a1e485f6ec4f063e8bfa051",
+      "author": "aydencharles",
+      "icon_key": "9c0353458e7f31df4fe6c588f15dbac7df982893b87cf9f84b472487e61a4576"
+    },
+    {
+      "id": "kraken-mount",
+      "name": "kraken-mount",
+      "filename": "kraken-mount_v0.4.5.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/kraken-mount_v0.4.5.elf",
+      "source": "https://github.com/quer3q/kraken-mount/releases",
+      "source_direct": "https://github.com/quer3q/kraken-mount/releases/download/v0.4.5/kraken-mount.elf",
+      "description": "Mounts PS5 game dumps from PKG, folders, and compressed images.",
+      "version": "v0.4.5",
+      "last_update": "2026-12-10",
+      "category": "Games",
+      "checksum": "aa60afbca183c9f3636a5a381e570af0feab6bb6d371f9acddd1220e8640460f",
+      "author": "quer3q",
+      "icon_key": "2f3e6724de008b9a5db8d6ec44a976be35a30aa17cad7788a5e8a469f87f6a7e"
     },
     {
       "id": "haul",
@@ -136,21 +180,6 @@
       "checksum": "95805443e3a1bd5e4187dcdd4b30d6edab26e865b7d05590b9d98e1759cb0a3e",
       "author": "xXBneutzerNameXx",
       "icon_key": "50722831eb952aad6c4b291ffdc17d442240936f494f7c79a93692cbad2f540c"
-    },
-    {
-      "id": "onionhen",
-      "name": "onionHEN",
-      "filename": "onionhen_v1.0.0-beta4.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/onionhen_v1.0.0-beta4.elf",
-      "source": "https://github.com/aydencharles/onionHEN/releases",
-      "source_direct": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta4/OnionHEN.elf",
-      "description": "A homebrew enabler and Toolbox for jailbroken PS5 consoles, built on etaHEN",
-      "version": "v1.0.0-beta4",
-      "last_update": "2026-12-09",
-      "category": "System & Jailbreak",
-      "checksum": "3bc848afabb262ad35220dbe482bd5de16fbbf04c13369c1c5bfe1f3dffa68f0",
-      "author": "aydencharles",
-      "icon_key": "9c0353458e7f31df4fe6c588f15dbac7df982893b87cf9f84b472487e61a4576"
     },
     {
       "id": "nexhen",
@@ -344,15 +373,15 @@
     {
       "id": "ps5-mvfg",
       "name": "ps5-mvfg",
-      "filename": "ps5-mvfg_v0.9.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-mvfg_v0.9.elf",
+      "filename": "ps5-mvfg_v0.9_b951778e.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-mvfg_v0.9_b951778e.elf",
       "source": "https://github.com/swordpdf/ps5-mvfg/releases",
-      "source_direct": "https://github.com/Swordpdf/ps5-mvfg/releases/download/v0.9/fwprobe.elf",
+      "source_direct": "https://github.com/Swordpdf/ps5-mvfg/releases/download/v0.9/auto-mvfg120.elf",
       "description": "Frame generation for PS5 games on a jailbroken PS5 or PS5 Pro: 30 → 60 and 40 → 120 fps, with an in-game menu",
       "version": "v0.9",
       "last_update": "2026-12-04",
       "category": "Utilities & Tools",
-      "checksum": "69b754e7c988f09a32b1cc53861460e375e034a3ec37cee9594d0b2173e64e58",
+      "checksum": "b951778e8807ce9f00bb077ce418446aa9c10b4f4e3f8f6ddc8b99704ecd514e",
       "author": "Swordpdf"
     },
     {
@@ -414,21 +443,6 @@
       "checksum": "00bfee616f4969ed8dbbb456c43111a3ceac4929148da42130498dbe3de1f66a",
       "author": "holdmysocks",
       "icon_key": "64596aaf75271263b835e633fc3c73636b908e61804069adbb22a458eca69edf"
-    },
-    {
-      "id": "kraken-mount",
-      "name": "kraken-mount",
-      "filename": "kraken-mount_v0.4.4.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/kraken-mount_v0.4.4.elf",
-      "source": "https://github.com/quer3q/kraken-mount/releases",
-      "source_direct": "https://github.com/quer3q/kraken-mount/releases/download/v0.4.4/kraken-mount.elf",
-      "description": "Mounts PS5 game dumps from PKG, folders, and compressed images.",
-      "version": "v0.4.4",
-      "last_update": "2026-12-02",
-      "category": "Games",
-      "checksum": "196d13b899063901ddad9fa0b9f571a6db9c363874feceb2bbada1ad7b91e820",
-      "author": "quer3q",
-      "icon_key": "2f3e6724de008b9a5db8d6ec44a976be35a30aa17cad7788a5e8a469f87f6a7e"
     },
     {
       "id": "recompstore",
@@ -930,20 +944,6 @@
       "category": "Utilities & Tools",
       "checksum": "6ab006d92685e1ef67f9984549a5d4e8df24f6f59b2452e77c2737be6ed7df5a",
       "author": "epinorr"
-    },
-    {
-      "id": "ps5-syslang",
-      "name": "ps5-syslang",
-      "filename": "ps5-syslang_v0.3.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-syslang_v0.3.elf",
-      "source": "https://github.com/owendswang/ps5-syslang/releases",
-      "source_direct": "https://github.com/owendswang/ps5-syslang/releases/download/v0.3/syslang-zh-Hans-v0.3.elf",
-      "description": "Small PS5 payload for switching the ShellUI system language.",
-      "version": "v0.3",
-      "last_update": "2026-10-18",
-      "category": "Utilities & Tools",
-      "checksum": "9a5c270219aae9e3df64f03f487da2c3f1c5613026fb04ee6077cf75881874ba",
-      "author": "owendswang"
     },
     {
       "id": "kabuki-ps5",
