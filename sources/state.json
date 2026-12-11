@@ -1129,12 +1129,12 @@
     "size": 491096,
     "last_update": "2026-12-09",
     "source_asset": "ViceTuner_v2.2.0.elf",
-    "source_direct": "https://github.com/HSgod/ps5-fpsunlocker-gta6/releases/download/v2.2.0/ViceTuner_v2.2.0.elf",
+    "source_direct": "https://github.com/HSgod/ViceTuner/releases/download/v2.2.0/ViceTuner_v2.2.0.elf",
     "fingerprint": {
       "asset_id": 856051826,
       "size": 491096,
       "updated_at": "2026-12-09T15:46:31Z",
-      "url": "https://github.com/HSgod/ps5-fpsunlocker-gta6/releases/download/v2.2.0/ViceTuner_v2.2.0.elf"
+      "url": "https://github.com/HSgod/ViceTuner/releases/download/v2.2.0/ViceTuner_v2.2.0.elf"
     },
     "prerelease": false
   },
@@ -1203,6 +1203,23 @@
       "size": 23009112,
       "updated_at": "2026-12-04T22:43:09Z",
       "url": "https://github.com/Swordpdf/ps5-mvfg/releases/download/v0.9/auto-mvfg120.elf"
+    },
+    "prerelease": false
+  },
+  "ps5-mvfg-fsr4": {
+    "id": "ps5-mvfg-fsr4",
+    "version": "fsr4-f4x-20261207",
+    "filename": "ps5-mvfg-fsr4_fsr4-f4x-20261207.elf",
+    "checksum": "9b7d32b3c6bcbd8bdfb04b9c509c6445a200c8e8f0b3865652f841005c005606",
+    "size": 40472240,
+    "last_update": "2026-12-07",
+    "source_asset": "ps5-fg-f4x.elf",
+    "source_direct": "https://github.com/windystrife/ps5-mvfg-fsr4/releases/download/fsr4-f4x-20261207/ps5-fg-f4x.elf",
+    "fingerprint": {
+      "asset_id": 844964804,
+      "size": 40472240,
+      "updated_at": "2026-12-07T10:09:02Z",
+      "url": "https://github.com/windystrife/ps5-mvfg-fsr4/releases/download/fsr4-f4x-20261207/ps5-fg-f4x.elf"
     },
     "prerelease": false
   },
@@ -1429,18 +1446,18 @@
   },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v13.1.26",
-    "filename": "ps5upload_v13.1.26.elf",
-    "checksum": "fdfd94e3ce1815476352b66e14280298053fa8e81c89e00716d1a81b6eec4191",
-    "size": 15011192,
-    "last_update": "2026-12-10",
-    "source_asset": "ps5upload-13.1.26.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.26/ps5upload-13.1.26.elf",
+    "version": "v13.1.28",
+    "filename": "ps5upload_v13.1.28.elf",
+    "checksum": "78b0f39a17cc46a8b6b077a7c315cb53d0f8734239c1e910e51391c467794b75",
+    "size": 15013256,
+    "last_update": "2026-12-11",
+    "source_asset": "ps5upload-13.1.28.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.28/ps5upload-13.1.28.elf",
     "fingerprint": {
-      "asset_id": 862566423,
-      "size": 15011192,
-      "updated_at": "2026-12-10T22:12:47Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.26/ps5upload-13.1.26.elf"
+      "asset_id": 864647587,
+      "size": 15013256,
+      "updated_at": "2026-12-11T09:25:17Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.28/ps5upload-13.1.28.elf"
     },
     "prerelease": false
   },

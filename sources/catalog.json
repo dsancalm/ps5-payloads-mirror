@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11T01:39:00+00:00",
+  "generated": "2026-12-11T12:19:01+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -14,12 +14,12 @@
     {
       "upstream": "lucaszhongsj-ps5-payloads-atlas",
       "status": "ok",
-      "count": 106
+      "count": 107
     }
   ],
   "counts": {
-    "total": 110,
-    "active": 102,
+    "total": 111,
+    "active": 103,
     "excluded": 8
   },
   "sources": [
@@ -139,7 +139,7 @@
         },
         {
           "asset": "OnionHEN.elf",
-          "version": "v1.0.0-beta5"
+          "version": "v1.0.0-beta1"
         },
         {
           "asset": "OnionHEN.elf",
@@ -1751,7 +1751,7 @@
         }
       ],
       "name": "ps5-syslang",
-      "description": "Small PS5 payload for switching the ShellUI system language.",
+      "description": "PS5 payload for switching the ShellUI system language.",
       "category": "Utilities & Tools",
       "author": "owendswang",
       "asset_pattern": "^syslang-zh-Hans",
@@ -1857,12 +1857,12 @@
           "version": "v13.1.24"
         },
         {
-          "asset": "ps5upload-13.1.26.elf",
-          "version": "v13.1.26"
+          "asset": "ps5upload-13.1.28.elf",
+          "version": "v13.1.28"
         },
         {
-          "asset": "ps5upload-13.1.26.elf",
-          "version": "v13.1.26"
+          "asset": "ps5upload-13.1.27.elf",
+          "version": "v13.1.27"
         }
       ],
       "name": "ps5upload",
@@ -2458,6 +2458,26 @@
       "upstream_id": "apr-emu-updater",
       "status": "active",
       "id": "apr-emu-updater"
+    },
+    {
+      "key": "github.com/windystrife/ps5-mvfg-fsr4",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5-fg-f4x.elf",
+          "version": "fsr4-f4x-20261207"
+        }
+      ],
+      "name": "ps5-mvfg-fsr4",
+      "description": "Private working copy of Swordpdf/ps5-mvfg (GPL-3.0) for FSR4-Lite upscaler research",
+      "category": "Utilities & Tools",
+      "author": "windystrife",
+      "source": "https://github.com/windystrife/ps5-mvfg-fsr4/releases",
+      "upstream_id": "ps5-mvfg-fsr4",
+      "status": "active",
+      "id": "ps5-mvfg-fsr4"
     },
     {
       "key": "github.com/x-f1reball-x/hearbridge-ps5",

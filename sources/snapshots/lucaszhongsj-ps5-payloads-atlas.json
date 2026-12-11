@@ -1,7 +1,7 @@
 {
   "upstream": "lucaszhongsj-ps5-payloads-atlas",
   "catalog": "https://raw.githubusercontent.com/lucaszhongsj/ps5-payloads-atlas/main/payloads.json",
-  "count": 106,
+  "count": 107,
   "entries": [
     {
       "key": "codeberg.org/elmonomalva0/any-pad-ps5",
@@ -63,7 +63,7 @@
       "source": "https://github.com/aydencharles/onionhen",
       "id": "onionhen",
       "name": "onionHEN",
-      "description": "Yet another HEN enabler for jailbroken PS5",
+      "description": "Yet another toolbox for jailbroken PS5",
       "category": "System & Jailbreak",
       "author": "aydencharles",
       "asset_hint": "OnionHEN.elf",
@@ -742,7 +742,7 @@
       "source": "https://github.com/owendswang/ps5-syslang",
       "id": "ps5-syslang",
       "name": "ps5-syslang",
-      "description": "Small PS5 payload for switching the ShellUI system language.",
+      "description": "PS5 payload for switching the ShellUI system language.",
       "category": "Utilities & Tools",
       "author": "owendswang",
       "asset_hint": "syslang-zh-Hans-v0.4.elf",
@@ -792,8 +792,8 @@
       "description": "Send games, apps and homebrew to a jailbroken PS5, and manage the console from your computer, phone or browser.",
       "category": "Networking & Servers",
       "author": "phantomptr",
-      "asset_hint": "ps5upload-13.1.26.elf",
-      "version_hint": "v13.1.26"
+      "asset_hint": "ps5upload-13.1.27.elf",
+      "version_hint": "v13.1.27"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -1052,6 +1052,17 @@
       "author": "tsuramatsu1",
       "asset_hint": "apr_emu_updater_v2.0.6.elf",
       "version_hint": "v2.0.6"
+    },
+    {
+      "key": "github.com/windystrife/ps5-mvfg-fsr4",
+      "source": "https://github.com/windystrife/ps5-mvfg-fsr4",
+      "id": "ps5-mvfg-fsr4",
+      "name": "ps5-mvfg-fsr4",
+      "description": "Private working copy of Swordpdf/ps5-mvfg (GPL-3.0) for FSR4-Lite upscaler research",
+      "category": "Utilities & Tools",
+      "author": "windystrife",
+      "asset_hint": "ps5-fg-f4x.elf",
+      "version_hint": "fsr4-f4x-20261207"
     },
     {
       "key": "github.com/x-f1reball-x/hearbridge-ps5",

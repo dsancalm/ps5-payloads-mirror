@@ -10,7 +10,7 @@
       "description": "A homebrew enabler and Toolbox for jailbroken PS5 consoles, built on etaHEN",
       "category": "System & Jailbreak",
       "asset_hint": "OnionHEN.elf",
-      "version_hint": "v1.0.0-beta5"
+      "version_hint": "v1.0.0-beta1"
     },
     {
       "key": "github.com/bestpig/backpork",
@@ -286,8 +286,8 @@
       "name": "ps5upload",
       "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
       "category": "Networking & Servers",
-      "asset_hint": "ps5upload-13.1.26.elf",
-      "version_hint": "v13.1.26"
+      "asset_hint": "ps5upload-13.1.28.elf",
+      "version_hint": "v13.1.28"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
