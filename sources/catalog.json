@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11T12:19:01+00:00",
+  "generated": "2026-12-11T18:20:53+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -18,8 +18,8 @@
     }
   ],
   "counts": {
-    "total": 111,
-    "active": 103,
+    "total": 112,
+    "active": 104,
     "excluded": 8
   },
   "sources": [
@@ -135,15 +135,15 @@
       "hints": [
         {
           "asset": "OnionHEN.elf",
-          "version": "v1.0.0-beta4"
+          "version": "v1.0.0-beta6"
         },
         {
           "asset": "OnionHEN.elf",
-          "version": "v1.0.0-beta1"
+          "version": "v1.0.0-beta6"
         },
         {
           "asset": "OnionHEN.elf",
-          "version": "v1.0.0-beta5"
+          "version": "v1.0.0-beta6"
         }
       ],
       "name": "onionHEN",
@@ -255,11 +255,11 @@
       "hints": [
         {
           "asset": "haul.elf",
-          "version": "v0.6.6"
+          "version": "v0.7.0"
         }
       ],
       "name": "Haul",
-      "description": "See every game on every drive of your jailbroken PS5 and move them safely between internal storage, M.2 and USB. Upgraded file management system.",
+      "description": "PS5 game storage and file manager for jailbroken consoles. See every game on every drive, move them safely between internal storage, M.2 and USB, back them up to your PC, clean up leftovers and remove languages you don't use.",
       "category": "Utilities & Tools",
       "author": "dang3rzone",
       "source": "https://github.com/dang3rzone/haul/releases",
@@ -901,9 +901,7 @@
     },
     {
       "key": "github.com/hsgod/ps5-fpsunlocker-gta6",
-      "seen_in": [
-        "atlas"
-      ],
+      "seen_in": [],
       "hints": [
         {
           "asset": "ViceTuner_v2.2.0.elf",
@@ -916,8 +914,28 @@
       "author": "HSgod",
       "source": "https://github.com/hsgod/ps5-fpsunlocker-gta6/releases",
       "upstream_id": "ps5-fpsunlocker-gta6",
+      "id": "ps5-fpsunlocker-gta6",
+      "status": "active"
+    },
+    {
+      "key": "github.com/hsgod/vicetuner",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ViceTuner_v2.3.0.elf",
+          "version": "v2.3.0"
+        }
+      ],
+      "name": "ViceTuner",
+      "description": "Unlock FPS/FrameGen/VRR LFC and explore Vice City in a different way on jailbroken PS5, better than ever before [.elf]",
+      "category": "Utilities & Tools",
+      "author": "HSgod",
+      "source": "https://github.com/hsgod/vicetuner/releases",
+      "upstream_id": "vicetuner",
       "status": "active",
-      "id": "ps5-fpsunlocker-gta6"
+      "id": "vicetuner"
     },
     {
       "key": "github.com/igorwojda/ps5-disk-space-analyzer",
@@ -1853,16 +1871,16 @@
       ],
       "hints": [
         {
-          "asset": "ps5upload-13.1.24.elf",
-          "version": "v13.1.24"
-        },
-        {
           "asset": "ps5upload-13.1.28.elf",
           "version": "v13.1.28"
         },
         {
-          "asset": "ps5upload-13.1.27.elf",
-          "version": "v13.1.27"
+          "asset": "ps5upload-13.1.29.elf",
+          "version": "v13.1.29"
+        },
+        {
+          "asset": "ps5upload-13.1.29.elf",
+          "version": "v13.1.29"
         }
       ],
       "name": "ps5upload",

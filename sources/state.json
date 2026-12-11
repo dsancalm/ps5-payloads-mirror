@@ -375,18 +375,18 @@
   },
   "haul": {
     "id": "haul",
-    "version": "v0.6.6",
-    "filename": "haul_v0.6.6.elf",
-    "checksum": "b21607fb187ed726771538f60a7d21a7a2aafb1f9a1de308fdbb07842dd667f5",
-    "size": 1017088,
-    "last_update": "2026-12-10",
+    "version": "v0.7.0",
+    "filename": "haul_v0.7.0.elf",
+    "checksum": "cf939fdaab5f71f5fc3fdc942377dbedebbd1e1077aefc699f19a436cc570bc1",
+    "size": 1049856,
+    "last_update": "2026-12-11",
     "source_asset": "haul.elf",
-    "source_direct": "https://github.com/Dang3rZone/Haul/releases/download/v0.6.6/haul.elf",
+    "source_direct": "https://github.com/Dang3rZone/Haul/releases/download/v0.7.0/haul.elf",
     "fingerprint": {
-      "asset_id": 859678827,
-      "size": 1017088,
-      "updated_at": "2026-12-10T09:44:09Z",
-      "url": "https://github.com/Dang3rZone/Haul/releases/download/v0.6.6/haul.elf"
+      "asset_id": 865792264,
+      "size": 1049856,
+      "updated_at": "2026-12-11T14:39:59Z",
+      "url": "https://github.com/Dang3rZone/Haul/releases/download/v0.7.0/haul.elf"
     },
     "prerelease": false
   },
@@ -698,18 +698,18 @@
   },
   "onionhen": {
     "id": "onionhen",
-    "version": "v1.0.0-beta5",
-    "filename": "onionhen_v1.0.0-beta5.elf",
-    "checksum": "ee7335fc41cffdcd7702f0db141aaaba7c51fab96a1e485f6ec4f063e8bfa051",
-    "size": 1714744,
-    "last_update": "2026-12-10",
+    "version": "v1.0.0-beta6",
+    "filename": "onionhen_v1.0.0-beta6.elf",
+    "checksum": "59df71ea09c878cd881c64ab727c57894ae02f50ca1dab1652df52c8dde0c4b8",
+    "size": 1724456,
+    "last_update": "2026-12-11",
     "source_asset": "OnionHEN.elf",
-    "source_direct": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta5/OnionHEN.elf",
+    "source_direct": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta6/OnionHEN.elf",
     "fingerprint": {
-      "asset_id": 861123941,
-      "size": 1714744,
-      "updated_at": "2026-12-10T15:59:27Z",
-      "url": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta5/OnionHEN.elf"
+      "asset_id": 865384532,
+      "size": 1724456,
+      "updated_at": "2026-12-11T12:51:19Z",
+      "url": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta6/OnionHEN.elf"
     },
     "prerelease": false
   },
@@ -1123,18 +1123,18 @@
   },
   "ps5-fpsunlocker-gta6": {
     "id": "ps5-fpsunlocker-gta6",
-    "version": "v2.2.0",
-    "filename": "ps5-fpsunlocker-gta6_v2.2.0.elf",
-    "checksum": "8a3ddf04cc24740feee3da2be12aae299b74ce308fcb3d97ab1fde409b9d9b46",
-    "size": 491096,
-    "last_update": "2026-12-09",
-    "source_asset": "ViceTuner_v2.2.0.elf",
-    "source_direct": "https://github.com/HSgod/ViceTuner/releases/download/v2.2.0/ViceTuner_v2.2.0.elf",
+    "version": "v2.3.0",
+    "filename": "ps5-fpsunlocker-gta6_v2.3.0.elf",
+    "checksum": "61e41f3c9a4f1509611fc8e367fc96123b9d77dabb429dfbd9eb797cefe7ac63",
+    "size": 491584,
+    "last_update": "2026-12-11",
+    "source_asset": "ViceTuner_v2.3.0.elf",
+    "source_direct": "https://github.com/HSgod/ViceTuner/releases/download/v2.3.0/ViceTuner_v2.3.0.elf",
     "fingerprint": {
-      "asset_id": 856051826,
-      "size": 491096,
-      "updated_at": "2026-12-09T15:46:31Z",
-      "url": "https://github.com/HSgod/ViceTuner/releases/download/v2.2.0/ViceTuner_v2.2.0.elf"
+      "asset_id": 865407142,
+      "size": 491584,
+      "updated_at": "2026-12-11T12:57:44Z",
+      "url": "https://github.com/HSgod/ViceTuner/releases/download/v2.3.0/ViceTuner_v2.3.0.elf"
     },
     "prerelease": false
   },
@@ -1446,18 +1446,18 @@
   },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v13.1.28",
-    "filename": "ps5upload_v13.1.28.elf",
-    "checksum": "78b0f39a17cc46a8b6b077a7c315cb53d0f8734239c1e910e51391c467794b75",
-    "size": 15013256,
+    "version": "v13.1.29",
+    "filename": "ps5upload_v13.1.29.elf",
+    "checksum": "745acf8058655393d52f9d37195f9c962d86675ea4e17cfe67c399e43cf0930e",
+    "size": 15013192,
     "last_update": "2026-12-11",
-    "source_asset": "ps5upload-13.1.28.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.28/ps5upload-13.1.28.elf",
+    "source_asset": "ps5upload-13.1.29.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.29/ps5upload-13.1.29.elf",
     "fingerprint": {
-      "asset_id": 864647587,
-      "size": 15013256,
-      "updated_at": "2026-12-11T09:25:17Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.28/ps5upload-13.1.28.elf"
+      "asset_id": 865835949,
+      "size": 15013192,
+      "updated_at": "2026-12-11T14:51:45Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.29/ps5upload-13.1.29.elf"
     },
     "prerelease": false
   },
@@ -1595,6 +1595,23 @@
       "size": 1537256,
       "updated_at": "2026-06-18T14:25:45Z",
       "url": "https://github.com/bizkut/unrar-ps5/releases/download/v1.4.0/unrar_ps5.elf"
+    },
+    "prerelease": false
+  },
+  "vicetuner": {
+    "id": "vicetuner",
+    "version": "v2.3.0",
+    "filename": "vicetuner_v2.3.0.elf",
+    "checksum": "61e41f3c9a4f1509611fc8e367fc96123b9d77dabb429dfbd9eb797cefe7ac63",
+    "size": 491584,
+    "last_update": "2026-12-11",
+    "source_asset": "ViceTuner_v2.3.0.elf",
+    "source_direct": "https://github.com/HSgod/ViceTuner/releases/download/v2.3.0/ViceTuner_v2.3.0.elf",
+    "fingerprint": {
+      "asset_id": 865407142,
+      "size": 491584,
+      "updated_at": "2026-12-11T12:57:44Z",
+      "url": "https://github.com/HSgod/ViceTuner/releases/download/v2.3.0/ViceTuner_v2.3.0.elf"
     },
     "prerelease": false
   },

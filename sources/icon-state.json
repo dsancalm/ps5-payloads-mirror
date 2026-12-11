@@ -127,6 +127,12 @@
     "blob": "c183dd68a57be16f7c46cd08eeea3a90bca240c1",
     "key": "15077edac3d26a56e243b0cfd672d3308d3ff2f8e477cc97aa74704c5faf76d4"
   },
+  "github.com/hsgod/vicetuner": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "c183dd68a57be16f7c46cd08eeea3a90bca240c1",
+    "key": "15077edac3d26a56e243b0cfd672d3308d3ff2f8e477cc97aa74704c5faf76d4"
+  },
   "github.com/igorwojda/ps5-disk-space-analyzer": {
     "origin": "upstream",
     "key": "eb0f05499b78fb1c9713ac09908a7212db02a67aef37fa9de62c2817465720d6"
