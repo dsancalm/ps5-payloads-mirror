@@ -559,6 +559,7 @@ class VersionTests(unittest.TestCase):
         self.assertEqual(mirror.release_version(dict(self.rel, tag_name="v1.2")), "v1.2")
         self.assertEqual(mirror.release_version(dict(self.rel, tag_name="20261208")), "20261208")
         self.assertEqual(mirror.release_version(self.rel), "2026.12.08")
+        self.assertEqual(mirror.release_version(dict(self.rel, tag_name="")), "Nightly build")
 
 
 class RepoOverridesTests(unittest.TestCase):
