@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12T09:46:52+00:00",
+  "generated": "2026-12-12T13:16:25+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -19,8 +19,8 @@
   ],
   "counts": {
     "total": 112,
-    "active": 104,
-    "excluded": 8
+    "active": 103,
+    "excluded": 9
   },
   "sources": [
     {
@@ -890,7 +890,7 @@
           "version": "v0.7.6"
         }
       ],
-      "name": "ps5-tailscale",
+      "name": "ps5-tailscale (holdmysocks)",
       "description": "Tailscale for jailbroken PS5: reach the console over your tailnet for Remote Play and stream to it with Moonlight/Sunshine (unofficial)",
       "category": "Networking & Servers",
       "author": "holdmysocks",
@@ -915,7 +915,8 @@
       "source": "https://github.com/hsgod/ps5-fpsunlocker-gta6/releases",
       "upstream_id": "ps5-fpsunlocker-gta6",
       "id": "ps5-fpsunlocker-gta6",
-      "status": "active"
+      "status": "excluded",
+      "reason": "duplicado de HSgod/ViceTuner (es el mismo repo renombrado y el mismo binario)"
     },
     {
       "key": "github.com/hsgod/vicetuner",
@@ -1088,7 +1089,7 @@
       "name": "nexHEN",
       "description": "A homebrew enabler for PS4 and PS5 with various features built from the ground up thanks to open source projects.",
       "category": "Utilities & Tools",
-      "author": "itsjokerzz",
+      "author": "ItsJokerZz",
       "source": "https://github.com/itsjokerzz/nexhen/releases",
       "upstream_id": "nexhen",
       "status": "active",
@@ -1657,7 +1658,7 @@
           "version": "1.0.0"
         }
       ],
-      "name": "ps5-tailscale",
+      "name": "ps5-tailscale (neokuze)",
       "description": "Tailscale for jailbroken PS5: reach the console over your tailnet for Remote Play",
       "category": "Networking & Servers",
       "author": "neokuze",
@@ -1875,8 +1876,8 @@
           "version": "v13.1.28"
         },
         {
-          "asset": "ps5upload-13.1.31.elf",
-          "version": "v13.1.31"
+          "asset": "ps5upload-13.1.32.elf",
+          "version": "v13.1.32"
         },
         {
           "asset": "ps5upload-13.1.31.elf",
@@ -2192,8 +2193,8 @@
           "version": "v0.6.3"
         },
         {
-          "asset": "ps5-dump-forge-0.6.3-ps5.elf",
-          "version": "v0.6.3"
+          "asset": "ps5-dump-forge-0.6.4-ps5.elf",
+          "version": "v0.6.4"
         },
         {
           "asset": "ps5-dump-forge-0.6.3-ps5.elf",

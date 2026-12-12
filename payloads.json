@@ -5,17 +5,47 @@
     {
       "id": "ps5upload",
       "name": "ps5upload",
-      "filename": "ps5upload_v13.1.31.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5upload_v13.1.31.elf",
+      "filename": "ps5upload_v13.1.32.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5upload_v13.1.32.elf",
       "source": "https://github.com/phantomptr/ps5upload/releases",
-      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.31/ps5upload-13.1.31.elf",
+      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.32/ps5upload-13.1.32.elf",
       "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
-      "version": "v13.1.31",
+      "version": "v13.1.32",
       "last_update": "2026-12-12",
       "category": "Networking & Servers",
-      "checksum": "e6f69abd9a870e3eb87b2e1dd0925215c28c9b30658f6ce8cea4b1cad54c9388",
+      "checksum": "efcd80b3fc799fafa6bea7a96969e843a08c37db096bad4feb2352f4e5f46956",
       "author": "phantomptr",
       "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0"
+    },
+    {
+      "id": "ps5-patchdl",
+      "name": "ps5-patchdl",
+      "filename": "ps5-patchdl_v0.3.16.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-patchdl_v0.3.16.elf",
+      "source": "https://github.com/knutwurst/ps5-patchdl/releases",
+      "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.16/patchdl_0.3.16.elf",
+      "description": "Official updates for your PS5 and PS4 games, from any browser. PatchDL runs on the PS5, finds the newest update for every installed game, downloads it with parallel connections and resume, and installs it on the console. Web UI for phone, laptop and TV, plus a home-screen tile. Runs on firmware 1.00 to 13.60.",
+      "version": "v0.3.16",
+      "last_update": "2026-12-12",
+      "category": "Utilities & Tools",
+      "checksum": "2a8396ee08da771d6dca41a26d4a2242e12737ac2d37844b2f9ba9728b59bd40",
+      "author": "knutwurst",
+      "icon_key": "1c4ac040504d89e16705bff96a0f10eeba0c8d074fc5c2053b1747bcce210dc6"
+    },
+    {
+      "id": "ps5-dump-forge",
+      "name": "ps5-dump-forge",
+      "filename": "ps5-dump-forge_v0.6.4.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-dump-forge_v0.6.4.elf",
+      "source": "https://github.com/quer3q/ps5-dump-forge/releases",
+      "source_direct": "https://github.com/quer3q/ps5-dump-forge/releases/download/v0.6.4/ps5-dump-forge-0.6.4-ps5.elf",
+      "description": "A toolkit for working with PS5 game dumps",
+      "version": "v0.6.4",
+      "last_update": "2026-12-12",
+      "category": "Games",
+      "checksum": "033ae5e174f536ca416ab74c3bd0142d80bcc275fe9f128eaaf5c0a166795883",
+      "author": "quer3q",
+      "icon_key": "5ab5a0df9580b7ed460face021e302fe2c4496183699aeffc891232046288261"
     },
     {
       "id": "hearbridge-ps5",
@@ -63,21 +93,6 @@
       "icon_key": "15077edac3d26a56e243b0cfd672d3308d3ff2f8e477cc97aa74704c5faf76d4"
     },
     {
-      "id": "ps5-fpsunlocker-gta6",
-      "name": "ps5-fpsunlocker-gta6",
-      "filename": "ps5-fpsunlocker-gta6_v2.3.0.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-fpsunlocker-gta6_v2.3.0.elf",
-      "source": "https://github.com/hsgod/ps5-fpsunlocker-gta6/releases",
-      "source_direct": "https://github.com/HSgod/ViceTuner/releases/download/v2.3.0/ViceTuner_v2.3.0.elf",
-      "description": "ViceTuner - Unlock FPS/FrameGen/VRR LFC and explore Vice City in a different way on jailbroken PS5, better than ever before [.elf]",
-      "version": "v2.3.0",
-      "last_update": "2026-12-11",
-      "category": "Utilities & Tools",
-      "checksum": "61e41f3c9a4f1509611fc8e367fc96123b9d77dabb429dfbd9eb797cefe7ac63",
-      "author": "HSgod",
-      "icon_key": "15077edac3d26a56e243b0cfd672d3308d3ff2f8e477cc97aa74704c5faf76d4"
-    },
-    {
       "id": "onionhen",
       "name": "onionHEN",
       "filename": "onionhen_v1.0.0-beta6.elf",
@@ -105,21 +120,6 @@
       "category": "Utilities & Tools",
       "checksum": "21a76d605cc8637b4d7f12e4cbccd3b1e5a0edbdc3e10be0579819d6f5fdc19d",
       "author": "owendswang"
-    },
-    {
-      "id": "ps5-patchdl",
-      "name": "ps5-patchdl",
-      "filename": "ps5-patchdl_v0.3.15.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-patchdl_v0.3.15.elf",
-      "source": "https://github.com/knutwurst/ps5-patchdl/releases",
-      "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.15/patchdl_0.3.15.elf",
-      "description": "Official updates for your PS5 and PS4 games, from any browser. PatchDL runs on the PS5, finds the newest update for every installed game, downloads it with parallel connections and resume, and installs it on the console. Web UI for phone, laptop and TV, plus a home-screen tile. Runs on firmware 1.00 to 13.60.",
-      "version": "v0.3.15",
-      "last_update": "2026-12-10",
-      "category": "Utilities & Tools",
-      "checksum": "c992687dab04802df887213a745aa52035e62f31fa78f99b1b0dda1ac141c8ed",
-      "author": "knutwurst",
-      "icon_key": "1c4ac040504d89e16705bff96a0f10eeba0c8d074fc5c2053b1747bcce210dc6"
     },
     {
       "id": "kraken-mount",
@@ -167,21 +167,6 @@
       "icon_key": "6625b3ac7758d58db0a59eb72c12909b0555c05d3fa59630b89fb1448f455c43"
     },
     {
-      "id": "ps5-dump-forge",
-      "name": "ps5-dump-forge",
-      "filename": "ps5-dump-forge_v0.6.3.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-dump-forge_v0.6.3.elf",
-      "source": "https://github.com/quer3q/ps5-dump-forge/releases",
-      "source_direct": "https://github.com/quer3q/ps5-dump-forge/releases/download/v0.6.3/ps5-dump-forge-0.6.3-ps5.elf",
-      "description": "A toolkit for working with PS5 game dumps",
-      "version": "v0.6.3",
-      "last_update": "2026-12-09",
-      "category": "Games",
-      "checksum": "c7791e158642e8be979f7892ccba1f2a8163b4e0490e8a6ccf261eabb4eb138b",
-      "author": "quer3q",
-      "icon_key": "5ab5a0df9580b7ed460face021e302fe2c4496183699aeffc891232046288261"
-    },
-    {
       "id": "ps5-control-hub",
       "name": "PS5-Control-Hub",
       "filename": "ps5-control-hub_v0.21.elf",
@@ -223,7 +208,7 @@
       "last_update": "2026-12-09",
       "category": "Utilities & Tools",
       "checksum": "d4e5c8bcd550c7a7c23605956150e5b265505a59e83fde33406493e01676e7d1",
-      "author": "itsjokerzz",
+      "author": "ItsJokerZz",
       "icon_key": "0167b190bdd837e5493ca1808870a5de2b16e50eedece55f25db37e3621aa3fe"
     },
     {
@@ -271,12 +256,12 @@
     {
       "id": "ps-patch-system",
       "name": "ps-patch-system",
-      "filename": "ps-patch-system_48007192576.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps-patch-system_48007192576.elf",
+      "filename": "ps-patch-system_2026.12.08.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps-patch-system_2026.12.08.elf",
       "source": "https://github.com/illusionyy/ps-patch-system/releases",
       "source_direct": "https://github.com/illusionyy/ps-patch-system/releases/download/48007192576/patch-bundle-loader-prospero.elf",
       "description": "App patching system",
-      "version": "48007192576",
+      "version": "2026.12.08",
       "last_update": "2026-12-08",
       "category": "Games",
       "checksum": "9d0efb2f842ae820b378199269253a008cde8c303dd4494a15c9fc48ad9db489",
@@ -460,7 +445,7 @@
     },
     {
       "id": "ps5-tailscale",
-      "name": "ps5-tailscale",
+      "name": "ps5-tailscale (holdmysocks)",
       "filename": "ps5-tailscale_v0.7.6.elf",
       "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-tailscale_v0.7.6.elf",
       "source": "https://github.com/holdmysocks/ps5-tailscale/releases",
@@ -1078,7 +1063,7 @@
     },
     {
       "id": "ps5-tailscale-2",
-      "name": "ps5-tailscale",
+      "name": "ps5-tailscale (neokuze)",
       "filename": "ps5-tailscale-2_1.0.0.elf",
       "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-tailscale-2_1.0.0.elf",
       "source": "https://github.com/neokuze/ps5-tailscale/releases",

@@ -851,8 +851,8 @@
   },
   "ps-patch-system": {
     "id": "ps-patch-system",
-    "version": "48007192576",
-    "filename": "ps-patch-system_48007192576.elf",
+    "version": "2026.12.08",
+    "filename": "ps-patch-system_2026.12.08.elf",
     "checksum": "9d0efb2f842ae820b378199269253a008cde8c303dd4494a15c9fc48ad9db489",
     "size": 1760360,
     "last_update": "2026-12-08",
@@ -1055,18 +1055,18 @@
   },
   "ps5-dump-forge": {
     "id": "ps5-dump-forge",
-    "version": "v0.6.3",
-    "filename": "ps5-dump-forge_v0.6.3.elf",
-    "checksum": "c7791e158642e8be979f7892ccba1f2a8163b4e0490e8a6ccf261eabb4eb138b",
+    "version": "v0.6.4",
+    "filename": "ps5-dump-forge_v0.6.4.elf",
+    "checksum": "033ae5e174f536ca416ab74c3bd0142d80bcc275fe9f128eaaf5c0a166795883",
     "size": 20581568,
-    "last_update": "2026-12-09",
-    "source_asset": "ps5-dump-forge-0.6.3-ps5.elf",
-    "source_direct": "https://github.com/quer3q/ps5-dump-forge/releases/download/v0.6.3/ps5-dump-forge-0.6.3-ps5.elf",
+    "last_update": "2026-12-12",
+    "source_asset": "ps5-dump-forge-0.6.4-ps5.elf",
+    "source_direct": "https://github.com/quer3q/ps5-dump-forge/releases/download/v0.6.4/ps5-dump-forge-0.6.4-ps5.elf",
     "fingerprint": {
-      "asset_id": 855442326,
+      "asset_id": 870076223,
       "size": 20581568,
-      "updated_at": "2026-12-09T13:07:27Z",
-      "url": "https://github.com/quer3q/ps5-dump-forge/releases/download/v0.6.3/ps5-dump-forge-0.6.3-ps5.elf"
+      "updated_at": "2026-12-12T12:44:22Z",
+      "url": "https://github.com/quer3q/ps5-dump-forge/releases/download/v0.6.4/ps5-dump-forge-0.6.4-ps5.elf"
     },
     "prerelease": false
   },
@@ -1118,23 +1118,6 @@
       "size": 1360712,
       "updated_at": "2026-06-19T12:34:09Z",
       "url": "https://github.com/juma-sayeh/PS5-File-Explorer/releases/download/file-explorer-v0.2.1/file-explorer.elf"
-    },
-    "prerelease": false
-  },
-  "ps5-fpsunlocker-gta6": {
-    "id": "ps5-fpsunlocker-gta6",
-    "version": "v2.3.0",
-    "filename": "ps5-fpsunlocker-gta6_v2.3.0.elf",
-    "checksum": "61e41f3c9a4f1509611fc8e367fc96123b9d77dabb429dfbd9eb797cefe7ac63",
-    "size": 491584,
-    "last_update": "2026-12-11",
-    "source_asset": "ViceTuner_v2.3.0.elf",
-    "source_direct": "https://github.com/HSgod/ViceTuner/releases/download/v2.3.0/ViceTuner_v2.3.0.elf",
-    "fingerprint": {
-      "asset_id": 865407142,
-      "size": 491584,
-      "updated_at": "2026-12-11T12:57:44Z",
-      "url": "https://github.com/HSgod/ViceTuner/releases/download/v2.3.0/ViceTuner_v2.3.0.elf"
     },
     "prerelease": false
   },
@@ -1225,18 +1208,18 @@
   },
   "ps5-patchdl": {
     "id": "ps5-patchdl",
-    "version": "v0.3.15",
-    "filename": "ps5-patchdl_v0.3.15.elf",
-    "checksum": "c992687dab04802df887213a745aa52035e62f31fa78f99b1b0dda1ac141c8ed",
-    "size": 10478696,
-    "last_update": "2026-12-10",
-    "source_asset": "patchdl_0.3.15.elf",
-    "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.15/patchdl_0.3.15.elf",
+    "version": "v0.3.16",
+    "filename": "ps5-patchdl_v0.3.16.elf",
+    "checksum": "2a8396ee08da771d6dca41a26d4a2242e12737ac2d37844b2f9ba9728b59bd40",
+    "size": 10481128,
+    "last_update": "2026-12-12",
+    "source_asset": "patchdl_0.3.16.elf",
+    "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.16/patchdl_0.3.16.elf",
     "fingerprint": {
-      "asset_id": 859441380,
-      "size": 10478696,
-      "updated_at": "2026-12-10T08:39:10Z",
-      "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.15/patchdl_0.3.15.elf"
+      "asset_id": 870085299,
+      "size": 10481128,
+      "updated_at": "2026-12-12T12:47:02Z",
+      "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.16/patchdl_0.3.16.elf"
     },
     "prerelease": false
   },
@@ -1446,18 +1429,18 @@
   },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v13.1.31",
-    "filename": "ps5upload_v13.1.31.elf",
-    "checksum": "e6f69abd9a870e3eb87b2e1dd0925215c28c9b30658f6ce8cea4b1cad54c9388",
+    "version": "v13.1.32",
+    "filename": "ps5upload_v13.1.32.elf",
+    "checksum": "efcd80b3fc799fafa6bea7a96969e843a08c37db096bad4feb2352f4e5f46956",
     "size": 15045944,
     "last_update": "2026-12-12",
-    "source_asset": "ps5upload-13.1.31.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.31/ps5upload-13.1.31.elf",
+    "source_asset": "ps5upload-13.1.32.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.32/ps5upload-13.1.32.elf",
     "fingerprint": {
-      "asset_id": 869129784,
+      "asset_id": 869815596,
       "size": 15045944,
-      "updated_at": "2026-12-12T07:43:39Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.31/ps5upload-13.1.31.elf"
+      "updated_at": "2026-12-12T11:28:25Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.32/ps5upload-13.1.32.elf"
     },
     "prerelease": false
   },

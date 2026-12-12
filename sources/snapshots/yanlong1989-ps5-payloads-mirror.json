@@ -286,8 +286,8 @@
       "name": "ps5upload",
       "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
       "category": "Networking & Servers",
-      "asset_hint": "ps5upload-13.1.31.elf",
-      "version_hint": "v13.1.31"
+      "asset_hint": "ps5upload-13.1.32.elf",
+      "version_hint": "v13.1.32"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -369,8 +369,8 @@
       "description": "A toolkit for working with PS5 game dumps",
       "category": "Games",
       "asset_pattern": "^ps5-dump-forge-[^/]+-ps5\\.elf$",
-      "asset_hint": "ps5-dump-forge-0.6.3-ps5.elf",
-      "version_hint": "v0.6.3"
+      "asset_hint": "ps5-dump-forge-0.6.4-ps5.elf",
+      "version_hint": "v0.6.4"
     },
     {
       "key": "github.com/saawant12/orbit-play-ps5",
