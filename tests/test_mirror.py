@@ -104,7 +104,8 @@ class Workspace(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         (self.tmp / "sources" / "manual").mkdir(parents=True)
-        shutil.copy(REPO_ROOT / "README.md", self.tmp / "README.md")
+        for readme in ("README.md", "README.es.md"):
+            shutil.copy(REPO_ROOT / readme, self.tmp / readme)
         (self.tmp / "sources" / "manual" / "additional.json").write_text("[]")
         (self.tmp / "sources" / "upstreams.toml").write_text(
             '[[upstream]]\nname = "orig"\nlabel = "original"\ncatalog = "https://raw/orig.json"\n'
@@ -444,11 +445,22 @@ class SyncTests(Workspace):
         self.assertNotIn("broken", by_id)
         self.assertIn("cool_v1.0.elf", self.paths.sums.read_text())
         mirror.render(self.paths)
-        readme = self.paths.readme.read_text()
-        self.assertIn("| **Cool** | `v1.0` | Cool payload |", readme)
-        self.assertIn("| Payload | Versión | Descripción | Actualizado | Fuente | Descarga |", readme)
-        self.assertNotIn("Visto en", readme)
-        self.assertIn("**2 payloads publicados**", readme)
+        readme_en = self.paths.readmes["en"].read_text()
+        self.assertIn("| **Cool** | `v1.0` | Cool payload |", readme_en)
+        self.assertIn("| Payload | Version | Description | Updated | Source | Download |", readme_en)
+        self.assertIn("[Download](https://github.com/", readme_en)
+        self.assertIn("**2 payloads published**", readme_en)
+        self.assertIn("(README.es.md)", readme_en)  # enlace a la versión en español
+        self.assertNotIn("Descargar", readme_en)
+        readme_es = self.paths.readmes["es"].read_text()
+        self.assertIn("| **Cool** | `v1.0` | Cool payload |", readme_es)
+        self.assertIn("| Payload | Versión | Descripción | Actualizado | Fuente | Descarga |", readme_es)
+        self.assertIn("[Descargar](https://github.com/", readme_es)
+        self.assertIn("**2 payloads publicados**", readme_es)
+        self.assertIn("(README.md)", readme_es)  # enlace de vuelta al inglés
+        for readme in (readme_en, readme_es):
+            self.assertNotIn("Visto en", readme)
+            self.assertNotIn("| Seen in", readme)
 
         # segunda pasada sin cambios: nada se descarga ni se sube
         http2 = self.make_http()
