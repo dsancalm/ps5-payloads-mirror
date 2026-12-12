@@ -3,12 +3,24 @@
     "download_count": 2,
     "deleted_at": "2026-12-11"
   },
+  "haul_v0.6.6.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-12-12"
+  },
   "kraken-mount_v0.4.4.elf": {
     "download_count": 2,
     "deleted_at": "2026-12-12"
   },
   "onionhen_v1.0.0-beta4.elf": {
     "download_count": 2,
+    "deleted_at": "2026-12-12"
+  },
+  "onionhen_v1.0.0-beta5.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-12-12"
+  },
+  "ps5-fpsunlocker-gta6_v2.2.0.elf": {
+    "download_count": 1,
     "deleted_at": "2026-12-12"
   },
   "ps5-mvfg_v0.9.elf": {
@@ -32,6 +44,10 @@
     "deleted_at": "2026-12-12"
   },
   "ps5upload_v13.1.26.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-12-12"
+  },
+  "ps5upload_v13.1.28.elf": {
     "download_count": 0,
     "deleted_at": "2026-12-12"
   },
