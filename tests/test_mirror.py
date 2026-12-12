@@ -446,6 +446,8 @@ class SyncTests(Workspace):
         mirror.render(self.paths)
         readme = self.paths.readme.read_text()
         self.assertIn("| **Cool** | `v1.0` | Cool payload |", readme)
+        self.assertIn("| Payload | Versión | Descripción | Actualizado | Fuente | Descarga |", readme)
+        self.assertNotIn("Visto en", readme)
         self.assertIn("**2 payloads publicados**", readme)
 
         # segunda pasada sin cambios: nada se descarga ni se sube

@@ -1348,22 +1348,17 @@ def build_outputs(paths: Paths) -> dict:
     return document
 
 
-SEEN_LABELS = {"original": "original", "yanlong": "yanlong1989", "atlas": "atlas", "johninnl": "JohninNLD",
-               "manual": "manual"}
-
-
 def cell(text: str | None, limit: int = 140) -> str:
     text = re.sub(r"\s+", " ", text or "").strip().replace("|", "\\|")
     return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
 
 
-def payload_table(items: list[dict], seen_by_id: dict[str, list[str]]) -> str:
-    rows = ["| Payload | Versión | Descripción | Actualizado | Visto en | Fuente | Descarga |",
-            "| --- | --- | --- | --- | --- | --- | --- |"]
+def payload_table(items: list[dict]) -> str:
+    rows = ["| Payload | Versión | Descripción | Actualizado | Fuente | Descarga |",
+            "| --- | --- | --- | --- | --- | --- |"]
     for item in items:
-        seen = ", ".join(SEEN_LABELS.get(s, s) for s in seen_by_id.get(item["id"], [])) or "—"
         rows.append(f"| **{cell(item['name'], 60)}** | `{cell(item['version'], 40)}` | "
-                    f"{cell(item.get('description')) or '—'} | `{item['last_update']}` | {seen} | "
+                    f"{cell(item.get('description')) or '—'} | `{item['last_update']}` | "
                     f"[Fuente]({item['source']}) | [Descargar]({item['url']}) |")
     return "\n".join(rows)
 
@@ -1378,7 +1373,6 @@ def replace_block(content: str, start: str, end: str, body: str) -> str:
 def render(paths: Paths) -> bool:
     document = read_json(paths.payloads, {"payloads": []})
     catalog = read_json(paths.catalog, {"counts": {}, "sources": []})
-    seen_by_id = {s["id"]: s.get("seen_in", []) for s in catalog.get("sources", [])}
     items = document["payloads"]
     counts = catalog.get("counts", {})
     categories: dict[str, int] = {}
@@ -1389,7 +1383,7 @@ def render(paths: Paths) -> bool:
              + ", ".join(f"{k} {v}" for k, v in sorted(categories.items(), key=lambda kv: -kv[1])) + ".")
     content = paths.readme.read_text(encoding="utf-8") if paths.readme.exists() else "# PS5 Payloads Mirror\n"
     content = replace_block(content, "<!-- STATS_START -->", "<!-- STATS_END -->", stats)
-    content = replace_block(content, "<!-- PAYLOADS_START -->", "<!-- PAYLOADS_END -->", payload_table(items, seen_by_id))
+    content = replace_block(content, "<!-- PAYLOADS_START -->", "<!-- PAYLOADS_END -->", payload_table(items))
     changed = write_text(paths.readme, content)
     log("render: README " + ("actualizado" if changed else "sin cambios"))
     return changed

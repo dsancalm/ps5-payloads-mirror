@@ -1,7 +1,7 @@
 # Repos de origen que se vigilan cada hora. Solo se leen sus catálogos JSON
 # públicos (datos); no se copia su código.
 #
-#   label           nombre corto que aparece en la columna «Visto en» del README
+#   label           nombre corto con el que se anota el origen en catalog.json (`seen_in`)
 #   catalog         URL cruda del catálogo
 #   priority        1 = gana al combinar nombre, descripción, categoría y pistas
 #   ids_are_stable  sus `id` siguen el formato de Payload Manager y se reutilizan
