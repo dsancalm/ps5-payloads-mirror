@@ -5,6 +5,8 @@
 #   extract_file           fichero a extraer cuando la release es un ZIP
 #   include_prereleases    true = seguir también las pre-releases
 #   id, name, description, category   sustituyen a lo que digan los repos de origen
+#   (sin skip, una corrección solo se aplica si algún origen o additional.json lista el repo:
+#   no da de alta nada por sí misma)
 #   version_from           de dónde sale la versión publicada: "tag" (etiqueta), "name" (título
 #                          de la release) o "date" (fecha, AAAA.MM.DD). Sin él se usa la etiqueta,
 #                          salvo que sea un número de build largo (p. ej. 48007192576): entonces la fecha.
@@ -76,10 +78,12 @@ reason = "alojado en theghostonline.dev, que devuelve HTTP 500 al descargar desd
 ["github.com/sub0x00001/octet"]
 id = "padbridge"
 name = "padbridge"
+asset_pattern = '^octet-[0-9.]+\.elf$'  # sin octet-probe.elf
 
 ["github.com/zubastic/ps5-sync-clock"]
 id = "sync-clock"
 name = "Sync Clock"
+asset_pattern = '^sync-clock\.elf$'  # sin la variante -auto
 
 # Fuentes que dan avisos en el CI (ejecución 48511920310, 2026-12-10).
 ["git.etawen.dev/earthonion/np-fake-signin"]

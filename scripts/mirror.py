@@ -36,7 +36,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -393,7 +393,9 @@ def normalize_upstream(document, upstream: dict) -> list[dict]:
         if upstream.get("fallback"):
             # Solo hacen falta para filtrar un origen de reserva (ver `fallback_entries`).
             entry["upstream_updated"] = item.get("last_update")
-            entry["upstream_checksum"] = (item.get("checksum") or "").lower() or None
+            checksum = item.get("checksum")
+            # Un dato raro en una entrada no debe tumbar todo el origen.
+            entry["upstream_checksum"] = checksum.lower() if isinstance(checksum, str) else None
         out.append({k: v for k, v in entry.items() if v not in (None, "")})
     out.sort(key=lambda e: e["key"])
     return out
@@ -457,6 +459,8 @@ def is_recent(stamp, max_age_days: float, now: datetime) -> bool:
         return False
     if when.tzinfo is None:
         when = when.replace(tzinfo=timezone.utc)
+    if when > now + timedelta(hours=1):
+        return False  # una fecha futura es un dato erróneo, no un payload «recién actualizado»
     # Por días naturales (UTC): «de hace 15 días o menos» incluye todo el día 15.
     return (now.date() - when.astimezone(timezone.utc).date()).days <= max_age_days
 
@@ -511,6 +515,10 @@ def merge(layers: list[tuple[str, list[dict]]], overrides: dict[str, dict],
             slot["seen_in"] = []
             merged[key] = slot
     for key, override in overrides.items():
+        if key not in merged and not override.get("skip"):
+            # Una corrección no da de alta nada (para eso está additional.json): si no,
+            # un payload de un origen de reserva que caduca seguiría vivo por su override.
+            continue
         slot = merged.setdefault(key, {"key": key, "seen_in": ["manual"], "hints": []})
         for fld, value in override.items():
             if fld in ("skip", "reason"):
@@ -1264,11 +1272,18 @@ def icons(paths: Paths, http: Http, open_repo=GitRepo) -> dict:
 # ─── salidas ────────────────────────────────────────────────────────
 
 
-def duplicate_slots(sources: list[dict], state: dict) -> dict[str, str]:
+def fallback_labels(paths: Paths) -> set[str]:
+    if not paths.upstreams.exists():
+        return set()
+    return {u["label"] for u in load_upstreams(paths) if u.get("fallback")}
+
+
+def duplicate_slots(sources: list[dict], state: dict, transient: set[str] = frozenset()) -> dict[str, str]:
     """Fuentes activas que publican exactamente el mismo binario (p. ej. un repo
     renombrado que sigue en el catálogo con su nombre viejo). Devuelve
     {id_descartado: id_que_se_queda}. Se queda la fuente cuyo repo es el que
-    aloja de verdad el fichero; si no, la que siguen más catálogos de origen."""
+    aloja de verdad el fichero; si no, la que siguen más catálogos de origen.
+    Lo que solo viene de un origen de reserva (`transient`) pierde siempre."""
     by_checksum: dict[str, list[dict]] = {}
     for slot in sources:
         record = state.get(slot["id"])
@@ -1280,7 +1295,9 @@ def duplicate_slots(sources: list[dict], state: dict) -> dict[str, str]:
             continue
         def rank(slot):
             hosted_here = source_key(state[slot["id"]].get("source_direct")) == slot["key"]
-            return (not hosted_here, -len(slot.get("seen_in", [])), slot["key"])
+            seen = slot.get("seen_in", [])
+            fallback_only = bool(seen) and set(seen) <= transient
+            return (fallback_only, not hosted_here, -len(seen), slot["key"])
         keep, *rest = sorted(slots, key=rank)
         for slot in rest:
             out[slot["id"]] = keep["id"]
@@ -1293,7 +1310,7 @@ def build_outputs(paths: Paths) -> dict:
     icon_state = read_json(paths.icon_state, {})
     store = read_json(paths.icons, {}).get("icons", {})
     items = []
-    duplicates = duplicate_slots(catalog["sources"], state)
+    duplicates = duplicate_slots(catalog["sources"], state, fallback_labels(paths))
     for slot in catalog["sources"]:
         record = state.get(slot["id"])
         if slot["status"] != "active" or not record:

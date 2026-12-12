@@ -350,6 +350,39 @@ class FallbackUpstreamTests(DiscoverTests):
         self.run_discover(self.john(("cool2", "Cool renamed", "a/cool-renamed", "2026-12-10", "C" * 64)))
         self.assertNotIn("github.com/a/cool-renamed", self.catalog())
 
+    def test_override_does_not_keep_an_expired_payload_alive(self):
+        with open(self.paths.overrides, "a") as stream:
+            stream.write('\n["github.com/j/fresh"]\nid = "fresh-fixed"\nname = "Fresh fijo"\n')
+        recent = ("fresh", "Fresh", "j/fresh", "2026-12-01", None)
+        self.run_discover(self.john(recent))
+        self.assertEqual(self.catalog()["github.com/j/fresh"]["name"], "Fresh fijo")
+        self.now = self.NOW + timedelta(days=30)
+        self.run_discover(self.john(recent))
+        self.assertNotIn("github.com/j/fresh", self.catalog())
+        self.run_discover(self.john(recent))  # tampoco vuelve en la ejecución siguiente
+        self.assertNotIn("github.com/j/fresh", self.catalog())
+
+    def test_future_dates_and_bad_checksums(self):
+        john = self.john(("future", "Future", "j/future", "2026-12-20", None),
+                         ("fresh", "Fresh", "j/fresh", "2026-12-10", None))
+        john["payloads"].append({"name": "Raro", "source": "https://github.com/j/raro",
+                                 "last_update": "2026-12-10", "checksum": 1234})
+        self.run_discover(john)
+        cat = self.catalog()
+        self.assertNotIn("github.com/j/future", cat)
+        self.assertIn("github.com/j/fresh", cat)
+        self.assertIn("github.com/j/raro", cat)  # el checksum raro no tumba el origen
+
+    def test_duplicate_binary_never_keeps_the_fallback_copy(self):
+        sources = [
+            {"id": "orig", "key": "github.com/a/old", "status": "active", "seen_in": ["original"]},
+            {"id": "john", "key": "github.com/a/new", "status": "active", "seen_in": ["johninnl"]},
+        ]
+        state = {"orig": {"checksum": "x", "source_direct": "https://github.com/a/new/releases/download/v1/a.elf"},
+                 "john": {"checksum": "x", "source_direct": "https://github.com/a/new/releases/download/v1/a.elf"}}
+        self.assertEqual(mirror.duplicate_slots(sources, state, {"johninnl"}), {"john": "orig"})
+        self.assertEqual(mirror.duplicate_slots(sources, state), {"orig": "john"})  # sin reserva: gana el anfitrión
+
     def test_unparseable_date_is_treated_as_abandoned(self):
         self.assertFalse(mirror.is_recent("ayer", 15, self.NOW))
         self.assertFalse(mirror.is_recent(None, 15, self.NOW))
