@@ -7,6 +7,10 @@
 #   ids_are_stable  sus `id` siguen el formato de Payload Manager y se reutilizan
 #   icons           URL de su icons.json; el paso `icons` copia de ahí los que usan sus `icon_key`
 #   hints           fichero opcional de correcciones al estilo de atlas (manual.toml)
+#   fallback        true = origen de reserva: solo aporta payloads que no tenga ningún otro
+#                   origen ni las altas manuales, y lo que solo venía de él se quita en
+#                   cuanto deja de listarlo (no se conserva como el resto)
+#   max_age_days    con fallback: solo entra lo que tenga `last_update` de hace N días o menos
 
 [[upstream]]
 name = "itsPLK-ps5-payloads-mirror"
@@ -32,3 +36,16 @@ catalog = "https://raw.githubusercontent.com/lucaszhongsj/ps5-payloads-atlas/mai
 hints = "https://raw.githubusercontent.com/lucaszhongsj/ps5-payloads-atlas/main/sources/manual/manual.toml"
 priority = 3
 ids_are_stable = true
+
+# Origen de reserva: solo aporta lo que no está en los anteriores ni en las altas
+# manuales, y solo si su `last_update` tiene 15 días o menos. Lo que caduca o
+# desaparece de su catálogo se quita del mirror (si no lo ha incorporado otro origen).
+[[upstream]]
+name = "JohninNLD-pldmgr-manifest"
+label = "johninnl"
+repo = "https://github.com/JohninNLD/pldmgr-manifest"
+catalog = "https://raw.githubusercontent.com/JohninNLD/pldmgr-manifest/main/payloads.json"
+priority = 4
+ids_are_stable = false  # sus id llevan prefijos como «brewology-»
+fallback = true
+max_age_days = 15

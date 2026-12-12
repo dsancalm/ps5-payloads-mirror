@@ -64,6 +64,23 @@ reason = "alojado en theghostonline.dev, que devuelve HTTP 500 al descargar desd
 skip = true
 reason = "alojado en theghostonline.dev, que devuelve HTTP 500 al descargar desde GitHub Actions"
 
+["theghostonline.dev/theghostonline/ghost-vr"]
+skip = true
+reason = "alojado en theghostonline.dev, que devuelve HTTP 500 al descargar desde GitHub Actions"
+
+["theghostonline.dev/theghostonline/ps5vr"]
+skip = true
+reason = "alojado en theghostonline.dev, que devuelve HTTP 500 al descargar desde GitHub Actions"
+
+# Nombres que llegan de pldmgr-manifest con el fichero entre paréntesis.
+["github.com/sub0x00001/octet"]
+id = "padbridge"
+name = "padbridge"
+
+["github.com/zubastic/ps5-sync-clock"]
+id = "sync-clock"
+name = "Sync Clock"
+
 # Fuentes que dan avisos en el CI (ejecución 48511920310, 2026-12-10).
 ["git.etawen.dev/earthonion/np-fake-signin"]
 skip = true
