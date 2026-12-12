@@ -483,8 +483,26 @@ def merge(layers: list[tuple[str, list[dict]]], overrides: dict[str, dict],
         slot["source"] = repo_url(slot["key"], slot.get("source")) + "/releases"
         slot.setdefault("category", DEFAULT_CATEGORY)
         slot.setdefault("author", slot["key"].split("/")[1])
-    assign_ids(merged, previous)
+    assign_ids(merged, previous)  # antes de tocar los nombres: el id sale del nombre original
+    disambiguate_names(merged)
     return dict(sorted(merged.items()))
+
+
+def disambiguate_names(merged: dict[str, dict]) -> None:
+    """Dos fuentes activas con el mismo nombre (forks, reescrituras) no se
+    distinguen en Payload Manager: a cada una se le añade su autor."""
+    groups: dict[str, list[dict]] = {}
+    for slot in merged.values():
+        if slot["status"] == "active":
+            groups.setdefault(slot["name"].strip().lower(), []).append(slot)
+    for slots in groups.values():
+        if len(slots) < 2:
+            continue
+        for slot in slots:
+            owner = slot.get("author") or slot["key"].split("/")[1]
+            suffix = f" ({owner})"
+            if not slot["name"].endswith(suffix):
+                slot["name"] = slot["name"].strip() + suffix
 
 
 def assign_ids(merged: dict[str, dict], previous: dict[str, dict]) -> None:
@@ -601,6 +619,31 @@ def latest_release(http: Http, key: str, include_prereleases: bool) -> dict:
     if published:
         raise LookupError("solo hay pre-releases (añade include_prereleases si se quieren)")
     raise LookupError("no hay releases publicadas")
+
+
+BUILD_NUMBER_TAG = re.compile(r"^\d{9,}$")  # p. ej. el id de una ejecución de GitHub Actions
+VERSION_SOURCES = ("auto", "tag", "name", "date")
+
+
+def release_version(rel: dict, slot: dict) -> str:
+    """La versión que se publica. `version_from` (overrides.toml) elige entre la
+    etiqueta (`tag`), el título de la release (`name`) o su fecha (`date`).
+    Por defecto (`auto`) se usa la etiqueta, salvo que sea un número de build
+    largo como `48007192576`, que no dice nada a quien lo lee: entonces la fecha."""
+    mode = slot.get("version_from") or "auto"
+    if mode not in VERSION_SOURCES:
+        raise ValueError(f"version_from = {mode!r} no válido (usa {', '.join(VERSION_SOURCES)})")
+    tag = (rel.get("tag_name") or "").strip()
+    title = (rel.get("name") or "").strip()
+    published = (rel.get("published_at") or rel.get("created_at") or "")[:10]
+    date = published.replace("-", ".")
+    if mode == "name" and title:
+        return title
+    if mode == "date" and date:
+        return date
+    if mode == "auto" and BUILD_NUMBER_TAG.match(tag) and date:
+        return date
+    return tag or title or "0"
 
 
 def is_payload_name(name: str) -> bool:
@@ -796,7 +839,7 @@ def sync_one(slot: dict, old: dict | None, http: Http, release: MirrorRelease | 
     if not asset:
         raise LookupError(f"ningún fichero de la release {rel.get('tag_name')} encaja "
                           f"({', '.join(a['name'] for a in assets) or 'sin ficheros'})")
-    version = rel.get("tag_name") or rel.get("name") or "0"
+    version = release_version(rel, slot)
     published = (rel.get("published_at") or rel.get("created_at") or "")[:10]
     source_url = asset["browser_download_url"]
     fingerprint = {"asset_id": asset.get("id"), "size": asset.get("size"),
@@ -1160,15 +1203,43 @@ def icons(paths: Paths, http: Http, open_repo=GitRepo) -> dict:
 # ─── salidas ────────────────────────────────────────────────────────
 
 
+def duplicate_slots(sources: list[dict], state: dict) -> dict[str, str]:
+    """Fuentes activas que publican exactamente el mismo binario (p. ej. un repo
+    renombrado que sigue en el catálogo con su nombre viejo). Devuelve
+    {id_descartado: id_que_se_queda}. Se queda la fuente cuyo repo es el que
+    aloja de verdad el fichero; si no, la que siguen más catálogos de origen."""
+    by_checksum: dict[str, list[dict]] = {}
+    for slot in sources:
+        record = state.get(slot["id"])
+        if slot["status"] == "active" and record:
+            by_checksum.setdefault(record["checksum"], []).append(slot)
+    out = {}
+    for slots in by_checksum.values():
+        if len(slots) < 2:
+            continue
+        def rank(slot):
+            hosted_here = source_key(state[slot["id"]].get("source_direct")) == slot["key"]
+            return (not hosted_here, -len(slot.get("seen_in", [])), slot["key"])
+        keep, *rest = sorted(slots, key=rank)
+        for slot in rest:
+            out[slot["id"]] = keep["id"]
+    return out
+
+
 def build_outputs(paths: Paths) -> dict:
     catalog = read_json(paths.catalog, {"sources": []})
     state = read_json(paths.state, {})
     icon_state = read_json(paths.icon_state, {})
     store = read_json(paths.icons, {}).get("icons", {})
     items = []
+    duplicates = duplicate_slots(catalog["sources"], state)
     for slot in catalog["sources"]:
         record = state.get(slot["id"])
         if slot["status"] != "active" or not record:
+            continue
+        if slot["id"] in duplicates:
+            log(f"::warning::{slot['id']}: es el mismo fichero que {duplicates[slot['id']]}; no se publica "
+                f"(añade skip en sources/manual/overrides.toml para {slot['key']})")
             continue
         item = {
             "id": slot["id"],
