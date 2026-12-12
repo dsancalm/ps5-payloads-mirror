@@ -246,6 +246,36 @@ class DiscoverTests(Workspace):
         self.assertIn("ftpsrv-two", ids)
 
 
+    def test_same_name_from_different_repos_gets_author(self):
+        atlas = {"payloads": [
+            {"id": "ps5-tailscale", "name": "ps5-tailscale", "source": "https://github.com/holdmysocks/ps5-tailscale"},
+            {"id": "ps5-tailscale-2", "name": "ps5-tailscale", "source": "https://github.com/neokuze/ps5-tailscale",
+             "author": "neokuze"},
+            {"id": "solo", "name": "Solo", "source": "https://github.com/s/solo"},
+            {"name": "ps5-tailscale", "source": "https://github.com/bad/pirate"},  # excluida: no cuenta
+        ]}
+        for _ in range(2):  # una segunda pasada no vuelve a añadir el autor
+            mirror.discover(self.paths, self.http(orig={"payloads": []}, atlas=atlas))
+            cat = self.catalog()
+            self.assertEqual(cat["github.com/holdmysocks/ps5-tailscale"]["name"], "ps5-tailscale (holdmysocks)")
+            self.assertEqual(cat["github.com/neokuze/ps5-tailscale"]["name"], "ps5-tailscale (neokuze)")
+            self.assertEqual(cat["github.com/s/solo"]["name"], "Solo")
+            self.assertEqual(cat["github.com/bad/pirate"]["name"], "ps5-tailscale")
+        # el id no cambia: sale del nombre de origen
+        self.assertEqual(cat["github.com/holdmysocks/ps5-tailscale"]["id"], "ps5-tailscale")
+        self.assertEqual(cat["github.com/neokuze/ps5-tailscale"]["id"], "ps5-tailscale-2")
+
+    def test_renamed_repo_carried_over_keeps_its_suffix_once(self):
+        both = {"payloads": [{"name": "Tool", "source": "https://github.com/a/tool"},
+                             {"name": "Tool", "source": "https://github.com/b/tool"}]}
+        mirror.discover(self.paths, self.http(orig={"payloads": []}, atlas=both))
+        # b/tool desaparece de los orígenes pero se conserva con su nombre ya distinguido
+        mirror.discover(self.paths, self.http(orig={"payloads": []}, atlas={"payloads": both["payloads"][:1]}))
+        self.assertEqual(self.catalog()["github.com/b/tool"]["name"], "Tool (b)")
+        # a/tool ya no choca con nadie: vuelve a su nombre de origen
+        self.assertEqual(self.catalog()["github.com/a/tool"]["name"], "Tool")
+
+
 class SyncTests(Workspace):
     def setup_catalog(self):
         orig = {"payloads": [
@@ -350,6 +380,41 @@ class SyncTests(Workspace):
         self.assertEqual(report["counts"]["failed"], 1)
         self.assertNotIn("cool_v1.0.elf", http.release_assets)
 
+    def test_build_number_tag_is_published_as_date(self):
+        self.setup_catalog()
+        http = self.make_http(cool_version="48007192576")
+        mirror.sync(self.paths, http, publish=True, only="cool")
+        state = mirror.read_json(self.paths.state, {})
+        self.assertEqual(state["cool"]["version"], "2026.12.01")
+        self.assertEqual(state["cool"]["filename"], "cool_2026.12.01.elf")
+        # una segunda pasada no lo vuelve a subir
+        http2 = self.make_http(cool_version="48007192576")
+        http2.release_exists, http2.release_assets = True, dict(http.release_assets)
+        report = mirror.sync(self.paths, http2, publish=True, only="cool")
+        self.assertEqual(report["counts"]["unchanged"], 1)
+        self.assertEqual(http2.posts, [])
+
+    def test_two_sources_with_the_same_binary_publish_once(self):
+        orig = {"payloads": [
+            {"id": "vicetuner", "name": "ViceTuner", "source": "https://github.com/hsgod/vicetuner"},
+            {"id": "old-name", "name": "old-name", "source": "https://github.com/hsgod/old-name"},
+        ]}
+        mirror.discover(self.paths, FakeHttp(json_routes={"https://raw/orig.json": orig,
+                                                          "https://raw/atlas.json": {"payloads": []}}))
+        data = b"\x7fELF-vice"
+        url = "https://github.com/HSgod/ViceTuner/releases/download/v2.3.0/ViceTuner_v2.3.0.elf"
+        release = gh_release("v2.3.0", [("ViceTuner_v2.3.0.elf", data)])
+        release["assets"][0]["browser_download_url"] = url
+        # GitHub redirige el repo viejo al nuevo: las dos fuentes ven la misma release
+        http = FakeHttp(json_routes={
+            "https://api.github.com/repos/hsgod/vicetuner/releases?per_page=30": [release],
+            "https://api.github.com/repos/hsgod/old-name/releases?per_page=30": [release],
+        }, files={url: data})
+        mirror.sync(self.paths, http, publish=True)
+        ids = [p["id"] for p in json.loads(self.paths.payloads.read_text())["payloads"]]
+        self.assertEqual(ids, ["vicetuner"])
+        self.assertEqual(self.paths.sums.read_text().count("\n"), 1)
+
     def test_excluded_sources_are_never_synced(self):
         orig = {"payloads": [{"name": "Pirate", "source": "https://github.com/bad/pirate"}]}
         mirror.discover(self.paths, FakeHttp(json_routes={"https://raw/orig.json": orig,
@@ -369,6 +434,32 @@ class ReleaseChoiceTests(unittest.TestCase):
         only_pre = FakeHttp(json_routes={url: releases[:2]})
         with self.assertRaisesRegex(LookupError, "pre-releases"):
             mirror.latest_release(only_pre, "github.com/o/r", False)
+
+
+class VersionTests(unittest.TestCase):
+    rel = {"tag_name": "48007192576", "name": "Nightly build", "published_at": "2026-12-08T07:05:20Z"}
+
+    def test_auto_uses_tag_unless_it_is_a_build_number(self):
+        self.assertEqual(mirror.release_version(dict(self.rel, tag_name="v1.2"), {}), "v1.2")
+        self.assertEqual(mirror.release_version(dict(self.rel, tag_name="20261208"), {}), "20261208")
+        self.assertEqual(mirror.release_version(self.rel, {}), "2026.12.08")
+
+    def test_version_from_override(self):
+        self.assertEqual(mirror.release_version(self.rel, {"version_from": "tag"}), "48007192576")
+        self.assertEqual(mirror.release_version(self.rel, {"version_from": "name"}), "Nightly build")
+        self.assertEqual(mirror.release_version(dict(self.rel, tag_name="v3"), {"version_from": "date"}),
+                         "2026.12.08")
+        with self.assertRaises(ValueError):
+            mirror.release_version(self.rel, {"version_from": "otro"})
+
+
+class RepoOverridesTests(unittest.TestCase):
+    """Las correcciones reales de sources/manual/overrides.toml."""
+
+    def test_known_duplicates_are_skipped(self):
+        overrides = mirror.load_overrides(mirror.Paths(REPO_ROOT))
+        self.assertTrue(overrides["github.com/hsgod/ps5-fpsunlocker-gta6"]["skip"])
+        self.assertNotIn("github.com/hsgod/vicetuner", overrides)
 
 
 class RenderTests(unittest.TestCase):
@@ -511,7 +602,7 @@ class IconPipelineTests(Workspace):
     def publish(self):
         ids = [s["id"] for s in json.loads(self.paths.catalog.read_text())["sources"] if s["status"] == "active"]
         mirror.write_json(self.paths.state, {i: {"filename": f"{i}.elf", "source_direct": "https://x/" + i,
-                                                 "version": "v1", "last_update": "2026-12-01", "checksum": "0" * 64}
+                                                 "version": "v1", "last_update": "2026-12-01", "checksum": sha(i.encode())}
                                              for i in ids})
         doc = mirror.build_outputs(self.paths)
         return {p["id"]: p for p in doc["payloads"]}, json.loads(self.paths.icons.read_text())["icons"]

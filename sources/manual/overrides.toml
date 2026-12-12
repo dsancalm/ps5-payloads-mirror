@@ -5,6 +5,9 @@
 #   extract_file           fichero a extraer cuando la release es un ZIP
 #   include_prereleases    true = seguir también las pre-releases
 #   id, name, description, category   sustituyen a lo que digan los repos de origen
+#   version_from           de dónde sale la versión publicada: "tag" (etiqueta), "name" (título
+#                          de la release) o "date" (fecha, AAAA.MM.DD). Sin él se usa la etiqueta,
+#                          salvo que sea un número de build largo (p. ej. 48007192576): entonces la fecha.
 #   icon                   URL de la imagen del icono (vale la de la página `blob` de GitHub);
 #                          gana al icono del original y al que se encuentre en el repo.
 #                          `icon = false` deja el payload sin icono.
@@ -37,6 +40,10 @@ asset_pattern = '^120hz-force\.elf$'  # sin la variante -debug
 ["github.com/itsplk/ps5-payload-manager"]
 skip = true
 reason = "duplicado de itsPLK/pldmgr (es el mismo repo renombrado y el mismo binario)"
+
+["github.com/hsgod/ps5-fpsunlocker-gta6"]
+skip = true
+reason = "duplicado de HSgod/ViceTuner (es el mismo repo renombrado y el mismo binario)"
 
 
 # Todo lo alojado en theghostonline.dev: su Forgejo devuelve HTTP 500 al
