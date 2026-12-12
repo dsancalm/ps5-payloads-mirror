@@ -8,7 +8,7 @@ Pipeline (cada paso consume lo que deja el anterior):
               -> icons.json, sources/icon-state.json
     sync      sources/catalog.json + releases de cada autor -> Release propia,
               sources/state.json, payloads.json, SHA256SUMS
-    render    payloads.json -> tabla del README.md
+    render    payloads.json -> tabla de README.md (inglés) y README.es.md (español)
     prune     borra de la Release los ficheros que payloads.json ya no usa
     health    mirror-health.json
 
@@ -78,7 +78,8 @@ class Paths:
         self.retired = sources / "retired.json"
         self.payloads = root / "payloads.json"
         self.sums = root / "SHA256SUMS"
-        self.readme = root / "README.md"
+        # README de cada idioma: el inglés es el principal.
+        self.readmes = {"en": root / "README.md", "es": root / "README.es.md"}
         self.health = root / "mirror-health.json"
         self.stats = root / "download_stats.json"
         self.icons = root / "icons.json"
@@ -1291,13 +1292,29 @@ def cell(text: str | None, limit: int = 140) -> str:
     return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
 
 
-def payload_table(items: list[dict]) -> str:
-    rows = ["| Payload | Versión | Descripción | Actualizado | Fuente | Descarga |",
-            "| --- | --- | --- | --- | --- | --- |"]
+README_TEXT = {
+    "en": {
+        "header": "| Payload | Version | Description | Updated | Source | Download |",
+        "source": "Source", "download": "Download",
+        "stats": "**{published} payloads published** from {active} active sources ({excluded} excluded). "
+                 "Categories: {categories}.",
+    },
+    "es": {
+        "header": "| Payload | Versión | Descripción | Actualizado | Fuente | Descarga |",
+        "source": "Fuente", "download": "Descargar",
+        "stats": "**{published} payloads publicados** de {active} fuentes activas ({excluded} excluidas). "
+                 "Categorías: {categories}.",
+    },
+}
+
+
+def payload_table(items: list[dict], lang: str) -> str:
+    text = README_TEXT[lang]
+    rows = [text["header"], "| --- | --- | --- | --- | --- | --- |"]
     for item in items:
         rows.append(f"| **{cell(item['name'], 60)}** | `{cell(item['version'], 40)}` | "
                     f"{cell(item.get('description')) or '—'} | `{item['last_update']}` | "
-                    f"[Fuente]({item['source']}) | [Descargar]({item['url']}) |")
+                    f"[{text['source']}]({item['source']}) | [{text['download']}]({item['url']}) |")
     return "\n".join(rows)
 
 
@@ -1316,14 +1333,18 @@ def render(paths: Paths) -> bool:
     categories: dict[str, int] = {}
     for item in items:
         categories[item["category"]] = categories.get(item["category"], 0) + 1
-    stats = (f"**{len(items)} payloads publicados** de {counts.get('active', len(items))} fuentes activas "
-             f"({counts.get('excluded', 0)} excluidas). Categorías: "
-             + ", ".join(f"{k} {v}" for k, v in sorted(categories.items(), key=lambda kv: -kv[1])) + ".")
-    content = paths.readme.read_text(encoding="utf-8") if paths.readme.exists() else "# PS5 Payloads Mirror\n"
-    content = replace_block(content, "<!-- STATS_START -->", "<!-- STATS_END -->", stats)
-    content = replace_block(content, "<!-- PAYLOADS_START -->", "<!-- PAYLOADS_END -->", payload_table(items))
-    changed = write_text(paths.readme, content)
-    log("render: README " + ("actualizado" if changed else "sin cambios"))
+    changed = False
+    for lang, readme in paths.readmes.items():
+        stats = README_TEXT[lang]["stats"].format(
+            published=len(items), active=counts.get("active", len(items)), excluded=counts.get("excluded", 0),
+            categories=", ".join(f"{k} {v}" for k, v in sorted(categories.items(), key=lambda kv: -kv[1])))
+        content = readme.read_text(encoding="utf-8") if readme.exists() else "# PS5 Payloads Mirror\n"
+        content = replace_block(content, "<!-- STATS_START -->", "<!-- STATS_END -->", stats)
+        content = replace_block(content, "<!-- PAYLOADS_START -->", "<!-- PAYLOADS_END -->",
+                                payload_table(items, lang))
+        updated = write_text(readme, content)
+        log(f"render: {readme.name} " + ("actualizado" if updated else "sin cambios"))
+        changed |= updated
     return changed
 
 
@@ -1416,7 +1437,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--publish", action="store_true", help="sube a la Release y actualiza payloads.json")
     p.add_argument("--only", help="un solo payload (id, nombre o host/owner/repo)")
     sub.add_parser("icons", help="actualiza icons.json con los iconos de cada payload")
-    sub.add_parser("render", help="regenera la tabla del README")
+    sub.add_parser("render", help="regenera la tabla de los README (inglés y español)")
     p = sub.add_parser("prune", help="borra de la Release lo que el catálogo ya no usa")
     p.add_argument("--apply", action="store_true", help="borra de verdad (por defecto solo lista)")
     sub.add_parser("health", help="actualiza mirror-health.json")
