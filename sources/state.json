@@ -460,18 +460,18 @@
   },
   "haul": {
     "id": "haul",
-    "version": "v0.7.1",
-    "filename": "haul_v0.7.1.elf",
-    "checksum": "829c517d7c524a44e7ae13c1d4fafb4f5b629b151d848fae461ffa69b5777339",
-    "size": 1049856,
+    "version": "v0.8.0",
+    "filename": "haul_v0.8.0.elf",
+    "checksum": "d8656cd3885f0876d910ebf7dc25529d22c0a514bf0e7ef09cd050bf0f83e7f3",
+    "size": 1066240,
     "last_update": "2026-12-12",
     "source_asset": "haul.elf",
-    "source_direct": "https://github.com/Dang3rZone/Haul/releases/download/v0.7.1/haul.elf",
+    "source_direct": "https://github.com/Dang3rZone/Haul/releases/download/v0.8.0/haul.elf",
     "fingerprint": {
-      "asset_id": 869370105,
-      "size": 1049856,
-      "updated_at": "2026-12-12T09:06:19Z",
-      "url": "https://github.com/Dang3rZone/Haul/releases/download/v0.7.1/haul.elf"
+      "asset_id": 870530239,
+      "size": 1066240,
+      "updated_at": "2026-12-12T14:56:55Z",
+      "url": "https://github.com/Dang3rZone/Haul/releases/download/v0.8.0/haul.elf"
     },
     "prerelease": false
   },

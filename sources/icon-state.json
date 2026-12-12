@@ -397,12 +397,6 @@
     "blob": "4633aa4baf637a6656cb5594a1b4d6c760979190",
     "key": "751604ddb02f13918c1bea889d8c46fcbf084dfe836225f578cfceee21bd3cc9"
   },
-  "github.com/seregonwar/pbs-payload": {
-    "origin": "auto",
-    "path": "payload/web/logo.png",
-    "blob": "01dce08a1a32826b346c1a1134722f3ee3b397f7",
-    "key": "c82660e4049bb534ef05c573415ed11417e8e886554be8ab1bfdc9cfa6cfc63d"
-  },
   "github.com/seregonwar/zftpd": {
     "origin": "upstream",
     "key": "bd943d614d5d000c34a8bd4e1c00df0bbb9881907accaabe58aab384711abb6c"

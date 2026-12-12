@@ -331,8 +331,8 @@
       "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
       "category": "Networking & Servers",
       "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0",
-      "asset_hint": "ps5upload-13.1.28.elf",
-      "version_hint": "v13.1.28"
+      "asset_hint": "ps5upload-13.1.32.elf",
+      "version_hint": "v13.1.32"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -419,8 +419,8 @@
       "description": "A toolkit for working with PS5 game dumps",
       "category": "Games",
       "icon_key": "5ab5a0df9580b7ed460face021e302fe2c4496183699aeffc891232046288261",
-      "asset_hint": "ps5-dump-forge-0.6.3-ps5.elf",
-      "version_hint": "v0.6.3"
+      "asset_hint": "ps5-dump-forge-0.6.4-ps5.elf",
+      "version_hint": "v0.6.4"
     },
     {
       "key": "github.com/saawant12/orbit-play-ps5",
