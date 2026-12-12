@@ -1480,18 +1480,18 @@
   },
   "ps5-mvfg-fsr4": {
     "id": "ps5-mvfg-fsr4",
-    "version": "fsr4-f4x-20261207",
-    "filename": "ps5-mvfg-fsr4_fsr4-f4x-20261207.elf",
-    "checksum": "9b7d32b3c6bcbd8bdfb04b9c509c6445a200c8e8f0b3865652f841005c005606",
-    "size": 40472240,
-    "last_update": "2026-12-07",
-    "source_asset": "ps5-fg-f4x.elf",
-    "source_direct": "https://github.com/windystrife/ps5-mvfg-fsr4/releases/download/fsr4-f4x-20261207/ps5-fg-f4x.elf",
+    "version": "fsr4-f7b-20261213",
+    "filename": "ps5-mvfg-fsr4_fsr4-f7b-20261213.elf",
+    "checksum": "9c142b420ddf04a00b46eeb5d8626699a9dfcabd7f0731e40b2d128280a61de6",
+    "size": 38386424,
+    "last_update": "2026-12-12",
+    "source_asset": "ps5-fg-f7b.elf",
+    "source_direct": "https://github.com/windystrife/ps5-mvfg-fsr4/releases/download/fsr4-f7b-20261213/ps5-fg-f7b.elf",
     "fingerprint": {
-      "asset_id": 844964804,
-      "size": 40472240,
-      "updated_at": "2026-12-07T10:09:02Z",
-      "url": "https://github.com/windystrife/ps5-mvfg-fsr4/releases/download/fsr4-f4x-20261207/ps5-fg-f4x.elf"
+      "asset_id": 871508314,
+      "size": 38386424,
+      "updated_at": "2026-12-12T19:37:34Z",
+      "url": "https://github.com/windystrife/ps5-mvfg-fsr4/releases/download/fsr4-f7b-20261213/ps5-fg-f7b.elf"
     },
     "prerelease": false
   },

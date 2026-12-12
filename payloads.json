@@ -33,6 +33,20 @@
       "icon_key": "1c4ac040504d89e16705bff96a0f10eeba0c8d074fc5c2053b1747bcce210dc6"
     },
     {
+      "id": "ps5-mvfg-fsr4",
+      "name": "ps5-mvfg-fsr4",
+      "filename": "ps5-mvfg-fsr4_fsr4-f7b-20261213.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-mvfg-fsr4_fsr4-f7b-20261213.elf",
+      "source": "https://github.com/windystrife/ps5-mvfg-fsr4/releases",
+      "source_direct": "https://github.com/windystrife/ps5-mvfg-fsr4/releases/download/fsr4-f7b-20261213/ps5-fg-f7b.elf",
+      "description": "Private working copy of Swordpdf/ps5-mvfg (GPL-3.0) for FSR4-Lite upscaler research",
+      "version": "fsr4-f7b-20261213",
+      "last_update": "2026-12-12",
+      "category": "Utilities & Tools",
+      "checksum": "9c142b420ddf04a00b46eeb5d8626699a9dfcabd7f0731e40b2d128280a61de6",
+      "author": "windystrife"
+    },
+    {
       "id": "ps5-dump-forge",
       "name": "ps5-dump-forge",
       "filename": "ps5-dump-forge_v0.6.4.elf",
@@ -443,20 +457,6 @@
       "checksum": "60490f9822c626b1446deb38777fa032e4654d30b7043c27a87bdf2bc5b3636f",
       "author": "mr-native",
       "icon_key": "332eb4f66315c3a1c74c98dac1ee0ca91783d4afb61854f2d0c83f107f2d0f65"
-    },
-    {
-      "id": "ps5-mvfg-fsr4",
-      "name": "ps5-mvfg-fsr4",
-      "filename": "ps5-mvfg-fsr4_fsr4-f4x-20261207.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-mvfg-fsr4_fsr4-f4x-20261207.elf",
-      "source": "https://github.com/windystrife/ps5-mvfg-fsr4/releases",
-      "source_direct": "https://github.com/windystrife/ps5-mvfg-fsr4/releases/download/fsr4-f4x-20261207/ps5-fg-f4x.elf",
-      "description": "Private working copy of Swordpdf/ps5-mvfg (GPL-3.0) for FSR4-Lite upscaler research",
-      "version": "fsr4-f4x-20261207",
-      "last_update": "2026-12-07",
-      "category": "Utilities & Tools",
-      "checksum": "9b7d32b3c6bcbd8bdfb04b9c509c6445a200c8e8f0b3865652f841005c005606",
-      "author": "windystrife"
     },
     {
       "id": "wfm-7-zip-helper",
