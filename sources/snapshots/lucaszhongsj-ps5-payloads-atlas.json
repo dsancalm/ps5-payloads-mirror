@@ -122,7 +122,7 @@
       "category": "Utilities & Tools",
       "author": "dang3rzone",
       "asset_hint": "haul.elf",
-      "version_hint": "v0.7.0"
+      "version_hint": "v0.7.1"
     },
     {
       "key": "github.com/diegobarbosaa/omnipad-ps5",
@@ -792,8 +792,8 @@
       "description": "Send games, apps and homebrew to a jailbroken PS5, and manage the console from your computer, phone or browser.",
       "category": "Networking & Servers",
       "author": "phantomptr",
-      "asset_hint": "ps5upload-13.1.29.elf",
-      "version_hint": "v13.1.29"
+      "asset_hint": "ps5upload-13.1.31.elf",
+      "version_hint": "v13.1.31"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -1072,8 +1072,8 @@
       "description": "Play PS5 game audio on any Bluetooth headphones or earbuds. Payload for jailbroken PS5",
       "category": "Utilities & Tools",
       "author": "x-f1reball-x",
-      "asset_hint": "HearBridge-1.4.4.elf",
-      "version_hint": "v1.4.4"
+      "asset_hint": "HearBridge-1.5.0.elf",
+      "version_hint": "v1.5.0"
     },
     {
       "key": "github.com/x1nons/prefbar",

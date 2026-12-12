@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11T18:20:53+00:00",
+  "generated": "2026-12-12T09:46:52+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -255,7 +255,7 @@
       "hints": [
         {
           "asset": "haul.elf",
-          "version": "v0.7.0"
+          "version": "v0.7.1"
         }
       ],
       "name": "Haul",
@@ -1875,12 +1875,12 @@
           "version": "v13.1.28"
         },
         {
-          "asset": "ps5upload-13.1.29.elf",
-          "version": "v13.1.29"
+          "asset": "ps5upload-13.1.31.elf",
+          "version": "v13.1.31"
         },
         {
-          "asset": "ps5upload-13.1.29.elf",
-          "version": "v13.1.29"
+          "asset": "ps5upload-13.1.31.elf",
+          "version": "v13.1.31"
         }
       ],
       "name": "ps5upload",
@@ -2504,8 +2504,8 @@
       ],
       "hints": [
         {
-          "asset": "HearBridge-1.4.4.elf",
-          "version": "v1.4.4"
+          "asset": "HearBridge-1.5.0.elf",
+          "version": "v1.5.0"
         }
       ],
       "name": "HearBridge-PS5",
