@@ -1426,9 +1426,9 @@
       "description": "Third-party controllers as DualSense players 2 to 4 on the PS5, over USB, 2.4 GHz dongles or Bluetooth through a USB adapter",
       "category": "Utilities & Tools",
       "asset_hint": "OmniPad-CE.elf",
-      "version_hint": "v1.7.4",
-      "upstream_updated": "2026-12-10",
-      "upstream_checksum": "cb356e67edaa337c5c3e334afa4a2d359b148f2f7df9a959baebf042f30c1c58"
+      "version_hint": "v1.7.5",
+      "upstream_updated": "2026-12-12",
+      "upstream_checksum": "92d06dd7b8e58675368eb8be9b837fc7e44f98a255603b41b63f4de2c40b7257"
     },
     {
       "key": "github.com/juma-sayeh/ps5-file-explorer",

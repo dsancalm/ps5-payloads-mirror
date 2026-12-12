@@ -834,18 +834,18 @@
   },
   "omnipad-ce": {
     "id": "omnipad-ce",
-    "version": "v1.7.4",
-    "filename": "omnipad-ce_v1.7.4.elf",
-    "checksum": "cb356e67edaa337c5c3e334afa4a2d359b148f2f7df9a959baebf042f30c1c58",
-    "size": 599896,
-    "last_update": "2026-12-10",
+    "version": "v1.7.5",
+    "filename": "omnipad-ce_v1.7.5.elf",
+    "checksum": "92d06dd7b8e58675368eb8be9b837fc7e44f98a255603b41b63f4de2c40b7257",
+    "size": 816800,
+    "last_update": "2026-12-12",
     "source_asset": "OmniPad-CE.elf",
-    "source_direct": "https://github.com/jpemendonca/OmniPad-CE/releases/download/v1.7.4/OmniPad-CE.elf",
+    "source_direct": "https://github.com/jpemendonca/OmniPad-CE/releases/download/v1.7.5/OmniPad-CE.elf",
     "fingerprint": {
-      "asset_id": 858026334,
-      "size": 599896,
-      "updated_at": "2026-12-10T01:00:55Z",
-      "url": "https://github.com/jpemendonca/OmniPad-CE/releases/download/v1.7.4/OmniPad-CE.elf"
+      "asset_id": 871037209,
+      "size": 816800,
+      "updated_at": "2026-12-12T17:18:25Z",
+      "url": "https://github.com/jpemendonca/OmniPad-CE/releases/download/v1.7.5/OmniPad-CE.elf"
     },
     "prerelease": false
   },

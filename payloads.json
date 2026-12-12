@@ -48,6 +48,21 @@
       "icon_key": "5ab5a0df9580b7ed460face021e302fe2c4496183699aeffc891232046288261"
     },
     {
+      "id": "omnipad-ce",
+      "name": "OmniPad CE",
+      "filename": "omnipad-ce_v1.7.5.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/omnipad-ce_v1.7.5.elf",
+      "source": "https://github.com/jpemendonca/OmniPad-CE/releases",
+      "source_direct": "https://github.com/jpemendonca/OmniPad-CE/releases/download/v1.7.5/OmniPad-CE.elf",
+      "description": "Third-party controllers as DualSense players 2 to 4 on the PS5, over USB, 2.4 GHz dongles or Bluetooth through a USB adapter",
+      "version": "v1.7.5",
+      "last_update": "2026-12-12",
+      "category": "Utilities & Tools",
+      "checksum": "92d06dd7b8e58675368eb8be9b837fc7e44f98a255603b41b63f4de2c40b7257",
+      "author": "jpemendonca",
+      "icon_key": "ee32da74f39721f678dacac1bb1af9106d7b506bf465484979d7b3a778e755da"
+    },
+    {
       "id": "hearbridge-ps5",
       "name": "HearBridge-PS5",
       "filename": "hearbridge-ps5_v1.5.0.elf",
@@ -135,21 +150,6 @@
       "category": "Utilities & Tools",
       "checksum": "21a76d605cc8637b4d7f12e4cbccd3b1e5a0edbdc3e10be0579819d6f5fdc19d",
       "author": "owendswang"
-    },
-    {
-      "id": "omnipad-ce",
-      "name": "OmniPad CE",
-      "filename": "omnipad-ce_v1.7.4.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/omnipad-ce_v1.7.4.elf",
-      "source": "https://github.com/jpemendonca/OmniPad-CE/releases",
-      "source_direct": "https://github.com/jpemendonca/OmniPad-CE/releases/download/v1.7.4/OmniPad-CE.elf",
-      "description": "Third-party controllers as DualSense players 2 to 4 on the PS5, over USB, 2.4 GHz dongles or Bluetooth through a USB adapter",
-      "version": "v1.7.4",
-      "last_update": "2026-12-10",
-      "category": "Utilities & Tools",
-      "checksum": "cb356e67edaa337c5c3e334afa4a2d359b148f2f7df9a959baebf042f30c1c58",
-      "author": "jpemendonca",
-      "icon_key": "ee32da74f39721f678dacac1bb1af9106d7b506bf465484979d7b3a778e755da"
     },
     {
       "id": "kraken-mount",
