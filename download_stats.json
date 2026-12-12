@@ -3,13 +3,33 @@
     "download_count": 2,
     "deleted_at": "2026-12-11"
   },
+  "kraken-mount_v0.4.4.elf": {
+    "download_count": 2,
+    "deleted_at": "2026-12-12"
+  },
+  "onionhen_v1.0.0-beta4.elf": {
+    "download_count": 2,
+    "deleted_at": "2026-12-12"
+  },
+  "ps5-mvfg_v0.9.elf": {
+    "download_count": 2,
+    "deleted_at": "2026-12-12"
+  },
   "ps5-payload-manager_v0.6.6.elf": {
     "download_count": 0,
     "deleted_at": "2026-12-11"
   },
+  "ps5-syslang_v0.3.elf": {
+    "download_count": 1,
+    "deleted_at": "2026-12-12"
+  },
   "ps5upload_v13.1.23.elf": {
     "download_count": 1,
     "deleted_at": "2026-12-11"
+  },
+  "ps5upload_v13.1.24.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-12-12"
   },
   "remoteplay_unlock_latest-testing.elf": {
     "download_count": 1,
