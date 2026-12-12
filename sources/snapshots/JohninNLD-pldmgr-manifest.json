@@ -516,9 +516,9 @@
       "description": "Move PS5 games between internal and external storage with space checks and a browser dashboard.",
       "category": "Utilities & Tools",
       "asset_hint": "haul.elf",
-      "version_hint": "v0.7.1",
+      "version_hint": "v0.8.0",
       "upstream_updated": "2026-12-12",
-      "upstream_checksum": "829c517d7c524a44e7ae13c1d4fafb4f5b629b151d848fae461ffa69b5777339"
+      "upstream_checksum": "d8656cd3885f0876d910ebf7dc25529d22c0a514bf0e7ef09cd050bf0f83e7f3"
     },
     {
       "key": "github.com/darkatek7/ps5-mcp",
@@ -1524,10 +1524,10 @@
       "name": "ps5-patchdl",
       "description": "Official updates for your PS5 and PS4 games, from any browser. PatchDL runs on the PS5, finds the newest update for every installed game, downloads it with parallel connections and resume, and installs it on the console. Web UI for phone, laptop and TV, plus a home-screen tile. Runs on firmware 1.00 to 13.60.",
       "category": "Utilities & Tools",
-      "asset_hint": "patchdl_0.3.15.elf",
-      "version_hint": "v0.3.15",
-      "upstream_updated": "2026-12-10T16:38:19+08:00",
-      "upstream_checksum": "c992687dab04802df887213a745aa52035e62f31fa78f99b1b0dda1ac141c8ed"
+      "asset_hint": "patchdl_0.3.16.elf",
+      "version_hint": "v0.3.16",
+      "upstream_updated": "2026-12-12T20:46:24+08:00",
+      "upstream_checksum": "2a8396ee08da771d6dca41a26d4a2242e12737ac2d37844b2f9ba9728b59bd40"
     },
     {
       "key": "github.com/kvnhrt/ps5-browser-app",
@@ -2468,10 +2468,10 @@
       "name": "ps5-dump-forge",
       "description": "A toolkit for working with PS5 game dumps. Cross-platform - including the PS5 itself.",
       "category": "Utilities & Tools",
-      "asset_hint": "ps5-dump-forge-0.6.3-ps5.elf",
-      "version_hint": "v0.6.3",
-      "upstream_updated": "2026-12-09T22:33:40+08:00",
-      "upstream_checksum": "c7791e158642e8be979f7892ccba1f2a8163b4e0490e8a6ccf261eabb4eb138b"
+      "asset_hint": "ps5-dump-forge-0.6.4-ps5.elf",
+      "version_hint": "v0.6.4",
+      "upstream_updated": "2026-12-12T20:48:06+08:00",
+      "upstream_checksum": "033ae5e174f536ca416ab74c3bd0142d80bcc275fe9f128eaaf5c0a166795883"
     },
     {
       "key": "github.com/ramalhoboss/browserps5",
