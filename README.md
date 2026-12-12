@@ -1,12 +1,13 @@
 # PS5 Payloads Mirror
 
-Mirror unificado de payloads para PS5. Reúne en un solo catálogo los payloads de tres mirrors de la comunidad, comprueba cada hora si sus autores han publicado versiones nuevas y guarda una copia verificada de cada binario en la [Release `payloads-mirror`](../../releases/tag/payloads-mirror).
+Mirror unificado de payloads para PS5. Reúne en un solo catálogo los payloads de cuatro mirrors de la comunidad, comprueba cada hora si sus autores han publicado versiones nuevas y guarda una copia verificada de cada binario en la [Release `payloads-mirror`](../../releases/tag/payloads-mirror).
 
 Repos de origen que se vigilan:
 
 - [itsPLK/ps5-payloads-mirror](https://github.com/itsPLK/ps5-payloads-mirror) (el original)
 - [yanlong1989/ps5-payloads-mirror](https://github.com/yanlong1989/ps5-payloads-mirror)
 - [lucaszhongsj/ps5-payloads-atlas](https://github.com/lucaszhongsj/ps5-payloads-atlas)
+- [JohninNLD/pldmgr-manifest](https://github.com/JohninNLD/pldmgr-manifest), solo como reserva: de aquí únicamente entran payloads que no estén en los otros tres y que su autor haya actualizado en los últimos 15 días. Si pasan 15 días sin actualizarse (y ningún otro origen los ha incorporado), se quitan del mirror.
 
 Si cualquiera de ellos añade un payload que aquí no está, se incorpora en la siguiente ejecución y se abre una issue para revisarlo.
 

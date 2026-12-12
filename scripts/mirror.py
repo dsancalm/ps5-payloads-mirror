@@ -36,7 +36,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -390,6 +390,12 @@ def normalize_upstream(document, upstream: dict) -> list[dict]:
             "asset_hint": upstream_asset,
             "version_hint": item.get("version"),
         }
+        if upstream.get("fallback"):
+            # Solo hacen falta para filtrar un origen de reserva (ver `fallback_entries`).
+            entry["upstream_updated"] = item.get("last_update")
+            checksum = item.get("checksum")
+            # Un dato raro en una entrada no debe tumbar todo el origen.
+            entry["upstream_checksum"] = checksum.lower() if isinstance(checksum, str) else None
         out.append({k: v for k, v in entry.items() if v not in (None, "")})
     out.sort(key=lambda e: e["key"])
     return out
@@ -443,9 +449,48 @@ def fetch_upstream(http: Http, upstream: dict, paths: Paths, report: list) -> li
     return entries
 
 
+def is_recent(stamp, max_age_days: float, now: datetime) -> bool:
+    """`stamp` (fecha o fecha y hora ISO) no tiene más de `max_age_days` días."""
+    if not isinstance(stamp, str) or not stamp:
+        return False
+    try:
+        when = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=timezone.utc)
+    if when > now + timedelta(hours=1):
+        return False  # una fecha futura es un dato erróneo, no un payload «recién actualizado»
+    # Por días naturales (UTC): «de hace 15 días o menos» incluye todo el día 15.
+    return (now.date() - when.astimezone(timezone.utc).date()).days <= max_age_days
+
+
+def fallback_entries(entries: list[dict], upstream: dict, other_keys: set[str],
+                     checksum_owner: dict[str, str], now: datetime) -> list[dict]:
+    """Filtra un origen de reserva (`fallback = true` en upstreams.toml):
+    - no aporta nada a un payload que ya está en otro origen o en las altas manuales;
+    - no trae un binario que ya publicamos con otro repo (repo renombrado);
+    - con `max_age_days`, solo entra lo que su autor ha actualizado en ese plazo."""
+    max_age = upstream.get("max_age_days")
+    out = []
+    for entry in entries:
+        key = entry["key"]
+        if key in other_keys:
+            continue
+        owner = checksum_owner.get(entry.get("upstream_checksum") or "")
+        if owner and owner != key:
+            continue
+        if max_age is not None and not is_recent(entry.get("upstream_updated"), max_age, now):
+            continue
+        out.append({k: v for k, v in entry.items() if k not in ("upstream_updated", "upstream_checksum")})
+    return out
+
+
 def merge(layers: list[tuple[str, list[dict]]], overrides: dict[str, dict],
-          previous: dict[str, dict]) -> dict[str, dict]:
-    """Une las capas por `host/owner/repo`. El orden de `layers` es la prioridad."""
+          previous: dict[str, dict], transient: set[str] = frozenset()) -> dict[str, dict]:
+    """Une las capas por `host/owner/repo`. El orden de `layers` es la prioridad.
+    `transient` son las etiquetas de los orígenes de reserva: lo que solo venía
+    de ellos desaparece en cuanto deja de aparecer (o caduca), en vez de quedarse."""
     merged: dict[str, dict] = {}
     for label, entries in layers:
         for entry in entries:
@@ -464,10 +509,16 @@ def merge(layers: list[tuple[str, list[dict]]], overrides: dict[str, dict],
     # Las fuentes que ya teníamos no se pierden aunque desaparezcan de los orígenes.
     for key, old in previous.items():
         if key not in merged:
+            if old.get("seen_in") and set(old["seen_in"]) <= transient:
+                continue
             slot = {k: v for k, v in old.items() if k not in ("status", "reason", "new")}
             slot["seen_in"] = []
             merged[key] = slot
     for key, override in overrides.items():
+        if key not in merged and not override.get("skip"):
+            # Una corrección no da de alta nada (para eso está additional.json): si no,
+            # un payload de un origen de reserva que caduca seguiría vivo por su override.
+            continue
         slot = merged.setdefault(key, {"key": key, "seen_in": ["manual"], "hints": []})
         for fld, value in override.items():
             if fld in ("skip", "reason"):
@@ -539,12 +590,30 @@ def discover(paths: Paths, http: Http, open_issue: bool = False) -> dict:
     previous = {s["key"]: s for s in previous_doc["sources"]} if previous_doc else {}
     report: list[dict] = []
     layers = []
+    fallbacks = []
     for upstream in sorted(upstreams, key=lambda u: u.get("priority", 99)):
-        layers.append((upstream["label"], fetch_upstream(http, upstream, paths, report)))
+        entries = fetch_upstream(http, upstream, paths, report)
+        if upstream.get("fallback"):
+            fallbacks.append((upstream, entries))
+        else:
+            layers.append((upstream["label"], entries))
     additional = read_json(paths.additional, [])
     layers.append(("manual", [{"key": k, "source": u} for u in additional
                               if (k := source_key(u))]))
-    merged = merge(layers, overrides, previous)
+    # Los orígenes de reserva van al final y solo para lo que nadie más tiene.
+    transient = {u["label"] for u, _ in fallbacks}
+    other_keys = {e["key"] for _, entries in layers for e in entries}
+    # Lo que ya conservábamos de otros orígenes (aunque ya no lo listen) tampoco se toca.
+    other_keys |= {k for k, s in previous.items() if not (s.get("seen_in") and set(s["seen_in"]) <= transient)}
+    state = read_json(paths.state, {})
+    checksum_owner = {state[s["id"]]["checksum"]: s["key"] for s in previous.values()
+                      if s.get("status") == "active" and s.get("id") in state}
+    now = now_utc()
+    for upstream, entries in fallbacks:
+        kept = fallback_entries(entries, upstream, other_keys, checksum_owner, now)
+        layers.append((upstream["label"], kept))
+        other_keys |= {e["key"] for e in kept}
+    merged = merge(layers, overrides, previous, transient)
     new = []
     if previous_doc is not None:
         for key, slot in merged.items():
@@ -1203,11 +1272,18 @@ def icons(paths: Paths, http: Http, open_repo=GitRepo) -> dict:
 # ─── salidas ────────────────────────────────────────────────────────
 
 
-def duplicate_slots(sources: list[dict], state: dict) -> dict[str, str]:
+def fallback_labels(paths: Paths) -> set[str]:
+    if not paths.upstreams.exists():
+        return set()
+    return {u["label"] for u in load_upstreams(paths) if u.get("fallback")}
+
+
+def duplicate_slots(sources: list[dict], state: dict, transient: set[str] = frozenset()) -> dict[str, str]:
     """Fuentes activas que publican exactamente el mismo binario (p. ej. un repo
     renombrado que sigue en el catálogo con su nombre viejo). Devuelve
     {id_descartado: id_que_se_queda}. Se queda la fuente cuyo repo es el que
-    aloja de verdad el fichero; si no, la que siguen más catálogos de origen."""
+    aloja de verdad el fichero; si no, la que siguen más catálogos de origen.
+    Lo que solo viene de un origen de reserva (`transient`) pierde siempre."""
     by_checksum: dict[str, list[dict]] = {}
     for slot in sources:
         record = state.get(slot["id"])
@@ -1219,7 +1295,9 @@ def duplicate_slots(sources: list[dict], state: dict) -> dict[str, str]:
             continue
         def rank(slot):
             hosted_here = source_key(state[slot["id"]].get("source_direct")) == slot["key"]
-            return (not hosted_here, -len(slot.get("seen_in", [])), slot["key"])
+            seen = slot.get("seen_in", [])
+            fallback_only = bool(seen) and set(seen) <= transient
+            return (fallback_only, not hosted_here, -len(seen), slot["key"])
         keep, *rest = sorted(slots, key=rank)
         for slot in rest:
             out[slot["id"]] = keep["id"]
@@ -1232,7 +1310,7 @@ def build_outputs(paths: Paths) -> dict:
     icon_state = read_json(paths.icon_state, {})
     store = read_json(paths.icons, {}).get("icons", {})
     items = []
-    duplicates = duplicate_slots(catalog["sources"], state)
+    duplicates = duplicate_slots(catalog["sources"], state, fallback_labels(paths))
     for slot in catalog["sources"]:
         record = state.get(slot["id"])
         if slot["status"] != "active" or not record:
@@ -1270,7 +1348,8 @@ def build_outputs(paths: Paths) -> dict:
     return document
 
 
-SEEN_LABELS = {"original": "original", "yanlong": "yanlong1989", "atlas": "atlas", "manual": "manual"}
+SEEN_LABELS = {"original": "original", "yanlong": "yanlong1989", "atlas": "atlas", "johninnl": "JohninNLD",
+               "manual": "manual"}
 
 
 def cell(text: str | None, limit: int = 140) -> str:

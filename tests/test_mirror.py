@@ -1,6 +1,7 @@
 """Tests sin red: un cliente HTTP falso sustituye a GitHub y a los repos de origen."""
 
 import hashlib
+from datetime import datetime, timedelta, timezone
 import io
 import json
 import random
@@ -274,6 +275,119 @@ class DiscoverTests(Workspace):
         self.assertEqual(self.catalog()["github.com/b/tool"]["name"], "Tool (b)")
         # a/tool ya no choca con nadie: vuelve a su nombre de origen
         self.assertEqual(self.catalog()["github.com/a/tool"]["name"], "Tool")
+
+
+class FallbackUpstreamTests(DiscoverTests):
+    """Origen de reserva (pldmgr-manifest): solo lo que nadie más tiene y con menos de 15 días."""
+
+    NOW = datetime(2026, 12, 12, 12, 0, tzinfo=timezone.utc)
+
+    def setUp(self):
+        super().setUp()
+        with open(self.tmp / "sources" / "upstreams.toml", "a") as stream:
+            stream.write('\n[[upstream]]\nname = "john"\nlabel = "johninnl"\ncatalog = "https://raw/john.json"\n'
+                         'priority = 4\nids_are_stable = true\nfallback = true\nmax_age_days = 15\n')
+        self.now = self.NOW
+        self._now_utc = mirror.now_utc
+        mirror.now_utc = lambda: self.now
+
+    def tearDown(self):
+        mirror.now_utc = self._now_utc
+        super().tearDown()
+
+    def john(self, *entries):
+        return {"payloads": [
+            {"id": slug, "name": name, "source": f"https://github.com/{repo}/releases",
+             "last_update": updated, "checksum": checksum or sha(slug.encode()), "description": "de john"}
+            for slug, name, repo, updated, checksum in entries]}
+
+    def run_discover(self, john, **kw):
+        http = self.http(**kw)
+        http.json_routes["https://raw/john.json"] = john
+        return mirror.discover(self.paths, http)
+
+    def test_only_recent_payloads_nobody_else_has(self):
+        self.run_discover(self.john(
+            ("fresh", "Fresh", "j/fresh", "2026-12-01T10:00:00+08:00", None),
+            ("old", "Old", "j/old", "2026-11-20", None),  # 22 días: abandonado
+            ("cool-j", "Cool de john", "a/cool", "2026-12-11", None),  # ya está en el original
+        ))
+        cat = self.catalog()
+        self.assertIn("github.com/j/fresh", cat)
+        self.assertEqual(cat["github.com/j/fresh"]["seen_in"], ["johninnl"])
+        self.assertNotIn("github.com/j/old", cat)
+        cool = cat["github.com/a/cool"]
+        self.assertEqual(cool["seen_in"], ["original", "atlas"])  # no se coge nada de john
+        self.assertEqual(cool["name"], "Cool")
+
+    def test_expired_or_vanished_payloads_are_removed(self):
+        recent = ("fresh", "Fresh", "j/fresh", "2026-12-01", None)
+        self.run_discover(self.john(recent))
+        self.assertIn("github.com/j/fresh", self.catalog())
+        self.now = self.NOW + timedelta(days=5)  # 16 días desde su last_update
+        self.run_discover(self.john(recent))
+        self.assertNotIn("github.com/j/fresh", self.catalog())
+        self.now = self.NOW
+        self.run_discover(self.john(recent))
+        self.run_discover(self.john())  # john deja de listarlo
+        self.assertNotIn("github.com/j/fresh", self.catalog())
+        self.assertIn("github.com/b/extra", self.catalog())  # lo de atlas no se toca
+
+    def test_payload_adopted_by_another_source_is_kept_after_expiring(self):
+        recent = ("fresh", "Fresh", "j/fresh", "2026-12-01", None)
+        self.run_discover(self.john(recent))
+        atlas = {"payloads": [{"name": "Fresh atlas", "source": "https://github.com/j/fresh"}]}
+        self.run_discover(self.john(recent), atlas=atlas)
+        self.assertEqual(self.catalog()["github.com/j/fresh"]["seen_in"], ["atlas"])
+        self.now = self.NOW + timedelta(days=60)
+        self.run_discover(self.john(recent), atlas={"payloads": []})
+        self.assertIn("github.com/j/fresh", self.catalog())  # se conserva como el resto de atlas
+
+    def test_same_binary_under_a_renamed_repo_is_not_taken(self):
+        self.run_discover(self.john())
+        cool = self.catalog()["github.com/a/cool"]
+        self.paths.state.write_text(json.dumps({cool["id"]: {"checksum": "c" * 64}}))
+        self.run_discover(self.john(("cool2", "Cool renamed", "a/cool-renamed", "2026-12-10", "C" * 64)))
+        self.assertNotIn("github.com/a/cool-renamed", self.catalog())
+
+    def test_override_does_not_keep_an_expired_payload_alive(self):
+        with open(self.paths.overrides, "a") as stream:
+            stream.write('\n["github.com/j/fresh"]\nid = "fresh-fixed"\nname = "Fresh fijo"\n')
+        recent = ("fresh", "Fresh", "j/fresh", "2026-12-01", None)
+        self.run_discover(self.john(recent))
+        self.assertEqual(self.catalog()["github.com/j/fresh"]["name"], "Fresh fijo")
+        self.now = self.NOW + timedelta(days=30)
+        self.run_discover(self.john(recent))
+        self.assertNotIn("github.com/j/fresh", self.catalog())
+        self.run_discover(self.john(recent))  # tampoco vuelve en la ejecución siguiente
+        self.assertNotIn("github.com/j/fresh", self.catalog())
+
+    def test_future_dates_and_bad_checksums(self):
+        john = self.john(("future", "Future", "j/future", "2026-12-20", None),
+                         ("fresh", "Fresh", "j/fresh", "2026-12-10", None))
+        john["payloads"].append({"name": "Raro", "source": "https://github.com/j/raro",
+                                 "last_update": "2026-12-10", "checksum": 1234})
+        self.run_discover(john)
+        cat = self.catalog()
+        self.assertNotIn("github.com/j/future", cat)
+        self.assertIn("github.com/j/fresh", cat)
+        self.assertIn("github.com/j/raro", cat)  # el checksum raro no tumba el origen
+
+    def test_duplicate_binary_never_keeps_the_fallback_copy(self):
+        sources = [
+            {"id": "orig", "key": "github.com/a/old", "status": "active", "seen_in": ["original"]},
+            {"id": "john", "key": "github.com/a/new", "status": "active", "seen_in": ["johninnl"]},
+        ]
+        state = {"orig": {"checksum": "x", "source_direct": "https://github.com/a/new/releases/download/v1/a.elf"},
+                 "john": {"checksum": "x", "source_direct": "https://github.com/a/new/releases/download/v1/a.elf"}}
+        self.assertEqual(mirror.duplicate_slots(sources, state, {"johninnl"}), {"john": "orig"})
+        self.assertEqual(mirror.duplicate_slots(sources, state), {"orig": "john"})  # sin reserva: gana el anfitrión
+
+    def test_unparseable_date_is_treated_as_abandoned(self):
+        self.assertFalse(mirror.is_recent("ayer", 15, self.NOW))
+        self.assertFalse(mirror.is_recent(None, 15, self.NOW))
+        self.assertTrue(mirror.is_recent("2026-11-27", 15, self.NOW))  # justo 15 días
+        self.assertFalse(mirror.is_recent("2026-11-26T23:00:00+00:00", 15, self.NOW))
 
 
 class SyncTests(Workspace):
