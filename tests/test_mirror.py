@@ -555,18 +555,11 @@ class ReleaseChoiceTests(unittest.TestCase):
 class VersionTests(unittest.TestCase):
     rel = {"tag_name": "48007192576", "name": "Nightly build", "published_at": "2026-12-08T07:05:20Z"}
 
-    def test_auto_uses_tag_unless_it_is_a_build_number(self):
-        self.assertEqual(mirror.release_version(dict(self.rel, tag_name="v1.2"), {}), "v1.2")
-        self.assertEqual(mirror.release_version(dict(self.rel, tag_name="20261208"), {}), "20261208")
-        self.assertEqual(mirror.release_version(self.rel, {}), "2026.12.08")
-
-    def test_version_from_override(self):
-        self.assertEqual(mirror.release_version(self.rel, {"version_from": "tag"}), "48007192576")
-        self.assertEqual(mirror.release_version(self.rel, {"version_from": "name"}), "Nightly build")
-        self.assertEqual(mirror.release_version(dict(self.rel, tag_name="v3"), {"version_from": "date"}),
-                         "2026.12.08")
-        with self.assertRaises(ValueError):
-            mirror.release_version(self.rel, {"version_from": "otro"})
+    def test_tag_unless_it_is_a_build_number(self):
+        self.assertEqual(mirror.release_version(dict(self.rel, tag_name="v1.2")), "v1.2")
+        self.assertEqual(mirror.release_version(dict(self.rel, tag_name="20261208")), "20261208")
+        self.assertEqual(mirror.release_version(self.rel), "2026.12.08")
+        self.assertEqual(mirror.release_version(dict(self.rel, tag_name="")), "Nightly build")
 
 
 class RepoOverridesTests(unittest.TestCase):

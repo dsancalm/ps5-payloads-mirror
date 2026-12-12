@@ -168,7 +168,7 @@ Cada entrada lleva su SHA-256, así que Payload Manager rechaza cualquier descar
 
 ## Cómo funciona
 
-Un workflow de GitHub Actions ([`hourly.yml`](.github/workflows/hourly.yml)) se ejecuta cada hora, en el minuto 23:
+Un workflow de GitHub Actions ([`hourly.yml`](.github/workflows/hourly.yml)) se ejecuta cada hora (lo lanza un cron externo porque GitHub pierde muchos de sus cron, y el de GitHub queda de respaldo; [cómo se configura](docs/disparador-externo.md)) y también cuando cambia algo en `sources/manual/`, `sources/upstreams.toml` o `scripts/`:
 
 1. **discover** lee los catálogos de los repos de origen ([`sources/upstreams.toml`](sources/upstreams.toml)), los une por repositorio (`host/owner/repo`) y aplica las correcciones de [`sources/manual/overrides.toml`](sources/manual/overrides.toml). Si un catálogo de origen falla o pierde más del 30 % de sus entradas, se usa su última copia buena.
 2. **icons** prepara [`icons.json`](icons.json), el catálogo de iconos que lee Payload Manager. Para cada payload usa, por este orden, el `icon` de `overrides.toml`, el icono que le da el mirror original (copiado aquí con la misma clave) o una imagen de su propio repo: el `icon0.png` de app de PS5 o un `icon`/`logo` cercano a la raíz, siempre casi cuadrada. Cada repo se vuelve a mirar una vez por semana.

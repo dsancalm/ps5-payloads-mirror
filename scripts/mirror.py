@@ -35,7 +35,6 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
-from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -65,81 +64,28 @@ def now_utc() -> datetime:
 # ─── Rutas ──────────────────────────────────────────────────────────
 
 
-@dataclass(frozen=True)
 class Paths:
-    root: Path = ROOT
-
-    @property
-    def upstreams(self) -> Path:
-        return self.root / "sources" / "upstreams.toml"
-
-    @property
-    def overrides(self) -> Path:
-        return self.root / "sources" / "manual" / "overrides.toml"
-
-    @property
-    def additional(self) -> Path:
-        return self.root / "sources" / "manual" / "additional.json"
-
-    @property
-    def snapshots(self) -> Path:
-        return self.root / "sources" / "snapshots"
-
-    @property
-    def catalog(self) -> Path:
-        return self.root / "sources" / "catalog.json"
-
-    @property
-    def state(self) -> Path:
-        return self.root / "sources" / "state.json"
-
-    @property
-    def payloads(self) -> Path:
-        return self.root / "payloads.json"
-
-    @property
-    def sums(self) -> Path:
-        return self.root / "SHA256SUMS"
-
-    @property
-    def readme(self) -> Path:
-        return self.root / "README.md"
-
-    @property
-    def health(self) -> Path:
-        return self.root / "mirror-health.json"
-
-    @property
-    def stats(self) -> Path:
-        return self.root / "download_stats.json"
-
-    @property
-    def icons(self) -> Path:
-        return self.root / "icons.json"
-
-    @property
-    def icon_state(self) -> Path:
-        return self.root / "sources" / "icon-state.json"
-
-    @property
-    def icon_checks(self) -> Path:
-        return self.root / ".cache" / "icon-checks.json"
-
-    @property
-    def retired(self) -> Path:
-        return self.root / "sources" / "retired.json"
-
-    @property
-    def cache(self) -> Path:
-        return self.root / ".cache" / "http-cache.json"
-
-    @property
-    def reports(self) -> Path:
-        return self.root / "reports"
-
-    @property
-    def downloads(self) -> Path:
-        return self.root / ".cache" / "downloads"
+    def __init__(self, root: Path = ROOT):
+        self.root = root
+        sources, cache = root / "sources", root / ".cache"
+        self.upstreams = sources / "upstreams.toml"
+        self.overrides = sources / "manual" / "overrides.toml"
+        self.additional = sources / "manual" / "additional.json"
+        self.snapshots = sources / "snapshots"
+        self.catalog = sources / "catalog.json"
+        self.state = sources / "state.json"
+        self.icon_state = sources / "icon-state.json"
+        self.retired = sources / "retired.json"
+        self.payloads = root / "payloads.json"
+        self.sums = root / "SHA256SUMS"
+        self.readme = root / "README.md"
+        self.health = root / "mirror-health.json"
+        self.stats = root / "download_stats.json"
+        self.icons = root / "icons.json"
+        self.reports = root / "reports"
+        self.cache = cache / "http-cache.json"
+        self.icon_checks = cache / "icon-checks.json"
+        self.downloads = cache / "downloads"
 
 
 def read_json(path: Path, default):
@@ -402,7 +348,7 @@ def normalize_upstream(document, upstream: dict) -> list[dict]:
 
 
 def apply_hint_file(entries: list[dict], hints: dict) -> None:
-    """Correcciones tipo atlas (`manual.toml`): asset_pattern, track_prerelease, skip."""
+    """Correcciones tipo atlas (`manual.toml`): asset_pattern y track_prerelease."""
     by_key = {e["key"]: e for e in entries}
     for url, value in hints.items():
         key = source_key(url)
@@ -486,6 +432,11 @@ def fallback_entries(entries: list[dict], upstream: dict, other_keys: set[str],
     return out
 
 
+def fallback_only(slot: dict, transient: set[str]) -> bool:
+    """La fuente solo la lista algún origen de reserva (`transient` son sus etiquetas)."""
+    return bool(slot.get("seen_in")) and set(slot["seen_in"]) <= transient
+
+
 def merge(layers: list[tuple[str, list[dict]]], overrides: dict[str, dict],
           previous: dict[str, dict], transient: set[str] = frozenset()) -> dict[str, dict]:
     """Une las capas por `host/owner/repo`. El orden de `layers` es la prioridad.
@@ -509,7 +460,7 @@ def merge(layers: list[tuple[str, list[dict]]], overrides: dict[str, dict],
     # Las fuentes que ya teníamos no se pierden aunque desaparezcan de los orígenes.
     for key, old in previous.items():
         if key not in merged:
-            if old.get("seen_in") and set(old["seen_in"]) <= transient:
+            if fallback_only(old, transient):
                 continue
             slot = {k: v for k, v in old.items() if k not in ("status", "reason", "new")}
             slot["seen_in"] = []
@@ -604,7 +555,7 @@ def discover(paths: Paths, http: Http, open_issue: bool = False) -> dict:
     transient = {u["label"] for u, _ in fallbacks}
     other_keys = {e["key"] for _, entries in layers for e in entries}
     # Lo que ya conservábamos de otros orígenes (aunque ya no lo listen) tampoco se toca.
-    other_keys |= {k for k, s in previous.items() if not (s.get("seen_in") and set(s["seen_in"]) <= transient)}
+    other_keys |= {k for k, s in previous.items() if not fallback_only(s, transient)}
     state = read_json(paths.state, {})
     checksum_owner = {state[s["id"]]["checksum"]: s["key"] for s in previous.values()
                       if s.get("status") == "active" and s.get("id") in state}
@@ -691,28 +642,20 @@ def latest_release(http: Http, key: str, include_prereleases: bool) -> dict:
 
 
 BUILD_NUMBER_TAG = re.compile(r"^\d{9,}$")  # p. ej. el id de una ejecución de GitHub Actions
-VERSION_SOURCES = ("auto", "tag", "name", "date")
 
 
-def release_version(rel: dict, slot: dict) -> str:
-    """La versión que se publica. `version_from` (overrides.toml) elige entre la
-    etiqueta (`tag`), el título de la release (`name`) o su fecha (`date`).
-    Por defecto (`auto`) se usa la etiqueta, salvo que sea un número de build
-    largo como `48007192576`, que no dice nada a quien lo lee: entonces la fecha."""
-    mode = slot.get("version_from") or "auto"
-    if mode not in VERSION_SOURCES:
-        raise ValueError(f"version_from = {mode!r} no válido (usa {', '.join(VERSION_SOURCES)})")
+def release_date(rel: dict) -> str:
+    return (rel.get("published_at") or rel.get("created_at") or "")[:10]
+
+
+def release_version(rel: dict) -> str:
+    """La etiqueta de la release, salvo que sea un número de build largo como
+    `48007192576`, que no dice nada a quien lo lee: entonces su fecha (AAAA.MM.DD)."""
     tag = (rel.get("tag_name") or "").strip()
-    title = (rel.get("name") or "").strip()
-    published = (rel.get("published_at") or rel.get("created_at") or "")[:10]
-    date = published.replace("-", ".")
-    if mode == "name" and title:
-        return title
-    if mode == "date" and date:
+    date = release_date(rel).replace("-", ".")
+    if BUILD_NUMBER_TAG.match(tag) and date:
         return date
-    if mode == "auto" and BUILD_NUMBER_TAG.match(tag) and date:
-        return date
-    return tag or title or "0"
+    return tag or (rel.get("name") or "").strip() or "0"
 
 
 def is_payload_name(name: str) -> bool:
@@ -824,24 +767,21 @@ def sha256_file(path: Path) -> str:
 # ─── Release propia ─────────────────────────────────────────────────
 
 
+def download_url(name: str) -> str:
+    return f"https://github.com/{REPO}/releases/download/{RELEASE_TAG}/{urllib.parse.quote(name)}"
+
+
 class MirrorRelease:
-    def __init__(self, http: Http, repo: str = REPO, tag: str = RELEASE_TAG):
+    api = f"https://api.github.com/repos/{REPO}"
+
+    def __init__(self, http: Http):
         self.http = http
-        self.repo = repo
-        self.tag = tag
         self.release: dict | None = None
         self.assets: dict[str, dict] = {}
 
-    @property
-    def api(self) -> str:
-        return f"https://api.github.com/repos/{self.repo}"
-
-    def download_url(self, name: str) -> str:
-        return f"https://github.com/{self.repo}/releases/download/{self.tag}/{urllib.parse.quote(name)}"
-
     def load(self, create: bool = False) -> None:
         try:
-            self.release = self.http.get_json(f"{self.api}/releases/tags/{self.tag}", use_cache=False)
+            self.release = self.http.get_json(f"{self.api}/releases/tags/{RELEASE_TAG}", use_cache=False)
         except HttpError as err:
             if err.status != 404:
                 raise
@@ -849,7 +789,7 @@ class MirrorRelease:
                 self.release = None
                 self.assets = {}
                 return
-            body = {"tag_name": self.tag, "name": "Payloads Mirror", "target_commitish": "main",
+            body = {"tag_name": RELEASE_TAG, "name": "Payloads Mirror", "target_commitish": "main",
                     "body": "Binarios publicados automáticamente. El catálogo es `payloads.json`."}
             _, _, raw = self.http.request("POST", f"{self.api}/releases", data=json.dumps(body).encode(),
                                           headers={"Content-Type": "application/json"})
@@ -873,7 +813,7 @@ class MirrorRelease:
         return remote is None or remote == checksum
 
     def upload(self, path: Path, name: str, checksum: str) -> dict:
-        url = (f"https://uploads.github.com/repos/{self.repo}/releases/{self.release['id']}/assets"
+        url = (f"https://uploads.github.com/repos/{REPO}/releases/{self.release['id']}/assets"
                f"?name={urllib.parse.quote(name)}")
         data = path.read_bytes()
         _, _, raw = self.http.request("POST", url, data=data, timeout=600,
@@ -908,8 +848,8 @@ def sync_one(slot: dict, old: dict | None, http: Http, release: MirrorRelease | 
     if not asset:
         raise LookupError(f"ningún fichero de la release {rel.get('tag_name')} encaja "
                           f"({', '.join(a['name'] for a in assets) or 'sin ficheros'})")
-    version = release_version(rel, slot)
-    published = (rel.get("published_at") or rel.get("created_at") or "")[:10]
+    version = release_version(rel)
+    published = release_date(rel)
     source_url = asset["browser_download_url"]
     fingerprint = {"asset_id": asset.get("id"), "size": asset.get("size"),
                    "updated_at": asset.get("updated_at"), "url": source_url}
@@ -1295,9 +1235,7 @@ def duplicate_slots(sources: list[dict], state: dict, transient: set[str] = froz
             continue
         def rank(slot):
             hosted_here = source_key(state[slot["id"]].get("source_direct")) == slot["key"]
-            seen = slot.get("seen_in", [])
-            fallback_only = bool(seen) and set(seen) <= transient
-            return (fallback_only, not hosted_here, -len(seen), slot["key"])
+            return (fallback_only(slot, transient), not hosted_here, -len(slot.get("seen_in", [])), slot["key"])
         keep, *rest = sorted(slots, key=rank)
         for slot in rest:
             out[slot["id"]] = keep["id"]
@@ -1323,7 +1261,7 @@ def build_outputs(paths: Paths) -> dict:
             "id": slot["id"],
             "name": slot["name"],
             "filename": record["filename"],
-            "url": MirrorRelease(None).download_url(record["filename"]),
+            "url": download_url(record["filename"]),
             "source": slot["source"],
             "source_direct": record["source_direct"],
             "description": slot.get("description", ""),
