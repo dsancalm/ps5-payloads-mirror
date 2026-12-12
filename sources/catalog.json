@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12T15:47:38+00:00",
+  "generated": "2026-12-12T19:23:12+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -1400,7 +1400,7 @@
       "hints": [
         {
           "asset": "OmniPad-CE.elf",
-          "version": "v1.7.4"
+          "version": "v1.7.5"
         }
       ],
       "name": "OmniPad CE",
