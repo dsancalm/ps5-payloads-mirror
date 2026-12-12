@@ -1,8 +1,13 @@
 name: Mirror horario
 
 on:
+  # El disparador principal es un cron externo (cron-job.org) que llama cada hora
+  # a la API de workflow_dispatch; ver docs/disparador-externo.md. GitHub no
+  # garantiza los schedules y en este repo se pierden la mayoría, así que este
+  # cron queda solo de respaldo: el job gate lo descarta si ya hubo una ejecución
+  # reciente.
   schedule:
-    - cron: '23 * * * *' # cada hora, lejos del minuto 0 en el que se acumulan las colas
+    - cron: '23 * * * *' # lejos del minuto 0, en el que se acumulan las colas
   workflow_dispatch:
     inputs:
       only:
@@ -27,7 +32,42 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:
+    # Evita trabajo doble cuando el cron de GitHub llega tarde y el disparador
+    # externo ya ha lanzado el mirror en esa hora.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - name: ¿Hubo una ejecución en los últimos 45 minutos?
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" != "schedule" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          since=$(date -u -d '-45 minutes' +%Y-%m-%dT%H:%M:%SZ)
+          # Cuenta las ejecuciones recientes en curso o correctas, sin contar esta.
+          recent=$(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/hourly.yml/runs" \
+            -f created=">=$since" -F per_page=20 \
+            --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID)
+                   | select(.status != \"completed\" or .conclusion == \"success\")] | length")
+          if [ "$recent" -gt 0 ]; then
+            echo "::notice::Ya hubo $recent ejecución(es) desde $since; el cron de respaldo no hace nada."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   mirror:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
