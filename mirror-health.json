@@ -1,9 +1,18 @@
 {
   "repository": "dsancalm/ps5-payloads-mirror",
-  "last_check": "2026-12-12T13:17:05+00:00",
-  "sources_total": 112,
-  "sources_excluded": 9,
-  "payloads_published": 103,
-  "failed_last_run": 0,
-  "failures": []
+  "last_check": "2026-12-12T13:32:23+00:00",
+  "sources_total": 141,
+  "sources_excluded": 11,
+  "payloads_published": 128,
+  "failed_last_run": 2,
+  "failures": [
+    {
+      "id": "presence5",
+      "reason": "solo hay pre-releases (añade include_prereleases si se quieren)"
+    },
+    {
+      "id": "pbs-payload",
+      "reason": "solo hay pre-releases (añade include_prereleases si se quieren)"
+    }
+  ]
 }

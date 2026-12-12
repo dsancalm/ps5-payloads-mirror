@@ -5,6 +5,12 @@
     "blob": "38d7f853d7bce199f6060e278d51e0e99425fcc2",
     "key": "88384a9d46f5bd1341422be65c339647de824c9c55873fe09bef30d22f5e189a"
   },
+  "github.com/0xz3n0x/orangehud": {
+    "origin": "auto",
+    "path": "assets/icon.jpeg",
+    "blob": "1f8b028f36b0876c333e7e09ec0acf3749e9197a",
+    "key": "4a62540dc6ebb2f9be282567c6d5c59245644ee78467955eb7ad1bb54f2d6a11"
+  },
   "github.com/abhi245y/spotless": {
     "origin": "auto",
     "path": "assets/spotless-icon.png",
@@ -24,6 +30,24 @@
   "github.com/bestpig/backpork": {
     "origin": "upstream",
     "key": "b4431c1161e6efaed2a3be0eb99564fa43ea894905737f7571b5585e0dc75bcf"
+  },
+  "github.com/bps2414/visor-ps5": {
+    "origin": "auto",
+    "path": "sce_sys/icon0.png",
+    "blob": "390f4472807b0ca9dabde5b63eddd7dbe98ca366",
+    "key": "3b898c436f920e26f53573e73b24b922db0cb47e8dcc80492cf85fa06f83a6a4"
+  },
+  "github.com/cedsaill3/launcher5": {
+    "origin": "auto",
+    "path": "launcher/assets/relay/icon0.png",
+    "blob": "c026e7b1f9ba3091906b22ac45cabb9c7f150372",
+    "key": "0cd854be6177233113c59b4c16d27ad40cbf6ec2abff625e66030ea832419a18"
+  },
+  "github.com/consolecenterstudio/ps5-backup-center": {
+    "origin": "auto",
+    "path": "app/package/PPSA99950/sce_sys/icon0.png",
+    "blob": "05cfa9c5927919c33f5906db5dc8ccb329145269",
+    "key": "5a4e3f67fbf40cd603575069b38b47251913ea268da18dc96f7059f233ae99de"
   },
   "github.com/coru182/ps5-control-hub": {
     "origin": "auto",
@@ -105,6 +129,12 @@
     "origin": "upstream",
     "key": "c056a87a3134ccd14cecb017514c0cfe39d75b66518bd1f22e4309f427ef6d8e"
   },
+  "github.com/gowithme-club/ps5-playtime-tracker": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "35aee0c7b87a71d1f03c94353637288e60f8c2ad",
+    "key": "6622f33c959bae0dab7c1ff35bf33d3fe8a2dc3e7aac411daf619b1c98ace96d"
+  },
   "github.com/gronedwaffel/etahen-11.00-13.60": {
     "origin": "auto",
     "path": "etaHEN-Icon.jpg",
@@ -163,6 +193,18 @@
     "origin": "upstream",
     "key": "cf0638e2449462e5df0467fbebb46f4404b66374650ce0dec4457408252815c7"
   },
+  "github.com/johninnld/debrid-manager-ps5": {
+    "origin": "auto",
+    "path": "web/icon0.png",
+    "blob": "0d40dc46006f1c43c8d3c5cf81365ce5f7bee16e",
+    "key": "70f36deb12ff76c97697c84f438d3ff7e8f3913037a9d5798155043a787b74cc"
+  },
+  "github.com/jpemendonca/omnipad-ce": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "f6be43caa2526e1069863a7ccd963c197b23abaf",
+    "key": "ee32da74f39721f678dacac1bb1af9106d7b506bf465484979d7b3a778e755da"
+  },
   "github.com/juma-sayeh/ps5-file-explorer": {
     "origin": "auto",
     "path": "assets-app/icon0.png",
@@ -173,11 +215,29 @@
     "origin": "upstream",
     "key": "0dd16a96b5d67ffa328df5e08c4ca2ce78c5d5e634975930980193fb7c6174aa"
   },
+  "github.com/kh-mitya/ghostcontrol-8bitdo": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "ed88cc494a112b95e49c754a8be4fc4b0296f915",
+    "key": "34d9c45885fb5449c8287674bc45ffba80111e6c10e619d3c32a408079bf14fe"
+  },
   "github.com/knutwurst/ps5-patchdl": {
     "origin": "auto",
     "path": "assets/icon0.png",
     "blob": "4f2f066bcefc0051f10ed8c3b54e38b9230fc6b2",
     "key": "1c4ac040504d89e16705bff96a0f10eeba0c8d074fc5c2053b1747bcce210dc6"
+  },
+  "github.com/lazyboy6791/ps5homescreenmanager": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "1e6ce2ad1e4ce9755e62cba361895638c580a072",
+    "key": "690d305f31a8797597df5086a70f04f436ef56350bf5ea3a16381359ab8ec609"
+  },
+  "github.com/marcelorsdd/openpsapp": {
+    "origin": "auto",
+    "path": "tile/sce_sys/icon0.png",
+    "blob": "0b9b30bf399cf34a94cd3c7b4801d8f4060b9363",
+    "key": "314db3763e560a7ea2d15c07c5cf6e2d44ebdb9d576f9a2a2967e241d0677d1a"
   },
   "github.com/marice/ps5-exporter": {
     "origin": "upstream",
@@ -209,6 +269,18 @@
     "blob": "0df76b27e438cbeea5382bba692a2754c1808f9e",
     "key": "fb98fa1e4836b05400a0069ebc63084c7fd0ba2dc299368b48bd9acfaf9548b8"
   },
+  "github.com/mistertemaki/fbneo-ps5": {
+    "origin": "auto",
+    "path": "ps5/app/sce_sys/icon0.png",
+    "blob": "4bc7c1389157eba53a209c0dd1aedf18114a50f9",
+    "key": "9bb51f15cd2d360076a3760358eaedb04502c6cd0675a762565664f3a4885435"
+  },
+  "github.com/mistertemaki/snes9xps5": {
+    "origin": "auto",
+    "path": "ps5/app/sce_sys/icon0.png",
+    "blob": "93c9d69107ae76dd7336de8c97b57fded2ec51d3",
+    "key": "a436cb8fdd37e3f48c263a9fc5d95c58f237b177eb1a2ec6e8784e14f95e77fd"
+  },
   "github.com/mounirhero/ps-play": {
     "origin": "auto",
     "path": "prospero_media_standalone/assets/icon0.png",
@@ -218,6 +290,18 @@
   "github.com/mr-native/pswloader": {
     "origin": "upstream",
     "key": "332eb4f66315c3a1c74c98dac1ee0ca91783d4afb61854f2d0c83f107f2d0f65"
+  },
+  "github.com/mrrobotto512/flex": {
+    "origin": "auto",
+    "path": "ps5-client/sce_sys/icon0.png",
+    "blob": "48af559a896e8bfcf89bd97c8b4eee3248e1d153",
+    "key": "92c6385e1a522ae92a19a305d1f5c3fb1d315682ef35a90edbd132c4ce442b98"
+  },
+  "github.com/natkokrasevac/ps5-hltb": {
+    "origin": "auto",
+    "path": "src/Resources/app_icon.png",
+    "blob": "83cc4b584af774f2dcc49eb4b70a71f09e5166ea",
+    "key": "b39a3ab8c303e4f913c0aae6a67f1118acbf1cd0d7006254f5841a21bebdaf59"
   },
   "github.com/neokuze/ps5-tailscale": {
     "origin": "auto",
@@ -297,6 +381,12 @@
     "blob": "a27b70e152089f514ed225672bb03943914b0e9c",
     "key": "c0afea137cea8cc920d2173b78f1a858739e6cf884242b449e2654e00e0edf06"
   },
+  "github.com/s0liton/rommps": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "545652ac11535cc66d522cf699a36081bb151728",
+    "key": "acd9fef878dab3bf6ae5f6dcfec17ca1428b075a900cb62bcfcd97fd9fd15217"
+  },
   "github.com/saawant12/orbit-play-ps5": {
     "origin": "upstream",
     "key": "a034c5341fb8048dbf310ddf93e3bd0d43223c73594898807e30d44f043682f3"
@@ -307,9 +397,45 @@
     "blob": "4633aa4baf637a6656cb5594a1b4d6c760979190",
     "key": "751604ddb02f13918c1bea889d8c46fcbf084dfe836225f578cfceee21bd3cc9"
   },
+  "github.com/seregonwar/pbs-payload": {
+    "origin": "auto",
+    "path": "payload/web/logo.png",
+    "blob": "01dce08a1a32826b346c1a1134722f3ee3b397f7",
+    "key": "c82660e4049bb534ef05c573415ed11417e8e886554be8ab1bfdc9cfa6cfc63d"
+  },
   "github.com/seregonwar/zftpd": {
     "origin": "upstream",
     "key": "bd943d614d5d000c34a8bd4e1c00df0bbb9881907accaabe58aab384711abb6c"
+  },
+  "github.com/strongt1me/ps5-medic-ui-tool": {
+    "origin": "auto",
+    "path": "ps5/homebrew/sce_sys/icon0.png",
+    "blob": "acd437fcd19940f7ce925c84e43b1f69af9659c3",
+    "key": "4fcf86b275886b58deeb3b138fced8c2ea5b563cc19f91cef1fc99462a8318c5"
+  },
+  "github.com/strongt1me/ps5-usb-formatierer": {
+    "origin": "auto",
+    "path": "usb_format/app/sce_sys/icon0.png",
+    "blob": "231d92c24665320bca2931f7b4e80ac8d8c5356d",
+    "key": "887ce46853930770102a56f6651e3f5b8469e650009e4bfb65e3dfd3838c177d"
+  },
+  "github.com/swordpdf/ps5sx2": {
+    "origin": "auto",
+    "path": "ps5/sce_sys/icon0.png",
+    "blob": "d4efbceccfa165f025d3172914c8f09621e48998",
+    "key": "48bffb2ec9f7929bd9b83e1ed9f280f68cb5f7b89d92e683610398a636f5d7c1"
+  },
+  "github.com/wujiezero/tom-ps5-usbnet": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "b9866b4a116ec8246360e342f68a8f06ac3467fd",
+    "key": "7e1c048a4039af1ee4e3ff73e056bd2f999b6a176213cd7a877130503837752f"
+  },
+  "github.com/x-f1reball-x/elf-launcher": {
+    "origin": "auto",
+    "path": "host/hbinstall/sce_sys/icon0.png",
+    "blob": "aad656ebb0d48ac3aca6c80971f10eeec477f33a",
+    "key": "9120203390201d1d6629e4db061914b6be9fb604dba2880d647e8ba5a93996f3"
   },
   "github.com/x-f1reball-x/hearbridge-ps5": {
     "origin": "auto",
@@ -336,5 +462,11 @@
   "github.com/zizc3/liveshell": {
     "origin": "upstream",
     "key": "4d4df486b46aab47c53d2afe83c17e96d9b6e74edf6cf4d51f9528ae417d1c19"
+  },
+  "github.com/zizc3/vi-patch": {
+    "origin": "auto",
+    "path": "src/icon/custom-icon-flat.png",
+    "blob": "1659dfd7639d6003ddebf1e589d7a9ac614261d2",
+    "key": "ca1f870463281c7152eb87a3e1794c8cc4f9fbcc72e9f7dcbf7f737ca07d73c7"
   }
 }

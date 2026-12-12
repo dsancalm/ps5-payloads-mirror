@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12T13:16:25+00:00",
+  "generated": "2026-12-12T13:30:32+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -15,12 +15,17 @@
       "upstream": "lucaszhongsj-ps5-payloads-atlas",
       "status": "ok",
       "count": 107
+    },
+    {
+      "upstream": "JohninNLD-pldmgr-manifest",
+      "status": "ok",
+      "count": 297
     }
   ],
   "counts": {
-    "total": 112,
-    "active": 103,
-    "excluded": 9
+    "total": 141,
+    "active": 130,
+    "excluded": 11
   },
   "sources": [
     {
@@ -64,6 +69,25 @@
       "id": "np-fake-signin"
     },
     {
+      "key": "github.com/0xz3n0x/orangehud",
+      "seen_in": [
+        "johninnl"
+      ],
+      "hints": [
+        {
+          "asset": "OrangeHUD.elf",
+          "version": "v1.2.0"
+        }
+      ],
+      "name": "OrangeHUD",
+      "description": "MangoHud-style performance panel over any game: frame rate with 1% and 0.1% lows, a frame-time graph, CPU, SoC and memory",
+      "category": "Utilities & Tools",
+      "source": "https://github.com/0xZ3n0x/orangehud/releases",
+      "status": "active",
+      "author": "0xz3n0x",
+      "id": "orangehud"
+    },
+    {
       "key": "github.com/abhi245y/spotless",
       "seen_in": [
         "atlas"
@@ -83,6 +107,25 @@
       "upstream_id": "spotless",
       "status": "active",
       "id": "spotless"
+    },
+    {
+      "key": "github.com/aminewallah/presence5",
+      "seen_in": [
+        "johninnl"
+      ],
+      "hints": [
+        {
+          "asset": "presence.elf",
+          "version": "v0.3.1-beta"
+        }
+      ],
+      "name": "Presence5",
+      "description": "Shows the game you're playing on the PS5 in your Discord status, through a payload on the console and a client on your PC",
+      "category": "Utilities & Tools",
+      "source": "https://github.com/AmineWallah/presence5/releases",
+      "status": "active",
+      "author": "aminewallah",
+      "id": "presence5"
     },
     {
       "key": "github.com/armanate/rdr2-60fps-runtime-patcher",
@@ -226,6 +269,63 @@
       "upstream_id": "unrar_ps5",
       "status": "active",
       "id": "unrar_ps5"
+    },
+    {
+      "key": "github.com/bps2414/visor-ps5",
+      "seen_in": [
+        "johninnl"
+      ],
+      "hints": [
+        {
+          "asset": "visor.elf",
+          "version": "v0.3.0"
+        }
+      ],
+      "name": "Visor",
+      "description": "Mirrors a Meta Quest 2 headset to the TV over Wi-Fi, with no PC in between",
+      "category": "Utilities & Tools",
+      "source": "https://github.com/bps2414/visor-ps5/releases",
+      "status": "active",
+      "author": "bps2414",
+      "id": "visor"
+    },
+    {
+      "key": "github.com/cedsaill3/launcher5",
+      "seen_in": [
+        "johninnl"
+      ],
+      "hints": [
+        {
+          "asset": "launcher5.elf",
+          "version": "v2.5.14"
+        }
+      ],
+      "name": "Launcher5",
+      "description": "Game loader with 3D Cover Flow, a cover grid and a carousel for your PS5 and PS4 games, homebrew, emulators and payloads, with 17 themes",
+      "category": "Utilities & Tools",
+      "source": "https://github.com/cedsaill3/Launcher5/releases",
+      "status": "active",
+      "author": "cedsaill3",
+      "id": "launcher5"
+    },
+    {
+      "key": "github.com/consolecenterstudio/ps5-backup-center",
+      "seen_in": [
+        "johninnl"
+      ],
+      "hints": [
+        {
+          "asset": "ps5-backup-center-3.3.0-engine.elf",
+          "version": "v3.3.0"
+        }
+      ],
+      "name": "PS5 Backup Center",
+      "description": "Backs up, compares and restores PS5 saves, games and apps across USB drives, a NAS, cloud storage and a second PS5, from the TV or a browser",
+      "category": "Utilities & Tools",
+      "source": "https://github.com/consolecenterstudio/ps5-backup-center/releases",
+      "status": "active",
+      "author": "consolecenterstudio",
+      "id": "ps5-backup-center"
     },
     {
       "key": "github.com/coru182/ps5-control-hub",
@@ -813,6 +913,25 @@
       "id": "welcomehubactivator"
     },
     {
+      "key": "github.com/gowithme-club/ps5-playtime-tracker",
+      "seen_in": [
+        "johninnl"
+      ],
+      "hints": [
+        {
+          "asset": "gowithme.club_v1.5.0.elf",
+          "version": "v1.5.0"
+        }
+      ],
+      "name": "Playtime Tracker",
+      "description": "Track PS5 and PS4 play sessions and trophies and sync them to a gowithme.club profile.",
+      "category": "Utilities & Tools",
+      "source": "https://github.com/gowithme-club/ps5-playtime-tracker/releases",
+      "status": "active",
+      "author": "gowithme-club",
+      "id": "playtime-tracker"
+    },
+    {
       "key": "github.com/gronedwaffel/etahen-11.00-13.60",
       "seen_in": [
         "atlas"
@@ -1255,6 +1374,44 @@
       "id": "zsshd"
     },
     {
+      "key": "github.com/johninnld/debrid-manager-ps5",
+      "seen_in": [
+        "johninnl"
+      ],
+      "hints": [
+        {
+          "asset": "debrid-manager.elf",
+          "version": "v1.8.0"
+        }
+      ],
+      "name": "Debrid Manager",
+      "description": "Browse and download files from supported debrid services on PS5.",
+      "category": "Utilities & Tools",
+      "source": "https://github.com/JohninNLD/debrid-manager-ps5/releases",
+      "status": "active",
+      "author": "johninnld",
+      "id": "debrid-manager"
+    },
+    {
+      "key": "github.com/jpemendonca/omnipad-ce",
+      "seen_in": [
+        "johninnl"
+      ],
+      "hints": [
+        {
+          "asset": "OmniPad-CE.elf",
+          "version": "v1.7.4"
+        }
+      ],
+      "name": "OmniPad CE",
+      "description": "Third-party controllers as DualSense players 2 to 4 on the PS5, over USB, 2.4 GHz dongles or Bluetooth through a USB adapter",
+      "category": "Utilities & Tools",
+      "source": "https://github.com/jpemendonca/OmniPad-CE/releases",
+      "status": "active",
+      "author": "jpemendonca",
+      "id": "omnipad-ce"
+    },
+    {
       "key": "github.com/juma-sayeh/ps5-file-explorer",
       "seen_in": [
         "atlas"
@@ -1328,6 +1485,25 @@
       "id": "ps5-date-time-sync"
     },
     {
+      "key": "github.com/kh-mitya/ghostcontrol-8bitdo",
+      "seen_in": [
+        "johninnl"
+      ],
+      "hints": [
+        {
+          "asset": "GC_v0.6_8bitdo.elf",
+          "version": "v0.6"
+        }
+      ],
+      "name": "ghostcontrol-8bitdo",
+      "description": "Xbox controllers on the PS5 as DualSense pads, through the 8BitDo USB Adapter 2 or a USB cable, up to four at once",
+      "category": "Utilities & Tools",
+      "source": "https://github.com/kh-mitya/ghostcontrol-8bitdo/releases",
+      "status": "active",
+      "author": "kh-mitya",
+      "id": "ghostcontrol-8bitdo"
+    },
+    {
       "key": "github.com/knutwurst/ps5-patchdl",
       "seen_in": [
         "atlas"
@@ -1348,6 +1524,25 @@
       "id": "ps5-patchdl"
     },
     {
+      "key": "github.com/lazyboy6791/ps5homescreenmanager",
+      "seen_in": [
+        "johninnl"
+      ],
+      "hints": [
+        {
+          "asset": "HomeScreenManager.elf",
+          "version": "v2.3"
+        }
+      ],
+      "name": "Home Screen Manager",
+      "description": "Folders, hidden tiles, new names, icons and backgrounds, your own tile order and bulk wallpapers for the PS5 home screen, from a menu in the browser or on your phone",
+      "category": "Utilities & Tools",
+      "source": "https://github.com/lazyboy6791/PS5HomeScreenManager/releases",
+      "status": "active",
+      "author": "lazyboy6791",
+      "id": "home-screen-manager"
+    },
+    {
       "key": "github.com/lilpez/lpz-framegen",
       "seen_in": [
         "atlas"
@@ -1366,6 +1561,25 @@
       "upstream_id": "lpz-framegen",
       "status": "active",
       "id": "lpz-framegen"
+    },
+    {
+      "key": "github.com/marcelorsdd/openpsapp",
+      "seen_in": [
+        "johninnl"
+      ],
+      "hints": [
+        {
+          "asset": "openpsapp.elf",
+          "version": "v0.3.5"
+        }
+      ],
+      "name": "OpenPSApp",
+      "description": "Playtime per game, every trophy including hidden ones, a monthly recap and a trophy timeline, read from the console's own files",
+      "category": "Utilities & Tools",
+      "source": "https://github.com/marcelorsdd/OpenPSApp/releases",
+      "status": "active",
+      "author": "marcelorsdd",
+      "id": "openpsapp"
     },
     {
       "key": "github.com/marice/ps5-exporter",
@@ -1564,6 +1778,44 @@
       "id": "breeze"
     },
     {
+      "key": "github.com/mistertemaki/fbneo-ps5",
+      "seen_in": [
+        "johninnl"
+      ],
+      "hints": [
+        {
+          "asset": "FBNeoPS5-v2.5.elf",
+          "version": "v2.5"
+        }
+      ],
+      "name": "FBNeo",
+      "description": "FinalBurn Neo's arcade drivers as a native PS5 app: CPS-1 to CPS-3, Neo Geo, Cave, PGM, Sega boards and Daytona USA, from your own ROM sets",
+      "category": "Utilities & Tools",
+      "source": "https://github.com/MisterTemaki/fbneo-ps5/releases",
+      "status": "active",
+      "author": "mistertemaki",
+      "id": "fbneo"
+    },
+    {
+      "key": "github.com/mistertemaki/snes9xps5",
+      "seen_in": [
+        "johninnl"
+      ],
+      "hints": [
+        {
+          "asset": "Snes9xPS5-v2.12.elf",
+          "version": "v2.12"
+        }
+      ],
+      "name": "Snes9x",
+      "description": "Snes9x 1.63 as a native PS5 app, with a 3D cover shelf, RetroAchievements, MSU-1 games, CRT shaders and ROMs from USB or a network share",
+      "category": "Utilities & Tools",
+      "source": "https://github.com/MisterTemaki/snes9xPS5/releases",
+      "status": "active",
+      "author": "mistertemaki",
+      "id": "snes9x"
+    },
+    {
       "key": "github.com/mortyzip/keepawake",
       "seen_in": [
         "atlas"
@@ -1628,6 +1880,25 @@
       "id": "pswloader"
     },
     {
+      "key": "github.com/mrrobotto512/flex",
+      "seen_in": [
+        "johninnl"
+      ],
+      "hints": [
+        {
+          "asset": "FLEX-ps5.elf",
+          "version": "v0.9.2"
+        }
+      ],
+      "name": "FLEX",
+      "description": "PS5 client for FLEX, a movie and TV server you run on your own Windows PC that plays files as they are or converts them on the fly",
+      "category": "Utilities & Tools",
+      "source": "https://github.com/MrRobotto512/FLEX/releases",
+      "status": "active",
+      "author": "mrrobotto512",
+      "id": "flex"
+    },
+    {
       "key": "github.com/muhammad939/shadowripper",
       "seen_in": [
         "atlas"
@@ -1648,6 +1919,25 @@
       "id": "shadowripper"
     },
     {
+      "key": "github.com/natkokrasevac/ps5-hltb",
+      "seen_in": [
+        "johninnl"
+      ],
+      "hints": [
+        {
+          "asset": "PS5-HLTB.elf",
+          "version": "v1.3.1"
+        }
+      ],
+      "name": "PS5-HLTB",
+      "description": "Play time for your PS5 and PS4 games on a web page, with charts and editing, and your times synced to your own HowLongToBeat account",
+      "category": "Utilities & Tools",
+      "source": "https://github.com/natkokrasevac/PS5-HLTB/releases",
+      "status": "active",
+      "author": "natkokrasevac",
+      "id": "ps5-hltb"
+    },
+    {
       "key": "github.com/neokuze/ps5-tailscale",
       "seen_in": [
         "atlas"
@@ -1666,6 +1956,25 @@
       "upstream_id": "ps5-tailscale-2",
       "status": "active",
       "id": "ps5-tailscale-2"
+    },
+    {
+      "key": "github.com/niakw/nanodns-encore",
+      "seen_in": [
+        "johninnl"
+      ],
+      "hints": [
+        {
+          "asset": "nanodns.elf",
+          "version": "v0.4-13.60.5"
+        }
+      ],
+      "name": "nanoDNS 13.60",
+      "description": "Drakmor's nanoDNS with 124 block rules built into the payload, Quad9 for every other name, and changes for clean starts and shutdowns on 13.60",
+      "category": "Utilities & Tools",
+      "source": "https://github.com/niakw/nanoDNS-Encore/releases",
+      "status": "active",
+      "author": "niakw",
+      "id": "nanodns-13.60"
     },
     {
       "key": "github.com/notmaj0r/cheatrunner",
@@ -2274,6 +2583,25 @@
       "id": "ftpsrv-streamextract"
     },
     {
+      "key": "github.com/s0liton/rommps",
+      "seen_in": [
+        "johninnl"
+      ],
+      "hints": [
+        {
+          "asset": "romm-sync.elf",
+          "version": "v1.4.5"
+        }
+      ],
+      "name": "RommPS",
+      "description": "RomM client: browse your RomM server, download games and BIOS files, and keep saves in sync",
+      "category": "Utilities & Tools",
+      "source": "https://github.com/s0liton/RommPS/releases",
+      "status": "active",
+      "author": "s0liton",
+      "id": "rommps"
+    },
+    {
       "key": "github.com/saawant12/orbit-play-ps5",
       "seen_in": [
         "original",
@@ -2324,6 +2652,25 @@
       "upstream_id": "memdbg",
       "status": "active",
       "id": "memdbg"
+    },
+    {
+      "key": "github.com/seregonwar/pbs-payload",
+      "seen_in": [
+        "johninnl"
+      ],
+      "hints": [
+        {
+          "asset": "PBS-Payload-0.4.0-beta.11-ps5.elf",
+          "version": "v0.4.0-beta.11"
+        }
+      ],
+      "name": "PBS Payload",
+      "description": "Captures the PS5's picture and sound and serves them to a browser on your network, with recording on the console and a controller in the browser",
+      "category": "Utilities & Tools",
+      "source": "https://github.com/seregonwar/PBS-Payload/releases",
+      "status": "active",
+      "author": "seregonwar",
+      "id": "pbs-payload"
     },
     {
       "key": "github.com/seregonwar/zftpd",
@@ -2378,6 +2725,44 @@
       "id": "chronicloader-ps5-payload"
     },
     {
+      "key": "github.com/strongt1me/ps5-medic-ui-tool",
+      "seen_in": [
+        "johninnl"
+      ],
+      "hints": [
+        {
+          "asset": "ps5medic-launcher.elf",
+          "version": "v0.6.3"
+        }
+      ],
+      "name": "PS5 Medic",
+      "description": "Check-up for a jailbroken PS5's homebrew setup: over 100 rules on HEN, kstuff, ShadowMount+, payloads and games, explained plainly, with fixes you can undo",
+      "category": "Utilities & Tools",
+      "source": "https://github.com/strongt1me/ps5-medic-ui-tool/releases",
+      "status": "active",
+      "author": "strongt1me",
+      "id": "ps5-medic"
+    },
+    {
+      "key": "github.com/strongt1me/ps5-usb-formatierer",
+      "seen_in": [
+        "johninnl"
+      ],
+      "hints": [
+        {
+          "asset": "usb_format.elf",
+          "version": "v2.6.81"
+        }
+      ],
+      "name": "USB Formatter",
+      "description": "Formats, tests and backs up USB drives on the PS5 from a web page, with exFAT set up for ShadowMountPlus and a fake-capacity test",
+      "category": "Utilities & Tools",
+      "source": "https://github.com/strongt1me/ps5-usb-formatierer/releases",
+      "status": "active",
+      "author": "strongt1me",
+      "id": "usb-formatter"
+    },
+    {
       "key": "github.com/stupiditytries/kabuki-ps5",
       "seen_in": [
         "atlas"
@@ -2396,6 +2781,30 @@
       "upstream_id": "kabuki-ps5",
       "status": "active",
       "id": "kabuki-ps5"
+    },
+    {
+      "key": "github.com/sub0x00001/octet",
+      "seen_in": [
+        "johninnl"
+      ],
+      "hints": [
+        {
+          "asset": "octet-2.2.0.elf",
+          "version": "v2.2.0"
+        },
+        {
+          "asset": "octet-probe.elf",
+          "version": "v2.2.0"
+        }
+      ],
+      "name": "padbridge",
+      "description": "Turns USB controllers and receivers into extra DualSense pads, up to four, next to your own DualSense",
+      "category": "Utilities & Tools",
+      "source": "https://github.com/sub0x00001/octet/releases",
+      "id": "padbridge",
+      "asset_pattern": "^octet-[0-9.]+\\.elf$",
+      "status": "active",
+      "author": "sub0x00001"
     },
     {
       "key": "github.com/swordpdf/ps5-mvfg",
@@ -2419,6 +2828,25 @@
       "id": "ps5-mvfg"
     },
     {
+      "key": "github.com/swordpdf/ps5sx2",
+      "seen_in": [
+        "johninnl"
+      ],
+      "hints": [
+        {
+          "asset": "PS5SX2Installer.elf",
+          "version": "vk-285-355"
+        }
+      ],
+      "name": "PS5SX2",
+      "description": "PCSX2 running as a native PS5 app, with a cover-flow shelf, up to 6x resolution on a 4K TV, RetroAchievements and a settings page on your phone",
+      "category": "Utilities & Tools",
+      "source": "https://github.com/Swordpdf/PS5SX2/releases",
+      "status": "active",
+      "author": "swordpdf",
+      "id": "ps5sx2"
+    },
+    {
       "key": "github.com/techsociology/ps5_appcache_remove",
       "seen_in": [
         "atlas"
@@ -2437,6 +2865,25 @@
       "upstream_id": "ps5_appcache_remove",
       "status": "active",
       "id": "ps5_appcache_remove"
+    },
+    {
+      "key": "github.com/tojala1998/openleonidaloader",
+      "seen_in": [
+        "johninnl"
+      ],
+      "hints": [
+        {
+          "asset": "LeonidaAutoload.elf",
+          "version": "v0.5b"
+        }
+      ],
+      "name": "Leonida Autoload",
+      "description": "Open-source GTA VI mod menu payload for PS5 (PPSA38500): teleport, player model, vehicle, world and NPC ESP.",
+      "category": "Game Patches",
+      "source": "https://github.com/tojala1998/OpenLeonidaLoader/releases",
+      "status": "active",
+      "author": "tojala1998",
+      "id": "leonida-autoload"
     },
     {
       "key": "github.com/tojala1998/ps5diag",
@@ -2497,6 +2944,44 @@
       "upstream_id": "ps5-mvfg-fsr4",
       "status": "active",
       "id": "ps5-mvfg-fsr4"
+    },
+    {
+      "key": "github.com/wujiezero/tom-ps5-usbnet",
+      "seen_in": [
+        "johninnl"
+      ],
+      "hints": [
+        {
+          "asset": "tom-ps5-usbnet.elf",
+          "version": "v0.5.0"
+        }
+      ],
+      "name": "tom-ps5-usbnet",
+      "description": "Runs a Realtek USB 2.5G, 5G or 10G network adapter on the PS5 and serves a web file manager over it, with NAS copy and port forwarding",
+      "category": "Utilities & Tools",
+      "source": "https://github.com/wujiezero/tom-ps5-usbnet/releases",
+      "status": "active",
+      "author": "wujiezero",
+      "id": "tom-ps5-usbnet"
+    },
+    {
+      "key": "github.com/x-f1reball-x/elf-launcher",
+      "seen_in": [
+        "johninnl"
+      ],
+      "hints": [
+        {
+          "asset": "elf-launcher.elf",
+          "version": "v2.1.7"
+        }
+      ],
+      "name": "ELF launcher",
+      "description": "Home screen tile and web page for loading ELF payloads, with a catalogue, autoload profiles and updates",
+      "category": "Utilities & Tools",
+      "source": "https://github.com/X-F1REBALL-X/elf-launcher/releases",
+      "status": "active",
+      "author": "x-f1reball-x",
+      "id": "elf-launcher"
     },
     {
       "key": "github.com/x-f1reball-x/hearbridge-ps5",
@@ -2664,6 +3149,49 @@
       "id": "liveshell"
     },
     {
+      "key": "github.com/zizc3/vi-patch",
+      "seen_in": [
+        "johninnl"
+      ],
+      "hints": [
+        {
+          "asset": "vi-patch.elf",
+          "version": "v1.9.5"
+        }
+      ],
+      "name": "VI-Patch",
+      "description": "Patches for GTA VI on PS5 (PPSA38500): FPS unlock, resolution, PS5 Pro presets, ultrawide and weather fixes.",
+      "category": "Game Patches",
+      "source": "https://github.com/ZiZc3/VI-Patch/releases",
+      "status": "active",
+      "author": "zizc3",
+      "id": "vi-patch"
+    },
+    {
+      "key": "github.com/zubastic/ps5-sync-clock",
+      "seen_in": [
+        "johninnl"
+      ],
+      "hints": [
+        {
+          "asset": "sync-clock-auto.elf",
+          "version": "v1.0.2"
+        },
+        {
+          "asset": "sync-clock.elf",
+          "version": "v1.0.2"
+        }
+      ],
+      "name": "Sync Clock",
+      "description": "Sets the PS5 clock from a web page or NTP, with a background payload that repairs the time on consoles with a dead clock battery",
+      "category": "Utilities & Tools",
+      "source": "https://github.com/Zubastic/PS5-Sync-Clock/releases",
+      "id": "sync-clock",
+      "asset_pattern": "^sync-clock\\.elf$",
+      "status": "active",
+      "author": "zubastic"
+    },
+    {
       "key": "theghostonline.dev/theghostonline/007-first-light-ps5",
       "seen_in": [
         "atlas"
@@ -2683,6 +3211,26 @@
       "status": "excluded",
       "reason": "alojado en theghostonline.dev, que devuelve HTTP 500 al descargar desde GitHub Actions",
       "id": "007-first-light-ps5"
+    },
+    {
+      "key": "theghostonline.dev/theghostonline/ghost-vr",
+      "seen_in": [
+        "johninnl"
+      ],
+      "hints": [
+        {
+          "asset": "tgovr.elf",
+          "version": "v1.0.21"
+        }
+      ],
+      "name": "Ghost VR",
+      "description": "PS4 PS VR, PC VR, flat PC and Quest games on PS VR2, on a jailbroken PS5. One app with over 15,000 games, plus streaming to a Quest and from a PC.",
+      "category": "Utilities & Tools",
+      "source": "https://theghostonline.dev/theghostonline/ghost-vr/releases",
+      "status": "excluded",
+      "reason": "alojado en theghostonline.dev, que devuelve HTTP 500 al descargar desde GitHub Actions",
+      "author": "theghostonline",
+      "id": "ghost-vr"
     },
     {
       "key": "theghostonline.dev/theghostonline/nuvio-ps5",
@@ -2746,6 +3294,26 @@
       "status": "excluded",
       "reason": "alojado en theghostonline.dev, que devuelve HTTP 500 al descargar desde GitHub Actions",
       "id": "lz4-compression-for-ps5"
+    },
+    {
+      "key": "theghostonline.dev/theghostonline/ps5vr",
+      "seen_in": [
+        "johninnl"
+      ],
+      "hints": [
+        {
+          "asset": "ps5vr-helper.elf",
+          "version": "v1.3.42"
+        }
+      ],
+      "name": "PS5VR",
+      "description": "A VR video player for PlayStation VR2, running natively on a jailbroken PS5.",
+      "category": "Utilities & Tools",
+      "source": "https://theghostonline.dev/theghostonline/ps5vr/releases",
+      "status": "excluded",
+      "reason": "alojado en theghostonline.dev, que devuelve HTTP 500 al descargar desde GitHub Actions",
+      "author": "theghostonline",
+      "id": "ps5vr"
     }
   ]
 }
