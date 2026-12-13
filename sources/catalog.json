@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12T19:23:12+00:00",
+  "generated": "2026-12-13T02:04:55+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -18,8 +18,8 @@
     },
     {
       "upstream": "JohninNLD-pldmgr-manifest",
-      "status": "ok",
-      "count": 297
+      "status": "error",
+      "reason": "HTTP 404 en https://raw.githubusercontent.com/JohninNLD/pldmgr-manifest/main/payloads.json: 404: Not Found"
     }
   ],
   "counts": {
@@ -2185,8 +2185,8 @@
           "version": "v13.1.32"
         },
         {
-          "asset": "ps5upload-13.1.32.elf",
-          "version": "v13.1.32"
+          "asset": "ps5upload-13.1.33.elf",
+          "version": "v13.1.33"
         },
         {
           "asset": "ps5upload-13.1.31.elf",
