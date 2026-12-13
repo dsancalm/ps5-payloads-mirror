@@ -122,7 +122,7 @@
       "category": "Utilities & Tools",
       "author": "dang3rzone",
       "asset_hint": "haul.elf",
-      "version_hint": "v0.7.1"
+      "version_hint": "v0.8.0"
     },
     {
       "key": "github.com/diegobarbosaa/omnipad-ps5",
@@ -538,8 +538,8 @@
       "description": "Official updates for your PS5 and PS4 games, from any browser. PatchDL runs on the PS5, finds the newest update for every installed game, downloads it with parallel connections and resume, and installs it on the console. Web UI for phone, laptop and TV, plus a home-screen tile. Runs on firmware 1.00 to 13.60.",
       "category": "Utilities & Tools",
       "author": "knutwurst",
-      "asset_hint": "patchdl_0.3.15.elf",
-      "version_hint": "v0.3.15"
+      "asset_hint": "patchdl_0.3.16.elf",
+      "version_hint": "v0.3.16"
     },
     {
       "key": "github.com/lilpez/lpz-framegen",
@@ -792,8 +792,8 @@
       "description": "Send games, apps and homebrew to a jailbroken PS5, and manage the console from your computer, phone or browser.",
       "category": "Networking & Servers",
       "author": "phantomptr",
-      "asset_hint": "ps5upload-13.1.31.elf",
-      "version_hint": "v13.1.31"
+      "asset_hint": "ps5upload-13.1.34.elf",
+      "version_hint": "v13.1.34"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -915,8 +915,8 @@
       "description": "A toolkit for working with PS5 game dumps. Cross-platform - including the PS5 itself.",
       "category": "Utilities & Tools",
       "author": "quer3q",
-      "asset_hint": "ps5-dump-forge-0.6.3-ps5.elf",
-      "version_hint": "v0.6.3"
+      "asset_hint": "ps5-dump-forge-0.6.4-ps5.elf",
+      "version_hint": "v0.6.4"
     },
     {
       "key": "github.com/ramalhoboss/browserps5",
@@ -1061,8 +1061,8 @@
       "description": "Private working copy of Swordpdf/ps5-mvfg (GPL-3.0) for FSR4-Lite upscaler research",
       "category": "Utilities & Tools",
       "author": "windystrife",
-      "asset_hint": "ps5-fg-f4x.elf",
-      "version_hint": "fsr4-f4x-20261207"
+      "asset_hint": "ps5-fg-f7c.elf",
+      "version_hint": "fsr4-f7c-20261213"
     },
     {
       "key": "github.com/x-f1reball-x/hearbridge-ps5",

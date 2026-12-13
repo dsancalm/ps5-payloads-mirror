@@ -460,18 +460,18 @@
   },
   "haul": {
     "id": "haul",
-    "version": "v0.8.0",
-    "filename": "haul_v0.8.0.elf",
-    "checksum": "d8656cd3885f0876d910ebf7dc25529d22c0a514bf0e7ef09cd050bf0f83e7f3",
-    "size": 1066240,
-    "last_update": "2026-12-12",
+    "version": "v0.8.2",
+    "filename": "haul_v0.8.2.elf",
+    "checksum": "ebee88e9af3c841a5670d26a13b74b760f4f6420e646a992932c7253bdf4e683",
+    "size": 1082624,
+    "last_update": "2026-12-13",
     "source_asset": "haul.elf",
-    "source_direct": "https://github.com/Dang3rZone/Haul/releases/download/v0.8.0/haul.elf",
+    "source_direct": "https://github.com/Dang3rZone/Haul/releases/download/v0.8.2/haul.elf",
     "fingerprint": {
-      "asset_id": 870530239,
-      "size": 1066240,
-      "updated_at": "2026-12-12T14:56:55Z",
-      "url": "https://github.com/Dang3rZone/Haul/releases/download/v0.8.0/haul.elf"
+      "asset_id": 874511499,
+      "size": 1082624,
+      "updated_at": "2026-12-13T12:25:00Z",
+      "url": "https://github.com/Dang3rZone/Haul/releases/download/v0.8.2/haul.elf"
     },
     "prerelease": false
   },
@@ -579,18 +579,18 @@
   },
   "kraken-mount": {
     "id": "kraken-mount",
-    "version": "v0.4.5",
-    "filename": "kraken-mount_v0.4.5.elf",
-    "checksum": "aa60afbca183c9f3636a5a381e570af0feab6bb6d371f9acddd1220e8640460f",
-    "size": 5948056,
-    "last_update": "2026-12-10",
+    "version": "v0.5.0",
+    "filename": "kraken-mount_v0.5.0.elf",
+    "checksum": "bc01e55c2f4dc7c65a3a2f4a1abadce2fb2695db836348766af551e2d1409482",
+    "size": 6308616,
+    "last_update": "2026-12-13",
     "source_asset": "kraken-mount.elf",
-    "source_direct": "https://github.com/quer3q/kraken-mount/releases/download/v0.4.5/kraken-mount.elf",
+    "source_direct": "https://github.com/quer3q/kraken-mount/releases/download/v0.5.0/kraken-mount.elf",
     "fingerprint": {
-      "asset_id": 860661358,
-      "size": 5948056,
-      "updated_at": "2026-12-10T14:05:57Z",
-      "url": "https://github.com/quer3q/kraken-mount/releases/download/v0.4.5/kraken-mount.elf"
+      "asset_id": 874355433,
+      "size": 6308616,
+      "updated_at": "2026-12-13T11:38:30Z",
+      "url": "https://github.com/quer3q/kraken-mount/releases/download/v0.5.0/kraken-mount.elf"
     },
     "prerelease": false
   },
@@ -800,18 +800,18 @@
   },
   "nexhen": {
     "id": "nexhen",
-    "version": "v1.05",
-    "filename": "nexhen_v1.05.elf",
-    "checksum": "d4e5c8bcd550c7a7c23605956150e5b265505a59e83fde33406493e01676e7d1",
-    "size": 2102304,
-    "last_update": "2026-12-09",
+    "version": "v1.10",
+    "filename": "nexhen_v1.10.elf",
+    "checksum": "7ca88ac3bb30e45476188df820c33b652bb245baf06f8c910ea5a714c26e131b",
+    "size": 2108872,
+    "last_update": "2026-12-13",
     "source_asset": "nexHEN-PS5.elf",
-    "source_direct": "https://github.com/ItsJokerZz/nexHEN/releases/download/v1.05/nexHEN-PS5.elf",
+    "source_direct": "https://github.com/ItsJokerZz/nexHEN/releases/download/v1.10/nexHEN-PS5.elf",
     "fingerprint": {
-      "asset_id": 857841957,
-      "size": 2102304,
-      "updated_at": "2026-12-10T00:00:55Z",
-      "url": "https://github.com/ItsJokerZz/nexHEN/releases/download/v1.05/nexHEN-PS5.elf"
+      "asset_id": 874292373,
+      "size": 2108872,
+      "updated_at": "2026-12-13T11:18:47Z",
+      "url": "https://github.com/ItsJokerZz/nexHEN/releases/download/v1.10/nexHEN-PS5.elf"
     },
     "prerelease": false
   },
@@ -868,18 +868,18 @@
   },
   "onionhen": {
     "id": "onionhen",
-    "version": "v1.0.0-beta6",
-    "filename": "onionhen_v1.0.0-beta6.elf",
-    "checksum": "59df71ea09c878cd881c64ab727c57894ae02f50ca1dab1652df52c8dde0c4b8",
-    "size": 1724456,
-    "last_update": "2026-12-11",
+    "version": "v1.0.0-beta7",
+    "filename": "onionhen_v1.0.0-beta7.elf",
+    "checksum": "7a3dcbaef129e78a1bac3a5b7044ba8ff1fcb03a1e762a00ef32ab5a638e993b",
+    "size": 1735800,
+    "last_update": "2026-12-13",
     "source_asset": "OnionHEN.elf",
-    "source_direct": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta6/OnionHEN.elf",
+    "source_direct": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta7/OnionHEN.elf",
     "fingerprint": {
-      "asset_id": 865384532,
-      "size": 1724456,
-      "updated_at": "2026-12-11T12:51:19Z",
-      "url": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta6/OnionHEN.elf"
+      "asset_id": 874490926,
+      "size": 1735800,
+      "updated_at": "2026-12-13T12:19:33Z",
+      "url": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta7/OnionHEN.elf"
     },
     "prerelease": false
   },
@@ -1225,18 +1225,18 @@
   },
   "ps5-cleanup": {
     "id": "ps5-cleanup",
-    "version": "v1.7",
-    "filename": "ps5-cleanup_v1.7.elf",
-    "checksum": "95805443e3a1bd5e4187dcdd4b30d6edab26e865b7d05590b9d98e1759cb0a3e",
-    "size": 34962992,
-    "last_update": "2026-12-09",
-    "source_asset": "ps5cleanup_v1.7.elf",
-    "source_direct": "https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/download/v1.7/ps5cleanup_v1.7.elf",
+    "version": "v1.8",
+    "filename": "ps5-cleanup_v1.8.elf",
+    "checksum": "38d0424a4ca88fe922e97a3816e2fd07a57afe7e53b996df1fd88c8f484df0ad",
+    "size": 24821808,
+    "last_update": "2026-12-13",
+    "source_asset": "ps5cleanup_v1.8.elf",
+    "source_direct": "https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/download/v1.8/ps5cleanup_v1.8.elf",
     "fingerprint": {
-      "asset_id": 852997837,
-      "size": 34962992,
-      "updated_at": "2026-12-09T00:40:58Z",
-      "url": "https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/download/v1.7/ps5cleanup_v1.7.elf"
+      "asset_id": 875141209,
+      "size": 24821808,
+      "updated_at": "2026-12-13T15:22:18Z",
+      "url": "https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/download/v1.8/ps5cleanup_v1.8.elf"
     },
     "prerelease": false
   },
@@ -1259,18 +1259,18 @@
   },
   "ps5-control-hub": {
     "id": "ps5-control-hub",
-    "version": "v0.21",
-    "filename": "ps5-control-hub_v0.21.elf",
-    "checksum": "4452070f4452f6fd5b8c7c91bf5132a2c5776515840915e35a0e5ea879ce55e2",
-    "size": 1547232,
-    "last_update": "2026-12-09",
-    "source_asset": "ps5-control-hub-v021.elf",
-    "source_direct": "https://github.com/coru182/PS5-Control-Hub/releases/download/v0.21/ps5-control-hub-v021.elf",
+    "version": "v0.26",
+    "filename": "ps5-control-hub_v0.26.elf",
+    "checksum": "71020a48f5b58fd8d718db49d17549ac036fcf8f66a92107c8d61f3f521307a1",
+    "size": 1624440,
+    "last_update": "2026-12-13",
+    "source_asset": "ps5-control-hub-v026.elf",
+    "source_direct": "https://github.com/coru182/PS5-Control-Hub/releases/download/v0.26/ps5-control-hub-v026.elf",
     "fingerprint": {
-      "asset_id": 853040309,
-      "size": 1547232,
-      "updated_at": "2026-12-09T00:54:55Z",
-      "url": "https://github.com/coru182/PS5-Control-Hub/releases/download/v0.21/ps5-control-hub-v021.elf"
+      "asset_id": 873015210,
+      "size": 1624440,
+      "updated_at": "2026-12-13T04:21:39Z",
+      "url": "https://github.com/coru182/PS5-Control-Hub/releases/download/v0.26/ps5-control-hub-v026.elf"
     },
     "prerelease": false
   },
@@ -1486,12 +1486,12 @@
     "size": 42089832,
     "last_update": "2026-12-12",
     "source_asset": "ps5-fg-f7c.elf",
-    "source_direct": "https://github.com/windystrife/ps5-mvfg-fsr4/releases/download/fsr4-f7c-20261213/ps5-fg-f7c.elf",
+    "source_direct": "https://github.com/windystrife/ps5-vicefx/releases/download/fsr4-f7c-20261213/ps5-fg-f7c.elf",
     "fingerprint": {
       "asset_id": 871559228,
       "size": 42089832,
       "updated_at": "2026-12-12T19:53:10Z",
-      "url": "https://github.com/windystrife/ps5-mvfg-fsr4/releases/download/fsr4-f7c-20261213/ps5-fg-f7c.elf"
+      "url": "https://github.com/windystrife/ps5-vicefx/releases/download/fsr4-f7c-20261213/ps5-fg-f7c.elf"
     },
     "prerelease": false
   },
@@ -1735,18 +1735,18 @@
   },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v13.1.34",
-    "filename": "ps5upload_v13.1.34.elf",
-    "checksum": "4a135341d8efdc33d80302c858c7807a349aec0431aa7452895673af597e2a1c",
+    "version": "v13.1.35",
+    "filename": "ps5upload_v13.1.35.elf",
+    "checksum": "768636f80de90a17d496cd41ad0af71a670cec03127b46718d4e841498d98976",
     "size": 15045944,
     "last_update": "2026-12-13",
-    "source_asset": "ps5upload-13.1.34.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.34/ps5upload-13.1.34.elf",
+    "source_asset": "ps5upload-13.1.35.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.35/ps5upload-13.1.35.elf",
     "fingerprint": {
-      "asset_id": 872580547,
+      "asset_id": 873446418,
       "size": 15045944,
-      "updated_at": "2026-12-13T01:45:50Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.34/ps5upload-13.1.34.elf"
+      "updated_at": "2026-12-13T06:50:34Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.35/ps5upload-13.1.35.elf"
     },
     "prerelease": false
   },
@@ -1991,18 +1991,18 @@
   },
   "vicetuner": {
     "id": "vicetuner",
-    "version": "v2.3.0",
-    "filename": "vicetuner_v2.3.0.elf",
-    "checksum": "61e41f3c9a4f1509611fc8e367fc96123b9d77dabb429dfbd9eb797cefe7ac63",
-    "size": 491584,
-    "last_update": "2026-12-11",
-    "source_asset": "ViceTuner_v2.3.0.elf",
-    "source_direct": "https://github.com/HSgod/ViceTuner/releases/download/v2.3.0/ViceTuner_v2.3.0.elf",
+    "version": "v2.3.1",
+    "filename": "vicetuner_v2.3.1.elf",
+    "checksum": "3d420197ae7cfdf60c49d12a2f5cd4dc2b1d72d5d42f8cc8d4b0e70d86f78c3f",
+    "size": 491632,
+    "last_update": "2026-12-13",
+    "source_asset": "ViceTuner_v2.3.1.elf",
+    "source_direct": "https://github.com/HSgod/ViceTuner/releases/download/v2.3.1/ViceTuner_v2.3.1.elf",
     "fingerprint": {
-      "asset_id": 865407142,
-      "size": 491584,
-      "updated_at": "2026-12-11T12:57:44Z",
-      "url": "https://github.com/HSgod/ViceTuner/releases/download/v2.3.0/ViceTuner_v2.3.0.elf"
+      "asset_id": 874682245,
+      "size": 491632,
+      "updated_at": "2026-12-13T13:13:34Z",
+      "url": "https://github.com/HSgod/ViceTuner/releases/download/v2.3.1/ViceTuner_v2.3.1.elf"
     },
     "prerelease": false
   },
@@ -2127,18 +2127,18 @@
   },
   "ytps5-sponsorblock": {
     "id": "ytps5-sponsorblock",
-    "version": "v1.2.0",
-    "filename": "ytps5-sponsorblock_v1.2.0.elf",
-    "checksum": "bbbf486e1e5c632916a22f86381e2948cbefd8d8bbd3ffa33978b954499b1036",
-    "size": 8978888,
-    "last_update": "2026-11-05",
+    "version": "v1.3.0",
+    "filename": "ytps5-sponsorblock_v1.3.0.elf",
+    "checksum": "522327b90f73e28b1ae047fcdd7fb0b994087d32e312adaeda1c64f125ef89ac",
+    "size": 8995656,
+    "last_update": "2026-12-13",
     "source_asset": "ytps5.elf",
-    "source_direct": "https://github.com/MasterShivnath007/ytps5-sponsorblock/releases/download/v1.2.0/ytps5.elf",
+    "source_direct": "https://github.com/MasterShivnath007/ytps5-sponsorblock/releases/download/v1.3.0/ytps5.elf",
     "fingerprint": {
-      "asset_id": 712490605,
-      "size": 8978888,
-      "updated_at": "2026-11-05T07:29:26Z",
-      "url": "https://github.com/MasterShivnath007/ytps5-sponsorblock/releases/download/v1.2.0/ytps5.elf"
+      "asset_id": 873360868,
+      "size": 8995656,
+      "updated_at": "2026-12-13T06:22:51Z",
+      "url": "https://github.com/MasterShivnath007/ytps5-sponsorblock/releases/download/v1.3.0/ytps5.elf"
     },
     "prerelease": false
   },
