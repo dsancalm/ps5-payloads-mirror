@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T16:09:13+00:00",
+  "generated": "2026-12-14T06:31:23+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -23,8 +23,8 @@
     }
   ],
   "counts": {
-    "total": 141,
-    "active": 130,
+    "total": 142,
+    "active": 131,
     "excluded": 11
   },
   "sources": [
@@ -186,7 +186,7 @@
         },
         {
           "asset": "OnionHEN.elf",
-          "version": "v1.0.0-beta6"
+          "version": "v1.0.0-beta7"
         }
       ],
       "name": "onionHEN",
@@ -334,8 +334,8 @@
       ],
       "hints": [
         {
-          "asset": "ps5-control-hub-v021.elf",
-          "version": "v0.21"
+          "asset": "ps5-control-hub-v026.elf",
+          "version": "v0.26"
         }
       ],
       "name": "PS5-Control-Hub",
@@ -355,7 +355,7 @@
       "hints": [
         {
           "asset": "haul.elf",
-          "version": "v0.8.0"
+          "version": "v1.0.0"
         }
       ],
       "name": "Haul",
@@ -1044,8 +1044,8 @@
       ],
       "hints": [
         {
-          "asset": "ViceTuner_v2.3.0.elf",
-          "version": "v2.3.0"
+          "asset": "ViceTuner_v2.3.1.elf",
+          "version": "v2.3.1"
         }
       ],
       "name": "ViceTuner",
@@ -1202,7 +1202,7 @@
       "hints": [
         {
           "asset": "nexHEN-PS5.elf",
-          "version": "v1.05"
+          "version": "v1.10"
         }
       ],
       "name": "nexHEN",
@@ -1706,7 +1706,7 @@
       "hints": [
         {
           "asset": "ytps5.elf",
-          "version": "v1.2.0"
+          "version": "v1.3.0"
         }
       ],
       "name": "ytps5-sponsorblock",
@@ -2185,12 +2185,12 @@
           "version": "v13.1.35"
         },
         {
-          "asset": "ps5upload-13.1.35.elf",
-          "version": "v13.1.35"
+          "asset": "ps5upload-13.1.37.elf",
+          "version": "v13.1.37"
         },
         {
-          "asset": "ps5upload-13.1.34.elf",
-          "version": "v13.1.34"
+          "asset": "ps5upload-13.1.35.elf",
+          "version": "v13.1.35"
         }
       ],
       "name": "ps5upload",
@@ -2476,7 +2476,7 @@
         },
         {
           "asset": "kraken-mount.elf",
-          "version": "v0.4.5"
+          "version": "v0.5.0"
         }
       ],
       "name": "kraken-mount",
@@ -2927,9 +2927,7 @@
     },
     {
       "key": "github.com/windystrife/ps5-mvfg-fsr4",
-      "seen_in": [
-        "atlas"
-      ],
+      "seen_in": [],
       "hints": [
         {
           "asset": "ps5-fg-f7c.elf",
@@ -2942,8 +2940,28 @@
       "author": "windystrife",
       "source": "https://github.com/windystrife/ps5-mvfg-fsr4/releases",
       "upstream_id": "ps5-mvfg-fsr4",
+      "id": "ps5-mvfg-fsr4",
+      "status": "active"
+    },
+    {
+      "key": "github.com/windystrife/ps5-vicefx",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5-fg-f7c.elf",
+          "version": "fsr4-f7c-20261213"
+        }
+      ],
+      "name": "ps5-vicefx",
+      "description": "ViceFX: FSR4 upscaling and frame generation for GTA VI on PS5 (fork of Swordpdf/ps5-mvfg)",
+      "category": "Utilities & Tools",
+      "author": "windystrife",
+      "source": "https://github.com/windystrife/ps5-vicefx/releases",
+      "upstream_id": "ps5-vicefx",
       "status": "active",
-      "id": "ps5-mvfg-fsr4"
+      "id": "ps5-vicefx"
     },
     {
       "key": "github.com/wujiezero/tom-ps5-usbnet",
@@ -3062,8 +3080,8 @@
       ],
       "hints": [
         {
-          "asset": "ps5cleanup_v1.7.elf",
-          "version": "v1.7"
+          "asset": "ps5cleanup_v1.8.elf",
+          "version": "v1.8"
         }
       ],
       "name": "PS5-Cleanup",

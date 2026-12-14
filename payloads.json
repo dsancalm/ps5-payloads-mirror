@@ -3,6 +3,51 @@
   "icons_url": "icons.json",
   "payloads": [
     {
+      "id": "ps5upload",
+      "name": "ps5upload",
+      "filename": "ps5upload_v13.1.37.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5upload_v13.1.37.elf",
+      "source": "https://github.com/phantomptr/ps5upload/releases",
+      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.37/ps5upload-13.1.37.elf",
+      "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
+      "version": "v13.1.37",
+      "last_update": "2026-12-14",
+      "category": "Networking & Servers",
+      "checksum": "358022cb97961d7f7495d977dd3a8994a654bd344db14d1e4970c70c60303edc",
+      "author": "phantomptr",
+      "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0"
+    },
+    {
+      "id": "playtime-tracker",
+      "name": "Playtime Tracker",
+      "filename": "playtime-tracker_v1.6.0.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/playtime-tracker_v1.6.0.elf",
+      "source": "https://github.com/gowithme-club/ps5-playtime-tracker/releases",
+      "source_direct": "https://github.com/gowithme-club/ps5-playtime-tracker/releases/download/v1.6.0/gowithme.club_v1.6.0.elf",
+      "description": "Track PS5 and PS4 play sessions and trophies and sync them to a gowithme.club profile.",
+      "version": "v1.6.0",
+      "last_update": "2026-12-14",
+      "category": "Utilities & Tools",
+      "checksum": "b8ee0aa99529750cc3967678341347d8826f312d50f70eec0d59f285e1845a17",
+      "author": "gowithme-club",
+      "icon_key": "6622f33c959bae0dab7c1ff35bf33d3fe8a2dc3e7aac411daf619b1c98ace96d"
+    },
+    {
+      "id": "launcher5",
+      "name": "Launcher5",
+      "filename": "launcher5_v2.5.19.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/launcher5_v2.5.19.elf",
+      "source": "https://github.com/cedsaill3/Launcher5/releases",
+      "source_direct": "https://github.com/cedsaill3/Launcher5/releases/download/v2.5.19/launcher5.elf",
+      "description": "Game loader with 3D Cover Flow, a cover grid and a carousel for your PS5 and PS4 games, homebrew, emulators and payloads, with 17 themes",
+      "version": "v2.5.19",
+      "last_update": "2026-12-14",
+      "category": "Utilities & Tools",
+      "checksum": "28229e90b520418dd1688c9b47d5e88cb9529335c52d36c6496f7b9f4daadc2f",
+      "author": "cedsaill3",
+      "icon_key": "0cd854be6177233113c59b4c16d27ad40cbf6ec2abff625e66030ea832419a18"
+    },
+    {
       "id": "ytps5-sponsorblock",
       "name": "ytps5-sponsorblock",
       "filename": "ytps5-sponsorblock_v1.3.0.elf",
@@ -31,21 +76,6 @@
       "checksum": "3d420197ae7cfdf60c49d12a2f5cd4dc2b1d72d5d42f8cc8d4b0e70d86f78c3f",
       "author": "HSgod",
       "icon_key": "15077edac3d26a56e243b0cfd672d3308d3ff2f8e477cc97aa74704c5faf76d4"
-    },
-    {
-      "id": "ps5upload",
-      "name": "ps5upload",
-      "filename": "ps5upload_v13.1.35.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5upload_v13.1.35.elf",
-      "source": "https://github.com/phantomptr/ps5upload/releases",
-      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.35/ps5upload-13.1.35.elf",
-      "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
-      "version": "v13.1.35",
-      "last_update": "2026-12-13",
-      "category": "Networking & Servers",
-      "checksum": "768636f80de90a17d496cd41ad0af71a670cec03127b46718d4e841498d98976",
-      "author": "phantomptr",
-      "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0"
     },
     {
       "id": "ps5-control-hub",
@@ -125,17 +155,32 @@
     {
       "id": "haul",
       "name": "Haul",
-      "filename": "haul_v0.8.2.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/haul_v0.8.2.elf",
+      "filename": "haul_v1.0.0.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/haul_v1.0.0.elf",
       "source": "https://github.com/dang3rzone/haul/releases",
-      "source_direct": "https://github.com/Dang3rZone/Haul/releases/download/v0.8.2/haul.elf",
+      "source_direct": "https://github.com/Dang3rZone/Haul/releases/download/v1.0.0/haul.elf",
       "description": "PS5 game storage and file manager for jailbroken consoles. See every game on every drive, move them safely between internal storage, M.2 and USB, back them up to your PC, clean up leftovers and remove languages you don't use.",
-      "version": "v0.8.2",
+      "version": "v1.0.0",
       "last_update": "2026-12-13",
       "category": "Utilities & Tools",
-      "checksum": "ebee88e9af3c841a5670d26a13b74b760f4f6420e646a992932c7253bdf4e683",
+      "checksum": "469ab124400c1ddc713aba8fc077233c41e705451bf1c9fb4a1817b74a65d0ac",
       "author": "dang3rzone",
       "icon_key": "7a92134309b2d52f0cfd1d31f552f487a2f450c292dfaca3598f843cf0b0d84c"
+    },
+    {
+      "id": "ps5-vicefx",
+      "name": "ps5-vicefx",
+      "filename": "ps5-vicefx_fsr4-f7c-20261213.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-vicefx_fsr4-f7c-20261213.elf",
+      "source": "https://github.com/windystrife/ps5-vicefx/releases",
+      "source_direct": "https://github.com/windystrife/ps5-vicefx/releases/download/fsr4-f7c-20261213/ps5-fg-f7c.elf",
+      "description": "ViceFX: FSR4 upscaling and frame generation for GTA VI on PS5 (fork of Swordpdf/ps5-mvfg)",
+      "version": "fsr4-f7c-20261213",
+      "last_update": "2026-12-12",
+      "category": "Utilities & Tools",
+      "checksum": "91feaf6f6b4e79e63dd6322d3dc819aa92a6db5be421717fce4f7e0b7de26d14",
+      "author": "windystrife",
+      "icon_key": "f2a87e982535206d728bebcd35162e4d52fe5827d22382127ab57a7236648dd9"
     },
     {
       "id": "ps5-patchdl",
@@ -151,20 +196,6 @@
       "checksum": "2a8396ee08da771d6dca41a26d4a2242e12737ac2d37844b2f9ba9728b59bd40",
       "author": "knutwurst",
       "icon_key": "1c4ac040504d89e16705bff96a0f10eeba0c8d074fc5c2053b1747bcce210dc6"
-    },
-    {
-      "id": "ps5-mvfg-fsr4",
-      "name": "ps5-mvfg-fsr4",
-      "filename": "ps5-mvfg-fsr4_fsr4-f7c-20261213.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-mvfg-fsr4_fsr4-f7c-20261213.elf",
-      "source": "https://github.com/windystrife/ps5-mvfg-fsr4/releases",
-      "source_direct": "https://github.com/windystrife/ps5-vicefx/releases/download/fsr4-f7c-20261213/ps5-fg-f7c.elf",
-      "description": "Private working copy of Swordpdf/ps5-mvfg (GPL-3.0) for FSR4-Lite upscaler research",
-      "version": "fsr4-f7c-20261213",
-      "last_update": "2026-12-12",
-      "category": "Utilities & Tools",
-      "checksum": "8c0d47904fc623d8fa53721719f6e84cbfbab01a60a7f8d4350f4a9ce7fb4c62",
-      "author": "windystrife"
     },
     {
       "id": "ps5-dump-forge",
@@ -195,21 +226,6 @@
       "checksum": "92d06dd7b8e58675368eb8be9b837fc7e44f98a255603b41b63f4de2c40b7257",
       "author": "jpemendonca",
       "icon_key": "ee32da74f39721f678dacac1bb1af9106d7b506bf465484979d7b3a778e755da"
-    },
-    {
-      "id": "launcher5",
-      "name": "Launcher5",
-      "filename": "launcher5_v2.5.15.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/launcher5_v2.5.15.elf",
-      "source": "https://github.com/cedsaill3/Launcher5/releases",
-      "source_direct": "https://github.com/cedsaill3/Launcher5/releases/download/v2.5.15/launcher5.elf",
-      "description": "Game loader with 3D Cover Flow, a cover grid and a carousel for your PS5 and PS4 games, homebrew, emulators and payloads, with 17 themes",
-      "version": "v2.5.15",
-      "last_update": "2026-12-12",
-      "category": "Utilities & Tools",
-      "checksum": "c37793937357139b3f2253198fe6ec861ff4d25025062a834141792bfc6727a2",
-      "author": "cedsaill3",
-      "icon_key": "0cd854be6177233113c59b4c16d27ad40cbf6ec2abff625e66030ea832419a18"
     },
     {
       "id": "hearbridge-ps5",
@@ -606,21 +622,6 @@
       "checksum": "43817f3d8bc7ab7fde0d38b042b16bd5593999ffca00cbcceef0d9efde087e43",
       "author": "itsplk",
       "icon_key": "450a56e0558f8df054e4b51487e370a87e88e139b354d435c64bb4eeaf593346"
-    },
-    {
-      "id": "playtime-tracker",
-      "name": "Playtime Tracker",
-      "filename": "playtime-tracker_v1.5.0.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/playtime-tracker_v1.5.0.elf",
-      "source": "https://github.com/gowithme-club/ps5-playtime-tracker/releases",
-      "source_direct": "https://github.com/gowithme-club/ps5-playtime-tracker/releases/download/v1.5.0/gowithme.club_v1.5.0.elf",
-      "description": "Track PS5 and PS4 play sessions and trophies and sync them to a gowithme.club profile.",
-      "version": "v1.5.0",
-      "last_update": "2026-12-05",
-      "category": "Utilities & Tools",
-      "checksum": "a3fb28673c88d58c1566b75045335459e160c7a944ad719bd2e09e42dbf90e5c",
-      "author": "gowithme-club",
-      "icon_key": "6622f33c959bae0dab7c1ff35bf33d3fe8a2dc3e7aac411daf619b1c98ace96d"
     },
     {
       "id": "elf-launcher",

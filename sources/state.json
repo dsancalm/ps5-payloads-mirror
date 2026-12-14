@@ -460,18 +460,18 @@
   },
   "haul": {
     "id": "haul",
-    "version": "v0.8.2",
-    "filename": "haul_v0.8.2.elf",
-    "checksum": "ebee88e9af3c841a5670d26a13b74b760f4f6420e646a992932c7253bdf4e683",
+    "version": "v1.0.0",
+    "filename": "haul_v1.0.0.elf",
+    "checksum": "469ab124400c1ddc713aba8fc077233c41e705451bf1c9fb4a1817b74a65d0ac",
     "size": 1082624,
     "last_update": "2026-12-13",
     "source_asset": "haul.elf",
-    "source_direct": "https://github.com/Dang3rZone/Haul/releases/download/v0.8.2/haul.elf",
+    "source_direct": "https://github.com/Dang3rZone/Haul/releases/download/v1.0.0/haul.elf",
     "fingerprint": {
-      "asset_id": 874511499,
+      "asset_id": 876139202,
       "size": 1082624,
-      "updated_at": "2026-12-13T12:25:00Z",
-      "url": "https://github.com/Dang3rZone/Haul/releases/download/v0.8.2/haul.elf"
+      "updated_at": "2026-12-13T19:51:35Z",
+      "url": "https://github.com/Dang3rZone/Haul/releases/download/v1.0.0/haul.elf"
     },
     "prerelease": false
   },
@@ -664,18 +664,18 @@
   },
   "launcher5": {
     "id": "launcher5",
-    "version": "v2.5.15",
-    "filename": "launcher5_v2.5.15.elf",
-    "checksum": "c37793937357139b3f2253198fe6ec861ff4d25025062a834141792bfc6727a2",
-    "size": 59183176,
-    "last_update": "2026-12-12",
+    "version": "v2.5.19",
+    "filename": "launcher5_v2.5.19.elf",
+    "checksum": "28229e90b520418dd1688c9b47d5e88cb9529335c52d36c6496f7b9f4daadc2f",
+    "size": 61330728,
+    "last_update": "2026-12-14",
     "source_asset": "launcher5.elf",
-    "source_direct": "https://github.com/cedsaill3/Launcher5/releases/download/v2.5.15/launcher5.elf",
+    "source_direct": "https://github.com/cedsaill3/Launcher5/releases/download/v2.5.19/launcher5.elf",
     "fingerprint": {
-      "asset_id": 872069141,
-      "size": 59183176,
-      "updated_at": "2026-12-12T22:40:51Z",
-      "url": "https://github.com/cedsaill3/Launcher5/releases/download/v2.5.15/launcher5.elf"
+      "asset_id": 877141073,
+      "size": 61330728,
+      "updated_at": "2026-12-14T00:54:50Z",
+      "url": "https://github.com/cedsaill3/Launcher5/releases/download/v2.5.19/launcher5.elf"
     },
     "prerelease": false
   },
@@ -987,18 +987,18 @@
   },
   "playtime-tracker": {
     "id": "playtime-tracker",
-    "version": "v1.5.0",
-    "filename": "playtime-tracker_v1.5.0.elf",
-    "checksum": "a3fb28673c88d58c1566b75045335459e160c7a944ad719bd2e09e42dbf90e5c",
-    "size": 1740688,
-    "last_update": "2026-12-05",
-    "source_asset": "gowithme.club_v1.5.0.elf",
-    "source_direct": "https://github.com/gowithme-club/ps5-playtime-tracker/releases/download/v1.5.0/gowithme.club_v1.5.0.elf",
+    "version": "v1.6.0",
+    "filename": "playtime-tracker_v1.6.0.elf",
+    "checksum": "b8ee0aa99529750cc3967678341347d8826f312d50f70eec0d59f285e1845a17",
+    "size": 1810552,
+    "last_update": "2026-12-14",
+    "source_asset": "gowithme.club_v1.6.0.elf",
+    "source_direct": "https://github.com/gowithme-club/ps5-playtime-tracker/releases/download/v1.6.0/gowithme.club_v1.6.0.elf",
     "fingerprint": {
-      "asset_id": 834521033,
-      "size": 1740688,
-      "updated_at": "2026-12-05T00:06:19Z",
-      "url": "https://github.com/gowithme-club/ps5-playtime-tracker/releases/download/v1.5.0/gowithme.club_v1.5.0.elf"
+      "asset_id": 877452875,
+      "size": 1810552,
+      "updated_at": "2026-12-14T02:33:14Z",
+      "url": "https://github.com/gowithme-club/ps5-playtime-tracker/releases/download/v1.6.0/gowithme.club_v1.6.0.elf"
     },
     "prerelease": false
   },
@@ -1481,16 +1481,16 @@
   "ps5-mvfg-fsr4": {
     "id": "ps5-mvfg-fsr4",
     "version": "fsr4-f7c-20261213",
-    "filename": "ps5-mvfg-fsr4_fsr4-f7c-20261213.elf",
-    "checksum": "8c0d47904fc623d8fa53721719f6e84cbfbab01a60a7f8d4350f4a9ce7fb4c62",
-    "size": 42089832,
+    "filename": "ps5-mvfg-fsr4_fsr4-f7c-20261213_91feaf6f.elf",
+    "checksum": "91feaf6f6b4e79e63dd6322d3dc819aa92a6db5be421717fce4f7e0b7de26d14",
+    "size": 34568400,
     "last_update": "2026-12-12",
     "source_asset": "ps5-fg-f7c.elf",
     "source_direct": "https://github.com/windystrife/ps5-vicefx/releases/download/fsr4-f7c-20261213/ps5-fg-f7c.elf",
     "fingerprint": {
-      "asset_id": 871559228,
-      "size": 42089832,
-      "updated_at": "2026-12-12T19:53:10Z",
+      "asset_id": 877532717,
+      "size": 34568400,
+      "updated_at": "2026-12-14T02:58:32Z",
       "url": "https://github.com/windystrife/ps5-vicefx/releases/download/fsr4-f7c-20261213/ps5-fg-f7c.elf"
     },
     "prerelease": false
@@ -1611,6 +1611,23 @@
       "size": 25311736,
       "updated_at": "2026-10-09T17:10:38Z",
       "url": "https://github.com/neokuze/ps5-tailscale/releases/download/1.0.0/tailscale-1.0.0.elf"
+    },
+    "prerelease": false
+  },
+  "ps5-vicefx": {
+    "id": "ps5-vicefx",
+    "version": "fsr4-f7c-20261213",
+    "filename": "ps5-vicefx_fsr4-f7c-20261213.elf",
+    "checksum": "91feaf6f6b4e79e63dd6322d3dc819aa92a6db5be421717fce4f7e0b7de26d14",
+    "size": 34568400,
+    "last_update": "2026-12-12",
+    "source_asset": "ps5-fg-f7c.elf",
+    "source_direct": "https://github.com/windystrife/ps5-vicefx/releases/download/fsr4-f7c-20261213/ps5-fg-f7c.elf",
+    "fingerprint": {
+      "asset_id": 877532717,
+      "size": 34568400,
+      "updated_at": "2026-12-14T02:58:32Z",
+      "url": "https://github.com/windystrife/ps5-vicefx/releases/download/fsr4-f7c-20261213/ps5-fg-f7c.elf"
     },
     "prerelease": false
   },
@@ -1735,18 +1752,18 @@
   },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v13.1.35",
-    "filename": "ps5upload_v13.1.35.elf",
-    "checksum": "768636f80de90a17d496cd41ad0af71a670cec03127b46718d4e841498d98976",
-    "size": 15045944,
-    "last_update": "2026-12-13",
-    "source_asset": "ps5upload-13.1.35.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.35/ps5upload-13.1.35.elf",
+    "version": "v13.1.37",
+    "filename": "ps5upload_v13.1.37.elf",
+    "checksum": "358022cb97961d7f7495d977dd3a8994a654bd344db14d1e4970c70c60303edc",
+    "size": 15047744,
+    "last_update": "2026-12-14",
+    "source_asset": "ps5upload-13.1.37.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.37/ps5upload-13.1.37.elf",
     "fingerprint": {
-      "asset_id": 873446418,
-      "size": 15045944,
-      "updated_at": "2026-12-13T06:50:34Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.35/ps5upload-13.1.35.elf"
+      "asset_id": 877724252,
+      "size": 15047744,
+      "updated_at": "2026-12-14T04:02:01Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.37/ps5upload-13.1.37.elf"
     },
     "prerelease": false
   },

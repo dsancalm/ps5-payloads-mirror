@@ -67,7 +67,7 @@
       "category": "System & Jailbreak",
       "author": "aydencharles",
       "asset_hint": "OnionHEN.elf",
-      "version_hint": "v1.0.0-beta6"
+      "version_hint": "v1.0.0-beta7"
     },
     {
       "key": "github.com/b4ckd0orl/davinci-core",
@@ -110,8 +110,8 @@
       "description": "Mouse and keyboard support for unsupported PS5 games",
       "category": "Utilities & Tools",
       "author": "coru182",
-      "asset_hint": "ps5-control-hub-v021.elf",
-      "version_hint": "v0.21"
+      "asset_hint": "ps5-control-hub-v026.elf",
+      "version_hint": "v0.26"
     },
     {
       "key": "github.com/dang3rzone/haul",
@@ -122,7 +122,7 @@
       "category": "Utilities & Tools",
       "author": "dang3rzone",
       "asset_hint": "haul.elf",
-      "version_hint": "v0.8.0"
+      "version_hint": "v1.0.0"
     },
     {
       "key": "github.com/diegobarbosaa/omnipad-ps5",
@@ -369,8 +369,8 @@
       "description": "Unlock FPS/FrameGen/VRR LFC and explore Vice City in a different way on jailbroken PS5, better than ever before [.elf]",
       "category": "Utilities & Tools",
       "author": "HSgod",
-      "asset_hint": "ViceTuner_v2.3.0.elf",
-      "version_hint": "v2.3.0"
+      "asset_hint": "ViceTuner_v2.3.1.elf",
+      "version_hint": "v2.3.1"
     },
     {
       "key": "github.com/igorwojda/ps5-disk-space-analyzer",
@@ -439,7 +439,7 @@
       "category": "Utilities & Tools",
       "author": "ItsJokerZz",
       "asset_hint": "nexHEN-PS5.elf",
-      "version_hint": "v1.05"
+      "version_hint": "v1.10"
     },
     {
       "key": "github.com/itsplk/ps5-lapy-jb-daemon",
@@ -606,7 +606,7 @@
       "category": "Utilities & Tools",
       "author": "MasterShivnath007",
       "asset_hint": "ytps5.elf",
-      "version_hint": "v1.2.0"
+      "version_hint": "v1.3.0"
     },
     {
       "key": "github.com/megacadedev/yetanothercontrollerenabler",
@@ -792,8 +792,8 @@
       "description": "Send games, apps and homebrew to a jailbroken PS5, and manage the console from your computer, phone or browser.",
       "category": "Networking & Servers",
       "author": "phantomptr",
-      "asset_hint": "ps5upload-13.1.34.elf",
-      "version_hint": "v13.1.34"
+      "asset_hint": "ps5upload-13.1.35.elf",
+      "version_hint": "v13.1.35"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -901,11 +901,11 @@
       "source": "https://github.com/quer3q/kraken-mount",
       "id": "kraken-mount",
       "name": "kraken-mount",
-      "description": "Minimalist PS5 game mounter",
+      "description": "Minimalist PS5/PS4 game mounter and Library manager",
       "category": "Utilities & Tools",
       "author": "quer3q",
       "asset_hint": "kraken-mount.elf",
-      "version_hint": "v0.4.5"
+      "version_hint": "v0.5.0"
     },
     {
       "key": "github.com/quer3q/ps5-dump-forge",
@@ -1054,11 +1054,11 @@
       "version_hint": "v2.0.6"
     },
     {
-      "key": "github.com/windystrife/ps5-mvfg-fsr4",
-      "source": "https://github.com/windystrife/ps5-mvfg-fsr4",
-      "id": "ps5-mvfg-fsr4",
-      "name": "ps5-mvfg-fsr4",
-      "description": "Private working copy of Swordpdf/ps5-mvfg (GPL-3.0) for FSR4-Lite upscaler research",
+      "key": "github.com/windystrife/ps5-vicefx",
+      "source": "https://github.com/windystrife/ps5-vicefx",
+      "id": "ps5-vicefx",
+      "name": "ps5-vicefx",
+      "description": "ViceFX: FSR4 upscaling and frame generation for GTA VI on PS5 (fork of Swordpdf/ps5-mvfg)",
       "category": "Utilities & Tools",
       "author": "windystrife",
       "asset_hint": "ps5-fg-f7c.elf",
@@ -1105,8 +1105,8 @@
       "description": "Clean up a jailbroken PS5 like new, no reinstall.",
       "category": "Utilities & Tools",
       "author": "xXBneutzerNameXx",
-      "asset_hint": "ps5cleanup_v1.7.elf",
-      "version_hint": "v1.7",
+      "asset_hint": "ps5cleanup_v1.8.elf",
+      "version_hint": "v1.8",
       "asset_pattern": "^ps5cleanup_v[0-9.]+\\.elf$"
     },
     {
