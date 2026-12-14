@@ -1,7 +1,7 @@
 {
   "upstream": "lucaszhongsj-ps5-payloads-atlas",
   "catalog": "https://raw.githubusercontent.com/lucaszhongsj/ps5-payloads-atlas/main/payloads.json",
-  "count": 108,
+  "count": 109,
   "entries": [
     {
       "key": "codeberg.org/elmonomalva0/any-pad-ps5",
@@ -650,6 +650,17 @@
       "author": "MiladRTX",
       "asset_hint": "breeze.elf",
       "version_hint": "v1.9.1"
+    },
+    {
+      "key": "github.com/mixiaodiao/gta6-voice-loader",
+      "source": "https://github.com/mixiaodiao/gta6-voice-loader",
+      "id": "gta6-voice-loader",
+      "name": "gta6-voice-loader",
+      "description": "PS5 中文语音加载器 v0.9.26.1214.2：支持警讯/主角/其他语音独立开关，含源码、ELF、构建与 pack 工具。4.00–13.60 指定固件实验适配，详见兼容性说明。不含游戏或配音素材。",
+      "category": "Loaders",
+      "author": "mixiaodiao",
+      "asset_hint": "gta6-voice-0.9.26.1214.2.elf",
+      "version_hint": "v0.9.26.1214.2"
     },
     {
       "key": "github.com/mortyzip/keepawake",

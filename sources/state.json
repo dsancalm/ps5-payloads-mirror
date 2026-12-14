@@ -458,6 +458,23 @@
     },
     "prerelease": false
   },
+  "gta6-voice-loader": {
+    "id": "gta6-voice-loader",
+    "version": "v0.9.26.1214.2",
+    "filename": "gta6-voice-loader_v0.9.26.1214.2.elf",
+    "checksum": "ac1ed5ef7ceaa51ce70c9d74a3228a1bbc65c4a4197745718fc9633f8b5b5d12",
+    "size": 130512,
+    "last_update": "2026-12-14",
+    "source_asset": "gta6-voice-0.9.26.1214.2.elf",
+    "source_direct": "https://github.com/mixiaodiao/gta6-voice-loader/releases/download/v0.9.26.1214.2/gta6-voice-0.9.26.1214.2.elf",
+    "fingerprint": {
+      "asset_id": 879853323,
+      "size": 130512,
+      "updated_at": "2026-12-14T13:35:12Z",
+      "url": "https://github.com/mixiaodiao/gta6-voice-loader/releases/download/v0.9.26.1214.2/gta6-voice-0.9.26.1214.2.elf"
+    },
+    "prerelease": false
+  },
   "haul": {
     "id": "haul",
     "version": "v1.1.0",
@@ -494,18 +511,18 @@
   },
   "home-screen-manager": {
     "id": "home-screen-manager",
-    "version": "v2.3",
-    "filename": "home-screen-manager_v2.3.elf",
-    "checksum": "3ce423d5b0aed089a7054f34c98781a95b68f3208b0d601723167234e95e339b",
-    "size": 2165136,
-    "last_update": "2026-12-04",
+    "version": "v2.4",
+    "filename": "home-screen-manager_v2.4.elf",
+    "checksum": "a0b08e71d3cd019303319a06fb335126ab0968179edf47e80fc75c5051527e76",
+    "size": 2247216,
+    "last_update": "2026-12-14",
     "source_asset": "HomeScreenManager.elf",
-    "source_direct": "https://github.com/lazyboy6791/PS5HomeScreenManager/releases/download/v2.3/HomeScreenManager.elf",
+    "source_direct": "https://github.com/lazyboy6791/PS5HomeScreenManager/releases/download/v2.4/HomeScreenManager.elf",
     "fingerprint": {
-      "asset_id": 830902081,
-      "size": 2165136,
-      "updated_at": "2026-12-04T06:54:55Z",
-      "url": "https://github.com/lazyboy6791/PS5HomeScreenManager/releases/download/v2.3/HomeScreenManager.elf"
+      "asset_id": 878264650,
+      "size": 2247216,
+      "updated_at": "2026-12-14T06:50:21Z",
+      "url": "https://github.com/lazyboy6791/PS5HomeScreenManager/releases/download/v2.4/HomeScreenManager.elf"
     },
     "prerelease": false
   },

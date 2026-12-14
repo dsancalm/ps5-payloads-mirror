@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T17:56:30+00:00",
+  "generated": "2026-12-14T21:59:02+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -14,7 +14,7 @@
     {
       "upstream": "lucaszhongsj-ps5-payloads-atlas",
       "status": "ok",
-      "count": 108
+      "count": 109
     },
     {
       "upstream": "JohninNLD-pldmgr-manifest",
@@ -23,8 +23,8 @@
     }
   ],
   "counts": {
-    "total": 143,
-    "active": 132,
+    "total": 144,
+    "active": 133,
     "excluded": 11
   },
   "sources": [
@@ -1834,6 +1834,26 @@
       "status": "active",
       "author": "mistertemaki",
       "id": "snes9x"
+    },
+    {
+      "key": "github.com/mixiaodiao/gta6-voice-loader",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "gta6-voice-0.9.26.1214.2.elf",
+          "version": "v0.9.26.1214.2"
+        }
+      ],
+      "name": "gta6-voice-loader",
+      "description": "PS5 中文语音加载器 v0.9.26.1214.2：支持警讯/主角/其他语音独立开关，含源码、ELF、构建与 pack 工具。4.00–13.60 指定固件实验适配，详见兼容性说明。不含游戏或配音素材。",
+      "category": "Loaders",
+      "author": "mixiaodiao",
+      "source": "https://github.com/mixiaodiao/gta6-voice-loader/releases",
+      "upstream_id": "gta6-voice-loader",
+      "status": "active",
+      "id": "gta6-voice-loader"
     },
     {
       "key": "github.com/mortyzip/keepawake",

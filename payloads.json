@@ -123,6 +123,21 @@
       "icon_key": "2f3e6724de008b9a5db8d6ec44a976be35a30aa17cad7788a5e8a469f87f6a7e"
     },
     {
+      "id": "home-screen-manager",
+      "name": "Home Screen Manager",
+      "filename": "home-screen-manager_v2.4.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/home-screen-manager_v2.4.elf",
+      "source": "https://github.com/lazyboy6791/PS5HomeScreenManager/releases",
+      "source_direct": "https://github.com/lazyboy6791/PS5HomeScreenManager/releases/download/v2.4/HomeScreenManager.elf",
+      "description": "Folders, hidden tiles, new names, icons and backgrounds, your own tile order and bulk wallpapers for the PS5 home screen, from a menu in the browser or on your phone",
+      "version": "v2.4",
+      "last_update": "2026-12-14",
+      "category": "Utilities & Tools",
+      "checksum": "a0b08e71d3cd019303319a06fb335126ab0968179edf47e80fc75c5051527e76",
+      "author": "lazyboy6791",
+      "icon_key": "690d305f31a8797597df5086a70f04f436ef56350bf5ea3a16381359ab8ec609"
+    },
+    {
       "id": "haul",
       "name": "Haul",
       "filename": "haul_v1.1.0.elf",
@@ -136,6 +151,20 @@
       "checksum": "34cca10ea2c1471d0b7c8da2bf77cb53e80d659f686f2a90fec5c15897ca90f3",
       "author": "dang3rzone",
       "icon_key": "7a92134309b2d52f0cfd1d31f552f487a2f450c292dfaca3598f843cf0b0d84c"
+    },
+    {
+      "id": "gta6-voice-loader",
+      "name": "gta6-voice-loader",
+      "filename": "gta6-voice-loader_v0.9.26.1214.2.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/gta6-voice-loader_v0.9.26.1214.2.elf",
+      "source": "https://github.com/mixiaodiao/gta6-voice-loader/releases",
+      "source_direct": "https://github.com/mixiaodiao/gta6-voice-loader/releases/download/v0.9.26.1214.2/gta6-voice-0.9.26.1214.2.elf",
+      "description": "PS5 中文语音加载器 v0.9.26.1214.2：支持警讯/主角/其他语音独立开关，含源码、ELF、构建与 pack 工具。4.00–13.60 指定固件实验适配，详见兼容性说明。不含游戏或配音素材。",
+      "version": "v0.9.26.1214.2",
+      "last_update": "2026-12-14",
+      "category": "Loaders",
+      "checksum": "ac1ed5ef7ceaa51ce70c9d74a3228a1bbc65c4a4197745718fc9633f8b5b5d12",
+      "author": "mixiaodiao"
     },
     {
       "id": "ps5-control-hub",
@@ -710,21 +739,6 @@
       "checksum": "e026e08c000faba8a9efc22e37380f689f4978133ed2bfaff7f2f7d863bb0d00",
       "author": "echostretch",
       "icon_key": "bfb17e40ad9e638c1eaae93bc8d9a336dab35fd51eaeb7251f122e0b1fd53f8b"
-    },
-    {
-      "id": "home-screen-manager",
-      "name": "Home Screen Manager",
-      "filename": "home-screen-manager_v2.3.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/home-screen-manager_v2.3.elf",
-      "source": "https://github.com/lazyboy6791/PS5HomeScreenManager/releases",
-      "source_direct": "https://github.com/lazyboy6791/PS5HomeScreenManager/releases/download/v2.3/HomeScreenManager.elf",
-      "description": "Folders, hidden tiles, new names, icons and backgrounds, your own tile order and bulk wallpapers for the PS5 home screen, from a menu in the browser or on your phone",
-      "version": "v2.3",
-      "last_update": "2026-12-04",
-      "category": "Utilities & Tools",
-      "checksum": "3ce423d5b0aed089a7054f34c98781a95b68f3208b0d601723167234e95e339b",
-      "author": "lazyboy6791",
-      "icon_key": "690d305f31a8797597df5086a70f04f436ef56350bf5ea3a16381359ab8ec609"
     },
     {
       "id": "garlic-savemgr",
