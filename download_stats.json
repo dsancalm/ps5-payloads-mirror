@@ -19,6 +19,10 @@
     "download_count": 0,
     "deleted_at": "2026-12-13"
   },
+  "haul_v0.8.0.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-12-14"
+  },
   "hearbridge-ps5_v1.4.4.elf": {
     "download_count": 2,
     "deleted_at": "2026-12-13"
@@ -27,8 +31,16 @@
     "download_count": 2,
     "deleted_at": "2026-12-12"
   },
+  "kraken-mount_v0.4.5.elf": {
+    "download_count": 1,
+    "deleted_at": "2026-12-14"
+  },
   "launcher5_v2.5.14.elf": {
     "download_count": 0,
+    "deleted_at": "2026-12-14"
+  },
+  "nexhen_v1.05.elf": {
+    "download_count": 2,
     "deleted_at": "2026-12-14"
   },
   "omnipad-ce_v1.7.4.elf": {
@@ -43,9 +55,21 @@
     "download_count": 0,
     "deleted_at": "2026-12-12"
   },
+  "onionhen_v1.0.0-beta6.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-12-14"
+  },
   "ps-patch-system_48007192576.elf": {
     "download_count": 3,
     "deleted_at": "2026-12-13"
+  },
+  "ps5-cleanup_v1.7.elf": {
+    "download_count": 1,
+    "deleted_at": "2026-12-14"
+  },
+  "ps5-control-hub_v0.21.elf": {
+    "download_count": 2,
+    "deleted_at": "2026-12-14"
   },
   "ps5-dump-forge_v0.6.3.elf": {
     "download_count": 2,
@@ -111,8 +135,20 @@
     "download_count": 0,
     "deleted_at": "2026-12-14"
   },
+  "ps5upload_v13.1.34.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-12-14"
+  },
   "remoteplay_unlock_latest-testing.elf": {
     "download_count": 1,
     "deleted_at": "2026-12-11"
+  },
+  "vicetuner_v2.3.0.elf": {
+    "download_count": 1,
+    "deleted_at": "2026-12-14"
+  },
+  "ytps5-sponsorblock_v1.2.0.elf": {
+    "download_count": 1,
+    "deleted_at": "2026-12-14"
   }
 }
