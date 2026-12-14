@@ -460,18 +460,18 @@
   },
   "haul": {
     "id": "haul",
-    "version": "v1.0.0",
-    "filename": "haul_v1.0.0.elf",
-    "checksum": "469ab124400c1ddc713aba8fc077233c41e705451bf1c9fb4a1817b74a65d0ac",
-    "size": 1082624,
-    "last_update": "2026-12-13",
+    "version": "v1.1.0",
+    "filename": "haul_v1.1.0.elf",
+    "checksum": "34cca10ea2c1471d0b7c8da2bf77cb53e80d659f686f2a90fec5c15897ca90f3",
+    "size": 1099008,
+    "last_update": "2026-12-14",
     "source_asset": "haul.elf",
-    "source_direct": "https://github.com/Dang3rZone/Haul/releases/download/v1.0.0/haul.elf",
+    "source_direct": "https://github.com/Dang3rZone/Haul/releases/download/v1.1.0/haul.elf",
     "fingerprint": {
-      "asset_id": 876139202,
-      "size": 1082624,
-      "updated_at": "2026-12-13T19:51:35Z",
-      "url": "https://github.com/Dang3rZone/Haul/releases/download/v1.0.0/haul.elf"
+      "asset_id": 880914220,
+      "size": 1099008,
+      "updated_at": "2026-12-14T17:40:45Z",
+      "url": "https://github.com/Dang3rZone/Haul/releases/download/v1.1.0/haul.elf"
     },
     "prerelease": false
   },
@@ -579,18 +579,18 @@
   },
   "kraken-mount": {
     "id": "kraken-mount",
-    "version": "v0.5.0",
-    "filename": "kraken-mount_v0.5.0.elf",
-    "checksum": "bc01e55c2f4dc7c65a3a2f4a1abadce2fb2695db836348766af551e2d1409482",
-    "size": 6308616,
-    "last_update": "2026-12-13",
+    "version": "v0.5.1",
+    "filename": "kraken-mount_v0.5.1.elf",
+    "checksum": "7afb715058e9dbf4c82b1d5523bac1a7a2d624812a85339c3375677ae79de642",
+    "size": 6439880,
+    "last_update": "2026-12-14",
     "source_asset": "kraken-mount.elf",
-    "source_direct": "https://github.com/quer3q/kraken-mount/releases/download/v0.5.0/kraken-mount.elf",
+    "source_direct": "https://github.com/quer3q/kraken-mount/releases/download/v0.5.1/kraken-mount.elf",
     "fingerprint": {
-      "asset_id": 874355433,
-      "size": 6308616,
-      "updated_at": "2026-12-13T11:38:30Z",
-      "url": "https://github.com/quer3q/kraken-mount/releases/download/v0.5.0/kraken-mount.elf"
+      "asset_id": 880285809,
+      "size": 6439880,
+      "updated_at": "2026-12-14T15:15:26Z",
+      "url": "https://github.com/quer3q/kraken-mount/releases/download/v0.5.1/kraken-mount.elf"
     },
     "prerelease": false
   },
@@ -664,18 +664,18 @@
   },
   "launcher5": {
     "id": "launcher5",
-    "version": "v2.5.19",
-    "filename": "launcher5_v2.5.19.elf",
-    "checksum": "28229e90b520418dd1688c9b47d5e88cb9529335c52d36c6496f7b9f4daadc2f",
-    "size": 61330728,
+    "version": "v2.5.21",
+    "filename": "launcher5_v2.5.21.elf",
+    "checksum": "a96f365ce9c89fb4c8f1d67c5ebec5e44796498f8c9c818915bc44c07d199abd",
+    "size": 61594544,
     "last_update": "2026-12-14",
     "source_asset": "launcher5.elf",
-    "source_direct": "https://github.com/cedsaill3/Launcher5/releases/download/v2.5.19/launcher5.elf",
+    "source_direct": "https://github.com/cedsaill3/Launcher5/releases/download/v2.5.21/launcher5.elf",
     "fingerprint": {
-      "asset_id": 877141073,
-      "size": 61330728,
-      "updated_at": "2026-12-14T00:54:50Z",
-      "url": "https://github.com/cedsaill3/Launcher5/releases/download/v2.5.19/launcher5.elf"
+      "asset_id": 879635011,
+      "size": 61594544,
+      "updated_at": "2026-12-14T12:43:24Z",
+      "url": "https://github.com/cedsaill3/Launcher5/releases/download/v2.5.21/launcher5.elf"
     },
     "prerelease": false
   },
@@ -868,18 +868,18 @@
   },
   "onionhen": {
     "id": "onionhen",
-    "version": "v1.0.0-beta7",
-    "filename": "onionhen_v1.0.0-beta7.elf",
-    "checksum": "7a3dcbaef129e78a1bac3a5b7044ba8ff1fcb03a1e762a00ef32ab5a638e993b",
-    "size": 1735800,
-    "last_update": "2026-12-13",
+    "version": "v1.0.0-beta8",
+    "filename": "onionhen_v1.0.0-beta8.elf",
+    "checksum": "599f722ddceb07c9d7f926d9676f3bbddb8846c17adf51969d36e97f2cce8705",
+    "size": 1741208,
+    "last_update": "2026-12-14",
     "source_asset": "OnionHEN.elf",
-    "source_direct": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta7/OnionHEN.elf",
+    "source_direct": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta8/OnionHEN.elf",
     "fingerprint": {
-      "asset_id": 874490926,
-      "size": 1735800,
-      "updated_at": "2026-12-13T12:19:33Z",
-      "url": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta7/OnionHEN.elf"
+      "asset_id": 879765092,
+      "size": 1741208,
+      "updated_at": "2026-12-14T13:14:06Z",
+      "url": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta8/OnionHEN.elf"
     },
     "prerelease": false
   },
@@ -1752,18 +1752,35 @@
   },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v13.1.37",
-    "filename": "ps5upload_v13.1.37.elf",
-    "checksum": "358022cb97961d7f7495d977dd3a8994a654bd344db14d1e4970c70c60303edc",
-    "size": 15047744,
+    "version": "v13.1.38",
+    "filename": "ps5upload_v13.1.38.elf",
+    "checksum": "5db9d90a1a1e9fdcd681dc5aee755ccd72cca87ca2e36a8818b7727f078b0720",
+    "size": 15058336,
     "last_update": "2026-12-14",
-    "source_asset": "ps5upload-13.1.37.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.37/ps5upload-13.1.37.elf",
+    "source_asset": "ps5upload-13.1.38.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.38/ps5upload-13.1.38.elf",
     "fingerprint": {
-      "asset_id": 877724252,
-      "size": 15047744,
-      "updated_at": "2026-12-14T04:02:01Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.37/ps5upload-13.1.37.elf"
+      "asset_id": 879602527,
+      "size": 15058336,
+      "updated_at": "2026-12-14T12:35:16Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.38/ps5upload-13.1.38.elf"
+    },
+    "prerelease": false
+  },
+  "psstats": {
+    "id": "psstats",
+    "version": "v0.2.0",
+    "filename": "psstats_v0.2.0.elf",
+    "checksum": "59082331214a482dd672dda2b56e2036378732d5856465176aafdeadda314276",
+    "size": 2237200,
+    "last_update": "2026-12-04",
+    "source_asset": "psstats-connect.elf",
+    "source_direct": "https://github.com/chongchonghaoman/psstats/releases/download/v0.2.0/psstats-connect.elf",
+    "fingerprint": {
+      "asset_id": 837196367,
+      "size": 2237200,
+      "updated_at": "2026-12-05T15:33:53Z",
+      "url": "https://github.com/chongchonghaoman/psstats/releases/download/v0.2.0/psstats-connect.elf"
     },
     "prerelease": false
   },
@@ -1940,18 +1957,18 @@
   },
   "tom-ps5-usbnet": {
     "id": "tom-ps5-usbnet",
-    "version": "v0.5.0",
-    "filename": "tom-ps5-usbnet_v0.5.0.elf",
-    "checksum": "6ed4e5db0fbf3b901ba947dd9933ac854fdc1ae3f4dd85aa467ef231fe271654",
-    "size": 979056,
-    "last_update": "2026-12-03",
+    "version": "v0.5.1",
+    "filename": "tom-ps5-usbnet_v0.5.1.elf",
+    "checksum": "6fbd89f7fc693efe0c7a1d05b1bcfc7b74d3ecac0353feaf7be4a13b894d050f",
+    "size": 979688,
+    "last_update": "2026-12-14",
     "source_asset": "tom-ps5-usbnet.elf",
-    "source_direct": "https://github.com/wujiezero/tom-ps5-usbnet/releases/download/v0.5.0/tom-ps5-usbnet.elf",
+    "source_direct": "https://github.com/wujiezero/tom-ps5-usbnet/releases/download/v0.5.1/tom-ps5-usbnet.elf",
     "fingerprint": {
-      "asset_id": 825896381,
-      "size": 979056,
-      "updated_at": "2026-12-03T06:36:26Z",
-      "url": "https://github.com/wujiezero/tom-ps5-usbnet/releases/download/v0.5.0/tom-ps5-usbnet.elf"
+      "asset_id": 878841275,
+      "size": 979688,
+      "updated_at": "2026-12-14T09:25:18Z",
+      "url": "https://github.com/wujiezero/tom-ps5-usbnet/releases/download/v0.5.1/tom-ps5-usbnet.elf"
     },
     "prerelease": false
   },
@@ -2008,18 +2025,18 @@
   },
   "vicetuner": {
     "id": "vicetuner",
-    "version": "v2.3.1",
-    "filename": "vicetuner_v2.3.1.elf",
-    "checksum": "3d420197ae7cfdf60c49d12a2f5cd4dc2b1d72d5d42f8cc8d4b0e70d86f78c3f",
-    "size": 491632,
-    "last_update": "2026-12-13",
-    "source_asset": "ViceTuner_v2.3.1.elf",
-    "source_direct": "https://github.com/HSgod/ViceTuner/releases/download/v2.3.1/ViceTuner_v2.3.1.elf",
+    "version": "v2.3.2",
+    "filename": "vicetuner_v2.3.2.elf",
+    "checksum": "530488763e8f0dcc3c4013d84cacf8d1ddac845cfe45d3b687cf53b81fb53fb4",
+    "size": 491760,
+    "last_update": "2026-12-14",
+    "source_asset": "ViceTuner_v2.3.2.elf",
+    "source_direct": "https://github.com/HSgod/ViceTuner/releases/download/v2.3.2/ViceTuner_v2.3.2.elf",
     "fingerprint": {
-      "asset_id": 874682245,
-      "size": 491632,
-      "updated_at": "2026-12-13T13:13:34Z",
-      "url": "https://github.com/HSgod/ViceTuner/releases/download/v2.3.1/ViceTuner_v2.3.1.elf"
+      "asset_id": 878751301,
+      "size": 491760,
+      "updated_at": "2026-12-14T09:02:04Z",
+      "url": "https://github.com/HSgod/ViceTuner/releases/download/v2.3.2/ViceTuner_v2.3.2.elf"
     },
     "prerelease": false
   },
@@ -2144,18 +2161,18 @@
   },
   "ytps5-sponsorblock": {
     "id": "ytps5-sponsorblock",
-    "version": "v1.3.0",
-    "filename": "ytps5-sponsorblock_v1.3.0.elf",
-    "checksum": "522327b90f73e28b1ae047fcdd7fb0b994087d32e312adaeda1c64f125ef89ac",
-    "size": 8995656,
-    "last_update": "2026-12-13",
+    "version": "v1.4.0",
+    "filename": "ytps5-sponsorblock_v1.4.0.elf",
+    "checksum": "b8b663587daa186e5978f724abe1f8bb3120bcedfd76b61c417c1fd59dbf990e",
+    "size": 8995760,
+    "last_update": "2026-12-14",
     "source_asset": "ytps5.elf",
-    "source_direct": "https://github.com/MasterShivnath007/ytps5-sponsorblock/releases/download/v1.3.0/ytps5.elf",
+    "source_direct": "https://github.com/MasterShivnath007/ytps5-sponsorblock/releases/download/v1.4.0/ytps5.elf",
     "fingerprint": {
-      "asset_id": 873360868,
-      "size": 8995656,
-      "updated_at": "2026-12-13T06:22:51Z",
-      "url": "https://github.com/MasterShivnath007/ytps5-sponsorblock/releases/download/v1.3.0/ytps5.elf"
+      "asset_id": 878294495,
+      "size": 8995760,
+      "updated_at": "2026-12-14T06:58:48Z",
+      "url": "https://github.com/MasterShivnath007/ytps5-sponsorblock/releases/download/v1.4.0/ytps5.elf"
     },
     "prerelease": false
   },

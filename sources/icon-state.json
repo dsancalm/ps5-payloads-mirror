@@ -43,6 +43,12 @@
     "blob": "c026e7b1f9ba3091906b22ac45cabb9c7f150372",
     "key": "0cd854be6177233113c59b4c16d27ad40cbf6ec2abff625e66030ea832419a18"
   },
+  "github.com/chongchonghaoman/psstats": {
+    "origin": "auto",
+    "path": "server/branding/panel-logo.png",
+    "blob": "d15611688e677de0411f2453e45dcbc14673665f",
+    "key": "e3cfaeee4e1c196d61fcbe3e4b8a1bb2264e491b6ccc28cd2065347cba31e60a"
+  },
   "github.com/consolecenterstudio/ps5-backup-center": {
     "origin": "auto",
     "path": "app/package/PPSA99950/sce_sys/icon0.png",

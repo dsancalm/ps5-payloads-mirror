@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T06:31:23+00:00",
+  "generated": "2026-12-14T17:56:30+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -14,7 +14,7 @@
     {
       "upstream": "lucaszhongsj-ps5-payloads-atlas",
       "status": "ok",
-      "count": 107
+      "count": 108
     },
     {
       "upstream": "JohninNLD-pldmgr-manifest",
@@ -23,8 +23,8 @@
     }
   ],
   "counts": {
-    "total": 142,
-    "active": 131,
+    "total": 143,
+    "active": 132,
     "excluded": 11
   },
   "sources": [
@@ -178,15 +178,15 @@
       "hints": [
         {
           "asset": "OnionHEN.elf",
-          "version": "v1.0.0-beta6"
-        },
-        {
-          "asset": "OnionHEN.elf",
           "version": "v1.0.0-beta7"
         },
         {
           "asset": "OnionHEN.elf",
-          "version": "v1.0.0-beta7"
+          "version": "v1.0.0-beta8"
+        },
+        {
+          "asset": "OnionHEN.elf",
+          "version": "v1.0.0-beta8"
         }
       ],
       "name": "onionHEN",
@@ -309,6 +309,26 @@
       "id": "launcher5"
     },
     {
+      "key": "github.com/chongchonghaoman/psstats",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "psstats-connect.elf",
+          "version": "v0.2.0"
+        }
+      ],
+      "name": "psstats",
+      "description": "PSStats — Sync PS5 playtime, 4-grade trophies & library covers via TV QR pairing to a Light/Dark/PlayStation App themed PWA.",
+      "category": "Utilities & Tools",
+      "author": "chongchonghaoman",
+      "source": "https://github.com/chongchonghaoman/psstats/releases",
+      "upstream_id": "psstats",
+      "status": "active",
+      "id": "psstats"
+    },
+    {
       "key": "github.com/consolecenterstudio/ps5-backup-center",
       "seen_in": [
         "johninnl"
@@ -355,7 +375,7 @@
       "hints": [
         {
           "asset": "haul.elf",
-          "version": "v1.0.0"
+          "version": "v1.1.0"
         }
       ],
       "name": "Haul",
@@ -1044,8 +1064,8 @@
       ],
       "hints": [
         {
-          "asset": "ViceTuner_v2.3.1.elf",
-          "version": "v2.3.1"
+          "asset": "ViceTuner_v2.3.2.elf",
+          "version": "v2.3.2"
         }
       ],
       "name": "ViceTuner",
@@ -1706,7 +1726,7 @@
       "hints": [
         {
           "asset": "ytps5.elf",
-          "version": "v1.3.0"
+          "version": "v1.4.0"
         }
       ],
       "name": "ytps5-sponsorblock",
@@ -2181,16 +2201,16 @@
       ],
       "hints": [
         {
-          "asset": "ps5upload-13.1.35.elf",
-          "version": "v13.1.35"
+          "asset": "ps5upload-13.1.38.elf",
+          "version": "v13.1.38"
         },
         {
-          "asset": "ps5upload-13.1.37.elf",
-          "version": "v13.1.37"
+          "asset": "ps5upload-13.1.38.elf",
+          "version": "v13.1.38"
         },
         {
-          "asset": "ps5upload-13.1.35.elf",
-          "version": "v13.1.35"
+          "asset": "ps5upload-13.1.38.elf",
+          "version": "v13.1.38"
         }
       ],
       "name": "ps5upload",
@@ -2472,11 +2492,11 @@
       "hints": [
         {
           "asset": "kraken-mount.elf",
-          "version": "v0.5.0"
+          "version": "v0.5.1"
         },
         {
           "asset": "kraken-mount.elf",
-          "version": "v0.5.0"
+          "version": "v0.5.1"
         }
       ],
       "name": "kraken-mount",

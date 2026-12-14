@@ -1,7 +1,7 @@
 {
   "upstream": "lucaszhongsj-ps5-payloads-atlas",
   "catalog": "https://raw.githubusercontent.com/lucaszhongsj/ps5-payloads-atlas/main/payloads.json",
-  "count": 107,
+  "count": 108,
   "entries": [
     {
       "key": "codeberg.org/elmonomalva0/any-pad-ps5",
@@ -67,7 +67,7 @@
       "category": "System & Jailbreak",
       "author": "aydencharles",
       "asset_hint": "OnionHEN.elf",
-      "version_hint": "v1.0.0-beta7"
+      "version_hint": "v1.0.0-beta8"
     },
     {
       "key": "github.com/b4ckd0orl/davinci-core",
@@ -103,6 +103,17 @@
       "version_hint": "v1.4.0"
     },
     {
+      "key": "github.com/chongchonghaoman/psstats",
+      "source": "https://github.com/chongchonghaoman/psstats",
+      "id": "psstats",
+      "name": "psstats",
+      "description": "PSStats — Sync PS5 playtime, 4-grade trophies & library covers via TV QR pairing to a Light/Dark/PlayStation App themed PWA.",
+      "category": "Utilities & Tools",
+      "author": "chongchonghaoman",
+      "asset_hint": "psstats-connect.elf",
+      "version_hint": "v0.2.0"
+    },
+    {
       "key": "github.com/coru182/ps5-control-hub",
       "source": "https://github.com/coru182/ps5-control-hub",
       "id": "ps5-control-hub",
@@ -122,7 +133,7 @@
       "category": "Utilities & Tools",
       "author": "dang3rzone",
       "asset_hint": "haul.elf",
-      "version_hint": "v1.0.0"
+      "version_hint": "v1.1.0"
     },
     {
       "key": "github.com/diegobarbosaa/omnipad-ps5",
@@ -369,8 +380,8 @@
       "description": "Unlock FPS/FrameGen/VRR LFC and explore Vice City in a different way on jailbroken PS5, better than ever before [.elf]",
       "category": "Utilities & Tools",
       "author": "HSgod",
-      "asset_hint": "ViceTuner_v2.3.1.elf",
-      "version_hint": "v2.3.1"
+      "asset_hint": "ViceTuner_v2.3.2.elf",
+      "version_hint": "v2.3.2"
     },
     {
       "key": "github.com/igorwojda/ps5-disk-space-analyzer",
@@ -606,7 +617,7 @@
       "category": "Utilities & Tools",
       "author": "MasterShivnath007",
       "asset_hint": "ytps5.elf",
-      "version_hint": "v1.3.0"
+      "version_hint": "v1.4.0"
     },
     {
       "key": "github.com/megacadedev/yetanothercontrollerenabler",
@@ -792,8 +803,8 @@
       "description": "Send games, apps and homebrew to a jailbroken PS5, and manage the console from your computer, phone or browser.",
       "category": "Networking & Servers",
       "author": "phantomptr",
-      "asset_hint": "ps5upload-13.1.35.elf",
-      "version_hint": "v13.1.35"
+      "asset_hint": "ps5upload-13.1.38.elf",
+      "version_hint": "v13.1.38"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -905,7 +916,7 @@
       "category": "Utilities & Tools",
       "author": "quer3q",
       "asset_hint": "kraken-mount.elf",
-      "version_hint": "v0.5.0"
+      "version_hint": "v0.5.1"
     },
     {
       "key": "github.com/quer3q/ps5-dump-forge",
