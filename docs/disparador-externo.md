@@ -12,14 +12,14 @@ En GitHub, *Settings → Developer settings → Personal access tokens → Fine-
 - **Permissions → Repository permissions → Actions:** *Read and write* (no hace falta nada más).
 - **Expiration:** la que prefieras; apunta la fecha para renovarlo antes de que caduque.
 
-El token solo puede lanzar o cancelar workflows de este repo; no puede tocar el código ni la Release. Copia el valor al crearlo, porque GitHub no lo vuelve a mostrar.
+El token solo puede gestionar los workflows de este repo (lanzarlos, cancelarlos, volver a ejecutarlos…); no puede tocar el código ni la Release. Copia el valor al crearlo, porque GitHub no lo vuelve a mostrar.
 
 ## 2. Crear el Worker
 
 1. Crea una cuenta gratuita en [Cloudflare](https://dash.cloudflare.com/sign-up) si no la tienes.
-2. En el panel, ve a [**Workers & Pages**](https://dash.cloudflare.com/?to=/:account/workers-and-pages) → **Create application** → **Start with Hello World!** → **Get started**.
+2. En el panel, ve a [**Workers & Pages**](https://dash.cloudflare.com/?to=/:account/workers-and-pages) → **Create application** → **Start with Hello World!** → **Get started** (según la versión del panel, el botón puede llamarse **Create Worker**).
 3. Ponle de nombre `ps5-mirror-cron` y pulsa **Deploy**.
-4. Pulsa **Edit code**, borra todo el contenido de `worker.js`, pega este código y pulsa **Deploy**:
+4. Pulsa **Edit code**, borra todo el contenido del fichero que se abre (`worker.js` o `index.js`), pega este código y pulsa **Deploy**:
 
 ```js
 // Lanza cada hora el workflow «Mirror horario» de GitHub (ver docs/disparador-externo.md).
@@ -61,13 +61,13 @@ Pulsa **Deploy**. El valor queda oculto en el panel y no aparece en el código.
 
 ## 4. Programarlo cada hora
 
-En el Worker, ve a **Settings** → **Triggers** → **Cron Triggers** → **Add** y escribe:
+En el Worker, ve a **Settings** → **Triggers** → **Cron Triggers** → **Add**, elige el modo de expresión **Cron** (no el horario guiado) y escribe:
 
 ```
 17 * * * *
 ```
 
-Es decir, cada hora en el minuto 17 (los Cron Triggers de Cloudflare van en hora UTC; da igual para una tarea horaria). Mejor lejos del minuto 0, que es cuando más se acumulan las colas de GitHub. Guarda el cambio; puede tardar hasta 15 minutos en activarse.
+Es decir, cada hora en el minuto 17 (los Cron Triggers de Cloudflare van en hora UTC; da igual para una tarea horaria). Mejor lejos del minuto 0, que es cuando más se acumulan las colas de GitHub, y antes del minuto 23, el del cron de respaldo, para que este se descarte cuando llegue. Guarda el cambio; puede tardar hasta 15 minutos en activarse.
 
 Opcional: en **Settings** → **Domains & Routes** puedes desactivar la dirección `workers.dev`, porque este Worker no la necesita.
 
@@ -75,7 +75,7 @@ Opcional: en **Settings** → **Domains & Routes** puedes desactivar la direcci�
 
 Pasado el primer minuto 17 tras activarlo:
 
-- En el Worker, **Settings** → **Trigger Events** → **View events**: cada ejecución aparece con su resultado (guarda las 100 últimas). Si sale un error con `401`, el token está mal copiado o ha caducado; si sale `403` o `404`, al token le falta el permiso *Actions: Read and write* o no incluye este repo.
+- En el Worker, **Settings** → **Trigger Events** → **View events**: cada ejecución aparece con su resultado (guarda las 100 últimas). Si sale un error con `401`, el token está mal copiado o ha caducado; si sale `403` o `404`, al token le falta el permiso *Actions: Read and write* o no incluye este repo; si sale `422`, la rama `main` o el workflow han cambiado de nombre.
 - En GitHub, pestaña *Actions* del repo, o con:
 
   ```bash
@@ -86,4 +86,4 @@ Pasado el primer minuto 17 tras activarlo:
 
 ## Cuando caduque el token
 
-Crea uno nuevo como en el paso 1 y sustitúyelo en **Settings** → **Variables and Secrets** → `GITHUB_TOKEN` (editar → pegar → **Deploy**). No hay que tocar el código ni el Cron Trigger. Mientras tanto, el cron de respaldo de GitHub sigue lanzando el mirror cuando llega.
+Crea uno nuevo como en el paso 1 y sustitúyelo en **Settings** → **Variables and Secrets** → `GITHUB_TOKEN` (editar → pegar → **Deploy**; si el panel no deja editarlo, bórralo y vuelve a añadirlo con el mismo nombre). No hay que tocar el código ni el Cron Trigger. Mientras tanto, el cron de respaldo de GitHub sigue lanzando el mirror cuando llega.
