@@ -1,8 +1,8 @@
 name: Mirror horario
 
 on:
-  # El disparador principal es un cron externo (cron-job.org) que llama cada hora
-  # a la API de workflow_dispatch; ver docs/disparador-externo.md. GitHub no
+  # El disparador principal es un Cloudflare Worker con un Cron Trigger que llama
+  # cada hora a la API de workflow_dispatch; ver docs/disparador-externo.md. GitHub no
   # garantiza los schedules y en este repo se pierden la mayoría, así que este
   # cron queda solo de respaldo: el job gate lo descarta si ya hubo una ejecución
   # reciente.
