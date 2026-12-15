@@ -176,8 +176,8 @@ Un workflow de GitHub Actions ([`hourly.yml`](.github/workflows/hourly.yml)) se 
 1. **discover** lee los catálogos de los repos de origen ([`sources/upstreams.toml`](sources/upstreams.toml)), los une por repositorio (`host/owner/repo`) y aplica las correcciones de [`sources/manual/overrides.toml`](sources/manual/overrides.toml). Si un catálogo de origen falla o pierde más del 30 % de sus entradas, se usa su última copia buena.
 2. **icons** prepara [`icons.json`](icons.json), el catálogo de iconos que lee Payload Manager. Para cada payload usa, por este orden, el `icon` de `overrides.toml`, el icono que le da el mirror original (copiado aquí con la misma clave) o una imagen de su propio repo: el `icon0.png` de app de PS5 o un `icon`/`logo` cercano a la raíz, siempre casi cuadrada. Cada repo se vuelve a mirar una vez por semana.
 3. **sync** consulta la última release estable de cada autor, elige el fichero del payload, lo descarga, comprueba su SHA-256 con el que publica GitHub, lo sube a la Release y vuelve a comprobarlo. Solo entonces actualiza la entrada en `payloads.json`.
-4. **render** regenera la tabla de este README y la de su versión en inglés; después se hace el commit.
-5. **prune** borra de la Release los ficheros que el catálogo lleva 24 horas sin usar (el catálogo se sirve con caché y la PS5 guarda el suyo), y guarda sus descargas en `download_stats.json`.
+4. **prune** borra de la Release los ficheros que el catálogo lleva 24 horas sin usar (el catálogo se sirve con caché y la PS5 guarda el suyo).
+5. **render** regenera la tabla de este README y la de su versión en inglés; después se hace un único commit con todos los ficheros generados.
 
 Ficheros generados: `payloads.json` (catálogo para Payload Manager), `icons.json` (sus iconos), `sources/icon-state.json` (de dónde sale cada icono), `SHA256SUMS`, `mirror-health.json`, `sources/catalog.json` (todas las fuentes, también las excluidas), `sources/state.json` y `sources/retired.json` (ficheros retirados a la espera de borrarse).
 

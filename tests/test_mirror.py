@@ -484,7 +484,6 @@ class SyncTests(Workspace):
         mirror.prune(self.paths, http3, apply=True, grace_hours=0)
         self.assertNotIn("cool_v1.0.elf", http3.release_assets)
         self.assertEqual(json.loads(self.paths.retired.read_text()), {})
-        self.assertIn("cool_v1.0.elf", json.loads(self.paths.stats.read_text()))
 
     def test_reupload_with_same_version_gets_new_name(self):
         self.setup_catalog()

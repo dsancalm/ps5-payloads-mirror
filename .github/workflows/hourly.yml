@@ -121,20 +121,21 @@ jobs:
             python scripts/mirror.py sync --publish
           fi
 
-      - name: 3. render y commit
+      - name: 3. prune (borrar ficheros obsoletos)
+        # Va antes del commit para que sources/retired.json salga en el mismo
+        # commit que payloads.json. Solo borra lo que lleva 24 h fuera del
+        # catálogo ya publicado, así que no importa que el commit sea posterior.
+        if: success() && steps.sync.outcome == 'success' && !inputs.only
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/mirror.py prune --apply
+
+      - name: 4. render y commit
         if: always() && steps.sync.outcome != 'skipped'
         run: |
           python scripts/mirror.py render
           python scripts/mirror.py health
           bash scripts/commit-generated.sh "Actualiza el mirror de payloads"
-
-      - name: 4. prune (borrar ficheros obsoletos)
-        if: success() && steps.sync.outcome == 'success' && !inputs.only
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          python scripts/mirror.py prune --apply
-          bash scripts/commit-generated.sh "Registra descargas de ficheros retirados"
 
       - name: Guardar caché HTTP
         if: always()

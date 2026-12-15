@@ -8,8 +8,9 @@ Pipeline (cada paso consume lo que deja el anterior):
               -> icons.json, sources/icon-state.json
     sync      sources/catalog.json + releases de cada autor -> Release propia,
               sources/state.json, payloads.json, SHA256SUMS
-    render    payloads.json -> tabla de README.md (inglés) y README.es.md (español)
     prune     borra de la Release los ficheros que payloads.json ya no usa
+              -> sources/retired.json
+    render    payloads.json -> tabla de README.md (inglés) y README.es.md (español)
     health    mirror-health.json
 
 Solo usa la biblioteca estándar de Python 3.11+, salvo el paso `icons`, que
@@ -81,7 +82,6 @@ class Paths:
         # README de cada idioma: el inglés es el principal.
         self.readmes = {"en": root / "README.md", "es": root / "README.es.md"}
         self.health = root / "mirror-health.json"
-        self.stats = root / "download_stats.json"
         self.icons = root / "icons.json"
         self.reports = root / "reports"
         self.cache = cache / "http-cache.json"
@@ -1355,7 +1355,8 @@ def prune(paths: Paths, http: Http, apply: bool, grace_hours: float = PRUNE_GRAC
     """Borra de la Release los ficheros que `payloads.json` ya no usa, pero solo
     cuando llevan `grace_hours` sin usarse: raw.githubusercontent sirve el
     catálogo con caché y la PS5 guarda el suyo, así que un fichero recién
-    retirado aún puede pedirse. Debe ejecutarse después de publicar el commit."""
+    retirado aún puede pedirse. `sources/retired.json` guarda desde cuándo está
+    retirado cada fichero y debe publicarse en el mismo commit que `payloads.json`."""
     document = read_json(paths.payloads, {"payloads": []})
     wanted = {item["filename"] for item in document["payloads"]}
     if not wanted:
@@ -1365,7 +1366,6 @@ def prune(paths: Paths, http: Http, apply: bool, grace_hours: float = PRUNE_GRAC
     release.load(create=False)
     if not release.release:
         return []
-    stats = read_json(paths.stats, {})
     retired_before = read_json(paths.retired, {})
     retired: dict[str, str] = {}
     now = now_utc()
@@ -1380,16 +1380,11 @@ def prune(paths: Paths, http: Http, apply: bool, grace_hours: float = PRUNE_GRAC
             continue
         removed.append(name)
         if apply:
-            stats[name] = {"download_count": asset.get("download_count", 0),
-                           "deleted_at": now.date().isoformat()}
             release.delete(asset)
         else:
             retired[name] = since
-    if apply:
-        if removed:
-            write_json(paths.stats, dict(sorted(stats.items())))
-        if retired or paths.retired.exists():
-            write_json(paths.retired, dict(sorted(retired.items())))
+    if apply and (retired or paths.retired.exists()):
+        write_json(paths.retired, dict(sorted(retired.items())))
     log(f"prune: {len(removed)} ficheros borrados, {len(waiting)} en espera de {grace_hours:g} h"
         + ("" if apply else " (simulación)"))
     return removed
