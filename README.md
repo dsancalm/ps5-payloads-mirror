@@ -176,8 +176,8 @@ A GitHub Actions workflow ([`hourly.yml`](.github/workflows/hourly.yml)) runs ev
 1. **discover** reads the catalogs of the source repos ([`sources/upstreams.toml`](sources/upstreams.toml)), merges them by repository (`host/owner/repo`) and applies the fixes in [`sources/manual/overrides.toml`](sources/manual/overrides.toml). If a source catalog fails or loses more than 30 % of its entries, its last good copy is used.
 2. **icons** builds [`icons.json`](icons.json), the icon catalog that Payload Manager reads. For each payload it uses, in this order, the `icon` from `overrides.toml`, the icon the original mirror gives it (copied here under the same key) or an image from its own repo: the PS5 app `icon0.png` or an `icon`/`logo` near the root, always close to square. Each repo is checked again once a week.
 3. **sync** looks up each author's latest stable release, picks the payload file, downloads it, checks its SHA-256 against the one GitHub publishes, uploads it to the Release and checks it again. Only then does it update the entry in `payloads.json`.
-4. **render** regenerates the table in this README and in its Spanish version; then the commit is made.
-5. **prune** deletes from the Release the files the catalog has not used for 24 hours (the catalog is served with caching and the PS5 keeps its own copy), and saves their download counts in `download_stats.json`.
+4. **prune** deletes from the Release the files the catalog has not used for 24 hours (the catalog is served with caching and the PS5 keeps its own copy).
+5. **render** regenerates the table in this README and in its Spanish version; then a single commit is made with all the generated files.
 
 Generated files: `payloads.json` (catalog for Payload Manager), `icons.json` (its icons), `sources/icon-state.json` (where each icon comes from), `SHA256SUMS`, `mirror-health.json`, `sources/catalog.json` (every source, excluded ones too), `sources/state.json` and `sources/retired.json` (retired files waiting to be deleted).
 
