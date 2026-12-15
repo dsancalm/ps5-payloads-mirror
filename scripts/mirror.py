@@ -8,9 +8,9 @@ Pipeline (cada paso consume lo que deja el anterior):
               -> icons.json, sources/icon-state.json
     sync      sources/catalog.json + releases de cada autor -> Release propia,
               sources/state.json, payloads.json, SHA256SUMS
-    render    payloads.json -> tabla de README.md (inglés) y README.es.md (español)
     prune     borra de la Release los ficheros que payloads.json ya no usa
               -> sources/retired.json
+    render    payloads.json -> tabla de README.md (inglés) y README.es.md (español)
     health    mirror-health.json
 
 Solo usa la biblioteca estándar de Python 3.11+, salvo el paso `icons`, que
