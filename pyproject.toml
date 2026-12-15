@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=80", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ps5-payloads-mirror"
+version = "0.2.0"
+description = "Community PS5 payload catalog mirror and release synchronizer"
+readme = "README.md"
+requires-python = ">=3.11"
+# Las dependencias del mirror están fijadas en un solo sitio: requirements.txt.
+dynamic = ["dependencies"]
+
+[project.optional-dependencies]
+dev = [
+  "pre-commit>=4.4,<5",
+  "pytest>=9,<10",
+  "ruff==0.17.7",
+]
+
+[project.scripts]
+ps5-mirror = "mirror.__main__:main"
+
+[tool.setuptools]
+package-dir = {"" = "scripts"}
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+where = ["scripts"]
+include = ["mirror*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+src = ["scripts"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/test_mirror.py" = ["E402"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"

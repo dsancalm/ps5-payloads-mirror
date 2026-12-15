@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/dsancalm/ps5-payloads-mirror/main/payloads.schema.json",
+  "title": "PS5 Payloads Mirror catalog",
+  "description": "Versioned catalog consumed by itsPLK/ps5-payload-manager. Unknown properties are intentionally allowed for forward compatibility.",
+  "type": "object",
+  "required": ["name", "version", "schema", "icons_url", "payloads"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Catalog schema version. Increment when the contract changes incompatibly."
+    },
+    "schema": {
+      "type": "string",
+      "format": "uri",
+      "const": "https://raw.githubusercontent.com/dsancalm/ps5-payloads-mirror/main/payloads.schema.json"
+    },
+    "icons_url": {
+      "type": "string",
+      "minLength": 1,
+      "description": "URL or path to the Payload Manager icon catalog."
+    },
+    "payloads": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/payload"
+      }
+    }
+  },
+  "$defs": {
+    "payload": {
+      "type": "object",
+      "required": ["id", "name", "filename", "url", "source", "source_direct", "description", "version", "last_update", "category", "checksum", "author"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 127,
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "filename": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "source": {
+          "type": "string",
+          "format": "uri"
+        },
+        "source_direct": {
+          "type": "string",
+          "format": "uri"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "last_update": {
+          "type": "string",
+          "format": "date"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "checksum": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "author": {
+          "type": "string"
+        },
+        "icon_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 127
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

@@ -2,6 +2,10 @@
 
 [English](README.md) · **Español**
 
+<!-- BADGES_START -->
+[![CI](https://github.com/dsancalm/ps5-payloads-mirror/actions/workflows/verify.yml/badge.svg)](https://github.com/dsancalm/ps5-payloads-mirror/actions) ![payloads](https://img.shields.io/badge/payloads-129-blue) ![licencia](https://img.shields.io/badge/licencia-MIT-green)
+<!-- BADGES_END -->
+
 Mirror unificado de payloads para PS5. Reúne en un solo catálogo los payloads de cuatro mirrors de la comunidad, comprueba cada hora si sus autores han publicado versiones nuevas y guarda una copia verificada de cada binario en la [Release `payloads-mirror`](../../releases/tag/payloads-mirror).
 
 Repos de origen que se vigilan:
@@ -21,7 +25,11 @@ En el panel de [Payload Manager](https://github.com/itsPLK/ps5-payload-manager) 
 https://raw.githubusercontent.com/dsancalm/ps5-payloads-mirror/main/payloads.json
 ```
 
-Cada entrada lleva su SHA-256, así que Payload Manager rechaza cualquier descarga alterada.
+Cada entrada lleva su SHA-256, así que Payload Manager rechaza cualquier descarga alterada. El formato del catálogo está versionado (`version: 1`) y documentado en [`payloads.schema.json`](payloads.schema.json); el parser actual de Payload Manager ignora estos metadatos adicionales en la raíz. Consulta [las notas de compatibilidad](docs/catalog-schema.md).
+
+### Desarrollo
+
+Instala el proyecto y sus herramientas con `pip install -e '.[dev]'`, instala los hooks con `pre-commit install` y ejecuta `ruff check scripts tests` y `python -m unittest discover -s tests -v`. Consulta la [guía de operación](docs/operacion.md) para los avisos de fallos y la validación antes de publicar, y la [configuración del Worker de Cloudflare](docs/disparador-externo.md).
 
 ### Compatibilidad probada
 
@@ -32,7 +40,7 @@ Cada entrada lleva su SHA-256, así que Payload Manager rechaza cualquier descar
 ## Payloads
 
 <!-- STATS_START -->
-**129 payloads publicados** de 130 fuentes activas (11 excluidas). Categorías: Utilities & Tools 77, Networking & Servers 16, Games 10, System & Jailbreak 8, Loaders 6, Files & Saves 5, Monitoring & Debugging 5, Game Patches 2.
+**129 payloads publicados** de 130 fuentes activas (11 excluidas); iconos: 92/129 (icono de categoría cuando no hay logo). Categorías: Utilities & Tools 77, Networking & Servers 16, Games 10, System & Jailbreak 8, Loaders 6, Files & Saves 5, Monitoring & Debugging 5, Game Patches 2.
 <!-- STATS_END -->
 
 <!-- PAYLOADS_START -->
@@ -177,9 +185,9 @@ Un workflow de GitHub Actions ([`hourly.yml`](.github/workflows/hourly.yml)) se 
 2. **icons** prepara [`icons.json`](icons.json), el catálogo de iconos que lee Payload Manager. Para cada payload usa, por este orden, el `icon` de `overrides.toml`, el icono que le da el mirror original (copiado aquí con la misma clave) o una imagen de su propio repo: el `icon0.png` de app de PS5 o un `icon`/`logo` cercano a la raíz, siempre casi cuadrada. Cada repo se vuelve a mirar una vez por semana.
 3. **sync** consulta la última release estable de cada autor, elige el fichero del payload, lo descarga, comprueba su SHA-256 con el que publica GitHub, lo sube a la Release y vuelve a comprobarlo. Solo entonces actualiza la entrada en `payloads.json`.
 4. **prune** borra de la Release los ficheros que el catálogo lleva 24 horas sin usar (el catálogo se sirve con caché y la PS5 guarda el suyo).
-5. **render** regenera la tabla de este README y la de su versión en inglés; después se hace un único commit con todos los ficheros generados.
+5. **render** regenera la tabla de este README y la de su versión en inglés; **validate** comprueba `payloads.json` contra [su esquema](payloads.schema.json) y, si lo cumple, se hace un único commit con todos los ficheros generados.
 
-Ficheros generados: `payloads.json` (catálogo para Payload Manager), `icons.json` (sus iconos), `sources/icon-state.json` (de dónde sale cada icono), `SHA256SUMS`, `mirror-health.json`, `sources/catalog.json` (todas las fuentes, también las excluidas), `sources/state.json` y `sources/retired.json` (ficheros retirados a la espera de borrarse).
+Ficheros generados: `payloads.json` (catálogo para Payload Manager), `icons.json` (sus iconos), `sources/icon-state.json` (de dónde sale cada icono), `SHA256SUMS`, `mirror-health.json`, `sources/catalog.json` (todas las fuentes, también las excluidas), `sources/state.json`, `sources/failure-state.json` (fallos seguidos de cada payload) y `sources/retired.json` (ficheros retirados a la espera de borrarse).
 
 Para probarlo en local (Python 3.11 o superior; el paso `icons` y sus tests necesitan además `git` y `pip install -r requirements.txt`):
 

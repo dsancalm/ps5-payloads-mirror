@@ -21,6 +21,7 @@ on:
       - 'sources/manual/**'
       - 'scripts/**'
       - 'requirements.txt'
+      - 'payloads.schema.json'
       - '.github/workflows/hourly.yml'
 
 permissions:
@@ -84,6 +85,7 @@ jobs:
           python-version: '3.12'
 
       - name: Dependencias
+        # Solo las fijadas en requirements.txt: este job puede escribir en el repo.
         run: pip install -r requirements.txt
 
       - name: Tests
@@ -132,9 +134,14 @@ jobs:
 
       - name: 4. render y commit
         if: always() && steps.sync.outcome != 'skipped'
+        env:
+          SYNC_OUTCOME: ${{ steps.sync.outcome }}
         run: |
           python scripts/mirror.py render
           python scripts/mirror.py health
+          # Si sync regeneró payloads.json y no cumple payloads.schema.json, no se
+          # publica. Si sync falló, payloads.json es el ya publicado: no se valida.
+          if [ "$SYNC_OUTCOME" = success ]; then python scripts/mirror.py validate; fi
           bash scripts/commit-generated.sh "Actualiza el mirror de payloads"
 
       - name: Guardar caché HTTP
