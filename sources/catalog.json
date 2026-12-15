@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T21:59:02+00:00",
+  "generated": "2026-12-15T03:46:44+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -23,8 +23,8 @@
     }
   ],
   "counts": {
-    "total": 144,
-    "active": 133,
+    "total": 140,
+    "active": 129,
     "excluded": 11
   },
   "sources": [
@@ -107,25 +107,6 @@
       "upstream_id": "spotless",
       "status": "active",
       "id": "spotless"
-    },
-    {
-      "key": "github.com/aminewallah/presence5",
-      "seen_in": [
-        "johninnl"
-      ],
-      "hints": [
-        {
-          "asset": "presence.elf",
-          "version": "v0.3.1-beta"
-        }
-      ],
-      "name": "Presence5",
-      "description": "Shows the game you're playing on the PS5 in your Discord status, through a payload on the console and a client on your PC",
-      "category": "Utilities & Tools",
-      "source": "https://github.com/AmineWallah/presence5/releases",
-      "status": "active",
-      "author": "aminewallah",
-      "id": "presence5"
     },
     {
       "key": "github.com/armanate/rdr2-60fps-runtime-patcher",
@@ -1920,25 +1901,6 @@
       "id": "pswloader"
     },
     {
-      "key": "github.com/mrrobotto512/flex",
-      "seen_in": [
-        "johninnl"
-      ],
-      "hints": [
-        {
-          "asset": "FLEX-ps5.elf",
-          "version": "v0.9.2"
-        }
-      ],
-      "name": "FLEX",
-      "description": "PS5 client for FLEX, a movie and TV server you run on your own Windows PC that plays files as they are or converts them on the fly",
-      "category": "Utilities & Tools",
-      "source": "https://github.com/MrRobotto512/FLEX/releases",
-      "status": "active",
-      "author": "mrrobotto512",
-      "id": "flex"
-    },
-    {
       "key": "github.com/muhammad939/shadowripper",
       "seen_in": [
         "atlas"
@@ -2694,25 +2656,6 @@
       "id": "memdbg"
     },
     {
-      "key": "github.com/seregonwar/pbs-payload",
-      "seen_in": [
-        "johninnl"
-      ],
-      "hints": [
-        {
-          "asset": "PBS-Payload-0.4.0-beta.11-ps5.elf",
-          "version": "v0.4.0-beta.11"
-        }
-      ],
-      "name": "PBS Payload",
-      "description": "Captures the PS5's picture and sound and serves them to a browser on your network, with recording on the console and a controller in the browser",
-      "category": "Utilities & Tools",
-      "source": "https://github.com/seregonwar/PBS-Payload/releases",
-      "status": "active",
-      "author": "seregonwar",
-      "id": "pbs-payload"
-    },
-    {
       "key": "github.com/seregonwar/zftpd",
       "seen_in": [
         "original",
@@ -2866,25 +2809,6 @@
       "upstream_id": "ps5-mvfg",
       "status": "active",
       "id": "ps5-mvfg"
-    },
-    {
-      "key": "github.com/swordpdf/ps5sx2",
-      "seen_in": [
-        "johninnl"
-      ],
-      "hints": [
-        {
-          "asset": "PS5SX2Installer.elf",
-          "version": "vk-285-355"
-        }
-      ],
-      "name": "PS5SX2",
-      "description": "PCSX2 running as a native PS5 app, with a cover-flow shelf, up to 6x resolution on a 4K TV, RetroAchievements and a settings page on your phone",
-      "category": "Utilities & Tools",
-      "source": "https://github.com/Swordpdf/PS5SX2/releases",
-      "status": "active",
-      "author": "swordpdf",
-      "id": "ps5sx2"
     },
     {
       "key": "github.com/techsociology/ps5_appcache_remove",

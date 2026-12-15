@@ -32,7 +32,7 @@ Cada entrada lleva su SHA-256, así que Payload Manager rechaza cualquier descar
 ## Payloads
 
 <!-- STATS_START -->
-**130 payloads publicados** de 133 fuentes activas (11 excluidas). Categorías: Utilities & Tools 78, Networking & Servers 16, Games 10, System & Jailbreak 8, Loaders 6, Files & Saves 5, Monitoring & Debugging 5, Game Patches 2.
+**128 payloads publicados** de 129 fuentes activas (11 excluidas). Categorías: Utilities & Tools 76, Networking & Servers 16, Games 10, System & Jailbreak 8, Loaders 6, Files & Saves 5, Monitoring & Debugging 5, Game Patches 2.
 <!-- STATS_END -->
 
 <!-- PAYLOADS_START -->
@@ -96,10 +96,8 @@ Cada entrada lleva su SHA-256, así que Payload Manager rechaza cualquier descar
 | **PS5 Medic** | `v0.6.3` | Check-up for a jailbroken PS5's homebrew setup: over 100 rules on HEN, kstuff, ShadowMount+, payloads and games, explained plainly, with fi… | `2026-12-01` | [Fuente](https://github.com/strongt1me/ps5-medic-ui-tool/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-medic_v0.6.3.elf) |
 | **RecompStore** | `v3.0.0` | RecompStore: the free homebrew app store for jailbroken PS5. Installs and updates recompiled game ports, emulators, apps and tools from the… | `2026-11-30` | [Fuente](https://github.com/elripalda/recompstore/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/recompstore_v3.0.0.elf) |
 | **OpenPSApp** | `v0.3.5` | Playtime per game, every trophy including hidden ones, a monthly recap and a trophy timeline, read from the console's own files | `2026-11-30` | [Fuente](https://github.com/marcelorsdd/OpenPSApp/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/openpsapp_v0.3.5.elf) |
-| **PS5SX2** | `vk-285-355` | PCSX2 running as a native PS5 app, with a cover-flow shelf, up to 6x resolution on a 4K TV, RetroAchievements and a settings page on your p… | `2026-11-29` | [Fuente](https://github.com/Swordpdf/PS5SX2/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5sx2_vk-285-355.elf) |
 | **PS5Save** | `v4` | USB save backup utility for jailbroken PS5’s | `2026-11-29` | [Fuente](https://github.com/heni0xyz/PS5Save/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5save_v4.elf) |
 | **ps5debug-NG** | `1.3.3` | PS5 debugger payload - userland TCP wire-protocol server hosted inside SceShellCore. | `2026-11-29` | [Fuente](https://github.com/Pharaoh2k/ps5debug-NG/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5debug-ng_1.3.3.elf) |
-| **FLEX** | `v0.9.2` | PS5 client for FLEX, a movie and TV server you run on your own Windows PC that plays files as they are or converts them on the fly | `2026-11-29` | [Fuente](https://github.com/MrRobotto512/FLEX/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/flex_v0.9.2.elf) |
 | **davinci-core** | `v1.0.1` | DAVVINCI-CORE-PS5-payload | `2026-11-29` | [Fuente](https://github.com/b4ckd0orl/davinci-core/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/davinci-core_v1.0.1.elf) |
 | **zftpd** | `v1.7.1` | Zero-copy FTP/HTTP Server | `2026-11-27` | [Fuente](https://github.com/seregonwar/zftpd/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/zftpd_v1.7.1.elf) |
 | **PrefBar** | `v0.3.1` | On-screen performance overlay: FPS, CPU/GPU, temperatures, fan, memory | `2026-11-24` | [Fuente](https://github.com/X1NONs/PrefBar/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/prefbar_v0.3.1.elf) |

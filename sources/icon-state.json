@@ -297,12 +297,6 @@
     "origin": "upstream",
     "key": "332eb4f66315c3a1c74c98dac1ee0ca91783d4afb61854f2d0c83f107f2d0f65"
   },
-  "github.com/mrrobotto512/flex": {
-    "origin": "auto",
-    "path": "ps5-client/sce_sys/icon0.png",
-    "blob": "48af559a896e8bfcf89bd97c8b4eee3248e1d153",
-    "key": "92c6385e1a522ae92a19a305d1f5c3fb1d315682ef35a90edbd132c4ce442b98"
-  },
   "github.com/natkokrasevac/ps5-hltb": {
     "origin": "auto",
     "path": "src/Resources/app_icon.png",
@@ -418,12 +412,6 @@
     "path": "usb_format/app/sce_sys/icon0.png",
     "blob": "231d92c24665320bca2931f7b4e80ac8d8c5356d",
     "key": "887ce46853930770102a56f6651e3f5b8469e650009e4bfb65e3dfd3838c177d"
-  },
-  "github.com/swordpdf/ps5sx2": {
-    "origin": "auto",
-    "path": "ps5/sce_sys/icon0.png",
-    "blob": "d4efbceccfa165f025d3172914c8f09621e48998",
-    "key": "48bffb2ec9f7929bd9b83e1ed9f280f68cb5f7b89d92e683610398a636f5d7c1"
   },
   "github.com/windystrife/ps5-vicefx": {
     "origin": "auto",

@@ -1,22 +1,14 @@
 {
   "repository": "dsancalm/ps5-payloads-mirror",
-  "last_check": "2026-12-14T22:00:27+00:00",
-  "sources_total": 144,
+  "last_check": "2026-12-15T03:47:36+00:00",
+  "sources_total": 140,
   "sources_excluded": 11,
-  "payloads_published": 130,
-  "failed_last_run": 4,
+  "payloads_published": 128,
+  "failed_last_run": 2,
   "failures": [
-    {
-      "id": "presence5",
-      "reason": "solo hay pre-releases (añade include_prereleases si se quieren)"
-    },
     {
       "id": "debrid-manager",
       "reason": "HTTP 404 en https://api.github.com/repos/johninnld/debrid-manager-ps5/releases?per_page=30: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest\",\"status\":\"404\"}"
-    },
-    {
-      "id": "pbs-payload",
-      "reason": "solo hay pre-releases (añade include_prereleases si se quieren)"
     },
     {
       "id": "noupdate",

@@ -288,23 +288,6 @@
     },
     "prerelease": false
   },
-  "flex": {
-    "id": "flex",
-    "version": "v0.9.2",
-    "filename": "flex_v0.9.2.elf",
-    "checksum": "473c021dd8e14b8d89e7d57e5883eb32c3238da2e79794efeb38d10507943bac",
-    "size": 35981960,
-    "last_update": "2026-11-29",
-    "source_asset": "FLEX-ps5.elf",
-    "source_direct": "https://github.com/MrRobotto512/FLEX/releases/download/v0.9.2/FLEX-ps5.elf",
-    "fingerprint": {
-      "asset_id": 809006289,
-      "size": 35981960,
-      "updated_at": "2026-11-29T16:15:26Z",
-      "url": "https://github.com/MrRobotto512/FLEX/releases/download/v0.9.2/FLEX-ps5.elf"
-    },
-    "prerelease": false
-  },
   "force-120hz": {
     "id": "force-120hz",
     "version": "v1.6.7",
@@ -1747,23 +1730,6 @@
       "size": 224376,
       "updated_at": "2026-11-29T14:59:45Z",
       "url": "https://github.com/heni0xyz/PS5Save/releases/download/v4/backup.elf"
-    },
-    "prerelease": false
-  },
-  "ps5sx2": {
-    "id": "ps5sx2",
-    "version": "vk-285-355",
-    "filename": "ps5sx2_vk-285-355.elf",
-    "checksum": "efdec4f8d968ef4a7c1880e75d26b96d212a042a6c208de46f0a859609f6224c",
-    "size": 1163520,
-    "last_update": "2026-11-29",
-    "source_asset": "PS5SX2Installer.elf",
-    "source_direct": "https://github.com/Swordpdf/PS5SX2/releases/download/vk-285-355/PS5SX2Installer.elf",
-    "fingerprint": {
-      "asset_id": 808544363,
-      "size": 1163520,
-      "updated_at": "2026-11-29T13:48:35Z",
-      "url": "https://github.com/Swordpdf/PS5SX2/releases/download/vk-285-355/PS5SX2Installer.elf"
     },
     "prerelease": false
   },
