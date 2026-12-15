@@ -134,11 +134,14 @@ jobs:
 
       - name: 4. render y commit
         if: always() && steps.sync.outcome != 'skipped'
+        env:
+          SYNC_OUTCOME: ${{ steps.sync.outcome }}
         run: |
           python scripts/mirror.py render
           python scripts/mirror.py health
-          # Si payloads.json no cumple payloads.schema.json, no se publica.
-          python scripts/mirror.py validate
+          # Si sync regeneró payloads.json y no cumple payloads.schema.json, no se
+          # publica. Si sync falló, payloads.json es el ya publicado: no se valida.
+          if [ "$SYNC_OUTCOME" = success ]; then python scripts/mirror.py validate; fi
           bash scripts/commit-generated.sh "Actualiza el mirror de payloads"
 
       - name: Guardar caché HTTP
