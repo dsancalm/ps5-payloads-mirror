@@ -1,18 +1,19 @@
 {
   "repository": "dsancalm/ps5-payloads-mirror",
-  "last_check": "2026-12-15T14:25:43+00:00",
+  "last_check": "2026-12-15T16:30:09+00:00",
   "sources_total": 141,
   "sources_excluded": 11,
+  "sources_failing_repeatedly": 0,
   "payloads_published": 129,
   "failed_last_run": 2,
   "failures": [
     {
       "id": "debrid-manager",
-      "reason": "HTTP 404 en https://api.github.com/repos/johninnld/debrid-manager-ps5/releases?per_page=30: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest\",\"status\":\"404\"}"
+      "reason": "HTTP 404 en https://api.github.com/repos/johninnld/debrid-manager-ps5/releases?per_page=30&page=1: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest\",\"status\":\"404\"}"
     },
     {
       "id": "noupdate",
-      "reason": "HTTP 404 en https://api.github.com/repos/zerodayofficial/noupdate/releases?per_page=30: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest\",\"status\":\"404\"}"
+      "reason": "HTTP 404 en https://api.github.com/repos/zerodayofficial/noupdate/releases?per_page=30&page=1: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest\",\"status\":\"404\"}"
     }
   ]
 }

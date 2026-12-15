@@ -1,7 +1,24 @@
 {
   "name": "PS5 Payloads Mirror (dsancalm)",
+  "version": 1,
+  "schema": "https://raw.githubusercontent.com/dsancalm/ps5-payloads-mirror/main/payloads.schema.json",
   "icons_url": "icons.json",
   "payloads": [
+    {
+      "id": "haul",
+      "name": "Haul",
+      "filename": "haul_v1.2.0.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/haul_v1.2.0.elf",
+      "source": "https://github.com/dang3rzone/haul/releases",
+      "source_direct": "https://github.com/Dang3rZone/Haul/releases/download/v1.2.0/haul.elf",
+      "description": "PS5 game storage and file manager for jailbroken consoles. See every game on every drive, move them safely between internal storage, M.2 and USB, back them up to your PC, clean up leftovers and remove languages you don't use.",
+      "version": "v1.2.0",
+      "last_update": "2026-12-15",
+      "category": "Utilities & Tools",
+      "checksum": "e28d9714edcf8c05fd822d043f2c26d9f251784547256ec4c65c49e1c9834299",
+      "author": "dang3rzone",
+      "icon_key": "7a92134309b2d52f0cfd1d31f552f487a2f450c292dfaca3598f843cf0b0d84c"
+    },
     {
       "id": "ytps5-sponsorblock",
       "name": "ytps5-sponsorblock",
@@ -138,21 +155,6 @@
       "icon_key": "690d305f31a8797597df5086a70f04f436ef56350bf5ea3a16381359ab8ec609"
     },
     {
-      "id": "haul",
-      "name": "Haul",
-      "filename": "haul_v1.1.0.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/haul_v1.1.0.elf",
-      "source": "https://github.com/dang3rzone/haul/releases",
-      "source_direct": "https://github.com/Dang3rZone/Haul/releases/download/v1.1.0/haul.elf",
-      "description": "PS5 game storage and file manager for jailbroken consoles. See every game on every drive, move them safely between internal storage, M.2 and USB, back them up to your PC, clean up leftovers and remove languages you don't use.",
-      "version": "v1.1.0",
-      "last_update": "2026-12-14",
-      "category": "Utilities & Tools",
-      "checksum": "34cca10ea2c1471d0b7c8da2bf77cb53e80d659f686f2a90fec5c15897ca90f3",
-      "author": "dang3rzone",
-      "icon_key": "7a92134309b2d52f0cfd1d31f552f487a2f450c292dfaca3598f843cf0b0d84c"
-    },
-    {
       "id": "gta6-voice-loader",
       "name": "gta6-voice-loader",
       "filename": "gta6-voice-loader_v0.9.26.1214.2.elf",
@@ -164,7 +166,8 @@
       "last_update": "2026-12-14",
       "category": "Loaders",
       "checksum": "ac1ed5ef7ceaa51ce70c9d74a3228a1bbc65c4a4197745718fc9633f8b5b5d12",
-      "author": "mixiaodiao"
+      "author": "mixiaodiao",
+      "icon_key": "a2c362bcc48bb1c805d63bd3a9f0dab081db97f51ef738adcbddd2b09b1dd7a7"
     },
     {
       "id": "ps5-control-hub",
@@ -236,7 +239,7 @@
       "description": "Official updates for your PS5 and PS4 games, from any browser. PatchDL runs on the PS5, finds the newest update for every installed game, downloads it with parallel connections and resume, and installs it on the console. Web UI for phone, laptop and TV, plus a home-screen tile. Runs on firmware 1.00 to 13.60.",
       "version": "v0.3.16",
       "last_update": "2026-12-12",
-      "category": "Utilities & Tools",
+      "category": "Game Patches",
       "checksum": "2a8396ee08da771d6dca41a26d4a2242e12737ac2d37844b2f9ba9728b59bd40",
       "author": "knutwurst",
       "icon_key": "1c4ac040504d89e16705bff96a0f10eeba0c8d074fc5c2053b1747bcce210dc6"
@@ -343,7 +346,8 @@
       "last_update": "2026-12-10",
       "category": "Utilities & Tools",
       "checksum": "21a76d605cc8637b4d7f12e4cbccd3b1e5a0edbdc3e10be0579819d6f5fdc19d",
-      "author": "owendswang"
+      "author": "owendswang",
+      "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
     },
     {
       "id": "fbneo",
@@ -402,7 +406,8 @@
       "last_update": "2026-12-09",
       "category": "Utilities & Tools",
       "checksum": "d538deae83e8c56e388446a90273e460b0125042cdab46d2e778a97ffae9ed83",
-      "author": "earthonion"
+      "author": "earthonion",
+      "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
     },
     {
       "id": "freesync-vrr-unlock",
@@ -416,7 +421,8 @@
       "last_update": "2026-12-09",
       "category": "Utilities & Tools",
       "checksum": "81c4e30f4306defc612d473c9323ba6a5c4e39564b1b1b4a43dafa5226f8e4fd",
-      "author": "hadobedo"
+      "author": "hadobedo",
+      "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
     },
     {
       "id": "force-120hz",
@@ -430,7 +436,8 @@
       "last_update": "2026-12-09",
       "category": "Utilities & Tools",
       "checksum": "3c7e3351fd1c0af37225abe4a7950e0049f866e68c74f18f89a75f3e7e9f362c",
-      "author": "dsancalm"
+      "author": "dsancalm",
+      "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
     },
     {
       "id": "usb-formatter",
@@ -459,7 +466,8 @@
       "last_update": "2026-12-08",
       "category": "Utilities & Tools",
       "checksum": "0f1144eb4bc1bc894b1537fa64ede512223fc8945cd60e970661578c2162e39f",
-      "author": "zubastic"
+      "author": "zubastic",
+      "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
     },
     {
       "id": "ps-patch-system",
@@ -503,7 +511,8 @@
       "last_update": "2026-12-08",
       "category": "Utilities & Tools",
       "checksum": "22122bd8c0a7f31e249e05849cc27182534c23e02fd0c34b3ae738b7ea439dde",
-      "author": "niakw"
+      "author": "niakw",
+      "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
     },
     {
       "id": "lpz-framegen",
@@ -517,7 +526,8 @@
       "last_update": "2026-12-08",
       "category": "Utilities & Tools",
       "checksum": "87f1f738122a23fc37b543da516c816c67ddd1788959be7d8dcc67bf00b6e0fa",
-      "author": "Lilpez"
+      "author": "Lilpez",
+      "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
     },
     {
       "id": "webkit-autoloader-installer",
@@ -546,7 +556,8 @@
       "last_update": "2026-12-07",
       "category": "Utilities & Tools",
       "checksum": "71992fd5f8a5cfbcce6defa7b1c02766826d4ef5687ebeccee0962cc9b19db33",
-      "author": "Muhammad939"
+      "author": "Muhammad939",
+      "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
     },
     {
       "id": "pswloader",
@@ -575,7 +586,8 @@
       "last_update": "2026-12-06",
       "category": "Utilities & Tools",
       "checksum": "61d75c566a6dfa9e61f1bcbc3992a5ea19d00e52f2477772d46612e85b44573d",
-      "author": "owendswang"
+      "author": "owendswang",
+      "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
     },
     {
       "id": "visor",
@@ -692,7 +704,7 @@
       "description": "Home screen tile and web page for loading ELF payloads, with a catalogue, autoload profiles and updates",
       "version": "v2.1.7",
       "last_update": "2026-12-05",
-      "category": "Utilities & Tools",
+      "category": "Loaders",
       "checksum": "0baa8d3c550250fba120aa5d583e90aa31bcf2b2fd2d763709085bbff41fa4d9",
       "author": "x-f1reball-x",
       "icon_key": "9120203390201d1d6629e4db061914b6be9fb604dba2880d647e8ba5a93996f3"
@@ -707,7 +719,7 @@
       "description": "PSStats — Sync PS5 playtime, 4-grade trophies & library covers via TV QR pairing to a Light/Dark/PlayStation App themed PWA.",
       "version": "v0.2.0",
       "last_update": "2026-12-04",
-      "category": "Utilities & Tools",
+      "category": "Monitoring & Debugging",
       "checksum": "59082331214a482dd672dda2b56e2036378732d5856465176aafdeadda314276",
       "author": "chongchonghaoman",
       "icon_key": "e3cfaeee4e1c196d61fcbe3e4b8a1bb2264e491b6ccc28cd2065347cba31e60a"
@@ -724,7 +736,8 @@
       "last_update": "2026-12-04",
       "category": "Utilities & Tools",
       "checksum": "b951778e8807ce9f00bb077ce418446aa9c10b4f4e3f8f6ddc8b99704ecd514e",
-      "author": "Swordpdf"
+      "author": "Swordpdf",
+      "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
     },
     {
       "id": "leonida-autoload",
@@ -738,7 +751,8 @@
       "last_update": "2026-12-04",
       "category": "Game Patches",
       "checksum": "7e9e78eef279ffd912852583ba4f0bc6176b4fad316f711b807663427a871338",
-      "author": "tojala1998"
+      "author": "tojala1998",
+      "icon_key": "9966729f27ae93730f8a5a66beb75f296d28d0267651e145ef8d70f372143148"
     },
     {
       "id": "kstuff-ng",
@@ -812,7 +826,8 @@
       "last_update": "2026-12-03",
       "category": "Utilities & Tools",
       "checksum": "0a05fab160a53cc19e7e46e1f365eec55c38ae9f8019159091787b75d7722562",
-      "author": "sub0x00001"
+      "author": "sub0x00001",
+      "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
     },
     {
       "id": "ps5-tailscale",
@@ -956,12 +971,13 @@
       "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/noupdate_v1.0.0.elf",
       "source": "https://github.com/zerodayofficial/noupdate/releases",
       "source_direct": "https://github.com/zerodayofficial/NoUpdate/releases/download/v1.0.0/NoUpdate.elf",
-      "description": "",
+      "description": "Helps block unwanted PS5 system software updates.",
       "version": "v1.0.0",
       "last_update": "2026-11-21",
       "category": "Utilities & Tools",
       "checksum": "ff2443663899210b5a8aebf1fcac6c953d266f2ae10f2b8521866dce7df9d3cd",
-      "author": "zerodayofficial"
+      "author": "zerodayofficial",
+      "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
     },
     {
       "id": "elfldr",
@@ -1035,7 +1051,8 @@
       "last_update": "2026-11-13",
       "category": "Utilities & Tools",
       "checksum": "f687372160a2ae564b2c401c5378fa5ae0902e9815f2f13fc6a07b9c34c1630f",
-      "author": "xvvulcanvx"
+      "author": "xvvulcanvx",
+      "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
     },
     {
       "id": "ps4mount",
@@ -1139,7 +1156,8 @@
       "last_update": "2026-11-07",
       "category": "Networking & Servers",
       "checksum": "0b303c8fd50aebffd41d83368b8c185a1d73c0f6a1d7d5bd49b5ab6aab845643",
-      "author": "jinxcase000"
+      "author": "jinxcase000",
+      "icon_key": "a9c69593c599dbb03e04655e8c54cd4d2d1a97b3737ea230335436d652ab3d89"
     },
     {
       "id": "hush",
@@ -1151,7 +1169,7 @@
       "description": "Turns off the PlayStation 5's continuous recent-gameplay recording. With nothing encoded, there is nothing for the console to save.",
       "version": "v1.1.1",
       "last_update": "2026-11-03",
-      "category": "Utilities & Tools",
+      "category": "System & Jailbreak",
       "checksum": "e58045cc39bb2301a4966e3c043eb75cabc45a0e5e39bb09b0b4151f57767f78",
       "author": "disco-trooper",
       "icon_key": "b635d4a28efadfa22cb627dd81eeb33223611d151097f39d61366839525ccf72"
@@ -1228,7 +1246,8 @@
       "last_update": "2026-10-24",
       "category": "Utilities & Tools",
       "checksum": "6223f0582937deab5a06ada24c1e3fb5f8261cdfb89708ddf0c16fb6869da084",
-      "author": "tojala1998"
+      "author": "tojala1998",
+      "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
     },
     {
       "id": "welcomehubactivator",
@@ -1272,7 +1291,8 @@
       "last_update": "2026-10-21",
       "category": "Utilities & Tools",
       "checksum": "c5f257ca2bf2f95949d09f95dd6feb3353b2ad37e24c972d09fccc3beb11301c",
-      "author": "itsblurf"
+      "author": "itsblurf",
+      "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
     },
     {
       "id": "ftpsrv-streamextract",
@@ -1286,7 +1306,8 @@
       "last_update": "2026-10-21",
       "category": "Networking & Servers",
       "checksum": "771cdf86d89ec3b4cd115411fc82919b55a0adb9107e1b6540494f0a5ca1d15f",
-      "author": "RuiNelson"
+      "author": "RuiNelson",
+      "icon_key": "a9c69593c599dbb03e04655e8c54cd4d2d1a97b3737ea230335436d652ab3d89"
     },
     {
       "id": "spotless",
@@ -1315,7 +1336,8 @@
       "last_update": "2026-10-19",
       "category": "Utilities & Tools",
       "checksum": "c2c499d7c20da17043a77a1a74f7c57e551aea3b97189dacc55417af26eee12d",
-      "author": "Techsociology"
+      "author": "Techsociology",
+      "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
     },
     {
       "id": "ps5-signal",
@@ -1329,7 +1351,8 @@
       "last_update": "2026-10-19",
       "category": "Networking & Servers",
       "checksum": "823d0f602b010dd137104f8ccfb08334688b48a8299782c8346dc1ce00620786",
-      "author": "Marice"
+      "author": "Marice",
+      "icon_key": "a9c69593c599dbb03e04655e8c54cd4d2d1a97b3737ea230335436d652ab3d89"
     },
     {
       "id": "y2jb-update-blocker",
@@ -1343,7 +1366,8 @@
       "last_update": "2026-10-18",
       "category": "Utilities & Tools",
       "checksum": "6ab006d92685e1ef67f9984549a5d4e8df24f6f59b2452e77c2737be6ed7df5a",
-      "author": "epinorr"
+      "author": "epinorr",
+      "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
     },
     {
       "id": "kabuki-ps5",
@@ -1357,7 +1381,8 @@
       "last_update": "2026-10-17",
       "category": "Utilities & Tools",
       "checksum": "26419aa77b22c177b42032fb0af2c139823c4918ae046395e5a7eb50ee4ac0c6",
-      "author": "stupiditytries"
+      "author": "stupiditytries",
+      "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
     },
     {
       "id": "ps5-60fps",
@@ -1366,7 +1391,7 @@
       "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-60fps_v1.0.0.elf",
       "source": "https://github.com/eladharels/ps5-60fps/releases",
       "source_direct": "https://github.com/eladharels/ps5-60FPS/releases/download/v1.0.0/fps60.elf",
-      "description": "",
+      "description": "Unlocks 60 FPS in supported games on a jailbroken PS5.",
       "version": "v1.0.0",
       "last_update": "2026-10-16",
       "category": "Utilities & Tools",
@@ -1386,7 +1411,8 @@
       "last_update": "2026-10-14",
       "category": "Utilities & Tools",
       "checksum": "f7f4872dd37d8f497c76a959d2e61a443a3948ca82a608325ed7dd0aa20f7853",
-      "author": "pLabs5"
+      "author": "pLabs5",
+      "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
     },
     {
       "id": "anypad-ps5",
@@ -1430,7 +1456,8 @@
       "last_update": "2026-10-10",
       "category": "Utilities & Tools",
       "checksum": "646ecb71e80415ab9d9c651539451d38ee0052a5997f7ef7504a42932c7f8261",
-      "author": "armanate"
+      "author": "armanate",
+      "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
     },
     {
       "id": "pkg-manager",
@@ -1469,12 +1496,13 @@
       "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/keepawake_v1.5.0.elf",
       "source": "https://github.com/mortyzip/keepawake/releases",
       "source_direct": "https://github.com/mortyzip/KeepAwake/releases/download/v1.5.0/keepawake_ps5_v1.5.0.elf",
-      "description": "",
+      "description": "Keeps the PS5 from entering Rest Mode while a payload or task is running.",
       "version": "v1.5.0",
       "last_update": "2026-10-09",
       "category": "Utilities & Tools",
       "checksum": "5ae99eb18cfdc452b93f0d36ab51b3773794014023e9ffd5557263a3a33e7014",
-      "author": "mortyzip"
+      "author": "mortyzip",
+      "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
     },
     {
       "id": "ps5-aria2",
@@ -1488,7 +1516,8 @@
       "last_update": "2026-10-05",
       "category": "Utilities & Tools",
       "checksum": "802d53a201545ea84a86c1a3bc2f9b84446a1d245ea11108b912116ffbc1a8a6",
-      "author": "owendswang"
+      "author": "owendswang",
+      "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
     },
     {
       "id": "omnipad-ps5",
@@ -1502,7 +1531,8 @@
       "last_update": "2026-10-05",
       "category": "Utilities & Tools",
       "checksum": "00677d6cfac752f1da395d2aeddfee1b5f8f3a3175c524bb0ca90afd9ea0d624",
-      "author": "diegobarbosaa"
+      "author": "diegobarbosaa",
+      "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
     },
     {
       "id": "etahen-2",
@@ -1531,7 +1561,8 @@
       "last_update": "2026-10-03",
       "category": "Utilities & Tools",
       "checksum": "77cdae56b7d965f7e26d15ffc5841c064e0785067d98dc9e3be20e1ab5cb1b5e",
-      "author": "megacadedev"
+      "author": "megacadedev",
+      "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
     },
     {
       "id": "ps5-app-dumper",
@@ -1620,7 +1651,8 @@
       "last_update": "2026-08-31",
       "category": "Networking & Servers",
       "checksum": "95f8d5dbd8e15a1c58d7753d1853395cb2700a8d64f47bd11a816be4cacfa032",
-      "author": "junleb"
+      "author": "junleb",
+      "icon_key": "a9c69593c599dbb03e04655e8c54cd4d2d1a97b3737ea230335436d652ab3d89"
     },
     {
       "id": "apr-emu-updater",
@@ -1634,7 +1666,8 @@
       "last_update": "2026-08-29",
       "category": "Utilities & Tools",
       "checksum": "4f04464283a6a551883e40e36b59134ecad0e38ecbb7ea89cbec3f91a3bd9122",
-      "author": "tsuramatsu1"
+      "author": "tsuramatsu1",
+      "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
     },
     {
       "id": "ps5-date-time-sync",
@@ -1658,7 +1691,7 @@
       "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/pizza-hen_v2.00.elf",
       "source": "https://github.com/michele-m-media/pizza-hen/releases",
       "source_direct": "https://github.com/Michele-M-Media/PIZZA-HEN/releases/download/v2.00/PIZZA-HEN-v2.00.elf",
-      "description": "",
+      "description": "An experimental all-in-one PS5 homebrew environment.",
       "version": "v2.00",
       "last_update": "2026-08-24",
       "category": "System & Jailbreak",
@@ -1673,7 +1706,7 @@
       "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps-play_2.1.elf",
       "source": "https://github.com/mounirhero/ps-play/releases",
       "source_direct": "https://github.com/MounirHero/PS-Play/releases/download/2.1/PSPlay-2.1.elf",
-      "description": "",
+      "description": "An all-in-one media hub for jailbroken PS5: DLNA, Stremio, IPTV/Live TV and USB playback.",
       "version": "2.1",
       "last_update": "2026-08-14",
       "category": "Utilities & Tools",
@@ -1708,7 +1741,8 @@
       "last_update": "2026-08-08",
       "category": "Utilities & Tools",
       "checksum": "b10b6b9b9c00efed8bf9202a83b6cb762345d1f84130a419eff7139250026b36",
-      "author": "owendswang"
+      "author": "owendswang",
+      "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
     },
     {
       "id": "nanodns",
@@ -1782,7 +1816,8 @@
       "last_update": "2026-08-02",
       "category": "Networking & Servers",
       "checksum": "80952d75f423768b95385f0944e5a5c2f417dcc10c22c1bb6516a923ad8894e5",
-      "author": "ps5-payload-dev"
+      "author": "ps5-payload-dev",
+      "icon_key": "a9c69593c599dbb03e04655e8c54cd4d2d1a97b3737ea230335436d652ab3d89"
     },
     {
       "id": "bfplayer",
@@ -1826,7 +1861,8 @@
       "last_update": "2026-06-18",
       "category": "Utilities & Tools",
       "checksum": "2ef04b0bc8fc1932b29da1a53336c40ed0a3f6a945a0746bef2e5dde52149701",
-      "author": "bizkut"
+      "author": "bizkut",
+      "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
     },
     {
       "id": "kstuff-lite-drakmor-fpkg-optimized",
@@ -1840,7 +1876,8 @@
       "last_update": "2026-06-11",
       "category": "System & Jailbreak",
       "checksum": "2b699d411079a21dba7c39a02993fc0fb21e52f434103e884a0c892fafe56b75",
-      "author": "drakmor"
+      "author": "drakmor",
+      "icon_key": "3227ca93944688d483c96702fd2e32a5c95aa5afda5d2a0643af92657f0f1966"
     },
     {
       "id": "lapy-jb-daemon",
@@ -1854,7 +1891,8 @@
       "last_update": "2026-06-01",
       "category": "System & Jailbreak",
       "checksum": "13559b858fc33cc7fa3dc89e10dccf139070d99ee5d378dd75c969293700799e",
-      "author": "itsplk"
+      "author": "itsplk",
+      "icon_key": "3227ca93944688d483c96702fd2e32a5c95aa5afda5d2a0643af92657f0f1966"
     },
     {
       "id": "backpork",
@@ -1883,7 +1921,8 @@
       "last_update": "2026-04-07",
       "category": "Loaders",
       "checksum": "3561120f85e0ec32de5de15cdd61a1fe8d5146eb4c6aa99ee88209914a2774b1",
-      "author": "StonedModder"
+      "author": "StonedModder",
+      "icon_key": "a2c362bcc48bb1c805d63bd3a9f0dab081db97f51ef738adcbddd2b09b1dd7a7"
     },
     {
       "id": "etahen",

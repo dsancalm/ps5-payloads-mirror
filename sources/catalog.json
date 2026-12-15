@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-15T14:24:51+00:00",
+  "generated": "2026-12-15T16:29:55+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -302,7 +302,7 @@
       ],
       "name": "psstats",
       "description": "PSStats — Sync PS5 playtime, 4-grade trophies & library covers via TV QR pairing to a Light/Dark/PlayStation App themed PWA.",
-      "category": "Utilities & Tools",
+      "category": "Monitoring & Debugging",
       "author": "chongchonghaoman",
       "source": "https://github.com/chongchonghaoman/psstats/releases",
       "upstream_id": "psstats",
@@ -421,7 +421,7 @@
       ],
       "name": "hush",
       "description": "Turns off the PlayStation 5's continuous recent-gameplay recording. With nothing encoded, there is nothing for the console to save.",
-      "category": "Utilities & Tools",
+      "category": "System & Jailbreak",
       "author": "disco-trooper",
       "source": "https://github.com/disco-trooper/hush/releases",
       "upstream_id": "hush",
@@ -748,6 +748,7 @@
       "author": "eladharels",
       "source": "https://github.com/eladharels/ps5-60fps/releases",
       "upstream_id": "ps5-60fps",
+      "description": "Unlocks 60 FPS in supported games on a jailbroken PS5.",
       "status": "active",
       "id": "ps5-60fps"
     },
@@ -1537,7 +1538,7 @@
       ],
       "name": "ps5-patchdl",
       "description": "Official updates for your PS5 and PS4 games, from any browser. PatchDL runs on the PS5, finds the newest update for every installed game, downloads it with parallel connections and resume, and installs it on the console. Web UI for phone, laptop and TV, plus a home-screen tile. Runs on firmware 1.00 to 13.60.",
-      "category": "Utilities & Tools",
+      "category": "Game Patches",
       "author": "knutwurst",
       "source": "https://github.com/knutwurst/ps5-patchdl/releases",
       "upstream_id": "ps5-patchdl",
@@ -1775,6 +1776,7 @@
       "author": "michele-m-media",
       "source": "https://github.com/michele-m-media/pizza-hen/releases",
       "upstream_id": "pizza-hen",
+      "description": "An experimental all-in-one PS5 homebrew environment.",
       "status": "active",
       "id": "pizza-hen"
     },
@@ -1872,6 +1874,7 @@
       "author": "mortyzip",
       "source": "https://github.com/mortyzip/keepawake/releases",
       "upstream_id": "keepawake",
+      "description": "Keeps the PS5 from entering Rest Mode while a payload or task is running.",
       "status": "active",
       "id": "keepawake"
     },
@@ -1891,6 +1894,7 @@
       "author": "mounirhero",
       "source": "https://github.com/mounirhero/ps-play/releases",
       "upstream_id": "ps-play",
+      "description": "An all-in-one media hub for jailbroken PS5: DLNA, Stremio, IPTV/Live TV and USB playback.",
       "status": "active",
       "id": "ps-play"
     },
@@ -2979,7 +2983,7 @@
       ],
       "name": "ELF launcher",
       "description": "Home screen tile and web page for loading ELF payloads, with a catalogue, autoload profiles and updates",
-      "category": "Utilities & Tools",
+      "category": "Loaders",
       "source": "https://github.com/X-F1REBALL-X/elf-launcher/releases",
       "status": "active",
       "author": "x-f1reball-x",
@@ -3115,6 +3119,7 @@
       "author": "zerodayofficial",
       "source": "https://github.com/zerodayofficial/noupdate/releases",
       "upstream_id": "noupdate",
+      "description": "Helps block unwanted PS5 system software updates.",
       "status": "active",
       "id": "noupdate"
     },
