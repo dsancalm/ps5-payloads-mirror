@@ -1,1 +1,2 @@
 pillow==13.0.0  # solo para el paso icons (reducir imágenes)
+jsonschema==4.26.0  # solo para el paso validate (payloads.json contra su esquema)

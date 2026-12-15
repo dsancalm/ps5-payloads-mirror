@@ -90,3 +90,34 @@ reason = "git.etawen.dev devuelve HTTP 403 al descargar el binario desde GitHub 
 ["github.com/earthonion/remoteplay_unlock"]
 skip = true
 reason = "su release latest-testing solo trae remoteplay_unlock_offsets.elf, que este mirror ya descartaba como payload"
+
+# Descripciones revisadas en los README de origen o, si el upstream desapareció,
+# en la ficha histórica del catálogo.
+["github.com/zerodayofficial/noupdate"]
+description = "Helps block unwanted PS5 system software updates."
+
+["github.com/eladharels/ps5-60fps"]
+description = "Unlocks 60 FPS in supported games on a jailbroken PS5."
+
+["github.com/mortyzip/keepawake"]
+description = "Keeps the PS5 from entering Rest Mode while a payload or task is running."
+
+["github.com/michele-m-media/pizza-hen"]
+description = "An experimental all-in-one PS5 homebrew environment."
+
+["github.com/mounirhero/ps-play"]
+description = "An all-in-one media hub for jailbroken PS5: DLNA, Stremio, IPTV/Live TV and USB playback."
+
+# Los catálogos de origen dejan estos payloads en «Utilities & Tools» aunque
+# encajan en otra de sus categorías.
+["github.com/knutwurst/ps5-patchdl"]
+category = "Game Patches"
+
+["github.com/x-f1reball-x/elf-launcher"]
+category = "Loaders"
+
+["github.com/disco-trooper/hush"]
+category = "System & Jailbreak"
+
+["github.com/chongchonghaoman/psstats"]
+category = "Monitoring & Debugging"

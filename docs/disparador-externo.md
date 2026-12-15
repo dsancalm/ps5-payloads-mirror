@@ -19,35 +19,9 @@ El token solo puede gestionar los workflows de este repo (lanzarlos, cancelarlos
 1. Crea una cuenta gratuita en [Cloudflare](https://dash.cloudflare.com/sign-up) si no la tienes.
 2. En el panel, ve a [**Workers & Pages**](https://dash.cloudflare.com/?to=/:account/workers-and-pages) → **Create application** → **Start with Hello World!** → **Get started** (según la versión del panel, el botón puede llamarse **Create Worker**).
 3. Ponle de nombre `ps5-mirror-cron` y pulsa **Deploy**.
-4. Pulsa **Edit code**, borra todo el contenido del fichero que se abre (`worker.js` o `index.js`), pega este código y pulsa **Deploy**:
+4. Pulsa **Edit code**, borra el ejemplo `Hello World` y pega el contenido de [`worker/index.js`](../worker/index.js), que es el código versionado en este repositorio; después pulsa **Deploy**. No añadas el token al código.
 
-```js
-// Lanza cada hora el workflow «Mirror horario» de GitHub (ver docs/disparador-externo.md).
-const URL_DISPATCH =
-  'https://api.github.com/repos/dsancalm/ps5-payloads-mirror/actions/workflows/hourly.yml/dispatches';
-
-export default {
-  async scheduled(controller, env, ctx) {
-    const res = await fetch(URL_DISPATCH, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${env.GITHUB_TOKEN}`,
-        Accept: 'application/vnd.github+json',
-        'X-GitHub-Api-Version': '2022-11-28',
-        'User-Agent': 'ps5-mirror-cron', // GitHub rechaza las peticiones sin User-Agent
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ ref: 'main' }),
-    });
-    if (!res.ok) {
-      // Al lanzar el error, la ejecución sale como fallida en los eventos del Worker.
-      throw new Error(`GitHub respondió ${res.status}: ${await res.text()}`);
-    }
-  },
-};
-```
-
-El Worker no tiene manejador `fetch`, así que nadie puede lanzarlo visitando su dirección web: solo se ejecuta con el Cron Trigger.
+El Worker no tiene manejador `fetch`, así que nadie puede lanzarlo visitando su dirección web: solo se ejecuta con el Cron Trigger. La configuración reproducible de Wrangler, incluido el horario, está en [`worker/wrangler.toml`](../worker/wrangler.toml).
 
 ## 3. Guardar el token como secreto
 

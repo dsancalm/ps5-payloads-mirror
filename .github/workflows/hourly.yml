@@ -21,6 +21,7 @@ on:
       - 'sources/manual/**'
       - 'scripts/**'
       - 'requirements.txt'
+      - 'payloads.schema.json'
       - '.github/workflows/hourly.yml'
 
 permissions:
@@ -84,6 +85,7 @@ jobs:
           python-version: '3.12'
 
       - name: Dependencias
+        # Solo las fijadas en requirements.txt: este job puede escribir en el repo.
         run: pip install -r requirements.txt
 
       - name: Tests
@@ -135,6 +137,8 @@ jobs:
         run: |
           python scripts/mirror.py render
           python scripts/mirror.py health
+          # Si payloads.json no cumple payloads.schema.json, no se publica.
+          python scripts/mirror.py validate
           bash scripts/commit-generated.sh "Actualiza el mirror de payloads"
 
       - name: Guardar caché HTTP

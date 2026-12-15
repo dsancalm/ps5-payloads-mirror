@@ -1,0 +1,7 @@
+name = "ps5-mirror-cron"
+main = "index.js"
+compatibility_date = "2026-12-15"
+workers_dev = false
+
+[triggers]
+crons = ["17 * * * *"]
