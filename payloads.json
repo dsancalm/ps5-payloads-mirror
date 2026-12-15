@@ -257,6 +257,21 @@
       "icon_key": "5ab5a0df9580b7ed460face021e302fe2c4496183699aeffc891232046288261"
     },
     {
+      "id": "prosperosunshine",
+      "name": "ProsperoSunshine",
+      "filename": "prosperosunshine_v0.9.4.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/prosperosunshine_v0.9.4.elf",
+      "source": "https://github.com/darkatek7/prosperosunshine/releases",
+      "source_direct": "https://github.com/Darkatek7/ProsperoSunshine/releases/download/v0.9.4/prospero_sunshine.elf",
+      "description": "Native Sunshine-compatible Moonlight game-stream host for the PS5",
+      "version": "v0.9.4",
+      "last_update": "2026-12-12",
+      "category": "Utilities & Tools",
+      "checksum": "03e2de13b59fb7f845e3344e90757a96df6dc851b7261eb952dfcb0166807bfa",
+      "author": "Darkatek7",
+      "icon_key": "5302a9fc91515f58d78f74f695f4c93bb2724cb5139299cecef919e99d5d0bf2"
+    },
+    {
       "id": "omnipad-ce",
       "name": "OmniPad CE",
       "filename": "omnipad-ce_v1.7.5.elf",

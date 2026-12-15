@@ -32,7 +32,7 @@ Cada entrada lleva su SHA-256, así que Payload Manager rechaza cualquier descar
 ## Payloads
 
 <!-- STATS_START -->
-**128 payloads publicados** de 129 fuentes activas (11 excluidas). Categorías: Utilities & Tools 76, Networking & Servers 16, Games 10, System & Jailbreak 8, Loaders 6, Files & Saves 5, Monitoring & Debugging 5, Game Patches 2.
+**129 payloads publicados** de 130 fuentes activas (11 excluidas). Categorías: Utilities & Tools 77, Networking & Servers 16, Games 10, System & Jailbreak 8, Loaders 6, Files & Saves 5, Monitoring & Debugging 5, Game Patches 2.
 <!-- STATS_END -->
 
 <!-- PAYLOADS_START -->
@@ -55,6 +55,7 @@ Cada entrada lleva su SHA-256, así que Payload Manager rechaza cualquier descar
 | **ps5-vicefx** | `fsr4-f7c-20261213` | ViceFX: FSR4 upscaling and frame generation for GTA VI on PS5 (fork of Swordpdf/ps5-mvfg) | `2026-12-12` | [Fuente](https://github.com/windystrife/ps5-vicefx/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-vicefx_fsr4-f7c-20261213.elf) |
 | **ps5-patchdl** | `v0.3.16` | Official updates for your PS5 and PS4 games, from any browser. PatchDL runs on the PS5, finds the newest update for every installed game, d… | `2026-12-12` | [Fuente](https://github.com/knutwurst/ps5-patchdl/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-patchdl_v0.3.16.elf) |
 | **ps5-dump-forge** | `v0.6.4` | A toolkit for working with PS5 game dumps | `2026-12-12` | [Fuente](https://github.com/quer3q/ps5-dump-forge/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-dump-forge_v0.6.4.elf) |
+| **ProsperoSunshine** | `v0.9.4` | Native Sunshine-compatible Moonlight game-stream host for the PS5 | `2026-12-12` | [Fuente](https://github.com/darkatek7/prosperosunshine/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/prosperosunshine_v0.9.4.elf) |
 | **OmniPad CE** | `v1.7.5` | Third-party controllers as DualSense players 2 to 4 on the PS5, over USB, 2.4 GHz dongles or Bluetooth through a USB adapter | `2026-12-12` | [Fuente](https://github.com/jpemendonca/OmniPad-CE/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/omnipad-ce_v1.7.5.elf) |
 | **HearBridge-PS5** | `v1.5.0` | Play PS5 game audio on any Bluetooth headphones or earbuds. Payload for jailbroken PS5 | `2026-12-12` | [Fuente](https://github.com/x-f1reball-x/hearbridge-ps5/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/hearbridge-ps5_v1.5.0.elf) |
 | **ghostcontrol-8bitdo** | `v0.7` | Xbox controllers on the PS5 as DualSense pads, through the 8BitDo USB Adapter 2 or a USB cable, up to four at once | `2026-12-12` | [Fuente](https://github.com/kh-mitya/ghostcontrol-8bitdo/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ghostcontrol-8bitdo_v0.7.elf) |

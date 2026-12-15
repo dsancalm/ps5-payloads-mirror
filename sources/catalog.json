@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-15T03:46:44+00:00",
+  "generated": "2026-12-15T14:24:51+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -14,7 +14,7 @@
     {
       "upstream": "lucaszhongsj-ps5-payloads-atlas",
       "status": "ok",
-      "count": 109
+      "count": 110
     },
     {
       "upstream": "JohninNLD-pldmgr-manifest",
@@ -23,8 +23,8 @@
     }
   ],
   "counts": {
-    "total": 140,
-    "active": 129,
+    "total": 141,
+    "active": 130,
     "excluded": 11
   },
   "sources": [
@@ -367,6 +367,26 @@
       "upstream_id": "haul",
       "status": "active",
       "id": "haul"
+    },
+    {
+      "key": "github.com/darkatek7/prosperosunshine",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "prospero_sunshine.elf",
+          "version": "v0.9.4"
+        }
+      ],
+      "name": "ProsperoSunshine",
+      "description": "Native Sunshine-compatible Moonlight game-stream host for the PS5",
+      "category": "Utilities & Tools",
+      "author": "Darkatek7",
+      "source": "https://github.com/darkatek7/prosperosunshine/releases",
+      "upstream_id": "prosperosunshine",
+      "status": "active",
+      "id": "prosperosunshine"
     },
     {
       "key": "github.com/diegobarbosaa/omnipad-ps5",

@@ -1,7 +1,7 @@
 {
   "upstream": "lucaszhongsj-ps5-payloads-atlas",
   "catalog": "https://raw.githubusercontent.com/lucaszhongsj/ps5-payloads-atlas/main/payloads.json",
-  "count": 109,
+  "count": 110,
   "entries": [
     {
       "key": "codeberg.org/elmonomalva0/any-pad-ps5",
@@ -134,6 +134,17 @@
       "author": "dang3rzone",
       "asset_hint": "haul.elf",
       "version_hint": "v1.1.0"
+    },
+    {
+      "key": "github.com/darkatek7/prosperosunshine",
+      "source": "https://github.com/darkatek7/prosperosunshine",
+      "id": "prosperosunshine",
+      "name": "ProsperoSunshine",
+      "description": "Native Sunshine-compatible Moonlight game-stream host for the PS5",
+      "category": "Utilities & Tools",
+      "author": "Darkatek7",
+      "asset_hint": "prospero_sunshine.elf",
+      "version_hint": "v0.9.4"
     },
     {
       "key": "github.com/diegobarbosaa/omnipad-ps5",
