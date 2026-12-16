@@ -147,45 +147,69 @@ def image_to_icon(raw: bytes, strict: bool = False) -> str:
     raise ValueError(f"no cabe en {ICON_MAX_CHARS} caracteres ni a {ICON_SIZES[-1]} px")
 
 
+# Glifos de Lucide (https://lucide.dev, lucide-static 1.93.0, licencia ISC: ver
+# THIRD_PARTY_NOTICES.md), copiados tal cual: rejilla de 24x24 y trazo 2.
+# Cada categoría: (color de fondo, nombre del icono en Lucide, contenido del <svg>).
 _CATEGORY_ART = {
     "Utilities & Tools": (
         "#d97706",
-        '<path d="M77 24a24 24 0 0 0 0 34L50 85a12 12 0 1 0 17 17l27-27a24 24 0 0 0 27-27L106 63 91 48l11-15a24 24 0 0 0-25-9Z"/>',
+        "wrench",
+        '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/>',
     ),
     "System & Jailbreak": (
         "#dc2626",
-        '<path d="M64 23 99 36v25c0 23-15 37-35 45-20-8-35-22-35-45V36l35-13Z"/><path d="m48 63 11 11 22-23"/>',
+        "lock-keyhole-open",
+        '<circle cx="12" cy="16" r="1"/><rect width="18" height="12" x="3" y="10" rx="2"/><path d="M7 10V7a5 5 0 0 1 9.33-2.5"/>',
     ),
     "Graphics & Performance": (
-        "#0891b2",
-        '<rect x="24" y="28" width="80" height="62" rx="7"/><path d="M42 75 57 59l12 10 22-25M78 44h13v13M64 90v11M47 101h34"/>',
+        "#7c3aed",
+        "gauge",
+        '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
     ),
-    "Files & Saves": ("#0284c7", '<path d="M24 42h31l9 10h40v39H24V42Z"/><path d="M24 55h80"/>'),
+    "Files & Saves": (
+        "#2563eb",
+        "folder-open",
+        '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>',
+    ),
     "Networking & Servers": (
         "#059669",
-        '<path d="m39 41 24-14 25 14v28L63 83 39 69V41Z"/><path d="m39 41 24 14 25-14M63 55v28"/><circle cx="63" cy="55" r="5"/>',
+        "network",
+        '<rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/>',
     ),
     "Games": (
-        "#e11d48",
-        '<path d="M40 41h48l15 16-14 35-25-14-25 14-14-35 15-16Z"/><path d="m52 56 12 12 12-12M64 68v15"/>',
+        "#db2777",
+        "gamepad-2",
+        '<line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5"/>',
     ),
-    "Loaders": ("#ea580c", '<path d="M31 45h66v54H31zM22 45h84"/><path d="M64 26v47m-17-17 17 17 17-17"/>'),
-    "Game Patches": ("#65a30d", '<path d="M64 25 74 47l24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3 10-22Z"/>'),
+    "Loaders": (
+        "#0891b2",
+        "rocket",
+        '<path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/>',
+    ),
+    "Game Patches": (
+        "#4d7c0f",
+        "puzzle",
+        '<path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/>',
+    ),
     "Monitoring & Debugging": (
         "#475569",
-        '<circle cx="57" cy="55" r="28"/><path d="m77 76 25 25M42 62l10-12 9 7 13-17"/>',
+        "activity",
+        '<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>',
     ),
 }
 
 
 @lru_cache(maxsize=None)
 def category_fallback_icon(category: str) -> str:
-    """Icono vectorial neutral por categoría; nunca se presenta como logo oficial."""
-    color, art = _CATEGORY_ART.get(category, _CATEGORY_ART[DEFAULT_CATEGORY])
+    """Icono vectorial neutral por categoría; nunca se presenta como logo oficial.
+    El glifo se deja en sus coordenadas de 24x24 y el viewBox añade 9 de margen por lado:
+    a 128 px ocupa unos 73 px centrados, sin `transform` que el visor tenga que entender."""
+    color, _, art = _CATEGORY_ART.get(category, _CATEGORY_ART[DEFAULT_CATEGORY])
     svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">'
-        f'<rect width="128" height="128" rx="27" fill="{color}"/>'
-        f'<g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">{art}</g>'
+        '<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="-9 -9 42 42">'
+        f'<rect x="-9" y="-9" width="42" height="42" rx="9.2" fill="{color}"/>'
+        '<g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+        f"{art}</g>"
         "</svg>"
     )
     return image_to_icon(svg.encode("utf-8"), strict=True)
@@ -334,8 +358,9 @@ def resolve_icon(
         util.log(f"::warning::{key}: el icono {wanted[:12]} del repo de origen no está disponible; lo busco en su repo")
     last = checks.get(key)
     if last and (today - datetime.fromisoformat(last).date()).days < ICON_RECHECK_DAYS:
-        if old and old.get("origin") in {"auto", "fallback"} and old.get("key") in store:
+        if old and old.get("origin") == "auto" and old.get("key") in store:
             return old
+        # El de categoría se rehace siempre: así sigue al dibujo y a la categoría actuales.
         return _fallback_entry(slot, store)
     try:
         found = find_repo_icon(key, old, store, open_repo)
@@ -364,7 +389,8 @@ def icons(paths: Paths, http: Http, open_repo=GitRepo) -> dict:
             entry = resolve_icon(slot, old, checks, upstream, store, http, paths, open_repo, today)
         except Exception as err:  # noqa: BLE001 - un repo caído no para el resto
             util.log(f"::warning::{key}: icono no actualizado ({err})")
-            entry = old if old and old.get("key") in store else _fallback_entry(slot, store)
+            keep = old and old.get("origin") != "fallback" and old.get("key") in store
+            entry = old if keep else _fallback_entry(slot, store)
         if entry:
             if entry != old:
                 util.log(
