@@ -6,6 +6,7 @@ También aplica las correcciones manuales (`sources/manual/`).
 from __future__ import annotations
 
 import json
+import re
 import tomllib
 from datetime import datetime, timedelta, timezone
 
@@ -21,6 +22,38 @@ from .paths import (
 
 HINT_FIELDS = ("asset_pattern", "extract_file", "include_prereleases")
 TEXT_FIELDS = ("name", "description", "category", "icon_key", "author")
+STRING_FIELDS = ("name", "description", "category", "icon_key", "author", "asset_pattern", "extract_file")
+BOOL_FIELDS = ("include_prereleases",)
+# Lo que se acepta de un catálogo de origen o de overrides.toml: un nombre que
+# es un número o una descripción que es un objeto rompería el resto del pipeline.
+# `asset_hint`, `version_hint` y `upstream_*` son campos internos de
+# `normalize_upstream`, no los puede poner un override.
+ENTRY_FIELDS = (
+    (
+        "key",
+        "source",
+        "id",
+        "asset_hint",
+        "version_hint",
+        "upstream_updated",
+        "upstream_checksum",
+        "upstream_id",
+    )
+    + STRING_FIELDS
+    + BOOL_FIELDS
+)
+OVERRIDE_FIELDS = ("id",) + STRING_FIELDS + BOOL_FIELDS
+
+
+def valid_field(name: str, value) -> bool:
+    """Solo se guardan campos con el tipo esperado; el resto se descarta."""
+    if name in BOOL_FIELDS:
+        return isinstance(value, bool)
+    return isinstance(value, str)
+
+
+def sanitize(entry: dict, fields) -> dict:
+    return {k: v for k, v in entry.items() if k in fields and valid_field(k, v)}
 
 
 def load_upstreams(paths: Paths) -> list[dict]:
@@ -39,12 +72,20 @@ def load_overrides(paths: Paths) -> dict[str, dict]:
         norm = util.source_key("https://" + key) if "://" not in key else util.source_key(key)
         if not norm:
             raise ValueError(f"overrides.toml: clave no válida {key!r}")
+        if not isinstance(value, dict):
+            raise ValueError(f"overrides.toml: {key!r} debe ser una tabla")
+        pattern = value.get("asset_pattern")
+        if isinstance(pattern, str):
+            try:
+                re.compile(pattern)
+            except re.error as err:
+                raise ValueError(f"overrides.toml: asset_pattern de {key!r} no compila ({err})") from None
         out[norm] = value
     return out
 
 
 def asset_name_from_url(url: str | None) -> str | None:
-    if not url or "/releases/download/" not in url:
+    if not isinstance(url, str) or "/releases/download/" not in url:
         return None
     import urllib.parse
 
@@ -86,7 +127,7 @@ def normalize_upstream(document, upstream: dict) -> list[dict]:
             checksum = item.get("checksum")
             # Un dato raro en una entrada no debe tumbar todo el origen.
             entry["upstream_checksum"] = checksum.lower() if isinstance(checksum, str) else None
-        out.append({k: v for k, v in entry.items() if v not in (None, "")})
+        out.append(sanitize({k: v for k, v in entry.items() if v not in (None, "")}, ENTRY_FIELDS))
     out.sort(key=lambda e: e["key"])
     return out
 
@@ -99,9 +140,15 @@ def apply_hint_file(entries: list[dict], hints: dict) -> None:
         if not key or key not in by_key or not isinstance(value, dict):
             continue
         entry = by_key[key]
-        if value.get("asset_pattern"):
-            entry["asset_pattern"] = value["asset_pattern"]
-        if value.get("track_prerelease"):
+        pattern = value.get("asset_pattern")
+        if isinstance(pattern, str) and pattern:
+            try:
+                re.compile(pattern)
+            except re.error:
+                util.log(f"::warning::asset_pattern inválido en las pistas de {key!r}; lo ignoro")
+            else:
+                entry["asset_pattern"] = pattern
+        if value.get("track_prerelease") is True:
             entry["include_prereleases"] = True
 
 
@@ -214,7 +261,7 @@ def merge(
                 continue
             slot = {k: v for k, v in old.items() if k not in ("status", "reason", "new")}
             slot["seen_in"] = []
-            merged[key] = slot
+            merged[key] = {k: v for k, v in slot.items() if k not in ENTRY_FIELDS or valid_field(k, v)}
     for key, override in overrides.items():
         if key not in merged and not override.get("skip"):
             # Una corrección no da de alta nada (para eso está additional.json): si no,
@@ -224,7 +271,12 @@ def merge(
         for fld, value in override.items():
             if fld in ("skip", "reason"):
                 continue
-            slot[fld] = value
+            if fld == "icon":
+                if value is False or isinstance(value, str):
+                    slot[fld] = value
+                continue
+            if fld in OVERRIDE_FIELDS and valid_field(fld, value):
+                slot[fld] = value
         if override.get("skip"):
             slot["status"] = "excluded"
             slot["reason"] = override.get("reason", "excluido a mano")

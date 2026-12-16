@@ -8,7 +8,9 @@ PNG, JPEG o SVG en base64 de 12 288 caracteres como mucho, sin WebP, unos 128x12
 from __future__ import annotations
 
 import base64
+import binascii
 import hashlib
+import html
 import io
 import os
 import re
@@ -27,6 +29,7 @@ ICON_PREFIXES = ("data:image/png;base64,", "data:image/jpeg;base64,", "data:imag
 ICON_MAX_CHARS = 12288
 ICON_SIZES = (128, 96, 64)
 ICON_MIN_SIDE = 64  # en la búsqueda automática: menos es un favicon, no un icono
+ICON_MAX_SIDE = 4096  # un logo mayor que esto es una foto o algo peor; no se descomprime
 ICON_MAX_SOURCE = 5 * 1024 * 1024
 GIT_TIMEOUT = 45  # un repo congelado no debe ocupar el workflow entero
 ICON_RECHECK_DAYS = 7  # cada cuánto se vuelve a mirar el repo de un payload
@@ -61,14 +64,37 @@ ICON_SKIP_WORDS = re.compile(
 )
 SVG_UNSAFE = re.compile(
     r"<(?:script|foreignObject)\b|\bon[a-z]+\s*=|javascript:|<!\s*(?:doctype|entity)|"
-    r"""(?:href|xlink:href)\s*=\s*["']\s*(?:https?:|//)""",
+    r"""(?:href|xlink:href)\s*=\s*["']\s*(?:https?:|//|data:)|"""
+    r"""url\(\s*["']?\s*(?!#)|@import|<\?xml-stylesheet""",
     re.I,
 )
 ICON_NAME = re.compile(r"(app[-_]?)?(icon|logo)([-_]?([0-9x@]+|mark|icon|square|nobg|color))?")
 
 
+def svg_is_safe(text: str) -> bool:
+    """Rechaza SVG con scripts, eventos o referencias externas; también con entidades HTML."""
+    return not (SVG_UNSAFE.search(text) or SVG_UNSAFE.search(html.unescape(text)))
+
+
 def valid_icon(data) -> bool:
-    return isinstance(data, str) and data.startswith(ICON_PREFIXES) and len(data) <= ICON_MAX_CHARS
+    """Acepta solo data URIs que Payload Manager puede mostrar y que son inofensivos:
+    base64 de verdad, PNG/JPEG con su cabecera o un SVG sin contenido activo."""
+    if not isinstance(data, str) or not data.startswith(ICON_PREFIXES) or len(data) > ICON_MAX_CHARS:
+        return False
+    prefix = next(p for p in ICON_PREFIXES if data.startswith(p))
+    try:
+        raw = base64.b64decode(data[len(prefix) :], validate=True)
+    except (binascii.Error, ValueError):
+        return False
+    if prefix == ICON_PREFIXES[0]:
+        return raw.startswith(b"\x89PNG\r\n\x1a\n")
+    if prefix == ICON_PREFIXES[1]:
+        return raw.startswith(b"\xff\xd8\xff")
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return False
+    return "<svg" in text.lower() and svg_is_safe(text)
 
 
 def icon_key(data: str) -> str:
@@ -90,13 +116,19 @@ def raw_image_url(url: str) -> str:
 def svg_ratio(text: str) -> float | None:
     match = re.search(r'viewBox\s*=\s*["\']\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)', text)
     if match:
-        width, height = float(match[1]), float(match[2])
+        try:
+            width, height = float(match[1]), float(match[2])
+        except ValueError:
+            return None
     else:
         width_match = re.search(r"""\bwidth\s*=\s*["']([\d.]+)(?:px)?["']""", text, re.I)
         height_match = re.search(r"""\bheight\s*=\s*["']([\d.]+)(?:px)?["']""", text, re.I)
         if not width_match or not height_match:
             return None
-        width, height = float(width_match[1]), float(height_match[1])
+        try:
+            width, height = float(width_match[1]), float(height_match[1])
+        except ValueError:
+            return None
     if width <= 0 or height <= 0:
         return None
     return max(width, height) / min(width, height)
@@ -107,7 +139,7 @@ def image_to_icon(raw: bytes, strict: bool = False) -> str:
     (búsqueda automática) rechaza banners y miniaturas: un icono es casi cuadrado."""
     if raw.lstrip(b"\xef\xbb\xbf \t\r\n").startswith(b"<") and b"<svg" in raw[:4096]:
         text = raw.decode("utf-8")
-        if SVG_UNSAFE.search(text):
+        if not svg_is_safe(text):
             raise ValueError("SVG con scripts, eventos o referencias externas")
         text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
         text = re.sub(r">\s+<", "><", text).strip()
@@ -124,8 +156,10 @@ def image_to_icon(raw: bytes, strict: bool = False) -> str:
     from PIL import Image, ImageOps
 
     with Image.open(io.BytesIO(raw)) as opened:
+        width, height = opened.size
+        if max(width, height) > ICON_MAX_SIDE:
+            raise ValueError(f"imagen de {width}x{height}: demasiado grande para un icono")
         img = ImageOps.exif_transpose(opened)
-        width, height = img.size
         if strict and (min(width, height) < ICON_MIN_SIDE or max(width, height) > 2 * min(width, height)):
             raise ValueError(f"imagen de {width}x{height}: no parece un icono")
         alpha = img.mode in ("RGBA", "LA", "PA") or "transparency" in img.info
@@ -325,8 +359,12 @@ def upstream_icons(paths: Paths, http: Http) -> dict[str, str]:
         except Exception as err:  # noqa: BLE001 - se siguen usando las copias propias
             util.log(f"::warning::{upstream['name']}: no se pudieron leer sus iconos ({err})")
             continue
-        for key, data in (document.get("icons") or {}).items():
-            if valid_icon(data) and 0 < len(key.encode("utf-8")) <= 127:
+        icons = document.get("icons") if isinstance(document, dict) else None
+        if not isinstance(icons, dict):
+            util.log(f"::warning::{upstream['name']}: su icons.json no tiene la forma esperada")
+            continue
+        for key, data in icons.items():
+            if isinstance(key, str) and valid_icon(data) and 0 < len(key.encode("utf-8")) <= 127:
                 out.setdefault(key, data)
     return out
 
@@ -344,13 +382,15 @@ def resolve_icon(
         if old and old.get("origin") == "manual" and old.get("url") == url and old.get("key") in store:
             return old
         dest = paths.downloads / "icons" / util.slug(key)
-        http.download(url, dest, limit=ICON_MAX_SOURCE)
-        data = image_to_icon(dest.read_bytes())
-        dest.unlink()
+        try:
+            http.download(url, dest, limit=ICON_MAX_SOURCE)
+            data = image_to_icon(dest.read_bytes())
+        finally:
+            dest.unlink(missing_ok=True)
         store[icon_key(data)] = data
         return {"origin": "manual", "url": url, "key": icon_key(data)}
     wanted = slot.get("icon_key")
-    if wanted:
+    if isinstance(wanted, str) and wanted:
         data = upstream.get(wanted) or store.get(wanted)
         if valid_icon(data):
             store[wanted] = data

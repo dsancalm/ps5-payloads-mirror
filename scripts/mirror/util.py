@@ -44,12 +44,19 @@ def write_json(path: Path, value) -> None:
 
 
 def write_text(path: Path, text: str) -> bool:
-    """Escribe solo si cambia; devuelve True si cambió."""
+    """Escribe solo si cambia (y de forma atómica); devuelve True si cambió."""
     old = path.read_text(encoding="utf-8") if path.exists() else None
     if old == text:
         return False
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding="utf-8")
+    fd, tmp = tempfile.mkstemp(prefix=path.name + ".", dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="") as stream:
+            stream.write(text)
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
     return True
 
 
@@ -60,7 +67,7 @@ REPO_URL = re.compile(r"^https?://([^/\s]+)/([^/\s]+)/([^/\s#?]+)")
 
 def source_key(url: str | None) -> str | None:
     """`https://GitHub.com/Owner/Repo/releases` -> `github.com/owner/repo`."""
-    if not url:
+    if not isinstance(url, str) or not url:
         return None
     match = REPO_URL.match(url.strip())
     if not match:
@@ -75,7 +82,7 @@ def source_key(url: str | None) -> str | None:
 
 def repo_url(key: str, display: str | None = None) -> str:
     """URL de navegador del repo; conserva mayúsculas si las conocemos."""
-    if display and source_key(display) == key:
+    if isinstance(display, str) and source_key(display) == key:
         match = REPO_URL.match(display.strip())
         host, owner, repo = match.groups()
         if repo.endswith(".git"):
