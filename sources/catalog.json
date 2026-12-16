@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16T12:14:26+00:00",
+  "generated": "2026-12-16T21:49:09+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -356,7 +356,7 @@
       "hints": [
         {
           "asset": "haul.elf",
-          "version": "v1.2.0"
+          "version": "v2.0.0"
         }
       ],
       "name": "Haul",
@@ -1066,8 +1066,8 @@
       ],
       "hints": [
         {
-          "asset": "ViceTuner_v2.3.2.elf",
-          "version": "v2.3.2"
+          "asset": "ViceTuner_v2.4.0.elf",
+          "version": "v2.4.0"
         }
       ],
       "name": "ViceTuner",
@@ -2140,12 +2140,12 @@
           "version": "v1.16"
         },
         {
-          "asset": "web-file-mgr-v1.16.elf",
-          "version": "v1.16"
+          "asset": "web-file-mgr-v1.17.elf",
+          "version": "v1.17"
         },
         {
-          "asset": "web-file-mgr-v1.16.elf",
-          "version": "v1.16"
+          "asset": "web-file-mgr-v1.17.elf",
+          "version": "v1.17"
         }
       ],
       "name": "ps5-web-file-manager",
@@ -2339,11 +2339,11 @@
         },
         {
           "asset": "ftpsrv-ps5.elf",
-          "version": "v0.22"
+          "version": "v0.23"
         },
         {
           "asset": "ftpsrv-ps5.elf",
-          "version": "v0.22"
+          "version": "v0.23"
         }
       ],
       "name": "ftpsrv",
@@ -2919,8 +2919,8 @@
       ],
       "hints": [
         {
-          "asset": "ps5-fg-f7c.elf",
-          "version": "fsr4-f7c-20261213"
+          "asset": "ps5-fg-f8.elf",
+          "version": "fsr4-f8-20261217"
         }
       ],
       "name": "ps5-vicefx",
@@ -3007,8 +3007,8 @@
           "version": "v0.4.0"
         },
         {
-          "asset": "Prefbar_V0.3.1.elf",
-          "version": "v0.3.1"
+          "asset": "Prefbar_V0.4.0.elf",
+          "version": "v0.4.0"
         }
       ],
       "name": "PrefBar",
@@ -3270,7 +3270,7 @@
       "hints": [
         {
           "asset": "lz4-compression.elf",
-          "version": "v1.6.4"
+          "version": "v1.6.5"
         }
       ],
       "name": "PS5-LZ4-Compression",

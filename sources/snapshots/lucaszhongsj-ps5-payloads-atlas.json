@@ -133,7 +133,7 @@
       "category": "Utilities & Tools",
       "author": "dang3rzone",
       "asset_hint": "haul.elf",
-      "version_hint": "v1.2.0"
+      "version_hint": "v2.0.0"
     },
     {
       "key": "github.com/darkatek7/prosperosunshine",
@@ -391,8 +391,8 @@
       "description": "Unlock FPS/FrameGen/VRR LFC and explore Vice City in a different way on jailbroken PS5, better than ever before [.elf]",
       "category": "Utilities & Tools",
       "author": "HSgod",
-      "asset_hint": "ViceTuner_v2.3.2.elf",
-      "version_hint": "v2.3.2"
+      "asset_hint": "ViceTuner_v2.4.0.elf",
+      "version_hint": "v2.4.0"
     },
     {
       "key": "github.com/igorwojda/ps5-disk-space-analyzer",
@@ -802,8 +802,8 @@
       "description": "A file manager for PS5 with a web UI.",
       "category": "Utilities & Tools",
       "author": "owendswang",
-      "asset_hint": "web-file-mgr-v1.16.elf",
-      "version_hint": "v1.16",
+      "asset_hint": "web-file-mgr-v1.17.elf",
+      "version_hint": "v1.17",
       "asset_pattern": "^web-file-mgr"
     },
     {
@@ -882,7 +882,7 @@
       "category": "Networking & Servers",
       "author": "ps5-payload-dev",
       "asset_hint": "ftpsrv-ps5.elf",
-      "version_hint": "v0.22",
+      "version_hint": "v0.23",
       "asset_pattern": "^ftpsrv-ps5\\.elf$"
     },
     {
@@ -1094,8 +1094,8 @@
       "description": "ViceFX: FSR4 upscaling and frame generation for GTA VI on PS5 (fork of Swordpdf/ps5-mvfg)",
       "category": "Utilities & Tools",
       "author": "windystrife",
-      "asset_hint": "ps5-fg-f7c.elf",
-      "version_hint": "fsr4-f7c-20261213"
+      "asset_hint": "ps5-fg-f8.elf",
+      "version_hint": "fsr4-f8-20261217"
     },
     {
       "key": "github.com/x-f1reball-x/hearbridge-ps5",
@@ -1116,8 +1116,8 @@
       "description": "Standalone PS5 Performance Overlay",
       "category": "Utilities & Tools",
       "author": "x1nons",
-      "asset_hint": "Prefbar_V0.3.1.elf",
-      "version_hint": "v0.3.1"
+      "asset_hint": "Prefbar_V0.4.0.elf",
+      "version_hint": "v0.4.0"
     },
     {
       "key": "github.com/xvvulcanvx/ps5-tabshifter",
@@ -1218,7 +1218,7 @@
       "category": "Utilities & Tools",
       "author": "theghostonline",
       "asset_hint": "lz4-compression.elf",
-      "version_hint": "v1.6.4"
+      "version_hint": "v1.6.5"
     }
   ]
 }

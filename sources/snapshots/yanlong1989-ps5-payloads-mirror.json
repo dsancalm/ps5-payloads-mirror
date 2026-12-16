@@ -277,8 +277,8 @@
       "name": "ps5-web-file-manager",
       "description": "A file manager for PS5 with a web UI",
       "category": "Files & Saves",
-      "asset_hint": "web-file-mgr-v1.16.elf",
-      "version_hint": "v1.16"
+      "asset_hint": "web-file-mgr-v1.17.elf",
+      "version_hint": "v1.17"
     },
     {
       "key": "github.com/phantomptr/ps5upload",
@@ -323,7 +323,7 @@
       "description": "A simple FTP server that accepts connections on port 2121",
       "category": "Networking & Servers",
       "asset_hint": "ftpsrv-ps5.elf",
-      "version_hint": "v0.22"
+      "version_hint": "v0.23"
     },
     {
       "key": "github.com/ps5-payload-dev/klogsrv",
