@@ -39,6 +39,8 @@ discover_mod = import_module(".discover", __package__)
 MAX_ZIP_MEMBERS = 10_000
 MAX_ZIP_RATIO = 1000  # descomprimido/comprimido: más es una zip bomb
 MAX_ZIP_TOTAL = 2 * MAX_DOWNLOAD  # descomprimido total máximo de un ZIP
+MAX_RELEASE_PAGES = 10  # un origen que ignora `page` no debe dejar el sync en bucle
+PAGE_SIZE = 30
 
 
 def api_base(key: str) -> tuple[str, str]:
@@ -56,10 +58,11 @@ def latest_release(http: Http, key: str, include_prereleases: bool) -> dict:
     de la primera página."""
     kind, base = api_base(key)
     saw_published = False
-    page = 1
-    while True:
+    for page in range(1, MAX_RELEASE_PAGES + 1):
         url = (
-            f"{base}/releases?per_page=30&page={page}" if kind == "github" else f"{base}/releases?limit=30&page={page}"
+            f"{base}/releases?per_page={PAGE_SIZE}&page={page}"
+            if kind == "github"
+            else f"{base}/releases?limit={PAGE_SIZE}&page={page}"
         )
         releases = http.get_json(url)
         if not isinstance(releases, list):
@@ -69,9 +72,8 @@ def latest_release(http: Http, key: str, include_prereleases: bool) -> dict:
         for release in published:
             if include_prereleases or not release.get("prerelease"):
                 return release
-        if len(releases) < 30:
+        if len(releases) < PAGE_SIZE:
             break
-        page += 1
     if saw_published:
         raise LookupError("solo hay pre-releases (añade include_prereleases si se quieren)")
     raise LookupError("no hay releases publicadas")
@@ -142,7 +144,10 @@ def pick_asset(
     usable = [a for a in assets if is_payload_name(a["name"]) or a["name"].lower().endswith(".zip")]
     pattern = slot.get("asset_pattern")
     if pattern:
-        rx = re.compile(pattern, re.I)
+        try:
+            rx = re.compile(pattern, re.I)
+        except re.error as err:
+            raise ValueError(f"asset_pattern no válido ({err})") from None
         matches = [a for a in assets if rx.search(a["name"])]
         if not matches:
             return None
@@ -329,33 +334,35 @@ def sync_one(
 
     workdir = paths.downloads / slot["id"]
     shutil.rmtree(workdir, ignore_errors=True)
-    workdir.mkdir(parents=True)
-    raw = workdir / "upstream.bin"
-    size, digest = http.download(source_url, raw)
-    expected = asset_digest(asset)
-    if expected and expected != digest:
-        raise ValueError("el SHA-256 descargado no coincide con el que publica el autor")
-    if asset.get("size") and asset["size"] != size:
-        raise ValueError("el tamaño descargado no coincide con el que publica el autor")
-    is_zip = asset["name"].lower().endswith(".zip")
-    if is_zip:
-        payload = workdir / "payload"
-        inner = extract_from_zip(raw, slot.get("extract_file"), payload)
-        ext = Path(inner).suffix.lower() if Path(inner).suffix.lower() in PAYLOAD_EXTS else ".elf"
-        checksum = sha256_file(payload)
-        size = payload.stat().st_size
-    else:
-        payload = raw
-        inner = None
-        ext = Path(asset["name"]).suffix.lower()
-        checksum = digest
-    name = target_name(slot, version, ext)
-    if name in release.assets and not release.has(name, size, checksum):
-        # misma versión con contenido distinto (re-subida del autor): nombre nuevo
-        name = target_name(slot, f"{version}_{checksum[:8]}", ext)
-    if not release.has(name, size, checksum):
-        release.upload(payload, name, checksum)
-    shutil.rmtree(workdir, ignore_errors=True)
+    try:
+        workdir.mkdir(parents=True)
+        raw = workdir / "upstream.bin"
+        size, digest = http.download(source_url, raw)
+        expected = asset_digest(asset)
+        if expected and expected != digest:
+            raise ValueError("el SHA-256 descargado no coincide con el que publica el autor")
+        if asset.get("size") and asset["size"] != size:
+            raise ValueError("el tamaño descargado no coincide con el que publica el autor")
+        is_zip = asset["name"].lower().endswith(".zip")
+        if is_zip:
+            payload = workdir / "payload"
+            inner = extract_from_zip(raw, slot.get("extract_file"), payload)
+            ext = Path(inner).suffix.lower() if Path(inner).suffix.lower() in PAYLOAD_EXTS else ".elf"
+            checksum = sha256_file(payload)
+            size = payload.stat().st_size
+        else:
+            payload = raw
+            inner = None
+            ext = Path(asset["name"]).suffix.lower()
+            checksum = digest
+        name = target_name(slot, version, ext)
+        if name in release.assets and not release.has(name, size, checksum):
+            # misma versión con contenido distinto (re-subida del autor): nombre nuevo
+            name = target_name(slot, f"{version}_{checksum[:8]}", ext)
+        if not release.has(name, size, checksum):
+            release.upload(payload, name, checksum)
+    finally:
+        shutil.rmtree(workdir, ignore_errors=True)
     record = {
         "id": slot["id"],
         "version": version,
@@ -400,6 +407,7 @@ def _update_failure_state(paths: Paths, catalog: dict, results: list[dict], http
     Solo avisa: la fuente sigue activa y su última copia buena sigue publicada.
     """
     failures = util.read_json(paths.failure_state, {})
+    published = util.read_json(paths.state, {})
     by_id = {s["id"]: s for s in catalog["sources"]}
     now = util.now_utc().isoformat()
     for result in results:
@@ -421,15 +429,15 @@ def _update_failure_state(paths: Paths, catalog: dict, results: list[dict], http
             continue
         slot = by_id[slot_id]
         safe_reason = util.cell(entry.get("last_error", ""), 300)
-        published = (
+        kept = (
             "sigue publicada su última copia buena"
-            if slot_id in util.read_json(paths.state, {})
-            else ("todavía no tiene ninguna copia publicada")
+            if slot_id in published
+            else "todavía no tiene ninguna copia publicada"
         )
         entry["warned"] = discover_mod.create_sync_issue(
             http,
             f"Payload con fallos repetidos: {slot_id}",
-            f"El paso `sync` lleva {entry['failures']} fallos seguidos con este payload; {published}.\n\n"
+            f"El paso `sync` lleva {entry['failures']} fallos seguidos con este payload; {kept}.\n\n"
             f"| Payload | Repo | Último error |\n| --- | --- | --- |\n"
             f"| {slot_id} | {util.repo_url(slot['key'], slot.get('source'))} | {safe_reason} |\n\n"
             "El mirror no lo excluye ni lo borra. Si el repo ha desaparecido o ya no se quiere seguir, "

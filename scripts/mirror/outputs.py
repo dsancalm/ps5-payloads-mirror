@@ -192,7 +192,11 @@ def prune(paths: Paths, http: Http, apply: bool, grace_hours: float = PRUNE_GRAC
         if name in wanted:
             continue
         since = retired_before.get(name, now.isoformat())
-        if (now - datetime.fromisoformat(since)).total_seconds() < grace_hours * 3600:
+        try:
+            age = (now - datetime.fromisoformat(since)).total_seconds()
+        except (TypeError, ValueError):
+            since, age = now.isoformat(), 0.0  # fecha rota: cuenta como recién retirado
+        if age < grace_hours * 3600:
             retired[name] = since
             waiting.append(name)
             continue
@@ -235,8 +239,11 @@ def health(paths: Paths) -> bool:
     }
     same = {k: v for k, v in old.items() if k != "last_check"} == {k: v for k, v in value.items() if k != "last_check"}
     if same and old.get("last_check"):
-        age = util.now_utc() - datetime.fromisoformat(old["last_check"])
-        if age.days < HEALTH_REFRESH_DAYS:
+        try:
+            age = util.now_utc() - datetime.fromisoformat(old["last_check"])
+        except (TypeError, ValueError):
+            age = None
+        if age is not None and age.days < HEALTH_REFRESH_DAYS:
             return False
     util.write_json(paths.health, value)
     return True

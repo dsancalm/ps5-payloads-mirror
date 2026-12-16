@@ -24,6 +24,25 @@ MAX_RATE_WAIT = 120  # segundos: nunca se espera más de esto por una sola petic
 RETRYABLE = (408, 429, 500, 502, 503, 504)
 
 
+class _NoCrossHostAuthRedirect(urllib.request.HTTPRedirectHandler):
+    """No reenvía `Authorization` cuando una redirección cambia de host:
+    `urlopen` copia las cabeceras de la petición original tal cual."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        new = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if new is not None and urllib.parse.urlparse(newurl).hostname != urllib.parse.urlparse(req.full_url).hostname:
+            for name in list(new.headers) + list(new.unredirected_hdrs):
+                if name.lower() == "authorization":
+                    new.remove_header(name)
+        return new
+
+
+_OPENER = urllib.request.build_opener(_NoCrossHostAuthRedirect())
+# `urlopen` usa el opener global; así todas las llamadas de este módulo pasan
+# por el manejador de redirecciones que no filtra credenciales a otro host.
+urllib.request.install_opener(_OPENER)
+
+
 class HttpError(Exception):
     def __init__(self, status: int, url: str, body: str = "", headers: dict | None = None):
         super().__init__(f"HTTP {status} en {url}: {body[:200]}")

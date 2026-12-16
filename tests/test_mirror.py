@@ -179,6 +179,45 @@ class HttpClientTests(unittest.TestCase):
         )
         self.assertTrue(error.rate_limited())
 
+    def test_redirect_to_another_host_does_not_forward_authorization(self):
+        import http.server
+        import threading
+
+        seen = {}
+
+        class Target(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                seen["headers"] = dict(self.headers)
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(b"ok")
+
+            def log_message(self, *_args):
+                pass
+
+        class Redirect(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(302)
+                self.send_header("Location", f"http://localhost:{target.server_address[1]}/x")
+                self.end_headers()
+
+            def log_message(self, *_args):
+                pass
+
+        http_ = mirror.Http()
+        target = http.server.HTTPServer(("127.0.0.1", 0), Target)
+        redirect = http.server.HTTPServer(("127.0.0.1", 0), Redirect)
+        for server in (target, redirect):
+            threading.Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            url = f"http://127.0.0.1:{redirect.server_address[1]}/y"
+            status, _headers, body = http_.request("GET", url, headers={"Authorization": "Bearer SECRET"})
+        finally:
+            target.shutdown()
+            redirect.shutdown()
+        self.assertEqual((status, body), (200, b"ok"))
+        self.assertNotIn("Authorization", seen["headers"])
+
     def test_request_file_passes_a_file_stream_not_a_bytes_buffer(self):
         payload = b"large binary content"
         with tempfile.TemporaryDirectory() as tmp:
@@ -935,6 +974,19 @@ class ReleaseChoiceTests(unittest.TestCase):
         self.assertEqual(mirror.latest_release(http, "github.com/o/r", False)["tag_name"], "v1.0.0")
         self.assertEqual(http.calls, 6)
 
+    def test_a_host_that_ignores_the_page_parameter_does_not_loop_forever(self):
+        class EndlessHttp(FakeHttp):
+            def get_json(self, url, use_cache=True):
+                self.calls += 1
+                if self.calls > 40:
+                    raise AssertionError("bucle infinito de paginación")
+                return [{"tag_name": f"nightly-{i}", "prerelease": True, "draft": False} for i in range(30)]
+
+        http = EndlessHttp()
+        with self.assertRaisesRegex(LookupError, "pre-releases"):
+            mirror.latest_release(http, "github.com/o/r", False)
+        self.assertEqual(http.calls, 10)
+
 
 class VersionTests(unittest.TestCase):
     rel = {"tag_name": "48007192576", "name": "Nightly build", "published_at": "2026-12-08T07:05:20Z"}
@@ -944,6 +996,136 @@ class VersionTests(unittest.TestCase):
         self.assertEqual(mirror.release_version(dict(self.rel, tag_name="20261208")), "20261208")
         self.assertEqual(mirror.release_version(self.rel), "2026.12.08")
         self.assertEqual(mirror.release_version(dict(self.rel, tag_name="")), "Nightly build")
+
+
+class MalformedUpstreamTests(Workspace):
+    """Un dato raro en un catálogo de origen no debe tumbar discover ni colarse al catálogo."""
+
+    def http(self, orig=None, atlas=None):
+        orig = (
+            orig
+            if orig is not None
+            else {"payloads": [{"id": "cool", "name": "Cool", "source": "https://github.com/a/cool"}]}
+        )
+        atlas = (
+            atlas
+            if atlas is not None
+            else {"payloads": [{"id": "extra", "name": "Extra", "source": "https://github.com/b/extra"}]}
+        )
+        return FakeHttp(
+            json_routes={
+                "https://raw/orig.json": orig,
+                "https://raw/atlas.json": atlas,
+                "https://raw/orig-icons.json": {"icons": {}},
+            },
+            text_routes={"https://raw/atlas.toml": ""},
+        )
+
+    def catalog(self):
+        return {s["key"]: s for s in json.loads(self.paths.catalog.read_text())["sources"]}
+
+    def test_non_string_fields_are_dropped_instead_of_crashing(self):
+        orig = {
+            "payloads": [
+                {
+                    "name": 123,
+                    "description": {"not": "text"},
+                    "icon_key": 5,
+                    "category": ["Loaders"],
+                    "author": None,
+                    "include_prereleases": "yes",
+                    "source": "https://github.com/a/weird",
+                },
+                {"name": "ok", "source": "https://github.com/a/ok", "description": "texto"},
+            ]
+        }
+        mirror.discover(self.paths, self.http(orig=orig))
+        cat = self.catalog()
+        weird = cat["github.com/a/weird"]
+        self.assertEqual(weird["name"], "weird")  # cae al nombre del repo
+        self.assertNotIn("description", weird)
+        self.assertNotIn("icon_key", weird)
+        self.assertNotIn("include_prereleases", weird)
+        self.assertEqual(cat["github.com/a/ok"]["description"], "texto")
+
+    def test_override_values_with_the_wrong_type_are_ignored(self):
+        with open(self.paths.overrides, "a") as stream:
+            stream.write('["github.com/a/cool"]\nname = 7\nasset_pattern = 3\ninclude_prereleases = "yes"\n')
+        mirror.discover(self.paths, self.http())
+        cool = self.catalog()["github.com/a/cool"]
+        self.assertEqual(cool["name"], "Cool")
+        self.assertNotIn("asset_pattern", cool)
+        self.assertNotIn("include_prereleases", cool)
+
+    def test_a_broken_override_pattern_is_flagged_when_loading(self):
+        with open(self.paths.overrides, "a") as stream:
+            stream.write('["github.com/a/cool"]\nasset_pattern = "^[unclosed"\n')
+        with self.assertRaisesRegex(ValueError, "asset_pattern"):
+            mirror.load_overrides(self.paths)
+
+    def test_a_broken_upstream_hint_pattern_is_ignored(self):
+        http = self.http()
+        http.text_routes["https://raw/atlas.toml"] = (
+            '["https://github.com/b/extra"]\nasset_pattern = "^[bad"\ntrack_prerelease = true\n'
+        )
+        mirror.discover(self.paths, http)
+        extra = self.catalog()["github.com/b/extra"]
+        self.assertNotIn("asset_pattern", extra)
+        self.assertTrue(extra["include_prereleases"])
+
+    def test_a_damaged_date_in_health_and_retired_is_tolerated(self):
+        self.paths.reports.mkdir(parents=True)
+        mirror.write_json(
+            self.paths.reports / "sync-report.json",
+            {"publish": True, "finished": "2026-12-15T12:00:00+00:00", "counts": {}, "results": []},
+        )
+        mirror.write_json(self.paths.catalog, {"counts": {"total": 1, "excluded": 0}})
+        mirror.write_json(self.paths.payloads, {"payloads": [{"filename": "kept.elf"}]})
+        mirror.write_json(self.paths.health, {"last_check": "not-a-date", "payloads_published": 0})
+        self.assertTrue(mirror.health(self.paths))
+
+        http = FakeHttp()
+        http.release_exists = True
+        http.release_assets = {"old.elf": {"id": 1, "name": "old.elf"}}
+        mirror.write_json(self.paths.retired, {"old.elf": "not-a-date"})
+        self.assertEqual(mirror.prune(self.paths, http, apply=True), [])
+        self.assertIn("old.elf", http.release_assets)
+
+    def test_a_broken_asset_pattern_fails_only_that_payload(self):
+        mirror.write_json(
+            self.paths.catalog,
+            {
+                "sources": [
+                    {
+                        "id": "cool",
+                        "key": "github.com/a/cool",
+                        "name": "Cool",
+                        "source": "https://github.com/a/cool/releases",
+                        "status": "active",
+                        "asset_pattern": "^[broken",
+                    },
+                    {
+                        "id": "ok",
+                        "key": "github.com/a/ok",
+                        "name": "Ok",
+                        "source": "https://github.com/a/ok/releases",
+                        "status": "active",
+                    },
+                ]
+            },
+        )
+        http = self.http()
+        http.json_routes["https://api.github.com/repos/a/cool/releases?per_page=30"] = [
+            gh_release("v1", [("cool.elf", b"x")])
+        ]
+        http.json_routes["https://api.github.com/repos/a/ok/releases?per_page=30"] = [
+            gh_release("v1", [("ok.elf", b"y")])
+        ]
+        report = mirror.sync(self.paths, http, publish=False)
+        self.assertEqual(report["counts"]["failed"], 1)
+        self.assertEqual(report["counts"]["planned"], 1)
+        failed = next(r for r in report["results"] if r["status"] == "failed")
+        self.assertIn("asset_pattern", failed["reason"])
 
 
 class RepoOverridesTests(unittest.TestCase):
@@ -1131,6 +1313,34 @@ class IconImageTests(unittest.TestCase):
             mirror.image_to_icon(b'<svg width="600" height="100"><rect/></svg>', strict=True)
         with self.assertRaisesRegex(ValueError, "sin proporciones"):
             mirror.image_to_icon(b"<svg><rect/></svg>", strict=True)
+
+    def test_svg_external_references_and_entities_are_rejected(self):
+        for raw in (
+            b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10">'
+            b"<style>@import url(https://evil.example/t.css);</style><rect/></svg>",
+            b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10">'
+            b'<rect width="10" height="10" fill="url(https://evil.example/p.png)"/></svg>',
+            b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10">'
+            b'<image href="data:image/svg+xml;base64,PHN2Zz48L3N2Zz4="/></svg>',
+            b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect onclick="&#x61;lert(1)"/></svg>',
+        ):
+            with self.assertRaises(ValueError):
+                mirror.image_to_icon(raw, strict=True)
+
+    def test_valid_icon_checks_the_actual_bytes_not_only_the_prefix(self):
+        import base64
+
+        def uri(prefix, raw):
+            return prefix + base64.b64encode(raw).decode()
+
+        good_png = mirror.image_to_icon(png(64, 64)) if Image else None
+        if good_png:
+            self.assertTrue(mirror.valid_icon(good_png))
+        self.assertFalse(mirror.valid_icon(uri("data:image/png;base64,", b"not a png")))
+        self.assertFalse(mirror.valid_icon("data:image/png;base64,@@@@"))
+        self.assertFalse(mirror.valid_icon(uri("data:image/svg+xml;base64,", b"<svg><script>alert(1)</script></svg>")))
+        self.assertFalse(mirror.valid_icon(uri("data:image/svg+xml;base64,", b"<html></html>")))
+        self.assertTrue(mirror.valid_icon(uri("data:image/svg+xml;base64,", b'<svg viewBox="0 0 1 1"/>')))
 
     def test_category_fallback_icons_are_safe_and_distinct(self):
         categories = [
