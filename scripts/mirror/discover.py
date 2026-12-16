@@ -52,6 +52,17 @@ def valid_field(name: str, value) -> bool:
     return isinstance(value, str)
 
 
+def override_field_ok(name: str, value) -> bool:
+    """Lo que `merge` aplica de un override; el resto se ignora (con aviso al cargar)."""
+    if name == "skip":
+        return isinstance(value, bool)
+    if name == "reason":
+        return isinstance(value, str)
+    if name == "icon":
+        return value is False or isinstance(value, str)
+    return name in OVERRIDE_FIELDS and valid_field(name, value)
+
+
 def sanitize(entry: dict, fields) -> dict:
     return {k: v for k, v in entry.items() if k in fields and valid_field(k, v)}
 
@@ -74,6 +85,9 @@ def load_overrides(paths: Paths) -> dict[str, dict]:
             raise ValueError(f"overrides.toml: clave no válida {key!r}")
         if not isinstance(value, dict):
             raise ValueError(f"overrides.toml: {key!r} debe ser una tabla")
+        for fld, fld_value in value.items():
+            if not override_field_ok(fld, fld_value):
+                util.log(f"::warning::overrides.toml: {key!r}: {fld} = {fld_value!r} no es un campo válido; lo ignoro")
         pattern = value.get("asset_pattern")
         if isinstance(pattern, str):
             try:
@@ -271,11 +285,7 @@ def merge(
         for fld, value in override.items():
             if fld in ("skip", "reason"):
                 continue
-            if fld == "icon":
-                if value is False or isinstance(value, str):
-                    slot[fld] = value
-                continue
-            if fld in OVERRIDE_FIELDS and valid_field(fld, value):
+            if override_field_ok(fld, value):
                 slot[fld] = value
         if override.get("skip"):
             slot["status"] = "excluded"
