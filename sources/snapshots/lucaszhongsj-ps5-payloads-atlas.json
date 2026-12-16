@@ -133,7 +133,7 @@
       "category": "Utilities & Tools",
       "author": "dang3rzone",
       "asset_hint": "haul.elf",
-      "version_hint": "v1.1.0"
+      "version_hint": "v1.2.0"
     },
     {
       "key": "github.com/darkatek7/prosperosunshine",
@@ -262,7 +262,7 @@
       "category": "System & Jailbreak",
       "author": "echostretch",
       "asset_hint": "kstuff.elf",
-      "version_hint": "v1.04"
+      "version_hint": "v1.05"
     },
     {
       "key": "github.com/echostretch/ps5-app-dumper",
@@ -560,8 +560,8 @@
       "description": "Official updates for your PS5 and PS4 games, from any browser. PatchDL runs on the PS5, finds the newest update for every installed game, downloads it with parallel connections and resume, and installs it on the console. Web UI for phone, laptop and TV, plus a home-screen tile. Runs on firmware 1.00 to 13.60.",
       "category": "Utilities & Tools",
       "author": "knutwurst",
-      "asset_hint": "patchdl_0.3.16.elf",
-      "version_hint": "v0.3.16"
+      "asset_hint": "patchdl_0.3.17.elf",
+      "version_hint": "v0.3.17"
     },
     {
       "key": "github.com/lilpez/lpz-framegen",
@@ -572,7 +572,7 @@
       "category": "Utilities & Tools",
       "author": "Lilpez",
       "asset_hint": "lpz_framegen.elf",
-      "version_hint": "v1.3.6"
+      "version_hint": "v2.0"
     },
     {
       "key": "github.com/marice/ps5-exporter",
@@ -778,8 +778,8 @@
       "description": "PS5 payload for switching the ShellUI system language.",
       "category": "Utilities & Tools",
       "author": "owendswang",
-      "asset_hint": "syslang-zh-Hans-v0.4.elf",
-      "version_hint": "v0.4",
+      "asset_hint": "syslang-zh-Hans-v0.3.elf",
+      "version_hint": "v0.3",
       "asset_pattern": "^syslang-zh-Hans"
     },
     {

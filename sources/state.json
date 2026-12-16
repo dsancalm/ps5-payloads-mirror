@@ -1038,18 +1038,18 @@
   },
   "prefbar": {
     "id": "prefbar",
-    "version": "v0.3.1",
-    "filename": "prefbar_v0.3.1.elf",
-    "checksum": "b876836d4597e28e519ae6bc80df0eeceefde2e8648491c66d4983a779dff134",
-    "size": 1099552,
-    "last_update": "2026-11-24",
-    "source_asset": "Prefbar_V0.3.1.elf",
-    "source_direct": "https://github.com/X1NONs/PrefBar/releases/download/v0.3.1/Prefbar_V0.3.1.elf",
+    "version": "v0.4.0",
+    "filename": "prefbar_v0.4.0.elf",
+    "checksum": "908113b94f2411b258e691b66094ab8e5678021f998f459a5f24498285a4efd4",
+    "size": 1201200,
+    "last_update": "2026-12-16",
+    "source_asset": "Prefbar_V0.4.0.elf",
+    "source_direct": "https://github.com/X1NONs/PrefBar/releases/download/v0.4.0/Prefbar_V0.4.0.elf",
     "fingerprint": {
-      "asset_id": 787632201,
-      "size": 1099552,
-      "updated_at": "2026-11-24T15:00:24Z",
-      "url": "https://github.com/X1NONs/PrefBar/releases/download/v0.3.1/Prefbar_V0.3.1.elf"
+      "asset_id": 889627034,
+      "size": 1201200,
+      "updated_at": "2026-12-16T09:14:14Z",
+      "url": "https://github.com/X1NONs/PrefBar/releases/download/v0.4.0/Prefbar_V0.4.0.elf"
     },
     "prerelease": false
   },
@@ -2008,18 +2008,18 @@
   },
   "vicetuner": {
     "id": "vicetuner",
-    "version": "v2.3.2",
-    "filename": "vicetuner_v2.3.2.elf",
-    "checksum": "530488763e8f0dcc3c4013d84cacf8d1ddac845cfe45d3b687cf53b81fb53fb4",
-    "size": 491760,
-    "last_update": "2026-12-14",
-    "source_asset": "ViceTuner_v2.3.2.elf",
-    "source_direct": "https://github.com/HSgod/ViceTuner/releases/download/v2.3.2/ViceTuner_v2.3.2.elf",
+    "version": "v2.4.0",
+    "filename": "vicetuner_v2.4.0.elf",
+    "checksum": "4968bdd65278db03db7699e10f77ea6de38fb7e1fc90ddac34fae17d60ab0a98",
+    "size": 525688,
+    "last_update": "2026-12-16",
+    "source_asset": "ViceTuner_v2.4.0.elf",
+    "source_direct": "https://github.com/HSgod/ViceTuner/releases/download/v2.4.0/ViceTuner_v2.4.0.elf",
     "fingerprint": {
-      "asset_id": 878751301,
-      "size": 491760,
-      "updated_at": "2026-12-14T09:02:04Z",
-      "url": "https://github.com/HSgod/ViceTuner/releases/download/v2.3.2/ViceTuner_v2.3.2.elf"
+      "asset_id": 889854775,
+      "size": 525688,
+      "updated_at": "2026-12-16T10:12:08Z",
+      "url": "https://github.com/HSgod/ViceTuner/releases/download/v2.4.0/ViceTuner_v2.4.0.elf"
     },
     "prerelease": false
   },

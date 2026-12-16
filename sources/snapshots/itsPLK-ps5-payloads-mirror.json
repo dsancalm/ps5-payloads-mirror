@@ -90,7 +90,7 @@
       "category": "System & Jailbreak",
       "icon_key": "bfb17e40ad9e638c1eaae93bc8d9a336dab35fd51eaeb7251f122e0b1fd53f8b",
       "asset_hint": "kstuff.elf",
-      "version_hint": "v1.04"
+      "version_hint": "v1.05"
     },
     {
       "key": "github.com/echostretch/ps5-app-dumper",
@@ -453,8 +453,8 @@
       "description": "On-screen performance overlay: FPS, CPU/GPU, temperatures, fan, memory",
       "category": "Monitoring & Debugging",
       "icon_key": "ce6f33eff9c54e5dbf7cd2955d2dc48b2f772666f04e07a73ed010244bb7c36a",
-      "asset_hint": "Prefbar_V0.3.1.elf",
-      "version_hint": "v0.3.1"
+      "asset_hint": "Prefbar_V0.4.0.elf",
+      "version_hint": "v0.4.0"
     },
     {
       "key": "github.com/zizc3/liveshell",

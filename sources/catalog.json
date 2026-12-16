@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16T00:29:45+00:00",
+  "generated": "2026-12-16T12:14:26+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -356,7 +356,7 @@
       "hints": [
         {
           "asset": "haul.elf",
-          "version": "v1.1.0"
+          "version": "v1.2.0"
         }
       ],
       "name": "Haul",
@@ -679,15 +679,15 @@
       "hints": [
         {
           "asset": "kstuff.elf",
-          "version": "v1.04"
+          "version": "v1.05"
         },
         {
           "asset": "kstuff.elf",
-          "version": "v1.04"
+          "version": "v1.05"
         },
         {
           "asset": "kstuff.elf",
-          "version": "v1.04"
+          "version": "v1.05"
         }
       ],
       "name": "kstuff-ng",
@@ -1532,8 +1532,8 @@
       ],
       "hints": [
         {
-          "asset": "patchdl_0.3.16.elf",
-          "version": "v0.3.16"
+          "asset": "patchdl_0.3.17.elf",
+          "version": "v0.3.17"
         }
       ],
       "name": "ps5-patchdl",
@@ -1572,7 +1572,7 @@
       "hints": [
         {
           "asset": "lpz_framegen.elf",
-          "version": "v1.3.6"
+          "version": "v2.0"
         }
       ],
       "name": "LPZ-Framegen",
@@ -2081,8 +2081,8 @@
       ],
       "hints": [
         {
-          "asset": "syslang-zh-Hans-v0.4.elf",
-          "version": "v0.4"
+          "asset": "syslang-zh-Hans-v0.3.elf",
+          "version": "v0.3"
         }
       ],
       "name": "ps5-syslang",
@@ -2999,12 +2999,12 @@
       ],
       "hints": [
         {
-          "asset": "Prefbar_V0.3.1.elf",
-          "version": "v0.3.1"
+          "asset": "Prefbar_V0.4.0.elf",
+          "version": "v0.4.0"
         },
         {
-          "asset": "Prefbar_V0.3.1.elf",
-          "version": "v0.3.1"
+          "asset": "Prefbar_V0.4.0.elf",
+          "version": "v0.4.0"
         },
         {
           "asset": "Prefbar_V0.3.1.elf",

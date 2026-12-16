@@ -5,6 +5,36 @@
   "icons_url": "icons.json",
   "payloads": [
     {
+      "id": "vicetuner",
+      "name": "ViceTuner",
+      "filename": "vicetuner_v2.4.0.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/vicetuner_v2.4.0.elf",
+      "source": "https://github.com/hsgod/vicetuner/releases",
+      "source_direct": "https://github.com/HSgod/ViceTuner/releases/download/v2.4.0/ViceTuner_v2.4.0.elf",
+      "description": "Unlock FPS/FrameGen/VRR LFC and explore Vice City in a different way on jailbroken PS5, better than ever before [.elf]",
+      "version": "v2.4.0",
+      "last_update": "2026-12-16",
+      "category": "Utilities & Tools",
+      "checksum": "4968bdd65278db03db7699e10f77ea6de38fb7e1fc90ddac34fae17d60ab0a98",
+      "author": "HSgod",
+      "icon_key": "15077edac3d26a56e243b0cfd672d3308d3ff2f8e477cc97aa74704c5faf76d4"
+    },
+    {
+      "id": "prefbar",
+      "name": "PrefBar",
+      "filename": "prefbar_v0.4.0.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/prefbar_v0.4.0.elf",
+      "source": "https://github.com/X1NONs/PrefBar/releases",
+      "source_direct": "https://github.com/X1NONs/PrefBar/releases/download/v0.4.0/Prefbar_V0.4.0.elf",
+      "description": "On-screen performance overlay: FPS, CPU/GPU, temperatures, fan, memory",
+      "version": "v0.4.0",
+      "last_update": "2026-12-16",
+      "category": "Monitoring & Debugging",
+      "checksum": "908113b94f2411b258e691b66094ab8e5678021f998f459a5f24498285a4efd4",
+      "author": "x1nons",
+      "icon_key": "ce6f33eff9c54e5dbf7cd2955d2dc48b2f772666f04e07a73ed010244bb7c36a"
+    },
+    {
       "id": "lpz-framegen",
       "name": "LPZ-Framegen",
       "filename": "lpz-framegen_v2.0.elf",
@@ -93,21 +123,6 @@
       "checksum": "b8b663587daa186e5978f724abe1f8bb3120bcedfd76b61c417c1fd59dbf990e",
       "author": "MasterShivnath007",
       "icon_key": "79484795d25b2249592dc78fa3bea03d6280e328756b78a6ef4521cd24e1d4ab"
-    },
-    {
-      "id": "vicetuner",
-      "name": "ViceTuner",
-      "filename": "vicetuner_v2.3.2.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/vicetuner_v2.3.2.elf",
-      "source": "https://github.com/hsgod/vicetuner/releases",
-      "source_direct": "https://github.com/HSgod/ViceTuner/releases/download/v2.3.2/ViceTuner_v2.3.2.elf",
-      "description": "Unlock FPS/FrameGen/VRR LFC and explore Vice City in a different way on jailbroken PS5, better than ever before [.elf]",
-      "version": "v2.3.2",
-      "last_update": "2026-12-14",
-      "category": "Utilities & Tools",
-      "checksum": "530488763e8f0dcc3c4013d84cacf8d1ddac845cfe45d3b687cf53b81fb53fb4",
-      "author": "HSgod",
-      "icon_key": "15077edac3d26a56e243b0cfd672d3308d3ff2f8e477cc97aa74704c5faf76d4"
     },
     {
       "id": "tom-ps5-usbnet",
@@ -918,21 +933,6 @@
       "checksum": "833adfc1f2274c63a0a1f60a274427ef6f1bc97d2077d13cbc8b91e62f0da6bf",
       "author": "seregonwar",
       "icon_key": "bd943d614d5d000c34a8bd4e1c00df0bbb9881907accaabe58aab384711abb6c"
-    },
-    {
-      "id": "prefbar",
-      "name": "PrefBar",
-      "filename": "prefbar_v0.3.1.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/prefbar_v0.3.1.elf",
-      "source": "https://github.com/X1NONs/PrefBar/releases",
-      "source_direct": "https://github.com/X1NONs/PrefBar/releases/download/v0.3.1/Prefbar_V0.3.1.elf",
-      "description": "On-screen performance overlay: FPS, CPU/GPU, temperatures, fan, memory",
-      "version": "v0.3.1",
-      "last_update": "2026-11-24",
-      "category": "Monitoring & Debugging",
-      "checksum": "b876836d4597e28e519ae6bc80df0eeceefde2e8648491c66d4983a779dff134",
-      "author": "x1nons",
-      "icon_key": "ce6f33eff9c54e5dbf7cd2955d2dc48b2f772666f04e07a73ed010244bb7c36a"
     },
     {
       "id": "noupdate",
