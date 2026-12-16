@@ -1057,6 +1057,29 @@ class MalformedUpstreamTests(Workspace):
         self.assertNotIn("asset_pattern", cool)
         self.assertNotIn("include_prereleases", cool)
 
+    def test_a_wrong_or_unknown_override_field_is_warned_about(self):
+        with open(self.paths.overrides, "a") as stream:
+            stream.write(
+                '["github.com/a/cool"]\ninclude_prereleases = "true"\nnmae = "Typo"\n'
+                'description = "Bien"\nicon = false\n'
+            )
+        logged = []
+        with patch.object(mirror.util, "log", lambda *parts: logged.append(" ".join(map(str, parts)))):
+            mirror.load_overrides(self.paths)
+        warnings = [line for line in logged if "overrides.toml" in line]
+        self.assertEqual(len(warnings), 2, warnings)
+        self.assertTrue(any("include_prereleases" in line for line in warnings))
+        self.assertTrue(any("nmae" in line for line in warnings))
+
+    def test_a_skip_or_reason_with_the_wrong_type_is_not_applied(self):
+        with open(self.paths.overrides, "a") as stream:
+            stream.write('["github.com/a/cool"]\nskip = "false"\n\n["github.com/b/extra"]\nskip = true\nreason = 5\n')
+        mirror.discover(self.paths, self.http())
+        catalog = self.catalog()
+        self.assertEqual(catalog["github.com/a/cool"]["status"], "active")
+        self.assertEqual(catalog["github.com/b/extra"]["status"], "excluded")
+        self.assertEqual(catalog["github.com/b/extra"]["reason"], "excluido a mano")
+
     def test_a_broken_override_pattern_is_flagged_when_loading(self):
         with open(self.paths.overrides, "a") as stream:
             stream.write('["github.com/a/cool"]\nasset_pattern = "^[unclosed"\n')
@@ -1326,6 +1349,24 @@ class IconImageTests(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 mirror.image_to_icon(raw, strict=True)
+
+    def test_svg_internal_references_and_embedded_rasters_are_accepted(self):
+        for text in (
+            '<svg viewBox="0 0 10 10"><rect fill="url(#g)"/></svg>',
+            '<svg viewBox="0 0 10 10"><rect fill="url(\'#g\')"/></svg>',
+            '<svg viewBox="0 0 10 10"><rect style="fill:url( \'#g\' )"/></svg>',
+            "<svg viewBox='0 0 10 10'><rect fill='url(\"#g\")'/></svg>",
+            '<svg viewBox="0 0 10 10"><image href="data:image/png;base64,iVBORw0KGgo="/></svg>',
+            '<svg viewBox="0 0 10 10"><image xlink:href="data:image/jpeg;base64,/9j/4A=="/></svg>',
+        ):
+            self.assertTrue(importlib.import_module("mirror.icons").svg_is_safe(text), text)
+        for text in (
+            "<svg><rect fill=\"url('https://evil.example/p.png')\"/></svg>",
+            '<svg><rect fill="url( //evil.example/p.png)"/></svg>',
+            '<svg><image href="data:text/html;base64,PGh0bWw+"/></svg>',
+            '<svg><image href="data:image/svg+xml,%3Csvg%3E"/></svg>',
+        ):
+            self.assertFalse(importlib.import_module("mirror.icons").svg_is_safe(text), text)
 
     def test_valid_icon_checks_the_actual_bytes_not_only_the_prefix(self):
         import base64

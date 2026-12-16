@@ -64,8 +64,10 @@ ICON_SKIP_WORDS = re.compile(
 )
 SVG_UNSAFE = re.compile(
     r"<(?:script|foreignObject)\b|\bon[a-z]+\s*=|javascript:|<!\s*(?:doctype|entity)|"
-    r"""(?:href|xlink:href)\s*=\s*["']\s*(?:https?:|//|data:)|"""
-    r"""url\(\s*["']?\s*(?!#)|@import|<\?xml-stylesheet""",
+    # `data:` solo se admite para una imagen raster incrustada (logos exportados así);
+    # `url(...)` solo para referencias internas (`url(#g)`, `url('#g')`).
+    r"""(?:href|xlink:href)\s*=\s*["']\s*(?:https?:|//|data:(?!image/(?:png|jpe?g|gif|webp)[;,]))|"""
+    r"""url\((?!\s*["']?\s*#)|@import|<\?xml-stylesheet""",
     re.I,
 )
 ICON_NAME = re.compile(r"(app[-_]?)?(icon|logo)([-_]?([0-9x@]+|mark|icon|square|nobg|color))?")
