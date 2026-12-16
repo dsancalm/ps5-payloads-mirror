@@ -87,7 +87,9 @@ def load_overrides(paths: Paths) -> dict[str, dict]:
             raise ValueError(f"overrides.toml: {key!r} debe ser una tabla")
         for fld, fld_value in value.items():
             if not override_field_ok(fld, fld_value):
-                util.log(f"::warning::overrides.toml: {key!r}: {fld} = {fld_value!r} no es un campo válido; lo ignoro")
+                util.log(
+                    f"::warning::overrides.toml: {key!r}: {fld!r} = {fld_value!r} no es un campo válido; lo ignoro"
+                )
         pattern = value.get("asset_pattern")
         if isinstance(pattern, str):
             try:
@@ -277,7 +279,8 @@ def merge(
             slot["seen_in"] = []
             merged[key] = {k: v for k, v in slot.items() if k not in ENTRY_FIELDS or valid_field(k, v)}
     for key, override in overrides.items():
-        if key not in merged and not override.get("skip"):
+        skip = override.get("skip") is True  # `skip = "false"` no excluye: se avisa al cargar
+        if key not in merged and not skip:
             # Una corrección no da de alta nada (para eso está additional.json): si no,
             # un payload de un origen de reserva que caduca seguiría vivo por su override.
             continue
@@ -287,9 +290,10 @@ def merge(
                 continue
             if override_field_ok(fld, value):
                 slot[fld] = value
-        if override.get("skip"):
+        if skip:
+            reason = override.get("reason")
             slot["status"] = "excluded"
-            slot["reason"] = override.get("reason", "excluido a mano")
+            slot["reason"] = reason if isinstance(reason, str) else "excluido a mano"
     for slot in merged.values():
         slot.setdefault("status", "active")
         if not slot.get("name"):

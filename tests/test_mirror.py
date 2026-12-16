@@ -1071,6 +1071,15 @@ class MalformedUpstreamTests(Workspace):
         self.assertTrue(any("include_prereleases" in line for line in warnings))
         self.assertTrue(any("nmae" in line for line in warnings))
 
+    def test_a_skip_or_reason_with_the_wrong_type_is_not_applied(self):
+        with open(self.paths.overrides, "a") as stream:
+            stream.write('["github.com/a/cool"]\nskip = "false"\n\n["github.com/b/extra"]\nskip = true\nreason = 5\n')
+        mirror.discover(self.paths, self.http())
+        catalog = self.catalog()
+        self.assertEqual(catalog["github.com/a/cool"]["status"], "active")
+        self.assertEqual(catalog["github.com/b/extra"]["status"], "excluded")
+        self.assertEqual(catalog["github.com/b/extra"]["reason"], "excluido a mano")
+
     def test_a_broken_override_pattern_is_flagged_when_loading(self):
         with open(self.paths.overrides, "a") as stream:
             stream.write('["github.com/a/cool"]\nasset_pattern = "^[unclosed"\n')
