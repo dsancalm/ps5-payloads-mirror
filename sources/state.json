@@ -290,18 +290,18 @@
   },
   "force-120hz": {
     "id": "force-120hz",
-    "version": "v1.6.7",
-    "filename": "force-120hz_v1.6.7.elf",
-    "checksum": "3c7e3351fd1c0af37225abe4a7950e0049f866e68c74f18f89a75f3e7e9f362c",
-    "size": 4051024,
-    "last_update": "2026-12-09",
+    "version": "v1.6.8",
+    "filename": "force-120hz_v1.6.8.elf",
+    "checksum": "bd5bbcb9d8d1bc0121aaff2e065a1c3bebd110a623a2321ad645071188a9fdec",
+    "size": 2641152,
+    "last_update": "2026-12-15",
     "source_asset": "120hz-force.elf",
-    "source_direct": "https://github.com/dsancalm/ps5-force-120hz/releases/download/v1.6.7/120hz-force.elf",
+    "source_direct": "https://github.com/dsancalm/ps5-force-120hz/releases/download/v1.6.8/120hz-force.elf",
     "fingerprint": {
-      "asset_id": 855761501,
-      "size": 4051024,
-      "updated_at": "2026-12-09T14:33:47Z",
-      "url": "https://github.com/dsancalm/ps5-force-120hz/releases/download/v1.6.7/120hz-force.elf"
+      "asset_id": 886535234,
+      "size": 2641152,
+      "updated_at": "2026-12-15T18:28:50Z",
+      "url": "https://github.com/dsancalm/ps5-force-120hz/releases/download/v1.6.8/120hz-force.elf"
     },
     "prerelease": false
   },
@@ -880,23 +880,6 @@
       "size": 1741208,
       "updated_at": "2026-12-14T13:14:06Z",
       "url": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta8/OnionHEN.elf"
-    },
-    "prerelease": false
-  },
-  "openpsapp": {
-    "id": "openpsapp",
-    "version": "v0.3.5",
-    "filename": "openpsapp_v0.3.5.elf",
-    "checksum": "88929360c46739d889e25e8d66ca2fa4ccb9df0a4c9af22cf302da82daa4e37e",
-    "size": 6230184,
-    "last_update": "2026-11-30",
-    "source_asset": "openpsapp.elf",
-    "source_direct": "https://github.com/marcelorsdd/OpenPSApp/releases/download/v0.3.5/openpsapp.elf",
-    "fingerprint": {
-      "asset_id": 813364383,
-      "size": 6230184,
-      "updated_at": "2026-11-30T15:54:08Z",
-      "url": "https://github.com/marcelorsdd/OpenPSApp/releases/download/v0.3.5/openpsapp.elf"
     },
     "prerelease": false
   },
@@ -1514,18 +1497,18 @@
   },
   "ps5-patchdl": {
     "id": "ps5-patchdl",
-    "version": "v0.3.16",
-    "filename": "ps5-patchdl_v0.3.16.elf",
-    "checksum": "2a8396ee08da771d6dca41a26d4a2242e12737ac2d37844b2f9ba9728b59bd40",
-    "size": 10481128,
-    "last_update": "2026-12-12",
-    "source_asset": "patchdl_0.3.16.elf",
-    "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.16/patchdl_0.3.16.elf",
+    "version": "v0.3.17",
+    "filename": "ps5-patchdl_v0.3.17.elf",
+    "checksum": "d231fe2efc0564de7ecc75c0da55c7354ae609b78f862ae1c4d875606b103106",
+    "size": 10482440,
+    "last_update": "2026-12-15",
+    "source_asset": "patchdl_0.3.17.elf",
+    "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.17/patchdl_0.3.17.elf",
     "fingerprint": {
-      "asset_id": 870085299,
-      "size": 10481128,
-      "updated_at": "2026-12-12T12:47:02Z",
-      "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.16/patchdl_0.3.16.elf"
+      "asset_id": 886609403,
+      "size": 10482440,
+      "updated_at": "2026-12-15T18:48:23Z",
+      "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.17/patchdl_0.3.17.elf"
     },
     "prerelease": false
   },
@@ -1565,18 +1548,18 @@
   },
   "ps5-syslang": {
     "id": "ps5-syslang",
-    "version": "v0.4",
-    "filename": "ps5-syslang_v0.4.elf",
-    "checksum": "21a76d605cc8637b4d7f12e4cbccd3b1e5a0edbdc3e10be0579819d6f5fdc19d",
-    "size": 192912,
-    "last_update": "2026-12-10",
-    "source_asset": "syslang-zh-Hans-v0.4.elf",
-    "source_direct": "https://github.com/owendswang/ps5-syslang/releases/download/v0.4/syslang-zh-Hans-v0.4.elf",
+    "version": "v0.3",
+    "filename": "ps5-syslang_v0.3.elf",
+    "checksum": "9a5c270219aae9e3df64f03f487da2c3f1c5613026fb04ee6077cf75881874ba",
+    "size": 191840,
+    "last_update": "2026-10-18",
+    "source_asset": "syslang-zh-Hans-v0.3.elf",
+    "source_direct": "https://github.com/owendswang/ps5-syslang/releases/download/v0.3/syslang-zh-Hans-v0.3.elf",
     "fingerprint": {
-      "asset_id": 860752460,
-      "size": 192912,
-      "updated_at": "2026-12-10T14:28:14Z",
-      "url": "https://github.com/owendswang/ps5-syslang/releases/download/v0.4/syslang-zh-Hans-v0.4.elf"
+      "asset_id": 653912069,
+      "size": 191840,
+      "updated_at": "2026-10-18T16:21:41Z",
+      "url": "https://github.com/owendswang/ps5-syslang/releases/download/v0.3/syslang-zh-Hans-v0.3.elf"
     },
     "prerelease": false
   },

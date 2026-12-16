@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-15T16:29:55+00:00",
+  "generated": "2026-12-16T00:29:45+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -23,8 +23,8 @@
     }
   ],
   "counts": {
-    "total": 141,
-    "active": 130,
+    "total": 140,
+    "active": 129,
     "excluded": 11
   },
   "sources": [
@@ -159,7 +159,7 @@
       "hints": [
         {
           "asset": "OnionHEN.elf",
-          "version": "v1.0.0-beta7"
+          "version": "v1.0.0-beta8"
         },
         {
           "asset": "OnionHEN.elf",
@@ -1583,25 +1583,6 @@
       "upstream_id": "lpz-framegen",
       "status": "active",
       "id": "lpz-framegen"
-    },
-    {
-      "key": "github.com/marcelorsdd/openpsapp",
-      "seen_in": [
-        "johninnl"
-      ],
-      "hints": [
-        {
-          "asset": "openpsapp.elf",
-          "version": "v0.3.5"
-        }
-      ],
-      "name": "OpenPSApp",
-      "description": "Playtime per game, every trophy including hidden ones, a monthly recap and a trophy timeline, read from the console's own files",
-      "category": "Utilities & Tools",
-      "source": "https://github.com/marcelorsdd/OpenPSApp/releases",
-      "status": "active",
-      "author": "marcelorsdd",
-      "id": "openpsapp"
     },
     {
       "key": "github.com/marice/ps5-exporter",

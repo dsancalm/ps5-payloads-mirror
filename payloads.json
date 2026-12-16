@@ -5,6 +5,21 @@
   "icons_url": "icons.json",
   "payloads": [
     {
+      "id": "ps5-patchdl",
+      "name": "ps5-patchdl",
+      "filename": "ps5-patchdl_v0.3.17.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-patchdl_v0.3.17.elf",
+      "source": "https://github.com/knutwurst/ps5-patchdl/releases",
+      "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.17/patchdl_0.3.17.elf",
+      "description": "Official updates for your PS5 and PS4 games, from any browser. PatchDL runs on the PS5, finds the newest update for every installed game, downloads it with parallel connections and resume, and installs it on the console. Web UI for phone, laptop and TV, plus a home-screen tile. Runs on firmware 1.00 to 13.60.",
+      "version": "v0.3.17",
+      "last_update": "2026-12-15",
+      "category": "Game Patches",
+      "checksum": "d231fe2efc0564de7ecc75c0da55c7354ae609b78f862ae1c4d875606b103106",
+      "author": "knutwurst",
+      "icon_key": "1c4ac040504d89e16705bff96a0f10eeba0c8d074fc5c2053b1747bcce210dc6"
+    },
+    {
       "id": "haul",
       "name": "Haul",
       "filename": "haul_v1.2.0.elf",
@@ -18,6 +33,21 @@
       "checksum": "e28d9714edcf8c05fd822d043f2c26d9f251784547256ec4c65c49e1c9834299",
       "author": "dang3rzone",
       "icon_key": "7a92134309b2d52f0cfd1d31f552f487a2f450c292dfaca3598f843cf0b0d84c"
+    },
+    {
+      "id": "force-120hz",
+      "name": "Force 120Hz",
+      "filename": "force-120hz_v1.6.8.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/force-120hz_v1.6.8.elf",
+      "source": "https://github.com/dsancalm/ps5-force-120hz/releases",
+      "source_direct": "https://github.com/dsancalm/ps5-force-120hz/releases/download/v1.6.8/120hz-force.elf",
+      "description": "Forces 120 Hz video output in PS5 games when the display supports it. Does nothing else; not compatible with ps-patch-system running at the same time.",
+      "version": "v1.6.8",
+      "last_update": "2026-12-15",
+      "category": "Utilities & Tools",
+      "checksum": "bd5bbcb9d8d1bc0121aaff2e065a1c3bebd110a623a2321ad645071188a9fdec",
+      "author": "dsancalm",
+      "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
     },
     {
       "id": "ytps5-sponsorblock",
@@ -230,21 +260,6 @@
       "icon_key": "f2a87e982535206d728bebcd35162e4d52fe5827d22382127ab57a7236648dd9"
     },
     {
-      "id": "ps5-patchdl",
-      "name": "ps5-patchdl",
-      "filename": "ps5-patchdl_v0.3.16.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-patchdl_v0.3.16.elf",
-      "source": "https://github.com/knutwurst/ps5-patchdl/releases",
-      "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.16/patchdl_0.3.16.elf",
-      "description": "Official updates for your PS5 and PS4 games, from any browser. PatchDL runs on the PS5, finds the newest update for every installed game, downloads it with parallel connections and resume, and installs it on the console. Web UI for phone, laptop and TV, plus a home-screen tile. Runs on firmware 1.00 to 13.60.",
-      "version": "v0.3.16",
-      "last_update": "2026-12-12",
-      "category": "Game Patches",
-      "checksum": "2a8396ee08da771d6dca41a26d4a2242e12737ac2d37844b2f9ba9728b59bd40",
-      "author": "knutwurst",
-      "icon_key": "1c4ac040504d89e16705bff96a0f10eeba0c8d074fc5c2053b1747bcce210dc6"
-    },
-    {
       "id": "ps5-dump-forge",
       "name": "ps5-dump-forge",
       "filename": "ps5-dump-forge_v0.6.4.elf",
@@ -335,21 +350,6 @@
       "icon_key": "70f36deb12ff76c97697c84f438d3ff7e8f3913037a9d5798155043a787b74cc"
     },
     {
-      "id": "ps5-syslang",
-      "name": "ps5-syslang",
-      "filename": "ps5-syslang_v0.4.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-syslang_v0.4.elf",
-      "source": "https://github.com/owendswang/ps5-syslang/releases",
-      "source_direct": "https://github.com/owendswang/ps5-syslang/releases/download/v0.4/syslang-zh-Hans-v0.4.elf",
-      "description": "PS5 payload for switching the ShellUI system language.",
-      "version": "v0.4",
-      "last_update": "2026-12-10",
-      "category": "Utilities & Tools",
-      "checksum": "21a76d605cc8637b4d7f12e4cbccd3b1e5a0edbdc3e10be0579819d6f5fdc19d",
-      "author": "owendswang",
-      "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
-    },
-    {
       "id": "fbneo",
       "name": "FBNeo",
       "filename": "fbneo_v2.5.elf",
@@ -422,21 +422,6 @@
       "category": "Utilities & Tools",
       "checksum": "81c4e30f4306defc612d473c9323ba6a5c4e39564b1b1b4a43dafa5226f8e4fd",
       "author": "hadobedo",
-      "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
-    },
-    {
-      "id": "force-120hz",
-      "name": "Force 120Hz",
-      "filename": "force-120hz_v1.6.7.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/force-120hz_v1.6.7.elf",
-      "source": "https://github.com/dsancalm/ps5-force-120hz/releases",
-      "source_direct": "https://github.com/dsancalm/ps5-force-120hz/releases/download/v1.6.7/120hz-force.elf",
-      "description": "Forces 120 Hz video output in PS5 games when the display supports it. Does nothing else; not compatible with ps-patch-system running at the same time.",
-      "version": "v1.6.7",
-      "last_update": "2026-12-09",
-      "category": "Utilities & Tools",
-      "checksum": "3c7e3351fd1c0af37225abe4a7950e0049f866e68c74f18f89a75f3e7e9f362c",
-      "author": "dsancalm",
       "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
     },
     {
@@ -873,21 +858,6 @@
       "checksum": "daa791f5cec0db4f259f30f5d8f951619deaf029acf5a656c1786d8427b35345",
       "author": "elripalda",
       "icon_key": "e4cf0aa66cff2a01f3d156bed92b3df3822c6a578d3b3fdd1241bf55600c359d"
-    },
-    {
-      "id": "openpsapp",
-      "name": "OpenPSApp",
-      "filename": "openpsapp_v0.3.5.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/openpsapp_v0.3.5.elf",
-      "source": "https://github.com/marcelorsdd/OpenPSApp/releases",
-      "source_direct": "https://github.com/marcelorsdd/OpenPSApp/releases/download/v0.3.5/openpsapp.elf",
-      "description": "Playtime per game, every trophy including hidden ones, a monthly recap and a trophy timeline, read from the console's own files",
-      "version": "v0.3.5",
-      "last_update": "2026-11-30",
-      "category": "Utilities & Tools",
-      "checksum": "88929360c46739d889e25e8d66ca2fa4ccb9df0a4c9af22cf302da82daa4e37e",
-      "author": "marcelorsdd",
-      "icon_key": "314db3763e560a7ea2d15c07c5cf6e2d44ebdb9d576f9a2a2967e241d0677d1a"
     },
     {
       "id": "ps5save",
@@ -1367,6 +1337,21 @@
       "category": "Utilities & Tools",
       "checksum": "6ab006d92685e1ef67f9984549a5d4e8df24f6f59b2452e77c2737be6ed7df5a",
       "author": "epinorr",
+      "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
+    },
+    {
+      "id": "ps5-syslang",
+      "name": "ps5-syslang",
+      "filename": "ps5-syslang_v0.3.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-syslang_v0.3.elf",
+      "source": "https://github.com/owendswang/ps5-syslang/releases",
+      "source_direct": "https://github.com/owendswang/ps5-syslang/releases/download/v0.3/syslang-zh-Hans-v0.3.elf",
+      "description": "PS5 payload for switching the ShellUI system language.",
+      "version": "v0.3",
+      "last_update": "2026-10-18",
+      "category": "Utilities & Tools",
+      "checksum": "9a5c270219aae9e3df64f03f487da2c3f1c5613026fb04ee6077cf75881874ba",
+      "author": "owendswang",
       "icon_key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
     },
     {

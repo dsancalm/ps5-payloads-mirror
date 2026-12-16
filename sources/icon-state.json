@@ -310,12 +310,6 @@
     "category": "Utilities & Tools",
     "key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
   },
-  "github.com/marcelorsdd/openpsapp": {
-    "origin": "auto",
-    "path": "tile/sce_sys/icon0.png",
-    "blob": "0b9b30bf399cf34a94cd3c7b4801d8f4060b9363",
-    "key": "314db3763e560a7ea2d15c07c5cf6e2d44ebdb9d576f9a2a2967e241d0677d1a"
-  },
   "github.com/marice/ps5-exporter": {
     "origin": "upstream",
     "key": "6625b3ac7758d58db0a59eb72c12909b0555c05d3fa59630b89fb1448f455c43"
