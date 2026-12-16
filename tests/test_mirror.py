@@ -1281,6 +1281,23 @@ class IconPipelineTests(Workspace):
         self.assertEqual(mirror.read_json(self.paths.icon_state, {})["codeberg.org/b/bare"], current)
         self.assertNotIn(mirror.icon_key(stale), json.loads(self.paths.icons.read_text())["icons"])
 
+    def test_category_icon_is_redrawn_when_its_repo_lookup_fails(self):
+        mirror.icons(self.paths, self.http(), open_repo=FakeRepo)
+        state = mirror.read_json(self.paths.icon_state, {})
+        current = state["codeberg.org/b/bare"]
+        stale = "data:image/svg+xml;base64,PHN2Zz48L3N2Zz4="
+        state["codeberg.org/b/bare"] = {**current, "key": mirror.icon_key(stale)}
+        mirror.write_json(self.paths.icon_state, state)
+        icons = json.loads(self.paths.icons.read_text())["icons"]
+        mirror.write_json(self.paths.icons, {"icons": {**icons, mirror.icon_key(stale): stale}})
+        mirror.write_json(self.paths.icon_checks, {})  # toca revisar el repo, y falla
+
+        def broken_repo(key, _workdir):
+            raise RuntimeError("temporarily unavailable")
+
+        mirror.icons(self.paths, self.http(), open_repo=broken_repo)
+        self.assertEqual(mirror.read_json(self.paths.icon_state, {})["codeberg.org/b/bare"], current)
+
     def test_failed_repo_lookups_are_backed_off_for_a_week(self):
         calls = []
 
