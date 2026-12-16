@@ -20,7 +20,7 @@
   "github.com/armanate/rdr2-60fps-runtime-patcher": {
     "origin": "fallback",
     "category": "Utilities & Tools",
-    "key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/aydencharles/onionhen": {
     "origin": "upstream",
@@ -39,7 +39,7 @@
   "github.com/bizkut/unrar-ps5": {
     "origin": "fallback",
     "category": "Utilities & Tools",
-    "key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/bps2414/visor-ps5": {
     "origin": "auto",
@@ -86,7 +86,7 @@
   "github.com/diegobarbosaa/omnipad-ps5": {
     "origin": "fallback",
     "category": "Utilities & Tools",
-    "key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/disco-trooper/hush": {
     "origin": "auto",
@@ -101,7 +101,7 @@
   "github.com/drakmor/kstuff-lite": {
     "origin": "fallback",
     "category": "System & Jailbreak",
-    "key": "3227ca93944688d483c96702fd2e32a5c95aa5afda5d2a0643af92657f0f1966"
+    "key": "244ba032f4622a4e35993b19468a7bd20fdbcefaa7b3d9526ff5e47aa8e44262"
   },
   "github.com/drakmor/nanodns": {
     "origin": "upstream",
@@ -114,7 +114,7 @@
   "github.com/dsancalm/ps5-force-120hz": {
     "origin": "fallback",
     "category": "Utilities & Tools",
-    "key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/earthonion/garlic-savemgr": {
     "origin": "upstream",
@@ -123,7 +123,7 @@
   "github.com/earthonion/garlic-worker": {
     "origin": "fallback",
     "category": "Utilities & Tools",
-    "key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/echostretch/kstuff-lite": {
     "origin": "upstream",
@@ -152,7 +152,7 @@
   "github.com/epinorr/y2jb-update-blocker": {
     "origin": "fallback",
     "category": "Utilities & Tools",
-    "key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/etahen/etahen": {
     "origin": "upstream",
@@ -191,7 +191,7 @@
   "github.com/hadobedo/ps5-freesync-vrr-unlock": {
     "origin": "fallback",
     "category": "Utilities & Tools",
-    "key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/heni0xyz/ps5save": {
     "origin": "upstream",
@@ -230,7 +230,7 @@
   "github.com/itsblurf/poords4": {
     "origin": "fallback",
     "category": "Utilities & Tools",
-    "key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/itsjokerzz/nexhen": {
     "origin": "auto",
@@ -245,7 +245,7 @@
   "github.com/itsplk/ps5-lapy-jb-daemon": {
     "origin": "fallback",
     "category": "System & Jailbreak",
-    "key": "3227ca93944688d483c96702fd2e32a5c95aa5afda5d2a0643af92657f0f1966"
+    "key": "244ba032f4622a4e35993b19468a7bd20fdbcefaa7b3d9526ff5e47aa8e44262"
   },
   "github.com/itsplk/ps5-pkg-manager": {
     "origin": "upstream",
@@ -258,7 +258,7 @@
   "github.com/jinxcase000/zsshd": {
     "origin": "fallback",
     "category": "Networking & Servers",
-    "key": "a9c69593c599dbb03e04655e8c54cd4d2d1a97b3737ea230335436d652ab3d89"
+    "key": "6f3a8ec989697fa2586217de04c8090780059d0d233575527841f08c5cf522e6"
   },
   "github.com/johninnld/debrid-manager-ps5": {
     "origin": "auto",
@@ -281,7 +281,7 @@
   "github.com/junleb/ps5console": {
     "origin": "fallback",
     "category": "Networking & Servers",
-    "key": "a9c69593c599dbb03e04655e8c54cd4d2d1a97b3737ea230335436d652ab3d89"
+    "key": "6f3a8ec989697fa2586217de04c8090780059d0d233575527841f08c5cf522e6"
   },
   "github.com/kerrdec97/ps5-date-time-sync": {
     "origin": "upstream",
@@ -308,7 +308,7 @@
   "github.com/lilpez/lpz-framegen": {
     "origin": "fallback",
     "category": "Utilities & Tools",
-    "key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/marice/ps5-exporter": {
     "origin": "upstream",
@@ -321,7 +321,7 @@
   "github.com/marice/ps5-signal": {
     "origin": "fallback",
     "category": "Networking & Servers",
-    "key": "a9c69593c599dbb03e04655e8c54cd4d2d1a97b3737ea230335436d652ab3d89"
+    "key": "6f3a8ec989697fa2586217de04c8090780059d0d233575527841f08c5cf522e6"
   },
   "github.com/marice/ps5-smbd": {
     "origin": "upstream",
@@ -336,7 +336,7 @@
   "github.com/megacadedev/yetanothercontrollerenabler": {
     "origin": "fallback",
     "category": "Utilities & Tools",
-    "key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/michele-m-media/pizza-hen": {
     "origin": "auto",
@@ -365,12 +365,12 @@
   "github.com/mixiaodiao/gta6-voice-loader": {
     "origin": "fallback",
     "category": "Loaders",
-    "key": "a2c362bcc48bb1c805d63bd3a9f0dab081db97f51ef738adcbddd2b09b1dd7a7"
+    "key": "b64e790c5ad0abf94d5e24ebd4d12a3973a3dc416eb4fc85380d3583e57662e0"
   },
   "github.com/mortyzip/keepawake": {
     "origin": "fallback",
     "category": "Utilities & Tools",
-    "key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/mounirhero/ps-play": {
     "origin": "auto",
@@ -385,7 +385,7 @@
   "github.com/muhammad939/shadowripper": {
     "origin": "fallback",
     "category": "Utilities & Tools",
-    "key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/natkokrasevac/ps5-hltb": {
     "origin": "auto",
@@ -402,7 +402,7 @@
   "github.com/niakw/nanodns-encore": {
     "origin": "fallback",
     "category": "Utilities & Tools",
-    "key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/notmaj0r/cheatrunner": {
     "origin": "upstream",
@@ -417,17 +417,17 @@
   "github.com/owendswang/ps5-aria2": {
     "origin": "fallback",
     "category": "Utilities & Tools",
-    "key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/owendswang/ps5-fan-control": {
     "origin": "fallback",
     "category": "Utilities & Tools",
-    "key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/owendswang/ps5-syslang": {
     "origin": "fallback",
     "category": "Utilities & Tools",
-    "key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/owendswang/ps5-web-browser-fullscreen": {
     "origin": "upstream",
@@ -440,7 +440,7 @@
   "github.com/owendswang/wfm-7zip-helper": {
     "origin": "fallback",
     "category": "Utilities & Tools",
-    "key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/phantomptr/ps5upload": {
     "origin": "upstream",
@@ -453,7 +453,7 @@
   "github.com/plabs5/plinux5-ng": {
     "origin": "fallback",
     "category": "Utilities & Tools",
-    "key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/ps5-linux/ps5-linux-loader": {
     "origin": "upstream",
@@ -470,7 +470,7 @@
   "github.com/ps5-payload-dev/gdbsrv": {
     "origin": "fallback",
     "category": "Networking & Servers",
-    "key": "a9c69593c599dbb03e04655e8c54cd4d2d1a97b3737ea230335436d652ab3d89"
+    "key": "6f3a8ec989697fa2586217de04c8090780059d0d233575527841f08c5cf522e6"
   },
   "github.com/ps5-payload-dev/klogsrv": {
     "origin": "upstream",
@@ -509,7 +509,7 @@
   "github.com/ruinelson/ftpsrv-streamextract": {
     "origin": "fallback",
     "category": "Networking & Servers",
-    "key": "a9c69593c599dbb03e04655e8c54cd4d2d1a97b3737ea230335436d652ab3d89"
+    "key": "6f3a8ec989697fa2586217de04c8090780059d0d233575527841f08c5cf522e6"
   },
   "github.com/s0liton/rommps": {
     "origin": "auto",
@@ -534,7 +534,7 @@
   "github.com/stonedmodder/chronicloader-ps5-payload": {
     "origin": "fallback",
     "category": "Loaders",
-    "key": "a2c362bcc48bb1c805d63bd3a9f0dab081db97f51ef738adcbddd2b09b1dd7a7"
+    "key": "b64e790c5ad0abf94d5e24ebd4d12a3973a3dc416eb4fc85380d3583e57662e0"
   },
   "github.com/strongt1me/ps5-medic-ui-tool": {
     "origin": "auto",
@@ -551,42 +551,42 @@
   "github.com/stupiditytries/kabuki-ps5": {
     "origin": "fallback",
     "category": "Utilities & Tools",
-    "key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/sub0x00001/octet": {
     "origin": "fallback",
     "category": "Utilities & Tools",
-    "key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/swordpdf/ps5-mvfg": {
     "origin": "fallback",
     "category": "Utilities & Tools",
-    "key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/techsociology/ps5_appcache_remove": {
     "origin": "fallback",
     "category": "Utilities & Tools",
-    "key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/tojala1998/openleonidaloader": {
     "origin": "fallback",
     "category": "Game Patches",
-    "key": "9966729f27ae93730f8a5a66beb75f296d28d0267651e145ef8d70f372143148"
+    "key": "a6ad5569421595e7dee10fd9d682b57b13cf805febc23fee78655f6e19d7e431"
   },
   "github.com/tojala1998/ps5diag": {
     "origin": "fallback",
     "category": "Utilities & Tools",
-    "key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/tsuramatsu1/apr-emu-updater": {
     "origin": "fallback",
     "category": "Utilities & Tools",
-    "key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/windystrife/ps5-mvfg-fsr4": {
     "origin": "fallback",
     "category": "Utilities & Tools",
-    "key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/windystrife/ps5-vicefx": {
     "origin": "auto",
@@ -619,7 +619,7 @@
   "github.com/xvvulcanvx/ps5-tabshifter": {
     "origin": "fallback",
     "category": "Utilities & Tools",
-    "key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/xxbneutzernamexx/ps5-cleanup": {
     "origin": "auto",
@@ -636,7 +636,7 @@
   "github.com/zerodayofficial/noupdate": {
     "origin": "fallback",
     "category": "Utilities & Tools",
-    "key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/zizc3/liveshell": {
     "origin": "upstream",
@@ -651,6 +651,6 @@
   "github.com/zubastic/ps5-sync-clock": {
     "origin": "fallback",
     "category": "Utilities & Tools",
-    "key": "0eff22d2aea5696d0812398075439abe0bd030519758d209adfbe627a0d5003e"
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   }
 }

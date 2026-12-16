@@ -630,18 +630,18 @@
   },
   "kstuff-ng": {
     "id": "kstuff-ng",
-    "version": "v1.04",
-    "filename": "kstuff-ng_v1.04.elf",
-    "checksum": "e026e08c000faba8a9efc22e37380f689f4978133ed2bfaff7f2f7d863bb0d00",
-    "size": 1987896,
-    "last_update": "2026-12-04",
+    "version": "v1.05",
+    "filename": "kstuff-ng_v1.05.elf",
+    "checksum": "9eaf97eb17fe570ae8d30d553ff4b980252304ee06826070a5c565245e20bdcf",
+    "size": 2004280,
+    "last_update": "2026-12-16",
     "source_asset": "kstuff.elf",
-    "source_direct": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.04/kstuff.elf",
+    "source_direct": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.05/kstuff.elf",
     "fingerprint": {
-      "asset_id": 834401478,
-      "size": 1987896,
-      "updated_at": "2026-12-04T23:22:06Z",
-      "url": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.04/kstuff.elf"
+      "asset_id": 889180357,
+      "size": 2004280,
+      "updated_at": "2026-12-16T07:10:41Z",
+      "url": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.05/kstuff.elf"
     },
     "prerelease": false
   },
@@ -715,18 +715,18 @@
   },
   "lpz-framegen": {
     "id": "lpz-framegen",
-    "version": "v1.3.6",
-    "filename": "lpz-framegen_v1.3.6.elf",
-    "checksum": "87f1f738122a23fc37b543da516c816c67ddd1788959be7d8dcc67bf00b6e0fa",
-    "size": 8668544,
-    "last_update": "2026-12-08",
+    "version": "v2.0",
+    "filename": "lpz-framegen_v2.0.elf",
+    "checksum": "d57b2bce7dd2918d496f83a2d25cdce49a4a8bbaee48f026d914c720f0769cbd",
+    "size": 12660184,
+    "last_update": "2026-12-16",
     "source_asset": "lpz_framegen.elf",
-    "source_direct": "https://github.com/Lilpez/LPZ-Framegen/releases/download/v1.3.6/lpz_framegen.elf",
+    "source_direct": "https://github.com/Lilpez/LPZ-Framegen/releases/download/v2.0/lpz_framegen.elf",
     "fingerprint": {
-      "asset_id": 848210839,
-      "size": 8668544,
-      "updated_at": "2026-12-08T01:35:20Z",
-      "url": "https://github.com/Lilpez/LPZ-Framegen/releases/download/v1.3.6/lpz_framegen.elf"
+      "asset_id": 888229491,
+      "size": 12660184,
+      "updated_at": "2026-12-16T02:20:50Z",
+      "url": "https://github.com/Lilpez/LPZ-Framegen/releases/download/v2.0/lpz_framegen.elf"
     },
     "prerelease": false
   },
