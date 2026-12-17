@@ -341,18 +341,18 @@
   },
   "garlic-savemgr": {
     "id": "garlic-savemgr",
-    "version": "v2.0.5",
-    "filename": "garlic-savemgr_v2.0.5.elf",
-    "checksum": "8dab7d93c397babd1c8db85ac9f644494fa828b5573cb0bef9ff9c07aaa2359f",
-    "size": 1866992,
+    "version": "v2.0.6",
+    "filename": "garlic-savemgr_v2.0.6.elf",
+    "checksum": "1b1ecbace7762c0e5b11ff0b9bd6160c13bb62cea2dd2962c40d25d35fe8b647",
+    "size": 1867392,
     "last_update": "2026-12-17",
     "source_asset": "garlic-savemgr.elf",
-    "source_direct": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.5/garlic-savemgr.elf",
+    "source_direct": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.6/garlic-savemgr.elf",
     "fingerprint": {
-      "asset_id": 895914437,
-      "size": 1866992,
-      "updated_at": "2026-12-17T13:15:26Z",
-      "url": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.5/garlic-savemgr.elf"
+      "asset_id": 896010951,
+      "size": 1867392,
+      "updated_at": "2026-12-17T13:39:20Z",
+      "url": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.6/garlic-savemgr.elf"
     },
     "prerelease": false
   },

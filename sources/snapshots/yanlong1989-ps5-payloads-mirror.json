@@ -69,7 +69,7 @@
       "category": "Files & Saves",
       "asset_pattern": "^garlic-savemgr\\.elf$",
       "asset_hint": "garlic-savemgr.elf",
-      "version_hint": "v2.0.5"
+      "version_hint": "v2.0.6"
     },
     {
       "key": "github.com/echostretch/kstuff-lite",
