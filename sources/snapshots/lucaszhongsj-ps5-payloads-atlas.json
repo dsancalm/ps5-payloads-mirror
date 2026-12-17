@@ -1,7 +1,7 @@
 {
   "upstream": "lucaszhongsj-ps5-payloads-atlas",
   "catalog": "https://raw.githubusercontent.com/lucaszhongsj/ps5-payloads-atlas/main/payloads.json",
-  "count": 110,
+  "count": 111,
   "entries": [
     {
       "key": "codeberg.org/elmonomalva0/any-pad-ps5",
@@ -67,7 +67,7 @@
       "category": "System & Jailbreak",
       "author": "aydencharles",
       "asset_hint": "OnionHEN.elf",
-      "version_hint": "v1.0.0-beta8"
+      "version_hint": "v1.0.0-beta9"
     },
     {
       "key": "github.com/b4ckd0orl/davinci-core",
@@ -349,6 +349,17 @@
       "author": "ghost1372",
       "asset_hint": "WelcomeHubActivator-v1.2.0.elf",
       "version_hint": "v1.2.0"
+    },
+    {
+      "key": "github.com/grimmtroll2285-dot/callione",
+      "source": "https://github.com/grimmtroll2285-dot/callione",
+      "id": "callione",
+      "name": "CALLiONE",
+      "description": "🎮 One PS5. One dashboard. System FPKGs, Kraken & ShadowMount — together in CALLiONE. By SirenaGoloviy.",
+      "category": "Utilities & Tools",
+      "author": "grimmtroll2285-dot",
+      "asset_hint": "CALLiONE-2.0.5.elf",
+      "version_hint": "v2.0.5"
     },
     {
       "key": "github.com/gronedwaffel/etahen-11.00-13.60",
@@ -825,8 +836,8 @@
       "description": "Send games, apps and homebrew to a jailbroken PS5, and manage the console from your computer, phone or browser.",
       "category": "Networking & Servers",
       "author": "phantomptr",
-      "asset_hint": "ps5upload-13.1.38.elf",
-      "version_hint": "v13.1.38"
+      "asset_hint": "ps5upload-13.1.39.elf",
+      "version_hint": "v13.1.39"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",

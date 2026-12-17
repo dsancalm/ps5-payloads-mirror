@@ -1,14 +1,1 @@
-{
-  "debrid-manager": {
-    "failures": 9,
-    "warned": true,
-    "last_failure": "2026-12-17T02:31:47+00:00",
-    "last_error": "HTTP 404 en https://api.github.com/repos/johninnld/debrid-manager-ps5/releases?per_page=30&page=1: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest\",\"status\":\"404\"}"
-  },
-  "noupdate": {
-    "failures": 9,
-    "warned": true,
-    "last_failure": "2026-12-17T02:31:47+00:00",
-    "last_error": "HTTP 404 en https://api.github.com/repos/zerodayofficial/noupdate/releases?per_page=30&page=1: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest\",\"status\":\"404\"}"
-  }
-}
+{}
