@@ -13,7 +13,7 @@ Repos de origen que se vigilan:
 - [itsPLK/ps5-payloads-mirror](https://github.com/itsPLK/ps5-payloads-mirror) (el original)
 - [yanlong1989/ps5-payloads-mirror](https://github.com/yanlong1989/ps5-payloads-mirror)
 - [lucaszhongsj/ps5-payloads-atlas](https://github.com/lucaszhongsj/ps5-payloads-atlas)
-- [JohninNLD/pldmgr-manifest](https://github.com/JohninNLD/pldmgr-manifest), solo como reserva: de aquí únicamente entran payloads que no estén en los otros tres y que su autor haya actualizado en los últimos 15 días. Si pasan 15 días sin actualizarse (y ningún otro origen los ha incorporado), se quitan del mirror.
+- [JohninNLD/pldmgr-manifest](https://github.com/JohninNLD/pldmgr-manifest) (solo como reserva)
 
 Si cualquiera de ellos añade un payload que aquí no está, se incorpora en la siguiente ejecución y se abre una issue para revisarlo.
 
@@ -26,10 +26,6 @@ https://raw.githubusercontent.com/dsancalm/ps5-payloads-mirror/main/payloads.jso
 ```
 
 Cada entrada lleva su SHA-256, así que Payload Manager rechaza cualquier descarga alterada. El formato del catálogo está versionado (`version: 1`) y documentado en [`payloads.schema.json`](payloads.schema.json); el parser actual de Payload Manager ignora estos metadatos adicionales en la raíz. Consulta [las notas de compatibilidad](docs/catalog-schema.md).
-
-### Desarrollo
-
-Instala el proyecto y sus herramientas con `pip install -e '.[dev]'`, instala los hooks con `pre-commit install` y ejecuta `ruff check scripts tests` y `python -m unittest discover -s tests -v`. Consulta la [guía de operación](docs/operacion.md) para los avisos de fallos y la validación antes de publicar, y la [configuración del Worker de Cloudflare](docs/disparador-externo.md).
 
 ### Compatibilidad probada
 
