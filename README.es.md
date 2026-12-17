@@ -6,14 +6,13 @@
 [![CI](https://github.com/dsancalm/ps5-payloads-mirror/actions/workflows/verify.yml/badge.svg)](https://github.com/dsancalm/ps5-payloads-mirror/actions) ![payloads](https://img.shields.io/badge/payloads-127-blue) ![licencia](https://img.shields.io/badge/licencia-MIT-green)
 <!-- BADGES_END -->
 
-Mirror unificado de payloads para PS5. Reúne en un solo catálogo los payloads de cuatro mirrors de la comunidad, comprueba cada 6 horas si sus autores han publicado versiones nuevas y guarda una copia verificada de cada binario en la [Release `payloads-mirror`](../../releases/tag/payloads-mirror).
+Mirror unificado de payloads para PS5. Reúne en un solo catálogo los payloads de tres mirrors de la comunidad, comprueba cada 6 horas si sus autores han publicado versiones nuevas y guarda una copia verificada de cada binario en la [Release `payloads-mirror`](../../releases/tag/payloads-mirror).
 
 Repos de origen que se vigilan:
 
 - [itsPLK/ps5-payloads-mirror](https://github.com/itsPLK/ps5-payloads-mirror) (el original)
 - [yanlong1989/ps5-payloads-mirror](https://github.com/yanlong1989/ps5-payloads-mirror)
 - [lucaszhongsj/ps5-payloads-atlas](https://github.com/lucaszhongsj/ps5-payloads-atlas)
-- [JohninNLD/pldmgr-manifest](https://github.com/JohninNLD/pldmgr-manifest) (solo como reserva)
 
 Si cualquiera de ellos añade un payload que aquí no está, se incorpora en la siguiente ejecución y se abre una issue para revisarlo.
 

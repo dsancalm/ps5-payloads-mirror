@@ -22,6 +22,10 @@ include_prereleases = true
 skip = true
 reason = "el repositorio ya no existe (GitHub 404 el 2026-12-10)"
 
+["github.com/zerodayofficial/noupdate"]
+skip = true
+reason = "el repositorio ya no existe (GitHub 404; issue #28, 2026-12-17)"
+
 # Fuentes que no están en ningún repo de origen (alta en additional.json).
 ["github.com/hadobedo/ps5-freesync-vrr-unlock"]
 id = "freesync-vrr-unlock"
@@ -63,25 +67,6 @@ reason = "alojado en theghostonline.dev, que devuelve HTTP 500 al descargar desd
 skip = true
 reason = "alojado en theghostonline.dev, que devuelve HTTP 500 al descargar desde GitHub Actions"
 
-["theghostonline.dev/theghostonline/ghost-vr"]
-skip = true
-reason = "alojado en theghostonline.dev, que devuelve HTTP 500 al descargar desde GitHub Actions"
-
-["theghostonline.dev/theghostonline/ps5vr"]
-skip = true
-reason = "alojado en theghostonline.dev, que devuelve HTTP 500 al descargar desde GitHub Actions"
-
-# Nombres que llegan de pldmgr-manifest con el fichero entre paréntesis.
-["github.com/sub0x00001/octet"]
-id = "padbridge"
-name = "padbridge"
-asset_pattern = '^octet-[0-9.]+\.elf$'  # sin octet-probe.elf
-
-["github.com/zubastic/ps5-sync-clock"]
-id = "sync-clock"
-name = "Sync Clock"
-asset_pattern = '^sync-clock\.elf$'  # sin la variante -auto
-
 # Fuentes que dan avisos en el CI (ejecución 48511920310, 2026-12-10).
 ["git.etawen.dev/earthonion/np-fake-signin"]
 skip = true
@@ -93,9 +78,6 @@ reason = "su release latest-testing solo trae remoteplay_unlock_offsets.elf, que
 
 # Descripciones revisadas en los README de origen o, si el upstream desapareció,
 # en la ficha histórica del catálogo.
-["github.com/zerodayofficial/noupdate"]
-description = "Helps block unwanted PS5 system software updates."
-
 ["github.com/eladharels/ps5-60fps"]
 description = "Unlocks 60 FPS in supported games on a jailbroken PS5."
 
