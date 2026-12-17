@@ -15,6 +15,6 @@ pip install -r requirements.txt
 python scripts/mirror.py validate
 ```
 
-El workflow horario ejecuta este paso antes de cada commit: si `payloads.json` no cumple el esquema, esa ejecución no publica nada.
+El workflow del mirror ejecuta este paso antes de cada commit: si `payloads.json` no cumple el esquema, esa ejecución no publica nada.
 
 El esquema permite propiedades adicionales intencionadamente, para que los campos nuevos no rompan clientes que solo consumen los que conocen.
