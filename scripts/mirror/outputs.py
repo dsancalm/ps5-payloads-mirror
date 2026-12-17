@@ -42,7 +42,7 @@ def build_outputs(paths: Paths) -> dict:
     icon_state = util.read_json(paths.icon_state, {})
     store = util.read_json(paths.icons, {}).get("icons", {})
     items = []
-    duplicates = discover_mod.duplicate_slots(catalog["sources"], state, discover_mod.fallback_labels(paths))
+    duplicates = discover_mod.duplicate_slots(catalog["sources"], state)
     for slot in catalog["sources"]:
         record = state.get(slot["id"])
         if slot["status"] != "active" or not record:
