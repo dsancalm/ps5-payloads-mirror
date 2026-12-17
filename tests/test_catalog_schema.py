@@ -1,6 +1,6 @@
 """El esquema publicado es válido y lo que genera `build_outputs` lo cumple.
 
-No se valida el `payloads.json` del repo: lo regenera el mirror cada hora y
+No se valida el `payloads.json` del repo: lo regenera el mirror cada 6 horas y
 el paso `validate` lo comprueba antes de cada commit.
 """
 

@@ -1,4 +1,4 @@
-# Repos de origen que se vigilan cada hora. Solo se leen sus catálogos JSON
+# Repos de origen que se vigilan cada 6 horas. Solo se leen sus catálogos JSON
 # públicos (datos); no se copia su código.
 #
 #   label           nombre corto con el que se anota el origen en catalog.json (`seen_in`)

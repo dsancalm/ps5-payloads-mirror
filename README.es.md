@@ -6,7 +6,7 @@
 [![CI](https://github.com/dsancalm/ps5-payloads-mirror/actions/workflows/verify.yml/badge.svg)](https://github.com/dsancalm/ps5-payloads-mirror/actions) ![payloads](https://img.shields.io/badge/payloads-127-blue) ![licencia](https://img.shields.io/badge/licencia-MIT-green)
 <!-- BADGES_END -->
 
-Mirror unificado de payloads para PS5. Reúne en un solo catálogo los payloads de cuatro mirrors de la comunidad, comprueba cada hora si sus autores han publicado versiones nuevas y guarda una copia verificada de cada binario en la [Release `payloads-mirror`](../../releases/tag/payloads-mirror).
+Mirror unificado de payloads para PS5. Reúne en un solo catálogo los payloads de cuatro mirrors de la comunidad, comprueba cada 6 horas si sus autores han publicado versiones nuevas y guarda una copia verificada de cada binario en la [Release `payloads-mirror`](../../releases/tag/payloads-mirror).
 
 Repos de origen que se vigilan:
 
@@ -173,7 +173,7 @@ Cada entrada lleva su SHA-256, así que Payload Manager rechaza cualquier descar
 
 ## Cómo funciona
 
-Un workflow de GitHub Actions ([`hourly.yml`](.github/workflows/hourly.yml)) se ejecuta cada hora (lo lanza un Cloudflare Worker programado porque GitHub pierde muchos de sus cron, y el de GitHub queda de respaldo; [cómo se configura](docs/disparador-externo.md)) y también cuando cambia algo en `sources/manual/`, `sources/upstreams.toml` o `scripts/`:
+Un workflow de GitHub Actions ([`hourly.yml`](.github/workflows/hourly.yml)) se ejecuta cada 6 horas y también cuando cambia algo en `sources/manual/`, `sources/upstreams.toml` o `scripts/`:
 
 1. **discover** lee los catálogos de los repos de origen ([`sources/upstreams.toml`](sources/upstreams.toml)), los une por repositorio (`host/owner/repo`) y aplica las correcciones de [`sources/manual/overrides.toml`](sources/manual/overrides.toml). Si un catálogo de origen falla o pierde más del 30 % de sus entradas, se usa su última copia buena.
 2. **icons** prepara [`icons.json`](icons.json), el catálogo de iconos que lee Payload Manager. Para cada payload usa, por este orden, el `icon` de `overrides.toml`, el icono que le da el mirror original (copiado aquí con la misma clave) o una imagen de su propio repo: el `icon0.png` de app de PS5 o un `icon`/`logo` cercano a la raíz, siempre casi cuadrada. Cada repo se vuelve a mirar una vez por semana. Si no hay ninguno, pone un icono de categoría dibujado con glifos de [Lucide](https://lucide.dev) (licencia ISC, ver [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
