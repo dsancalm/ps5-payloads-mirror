@@ -220,7 +220,7 @@
       "category": "Utilities & Tools",
       "author": "earthonion",
       "asset_hint": "garlic-savemgr.elf",
-      "version_hint": "v2.0.4"
+      "version_hint": "v2.0.6"
     },
     {
       "key": "github.com/earthonion/garlic-worker",
@@ -836,8 +836,8 @@
       "description": "Send games, apps and homebrew to a jailbroken PS5, and manage the console from your computer, phone or browser.",
       "category": "Networking & Servers",
       "author": "phantomptr",
-      "asset_hint": "ps5upload-13.1.39.elf",
-      "version_hint": "v13.1.39"
+      "asset_hint": "ps5upload-13.1.40.elf",
+      "version_hint": "v13.1.40"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",

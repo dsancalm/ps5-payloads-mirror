@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17T17:58:19+00:00",
+  "generated": "2026-12-17T22:17:27+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -502,7 +502,7 @@
         },
         {
           "asset": "garlic-savemgr.elf",
-          "version": "v2.0.4"
+          "version": "v2.0.6"
         }
       ],
       "name": "garlic-savemgr",
@@ -1960,12 +1960,12 @@
           "version": "v13.1.39"
         },
         {
-          "asset": "ps5upload-13.1.39.elf",
-          "version": "v13.1.39"
+          "asset": "ps5upload-13.1.40.elf",
+          "version": "v13.1.40"
         },
         {
-          "asset": "ps5upload-13.1.39.elf",
-          "version": "v13.1.39"
+          "asset": "ps5upload-13.1.40.elf",
+          "version": "v13.1.40"
         }
       ],
       "name": "ps5upload",

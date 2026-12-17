@@ -41,7 +41,7 @@ Every entry carries its SHA-256, so Payload Manager rejects any tampered downloa
 <!-- PAYLOADS_START -->
 | Payload | Version | Description | Updated | Source | Download |
 | --- | --- | --- | --- | --- | --- |
-| **ps5upload** | `v13.1.39` | Fast, reliable transfers from your computer to your PS5 (requires PC app) | `2026-12-17` | [Source](https://github.com/phantomptr/ps5upload/releases) | [Download](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5upload_v13.1.39.elf) |
+| **ps5upload** | `v13.1.40` | Fast, reliable transfers from your computer to your PS5 (requires PC app) | `2026-12-17` | [Source](https://github.com/phantomptr/ps5upload/releases) | [Download](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5upload_v13.1.40.elf) |
 | **onionHEN** | `v1.0.0-beta9` | A homebrew enabler and Toolbox for jailbroken PS5 consoles, built on etaHEN | `2026-12-17` | [Source](https://github.com/aydencharles/onionHEN/releases) | [Download](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/onionhen_v1.0.0-beta9.elf) |
 | **Haul** | `v2.1.0` | PS5 game storage and file manager for jailbroken consoles. See every game on every drive, move them safely between internal storage, M.2 an… | `2026-12-17` | [Source](https://github.com/dang3rzone/haul/releases) | [Download](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/haul_v2.1.0.elf) |
 | **garlic-savemgr** | `v2.0.6` | PS5 save decrypt/encrypt/browse with embedded web UI. | `2026-12-17` | [Source](https://github.com/earthonion/garlic-savemgr/releases) | [Download](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/garlic-savemgr_v2.0.6.elf) |

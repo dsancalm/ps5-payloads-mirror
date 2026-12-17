@@ -1480,18 +1480,18 @@
   },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v13.1.39",
-    "filename": "ps5upload_v13.1.39.elf",
-    "checksum": "6579c7f0d39c33751804cc71378ae682ab18b04349ce471f19efd8e524a17b94",
-    "size": 15087952,
+    "version": "v13.1.40",
+    "filename": "ps5upload_v13.1.40.elf",
+    "checksum": "58f0f9e0da149c8b5da06101ad02e4eb885811a1ce27f6f5d87b85bd303118a6",
+    "size": 12531224,
     "last_update": "2026-12-17",
-    "source_asset": "ps5upload-13.1.39.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.39/ps5upload-13.1.39.elf",
+    "source_asset": "ps5upload-13.1.40.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.40/ps5upload-13.1.40.elf",
     "fingerprint": {
-      "asset_id": 893614665,
-      "size": 15087952,
-      "updated_at": "2026-12-17T02:37:29Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.39/ps5upload-13.1.39.elf"
+      "asset_id": 897651544,
+      "size": 12531224,
+      "updated_at": "2026-12-17T20:17:48Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.40/ps5upload-13.1.40.elf"
     },
     "prerelease": false
   },
