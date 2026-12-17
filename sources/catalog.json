@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17T09:12:47+00:00",
+  "generated": "2026-12-17T13:37:08+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -235,7 +235,7 @@
       "hints": [
         {
           "asset": "psstats-connect.elf",
-          "version": "v0.2.0"
+          "version": "v0.3.1-rc8"
         }
       ],
       "name": "psstats",
@@ -275,7 +275,7 @@
       "hints": [
         {
           "asset": "haul.elf",
-          "version": "v2.0.0"
+          "version": "v2.1.0"
         }
       ],
       "name": "Haul",
@@ -498,7 +498,7 @@
         },
         {
           "asset": "garlic-savemgr.elf",
-          "version": "v2.0.4"
+          "version": "v2.0.5"
         },
         {
           "asset": "garlic-savemgr.elf",

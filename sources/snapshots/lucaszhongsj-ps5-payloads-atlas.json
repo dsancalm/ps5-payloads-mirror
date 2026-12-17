@@ -111,7 +111,7 @@
       "category": "Utilities & Tools",
       "author": "chongchonghaoman",
       "asset_hint": "psstats-connect.elf",
-      "version_hint": "v0.2.0"
+      "version_hint": "v0.3.1-rc8"
     },
     {
       "key": "github.com/coru182/ps5-control-hub",
@@ -133,7 +133,7 @@
       "category": "Utilities & Tools",
       "author": "dang3rzone",
       "asset_hint": "haul.elf",
-      "version_hint": "v2.0.0"
+      "version_hint": "v2.1.0"
     },
     {
       "key": "github.com/darkatek7/prosperosunshine",
