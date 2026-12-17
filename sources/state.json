@@ -1444,23 +1444,6 @@
     },
     "prerelease": false
   },
-  "ps5-medic": {
-    "id": "ps5-medic",
-    "version": "v0.6.3",
-    "filename": "ps5-medic_v0.6.3.elf",
-    "checksum": "8cb79439744606785a0100f4c4bdef15818bd88d806dee4ad132d97664b19fa4",
-    "size": 13690072,
-    "last_update": "2026-12-01",
-    "source_asset": "ps5medic-launcher.elf",
-    "source_direct": "https://github.com/strongt1me/ps5-medic-ui-tool/releases/download/v0.6.3/ps5medic-launcher.elf",
-    "fingerprint": {
-      "asset_id": 817578655,
-      "size": 13690072,
-      "updated_at": "2026-12-01T13:37:15Z",
-      "url": "https://github.com/strongt1me/ps5-medic-ui-tool/releases/download/v0.6.3/ps5medic-launcher.elf"
-    },
-    "prerelease": false
-  },
   "ps5-mvfg": {
     "id": "ps5-mvfg",
     "version": "v0.9",

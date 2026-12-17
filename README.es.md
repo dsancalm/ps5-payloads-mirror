@@ -3,7 +3,7 @@
 [English](README.md) · **Español**
 
 <!-- BADGES_START -->
-[![CI](https://github.com/dsancalm/ps5-payloads-mirror/actions/workflows/verify.yml/badge.svg)](https://github.com/dsancalm/ps5-payloads-mirror/actions) ![payloads](https://img.shields.io/badge/payloads-128-blue) ![licencia](https://img.shields.io/badge/licencia-MIT-green)
+[![CI](https://github.com/dsancalm/ps5-payloads-mirror/actions/workflows/verify.yml/badge.svg)](https://github.com/dsancalm/ps5-payloads-mirror/actions) ![payloads](https://img.shields.io/badge/payloads-127-blue) ![licencia](https://img.shields.io/badge/licencia-MIT-green)
 <!-- BADGES_END -->
 
 Mirror unificado de payloads para PS5. Reúne en un solo catálogo los payloads de cuatro mirrors de la comunidad, comprueba cada hora si sus autores han publicado versiones nuevas y guarda una copia verificada de cada binario en la [Release `payloads-mirror`](../../releases/tag/payloads-mirror).
@@ -40,7 +40,7 @@ Instala el proyecto y sus herramientas con `pip install -e '.[dev]'`, instala lo
 ## Payloads
 
 <!-- STATS_START -->
-**128 payloads publicados** de 129 fuentes activas (11 excluidas); iconos: 128/128 (icono de categoría cuando no hay logo). Categorías: Utilities & Tools 72, Networking & Servers 16, Games 10, System & Jailbreak 9, Loaders 7, Monitoring & Debugging 6, Files & Saves 5, Game Patches 3.
+**127 payloads publicados** de 128 fuentes activas (11 excluidas); iconos: 127/127 (icono de categoría cuando no hay logo). Categorías: Utilities & Tools 71, Networking & Servers 16, Games 10, System & Jailbreak 9, Loaders 7, Monitoring & Debugging 6, Files & Saves 5, Game Patches 3.
 <!-- STATS_END -->
 
 <!-- PAYLOADS_START -->
@@ -103,7 +103,6 @@ Instala el proyecto y sus herramientas con `pip install -e '.[dev]'`, instala lo
 | **RommPS** | `v1.4.5` | RomM client: browse your RomM server, download games and BIOS files, and keep saves in sync | `2026-12-03` | [Fuente](https://github.com/s0liton/RommPS/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/rommps_v1.4.5.elf) |
 | **padbridge** | `v2.2.0` | Turns USB controllers and receivers into extra DualSense pads, up to four, next to your own DualSense | `2026-12-03` | [Fuente](https://github.com/sub0x00001/octet/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/padbridge_v2.2.0.elf) |
 | **ps5-tailscale (holdmysocks)** | `v0.7.6` | Tailscale for jailbroken PS5: reach the console over your tailnet for Remote Play and stream to it with Moonlight/Sunshine (unofficial) | `2026-12-02` | [Fuente](https://github.com/holdmysocks/ps5-tailscale/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-tailscale_v0.7.6.elf) |
-| **PS5 Medic** | `v0.6.3` | Check-up for a jailbroken PS5's homebrew setup: over 100 rules on HEN, kstuff, ShadowMount+, payloads and games, explained plainly, with fi… | `2026-12-01` | [Fuente](https://github.com/strongt1me/ps5-medic-ui-tool/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-medic_v0.6.3.elf) |
 | **RecompStore** | `v3.0.0` | RecompStore: the free homebrew app store for jailbroken PS5. Installs and updates recompiled game ports, emulators, apps and tools from the… | `2026-11-30` | [Fuente](https://github.com/elripalda/recompstore/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/recompstore_v3.0.0.elf) |
 | **PS5Save** | `v4` | USB save backup utility for jailbroken PS5’s | `2026-11-29` | [Fuente](https://github.com/heni0xyz/PS5Save/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5save_v4.elf) |
 | **ps5debug-NG** | `1.3.3` | PS5 debugger payload - userland TCP wire-protocol server hosted inside SceShellCore. | `2026-11-29` | [Fuente](https://github.com/Pharaoh2k/ps5debug-NG/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5debug-ng_1.3.3.elf) |

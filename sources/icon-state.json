@@ -536,12 +536,6 @@
     "category": "Loaders",
     "key": "b64e790c5ad0abf94d5e24ebd4d12a3973a3dc416eb4fc85380d3583e57662e0"
   },
-  "github.com/strongt1me/ps5-medic-ui-tool": {
-    "origin": "auto",
-    "path": "ps5/homebrew/sce_sys/icon0.png",
-    "blob": "acd437fcd19940f7ce925c84e43b1f69af9659c3",
-    "key": "4fcf86b275886b58deeb3b138fced8c2ea5b563cc19f91cef1fc99462a8318c5"
-  },
   "github.com/strongt1me/ps5-usb-formatierer": {
     "origin": "auto",
     "path": "usb_format/app/sce_sys/icon0.png",
