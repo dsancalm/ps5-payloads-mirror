@@ -2,7 +2,7 @@
 
 ## Payloads que fallan
 
-El mirror revisa cada hora la última release de cada fuente activa. Los fallos seguidos se guardan por `id` en `sources/failure-state.json`:
+El mirror revisa cada 6 horas la última release de cada fuente activa. Los fallos seguidos se guardan por `id` en `sources/failure-state.json`:
 
 - A los **3 fallos seguidos**, `sync` abre una issue en este repositorio con el último error. Solo se abre una por racha; si GitHub no deja crearla, se reintenta en la siguiente ejecución.
 - **Nunca se excluye ni se borra nada automáticamente.** Mientras falla, el payload sigue publicado con su última copia buena; esa es la razón de ser del mirror, sobre todo cuando el autor borra su repo.

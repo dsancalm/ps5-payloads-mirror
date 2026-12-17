@@ -6,7 +6,7 @@
 [![CI](https://github.com/dsancalm/ps5-payloads-mirror/actions/workflows/verify.yml/badge.svg)](https://github.com/dsancalm/ps5-payloads-mirror/actions) ![payloads](https://img.shields.io/badge/payloads-127-blue) ![license](https://img.shields.io/badge/license-MIT-green)
 <!-- BADGES_END -->
 
-Unified mirror of PS5 payloads. It gathers the payloads from four community mirrors into a single catalog, checks every hour whether their authors have published new versions, and keeps a verified copy of each binary in the [`payloads-mirror` Release](../../releases/tag/payloads-mirror).
+Unified mirror of PS5 payloads. It gathers the payloads from four community mirrors into a single catalog, checks every 6 hours whether their authors have published new versions, and keeps a verified copy of each binary in the [`payloads-mirror` Release](../../releases/tag/payloads-mirror).
 
 Source repos being watched:
 
@@ -173,7 +173,7 @@ Every entry carries its SHA-256, so Payload Manager rejects any tampered downloa
 
 ## How it works
 
-A GitHub Actions workflow ([`hourly.yml`](.github/workflows/hourly.yml)) runs every hour (it is launched by a scheduled Cloudflare Worker because GitHub drops many of its own cron runs, and GitHub's cron stays as a backup; [how to set it up](docs/disparador-externo.md), in Spanish) and also whenever something changes in `sources/manual/`, `sources/upstreams.toml` or `scripts/`:
+A GitHub Actions workflow ([`hourly.yml`](.github/workflows/hourly.yml)) runs every 6 hours and also whenever something changes in `sources/manual/`, `sources/upstreams.toml` or `scripts/`:
 
 1. **discover** reads the catalogs of the source repos ([`sources/upstreams.toml`](sources/upstreams.toml)), merges them by repository (`host/owner/repo`) and applies the fixes in [`sources/manual/overrides.toml`](sources/manual/overrides.toml). If a source catalog fails or loses more than 30 % of its entries, its last good copy is used.
 2. **icons** builds [`icons.json`](icons.json), the icon catalog that Payload Manager reads. For each payload it uses, in this order, the `icon` from `overrides.toml`, the icon the original mirror gives it (copied here under the same key) or an image from its own repo: the PS5 app `icon0.png` or an `icon`/`logo` near the root, always close to square. Each repo is checked again once a week. When none of these exists, it uses a category icon drawn with [Lucide](https://lucide.dev) glyphs (ISC license, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
