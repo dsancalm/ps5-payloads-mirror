@@ -13,7 +13,7 @@ Source repos being watched:
 - [itsPLK/ps5-payloads-mirror](https://github.com/itsPLK/ps5-payloads-mirror) (the original)
 - [yanlong1989/ps5-payloads-mirror](https://github.com/yanlong1989/ps5-payloads-mirror)
 - [lucaszhongsj/ps5-payloads-atlas](https://github.com/lucaszhongsj/ps5-payloads-atlas)
-- [JohninNLD/pldmgr-manifest](https://github.com/JohninNLD/pldmgr-manifest), only as a fallback: the only payloads taken from here are those missing from the other three that their author has updated in the last 15 days. If 15 days go by without an update (and no other source has picked them up), they are removed from the mirror.
+- [JohninNLD/pldmgr-manifest](https://github.com/JohninNLD/pldmgr-manifest) (only as a fallback)
 
 If any of them adds a payload that is not here yet, it is added on the next run and an issue is opened to review it.
 
@@ -26,10 +26,6 @@ https://raw.githubusercontent.com/dsancalm/ps5-payloads-mirror/main/payloads.jso
 ```
 
 Every entry carries its SHA-256, so Payload Manager rejects any tampered download. The catalog format is versioned (`version: 1`) and documented in [`payloads.schema.json`](payloads.schema.json); the extra top-level metadata is ignored by the current Payload Manager parser. See [the compatibility notes](docs/catalog-schema.md).
-
-### Development
-
-Install the project and its tooling with `pip install -e '.[dev]'`, install the hooks with `pre-commit install`, then run `ruff check scripts tests` and `python -m unittest discover -s tests -v`. See the [operations guide](docs/operacion.md) (in Spanish) for failure alerts and pre-publish validation, and the [Cloudflare Worker setup](docs/disparador-externo.md).
 
 ### Tested compatibility
 
