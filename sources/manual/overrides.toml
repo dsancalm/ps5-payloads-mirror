@@ -26,10 +26,6 @@ reason = "el repositorio ya no existe (GitHub 404 el 2026-12-10)"
 skip = true
 reason = "el repositorio ya no existe (GitHub 404; issue #28, 2026-12-17)"
 
-["github.com/johninnld/debrid-manager-ps5"]
-skip = true
-reason = "el repositorio ya no existe (GitHub 404; issue #27, 2026-12-17)"
-
 # Fuentes que no están en ningún repo de origen (alta en additional.json).
 ["github.com/hadobedo/ps5-freesync-vrr-unlock"]
 id = "freesync-vrr-unlock"
