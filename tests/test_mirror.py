@@ -1124,13 +1124,27 @@ class ReleaseChoiceTests(unittest.TestCase):
 
 
 class HealthTests(Workspace):
-    def test_health_reports_sources_failing_repeatedly(self):
-        self.write_sync_report()
+    def test_health_reports_the_failures_of_the_last_published_run(self):
+        results = [{"id": "dead", "status": "failed", "reason": "404"}, {"id": "ok", "status": "updated"}]
+        report = {
+            "publish": False,
+            "finished": "2026-12-15T12:00:00+00:00",
+            "counts": {"failed": 1},
+            "results": results,
+        }
+        util.write_json(self.paths.sync_report, report)
         util.write_json(self.paths.catalog, {"counts": {"total": 2, "excluded": 1}})
         util.write_json(self.paths.payloads, {"payloads": [{"id": "active"}]})
         util.write_json(self.paths.failure_state, {"dead": {"failures": 3}, "flaky": {"failures": 2}})
+        self.assertFalse(outputs.health(self.paths))  # una simulación no cuenta
+        util.write_json(self.paths.sync_report, report | {"publish": True})
         self.assertTrue(outputs.health(self.paths))
-        self.assertEqual(util.read_json(self.paths.health, {})["sources_failing_repeatedly"], 1)
+        health = util.read_json(self.paths.health, {})
+        self.assertEqual(
+            (health["sources_failing_repeatedly"], health["failures"]), (1, [{"id": "dead", "reason": "404"}])
+        )
+        util.write_json(self.paths.sync_report, report | {"publish": True, "results": []})
+        self.assertTrue(outputs.health(self.paths))  # un cambio no espera a la semana
 
     def test_unchanged_health_is_rewritten_only_after_a_week(self):
         finished = "2026-12-15T12:00:00+00:00"
@@ -1152,6 +1166,28 @@ class HealthTests(Workspace):
         release = MemoryRelease("old.elf")
         self.assertEqual(outputs.prune(self.paths, release, apply=True), [])
         self.assertIn("old.elf", release.assets)
+
+    def test_prune_waits_24_hours_and_a_simulation_writes_nothing(self):
+        now = util.now_utc()
+        util.write_json(self.paths.payloads, {"payloads": [{"filename": "kept.elf"}]})
+        retired = {
+            "old.elf": (now - timedelta(hours=24)).isoformat(),
+            "recent.elf": (now - timedelta(hours=23)).isoformat(),
+        }
+        util.write_json(self.paths.retired, retired)
+        with patch.object(util, "now_utc", return_value=now):
+            removed = outputs.prune(self.paths, MemoryRelease("kept.elf", "old.elf", "recent.elf"), apply=False)
+        self.assertEqual(removed, ["old.elf"])
+        self.assertEqual(util.read_json(self.paths.retired, {}), retired)
+
+    def test_payloads_are_listed_newest_first(self):
+        sources = [{"id": i, "key": f"github.com/o/{i}", "name": i, "source": "s", "status": "active"} for i in "abc"]
+        util.write_json(self.paths.catalog, {"sources": sources})
+        days = {"a": "2026-01-02", "b": "2026-03-01", "c": "2026-01-02"}
+        record = {"source_direct": "d", "version": "1"}
+        state = {i: {**record, "filename": i, "last_update": d, "checksum": sha(i.encode())} for i, d in days.items()}
+        util.write_json(self.paths.state, state)
+        self.assertEqual([p["id"] for p in outputs.build_outputs(self.paths)["payloads"]], ["b", "c", "a"])
 
     def test_render_stats_include_icon_coverage(self):
         item = {
