@@ -11,13 +11,10 @@
       "minLength": 1
     },
     "version": {
-      "type": "integer",
       "const": 1,
-      "description": "Catalog schema version. Increment when the contract changes incompatibly."
+      "description": "Catalog schema version. Increment when the contract changes incompatibly, after re-checking the parser (src/repository.c) of itsPLK/ps5-payload-manager."
     },
     "schema": {
-      "type": "string",
-      "format": "uri",
       "const": "https://raw.githubusercontent.com/dsancalm/ps5-payloads-mirror/main/payloads.schema.json"
     },
     "icons_url": {
@@ -39,7 +36,6 @@
       "properties": {
         "id": {
           "type": "string",
-          "minLength": 1,
           "maxLength": 127,
           "pattern": "^[A-Za-z0-9._-]+$"
         },
@@ -91,9 +87,7 @@
           "minLength": 1,
           "maxLength": 127
         }
-      },
-      "additionalProperties": true
+      }
     }
-  },
-  "additionalProperties": true
+  }
 }

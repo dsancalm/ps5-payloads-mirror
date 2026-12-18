@@ -24,7 +24,7 @@ En el panel de [Payload Manager](https://github.com/itsPLK/ps5-payload-manager) 
 https://raw.githubusercontent.com/dsancalm/ps5-payloads-mirror/main/payloads.json
 ```
 
-Cada entrada lleva su SHA-256, así que Payload Manager rechaza cualquier descarga alterada. El formato del catálogo está versionado (`version: 1`) y documentado en [`payloads.schema.json`](payloads.schema.json); el parser actual de Payload Manager ignora estos metadatos adicionales en la raíz. Consulta [las notas de compatibilidad](docs/catalog-schema.md).
+Cada entrada lleva su SHA-256, así que Payload Manager rechaza cualquier descarga alterada. El formato (`version: 1`) está descrito en [`payloads.schema.json`](payloads.schema.json); Payload Manager ignora los campos adicionales de la raíz.
 
 ### Compatibilidad probada
 
