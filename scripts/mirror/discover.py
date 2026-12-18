@@ -159,7 +159,7 @@ def create_new_sources_issue(issues, new: list[dict]) -> None:
     ]
     for slot in new:
         lines.append(
-            f"| {util.cell(slot['name'])} | {util.repo_url(slot['key'], slot.get('source'))} | "
+            f"| {util.no_mentions(util.cell(slot['name']))} | {util.repo_url(slot['key'], slot.get('source'))} | "
             f"{', '.join(slot['seen_in'])} | {slot['status']} |"
         )
     lines += ["", "Para excluir uno, añádelo a `sources/manual/overrides.toml` con `skip = true`."]

@@ -86,6 +86,11 @@ def safe_part(text: str) -> str:
     return re.sub(r"[^A-Za-z0-9._-]+", "-", text or "").strip("-.") or "0"
 
 
+def no_mentions(text: str) -> str:
+    """Para texto ajeno en una issue: una `@usuario` notificaría a esa persona."""
+    return re.sub(r"@(?=\w)", "@\u200b", text)
+
+
 def cell(text: str | None, limit: int = 140) -> str:
     text = re.sub(r"\s+", " ", text or "").strip().replace("|", "\\|")
     return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"

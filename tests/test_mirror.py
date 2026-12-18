@@ -561,11 +561,12 @@ class DiscoverTests(DiscoverWorkspace):
         http = self.http()
         discover.discover(self.paths, http, open_issue=True, issues=http.issues)
         self.assertEqual(http.issues.opened, [])
-        http = self.http(**self.only_atlas("c/new", "d/another"))
+        http = self.http(**self.only_atlas("c/new", "d/another", name="Tool by @octocat"))
         result = discover.discover(self.paths, http, open_issue=True, issues=http.issues)
         self.assertEqual(sorted(result["new"]), ["github.com/c/new", "github.com/d/another"])
         [issue] = http.issues.opened
         self.assertIn("(2)", issue["title"])
+        self.assertIn("Tool by @\u200boctocat", issue["body"])  # el nombre ajeno no menciona a nadie
 
     def test_failed_or_shrunk_upstream_keeps_previous_snapshot(self):
         big = {"payloads": [{"name": f"p{i}", "source": f"https://github.com/o/p{i}"} for i in range(20)]}
@@ -982,6 +983,13 @@ class FailureTrackingTests(Workspace):
         self.assertEqual(self.published_ids(), ["cool"])
         outputs.prune(self.paths, self.http.release, apply=True)
         self.assertIn("cool_v1.0.elf", self.http.release.assets)
+
+    def test_the_issue_does_not_mention_users_named_in_the_error(self):
+        self.http.json_routes[self.URL] = LookupError("ningún fichero de la release @octocat encaja")
+        for _ in range(3):
+            run_sync(self.paths, self.http)
+        [issue] = self.http.issues.opened
+        self.assertIn("release @\u200boctocat encaja", issue["body"])
 
     def test_an_issue_that_could_not_be_opened_is_retried(self):
         self.http.issues.fail_next = True

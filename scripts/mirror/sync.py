@@ -298,7 +298,7 @@ def _update_failure_state(paths: Paths, catalog: dict, results: list[dict], issu
         if entry["failures"] < FAILURE_WARN_THRESHOLD or entry.get("warned"):
             continue
         slot = by_id[slot_id]
-        safe_reason = util.cell(entry.get("last_error", ""), 300)
+        safe_reason = util.no_mentions(util.cell(entry.get("last_error", ""), 300))
         kept = (
             "sigue publicada su última copia buena" if slot_id in copies else "todavía no tiene ninguna copia publicada"
         )
