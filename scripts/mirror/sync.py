@@ -362,6 +362,31 @@ def _update_failure_state(paths: Paths, catalog: dict, results: list[dict], issu
     util.write_json(paths.failure_state, dict(sorted(failures.items())))
 
 
+def _upload_missing(catalog, state, http, release, paths, active, duplicate_of, collect) -> None:
+    """Nada se publica sin su fichero en la Release.
+
+    Un duplicado cuyo fichero ya borró `prune` deja de serlo si la fuente que se
+    quedaba cambia de binario (también con `--only` sobre ella): ahora se publica,
+    así que se sube aquí, antes de que `build_outputs` lo ponga en payloads.json.
+    Si no se puede, y no estaba ya publicado, se olvida su copia para que no se
+    publique; la siguiente ejecución lo intenta de nuevo desde cero."""
+    synced = {s["id"] for s in active}
+    already = {p.get("id") for p in util.read_json(paths.payloads, {"payloads": []})["payloads"]}
+    for slot in published.select(catalog["sources"], state).slots:
+        slot_id = slot["id"]
+        if state[slot_id]["filename"] in release.assets:
+            continue
+        if slot_id in duplicate_of or slot_id not in synced:
+            collect(*_sync_slot(slot, state, http, release, paths, True, None))
+            if state[slot_id]["filename"] in release.assets:
+                continue
+        if slot_id in already:
+            util.log(f"::error::{slot_id}: su fichero {state[slot_id]['filename']} no está en la Release")
+        else:
+            util.log(f"::warning::{slot_id}: no se publica hasta que se pueda subir su fichero")
+            del state[slot_id]
+
+
 def sync(paths: Paths, http: Http, publish: bool, only: str | None = None, release=None, issues=None) -> dict:
     """Actualiza `sources/state.json` y sube a la Release lo nuevo (con `publish`).
     `release` e `issues` son los adaptadores de `github`; por defecto, los de este repo.
@@ -410,15 +435,7 @@ def sync(paths: Paths, http: Http, publish: bool, only: str | None = None, relea
         for future in as_completed(futures):
             collect(*future.result())  # en el hilo principal: el estado no se toca desde los hilos
     if publish:
-        # Un duplicado cuyo fichero ya se borró deja de serlo si la fuente que se
-        # quedaba ha cambiado de binario en esta misma ejecución: ahora se publica,
-        # así que se sube antes de que build_outputs lo ponga en payloads.json.
-        synced = {s["id"] for s in active}
-        for slot in published.select(catalog["sources"], state).slots:
-            if slot["id"] in synced and state[slot["id"]]["filename"] not in release.assets:
-                collect(*_sync_slot(slot, state, http, release, paths, publish, None))
-                if state[slot["id"]]["filename"] not in release.assets:
-                    util.log(f"::error::{slot['id']}: se publica sin su fichero en la Release")
+        _upload_missing(catalog, state, http, release, paths, active, duplicate_of, collect)
     results = sorted(by_id.values(), key=lambda r: r["id"])
     if publish:
         active_ids = {s["id"] for s in catalog["sources"] if s["status"] == "active"}

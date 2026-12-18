@@ -165,7 +165,9 @@ def merge(
         for fld, value in override.items():
             if fld in ("skip", "reason") or not override_field_ok(fld, value):
                 continue
-            if fld != "id" and key not in unknown_original:  # el id va aparte: ver assign_ids
+            # El id va aparte (ver assign_ids). En una huérfana de un catálogo antiguo,
+            # un valor igual al de la corrección es que ya estaba corregido: original desconocido.
+            if fld != "id" and not (key in unknown_original and slot.get(fld) == value):
                 slot.setdefault("overridden", {}).setdefault(fld, slot.get(fld))
             slot[fld] = value
         if skip:

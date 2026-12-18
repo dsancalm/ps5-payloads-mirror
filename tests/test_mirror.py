@@ -1496,11 +1496,13 @@ class IconPipelineTests(Workspace):
         util.write_json(self.paths.state, {})
         outputs.build_outputs(self.paths)
         self.assertNotIn(found["key"], json.loads(self.paths.icons.read_text())["icons"])
-        # El mismo día no se vuelve a abrir el repo, pero tampoco pasa a ser el de categoría.
+        # El mismo día no se vuelve a abrir el repo: va el de categoría, marcado para reintentar.
         FakeRepo.opened = []
         icons.icons(self.paths, self.http(), open_repo=FakeRepo)
         self.assertEqual(FakeRepo.opened, [])
-        self.assertEqual(util.read_json(self.paths.icon_state, {})["github.com/f/found"], found)
+        waiting = util.read_json(self.paths.icon_state, {})["github.com/f/found"]
+        self.assertEqual((waiting["origin"], waiting["retry_auto"]), ("fallback", True))
+        self.assertIn(waiting["key"], json.loads(self.paths.icons.read_text())["icons"])
         # Otro día, dentro de la semana sin revisar repos, se vuelve a sacar de su repo.
         checks = util.read_json(self.paths.icon_checks, {})
         checks["github.com/f/found"] = "2000-01-01"
@@ -1592,6 +1594,16 @@ class SlotLifecycleTests(DiscoverTests):
         discover.discover(self.paths, self.http(atlas={"payloads": []}))
         self.assertEqual(self.catalog()["github.com/b/extra"]["name"], "Renamed")  # no se sabe el original
 
+    def test_an_override_added_to_an_orphan_can_be_undone(self):
+        discover.discover(self.paths, self.http())
+        discover.discover(self.paths, self.http(atlas={"payloads": []}))  # huérfana, sin corrección
+        self.add_override('["github.com/b/extra"]\nname = "Renamed"')
+        discover.discover(self.paths, self.http(atlas={"payloads": []}))
+        self.assertEqual(self.catalog()["github.com/b/extra"]["name"], "Renamed")
+        self.remove_override()
+        discover.discover(self.paths, self.http(atlas={"payloads": []}))
+        self.assertEqual(self.catalog()["github.com/b/extra"]["name"], "Extra")
+
     def test_an_override_id_only_names_new_sources(self):
         discover.discover(self.paths, self.http())
         self.add_override('["github.com/b/extra"]\nid = "renamed-id"')
@@ -1677,6 +1689,39 @@ class PublishedSetTests(Workspace):
         self.assertEqual(sorted(published_files), ["old-name", "vicetuner"])
         for filename in published_files.values():
             self.assertIn(filename, release.assets)
+
+    def kept_changes_binary(self, release):
+        http = self.http()
+        new = gh_release("v2.4.0", [("ViceTuner_v2.4.0.elf", b"\x7fELF-vice-2")])
+        http.json_routes["https://api.github.com/repos/hsgod/vicetuner/releases?per_page=30"] = [new]
+        http.files[new["assets"][0]["browser_download_url"]] = b"\x7fELF-vice-2"
+        http.release = release
+        return http
+
+    def published_files(self):
+        return {p["id"]: p["filename"] for p in json.loads(self.paths.payloads.read_text())["payloads"]}
+
+    def test_with_only_the_dropped_duplicate_is_still_uploaded_before_publishing(self):
+        release = MemoryRelease()
+        self.run_cycle(self.http(), release)
+        run_sync(self.paths, self.kept_changes_binary(release), publish=True, only="vicetuner")
+        self.assertEqual(sorted(self.published_files()), ["old-name", "vicetuner"])
+        for filename in self.published_files().values():
+            self.assertIn(filename, release.assets)
+
+    def test_a_dropped_duplicate_that_cannot_be_uploaded_is_not_published(self):
+        release = MemoryRelease()
+        self.run_cycle(self.http(), release)
+        http = self.kept_changes_binary(release)
+        old_url = "https://github.com/HSgod/ViceTuner/releases/download/v2.3.0/ViceTuner_v2.3.0.elf"
+        del http.files[old_url]  # la descarga del antiguo duplicado falla
+        run_sync(self.paths, http, publish=True)
+        self.assertEqual(self.published_files(), {"vicetuner": "vicetuner_v2.4.0.elf"})
+        self.assertIn("vicetuner_v2.4.0.elf", release.assets)
+        # En la siguiente ejecución, si ya se puede, se sube y se publica.
+        run_sync(self.paths, self.kept_changes_binary(release), publish=True)
+        self.assertEqual(sorted(self.published_files()), ["old-name", "vicetuner"])
+        self.assertIn(self.published_files()["old-name"], release.assets)
 
     def test_a_changed_listing_of_the_same_binary_is_not_uploaded(self):
         release = MemoryRelease()
