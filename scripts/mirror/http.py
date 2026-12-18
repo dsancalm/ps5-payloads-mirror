@@ -22,6 +22,7 @@ from .paths import MAX_DOWNLOAD, USER_AGENT
 
 MAX_RATE_WAIT = 120  # segundos: nunca se espera más de esto por una sola petición
 RETRYABLE = (408, 429, 500, 502, 503, 504)
+NETWORK_BACKOFF = 2  # segundos por intento tras un error de red
 
 
 class _NoCrossHostAuthRedirect(urllib.request.HTTPRedirectHandler):
@@ -128,31 +129,41 @@ class Http:
         time.sleep(wait)
         return True
 
-    def request(
-        self, method: str, url: str, data: bytes | None = None, headers: dict | None = None, timeout: int = 60
-    ) -> tuple[int, dict, bytes]:
+    def _retrying(self, url: str, once):
+        """Ejecuta `once()` con los reintentos comunes a todas las peticiones:
+        espera y reintenta con rate limit, 5xx, 408 y errores de red; el resto
+        de errores HTTP se lanzan al momento como `HttpError` (un 304 se devuelve
+        como respuesta: es la caché ETag). Sin respuesta tras los intentos: HttpError(0)."""
         last: Exception | None = None
         for attempt in range(1, self.attempts + 1):
-            req = urllib.request.Request(url, data=data, method=method, headers=self._headers(url, headers))
             try:
-                self._count_call()
-                with urllib.request.urlopen(req, timeout=timeout) as resp:
-                    return resp.status, dict(resp.headers), resp.read()
+                return once()
             except urllib.error.HTTPError as err:
                 body = err.read().decode("utf-8", "replace")
                 if err.code == 304:
                     return 304, dict(err.headers), b""
                 http_err = HttpError(err.code, url, body, dict(err.headers))
-                if http_err.rate_limited() or err.code in RETRYABLE:
-                    last = http_err
-                    if attempt < self.attempts and self._wait(url, http_err, attempt):
-                        continue
+                if not (http_err.rate_limited() or err.code in RETRYABLE):
+                    raise http_err from None
+                if attempt < self.attempts and self._wait(url, http_err, attempt):
+                    continue
                 raise http_err from None
             except (urllib.error.URLError, http.client.HTTPException, TimeoutError, ConnectionError) as err:
                 last = err
                 if attempt < self.attempts:
-                    time.sleep(2 * attempt)
+                    time.sleep(NETWORK_BACKOFF * attempt)
         raise HttpError(0, url, str(last))
+
+    def request(
+        self, method: str, url: str, data: bytes | None = None, headers: dict | None = None, timeout: int = 60
+    ) -> tuple[int, dict, bytes]:
+        def once():
+            req = urllib.request.Request(url, data=data, method=method, headers=self._headers(url, headers))
+            self._count_call()
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.status, dict(resp.headers), resp.read()
+
+        return self._retrying(url, once)
 
     def request_file(
         self, method: str, url: str, path: Path, headers: dict | None = None, timeout: int = 600
@@ -162,30 +173,17 @@ class Http:
         `http.client` lee el objeto fichero por bloques; solo hay que darle el
         `Content-Length` a mano porque urllib no lo deduce de un fichero.
         """
-        size = path.stat().st_size
         hdrs = dict(headers or {})
-        hdrs.setdefault("Content-Length", str(size))
-        last: Exception | None = None
-        for attempt in range(1, self.attempts + 1):
-            try:
-                with open(path, "rb") as stream:
-                    req = urllib.request.Request(url, data=stream, method=method, headers=self._headers(url, hdrs))
-                    self._count_call()
-                    with urllib.request.urlopen(req, timeout=timeout) as resp:
-                        return resp.status, dict(resp.headers), resp.read()
-            except urllib.error.HTTPError as err:
-                body = err.read().decode("utf-8", "replace")
-                http_err = HttpError(err.code, url, body, dict(err.headers))
-                if http_err.rate_limited() or err.code in RETRYABLE:
-                    last = http_err
-                    if attempt < self.attempts and self._wait(url, http_err, attempt):
-                        continue
-                raise http_err from None
-            except (urllib.error.URLError, http.client.HTTPException, TimeoutError, ConnectionError) as err:
-                last = err
-                if attempt < self.attempts:
-                    time.sleep(3 * attempt)
-        raise HttpError(0, url, str(last))
+        hdrs.setdefault("Content-Length", str(path.stat().st_size))
+
+        def once():
+            with open(path, "rb") as stream:
+                req = urllib.request.Request(url, data=stream, method=method, headers=self._headers(url, hdrs))
+                self._count_call()
+                with urllib.request.urlopen(req, timeout=timeout) as resp:
+                    return resp.status, dict(resp.headers), resp.read()
+
+        return self._retrying(url, once)
 
     def get_json(self, url: str, use_cache: bool = True):
         with self._lock:
@@ -207,26 +205,10 @@ class Http:
 
     def download(self, url: str, dest: Path, limit: int = MAX_DOWNLOAD) -> tuple[int, str]:
         """Descarga a `dest` y devuelve (bytes, sha256). Sin token: las URLs de
-        descarga redirigen a otro host y no deben recibir credenciales."""
+        descarga redirigen a otro host y no deben recibir credenciales.
+        Más de `limit` bytes: ValueError (no se reintenta)."""
         dest.parent.mkdir(parents=True, exist_ok=True)
-        last: Exception | None = None
-        for attempt in range(1, self.attempts + 1):
-            try:
-                return self._download_once(url, dest, limit)
-            except urllib.error.HTTPError as err:
-                body = err.read().decode("utf-8", "replace")
-                last = HttpError(err.code, url, body, dict(err.headers))
-                if not (last.rate_limited() or err.code in RETRYABLE):
-                    break
-                if attempt < self.attempts:
-                    if self._wait(url, last, attempt):
-                        continue
-                break
-            except (urllib.error.URLError, http.client.HTTPException, TimeoutError, ConnectionError) as err:
-                last = HttpError(0, url, f"descarga: {err}")
-            if attempt < self.attempts:
-                time.sleep(3 * attempt)
-        raise last
+        return self._retrying(url, lambda: self._download_once(url, dest, limit))
 
     def _download_once(self, url: str, dest: Path, limit: int) -> tuple[int, str]:
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})

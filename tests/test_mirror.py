@@ -1,4 +1,5 @@
-"""Tests sin red: un cliente HTTP falso sustituye a GitHub y a los repos de origen."""
+"""Tests sin red: un cliente HTTP falso sirve los repos de origen, y la Release del
+mirror y las issues son adaptadores en memoria (los de GitHub se prueban aparte)."""
 
 import hashlib
 import io
@@ -17,9 +18,10 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from mirror import discover, icons, outputs, sync, util  # noqa: E402
+from mirror import discover, github, icons, outputs, published, slots, sync, util  # noqa: E402
+from mirror.__main__ import main as mirror_main  # noqa: E402
 from mirror.http import Http, HttpError  # noqa: E402
-from mirror.paths import DEFAULT_CATEGORY, MAX_DOWNLOAD, RELEASE_TAG, Paths  # noqa: E402
+from mirror.paths import DEFAULT_CATEGORY, MAX_DOWNLOAD, RELEASE_TAG, REPO, Paths  # noqa: E402
 
 # Las pruebas provocan avisos a propósito. Sin el prefijo "::warning::" GitHub
 # Actions no los convierte en anotaciones del CI, que deben quedar para avisos reales.
@@ -34,29 +36,63 @@ def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+class MemoryRelease:
+    """La Release del mirror en memoria: el otro adaptador de `github.MirrorRelease`."""
+
+    def __init__(self):
+        self.exists = False
+        self.assets: dict[str, dict] = {}
+        self.uploads: list[str] = []
+        self.deleted: list[str] = []
+
+    def load(self, create=False):
+        self.exists = self.exists or create
+        return self.exists
+
+    def has(self, name, size, checksum):
+        asset = self.assets.get(name)
+        return bool(asset) and asset["size"] == size and asset["sha256"] == checksum
+
+    def upload(self, path, name, checksum):
+        data = path.read_bytes()
+        self.assets[name] = {"name": name, "size": len(data), "sha256": sha(data)}
+        self.uploads.append(name)
+        return self.assets[name]
+
+    def delete(self, name):
+        del self.assets[name]
+        self.deleted.append(name)
+
+
+class MemoryIssues:
+    """Las issues en memoria: el otro adaptador de `github.Issues`."""
+
+    def __init__(self, fail_next=False):
+        self.opened: list[dict] = []
+        self.fail_next = fail_next
+
+    def open(self, title, body):
+        if self.fail_next:
+            self.fail_next = False
+            return False
+        self.opened.append({"title": title, "body": body})
+        return True
+
+
 class FakeHttp(Http):
-    """Sirve JSON y ficheros desde diccionarios y simula la Release propia."""
+    """Sirve JSON y ficheros de los repos de origen desde diccionarios. La Release
+    del mirror y las issues van aparte, en memoria (`release`, `issues`)."""
 
     def __init__(self, json_routes=None, text_routes=None, files=None):
         super().__init__(token="test-token")
         self.json_routes = json_routes or {}
         self.text_routes = text_routes or {}
         self.files = files or {}
-        self.release_assets: dict[str, dict] = {}
-        self.release_exists = False
-        self.next_id = 1000
-        self.posts: list[tuple[str, bytes]] = []
-        self.deleted: list[int] = []
-        self.stream_uploads = 0
+        self.release = MemoryRelease()
+        self.issues = MemoryIssues()
 
     def get_json(self, url, use_cache=True):
         self.calls += 1
-        if url.endswith(f"/releases/tags/{RELEASE_TAG}"):
-            if not self.release_exists:
-                raise HttpError(404, url)
-            return {"id": 1, "tag_name": RELEASE_TAG}
-        if "/releases/1/assets" in url:
-            return list(self.release_assets.values())
         route = url
         # La API paginada ahora añade `page=1`; conserva las rutas compactas
         # de pruebas antiguas y permite declarar explícitamente otras páginas.
@@ -80,40 +116,23 @@ class FakeHttp(Http):
         dest.write_bytes(data)
         return len(data), sha(data)
 
-    def request_file(self, method, url, path, headers=None, timeout=600):
-        """La subida por streaming lee el fichero del disco, como el cliente real."""
-        self.stream_uploads += 1
-        data = path.read_bytes()
-        return self.request(method, url, data=data, headers=headers, timeout=timeout)
-
     def request(self, method, url, data=None, headers=None, timeout=60):
-        self.calls += 1
-        if method == "POST" and url.endswith("/releases"):
-            self.release_exists = True
-            return 201, {}, json.dumps({"id": 1, "tag_name": RELEASE_TAG}).encode()
-        if method == "POST" and "uploads.github.com" in url:
-            name = url.split("name=", 1)[1]
-            self.next_id += 1
-            asset = {
-                "id": self.next_id,
-                "name": name,
-                "size": len(data),
-                "state": "uploaded",
-                "digest": "sha256:" + sha(data),
-                "download_count": 0,
-            }
-            self.release_assets[name] = asset
-            self.posts.append((name, data))
-            return 201, {}, json.dumps(asset).encode()
-        if method == "DELETE":
-            asset_id = int(url.rsplit("/", 1)[1])
-            self.deleted.append(asset_id)
-            self.release_assets = {k: v for k, v in self.release_assets.items() if v["id"] != asset_id}
-            return 204, {}, b""
-        if method == "POST" and url.endswith("/issues"):
-            self.posts.append(("issue", data))
-            return 201, {}, b"{}"
         raise AssertionError(f"petición inesperada {method} {url}")
+
+    def request_file(self, method, url, path, headers=None, timeout=600):
+        raise AssertionError(f"subida inesperada {method} {url}")
+
+
+def run_sync(paths, http, publish, only=None):
+    """Lo que hace `mirror.py sync`: sync y, al publicar, payloads.json."""
+    report = sync.sync(paths, http, publish=publish, only=only, release=http.release, issues=http.issues)
+    if publish:
+        outputs.build_outputs(paths)
+    return report
+
+
+def run_prune(paths, http, **kw):
+    return outputs.prune(paths, http.release, **kw)
 
 
 class HttpClientTests(unittest.TestCase):
@@ -401,8 +420,8 @@ class DiscoverTests(Workspace):
 
     def test_new_sources_open_one_issue_but_not_on_first_run(self):
         http = self.http()
-        discover.discover(self.paths, http, open_issue=True)
-        self.assertEqual([p for p in http.posts if p[0] == "issue"], [])
+        discover.discover(self.paths, http, open_issue=True, issues=http.issues)
+        self.assertEqual(http.issues.opened, [])
         atlas = {
             "payloads": [
                 {"name": "Brand new", "source": "https://github.com/c/new"},
@@ -410,9 +429,9 @@ class DiscoverTests(Workspace):
             ]
         }
         http2 = self.http(atlas=atlas)
-        result = discover.discover(self.paths, http2, open_issue=True)
+        result = discover.discover(self.paths, http2, open_issue=True, issues=http2.issues)
         self.assertEqual(sorted(result["new"]), ["github.com/c/new", "github.com/d/another"])
-        issues = [json.loads(p[1]) for p in http2.posts if p[0] == "issue"]
+        issues = http2.issues.opened
         self.assertEqual(len(issues), 1)
         self.assertIn("(2)", issues[0]["title"])
         # lo que ya conocíamos de atlas sigue aunque atlas lo quite
@@ -499,27 +518,27 @@ class RemovedUpstreamTests(DiscoverTests):
         self.base_upstreams = (self.tmp / "sources" / "upstreams.toml").read_text()
         with open(self.tmp / "sources" / "upstreams.toml", "a") as stream:
             stream.write(
-                '\n[[upstream]]\nname = "john"\nlabel = "johninnl"\ncatalog = "https://raw/john.json"\npriority = 4\n'
+                '\n[[upstream]]\nname = "tercero"\nlabel = "tercero"\ncatalog = "https://raw/tercero.json"\npriority = 4\n'
             )
-        self.john = {
+        self.third = {
             "payloads": [
-                {"name": "Solo john", "source": "https://github.com/j/only"},
-                {"name": "Extra de john", "source": "https://github.com/b/extra"},  # también en atlas
+                {"name": "Solo tercero", "source": "https://github.com/j/only"},
+                {"name": "Extra del tercero", "source": "https://github.com/b/extra"},  # también en atlas
             ]
         }
 
     def run_discover(self, **kw):
         http = self.http(**kw)
-        http.json_routes["https://raw/john.json"] = self.john
+        http.json_routes["https://raw/tercero.json"] = self.third
         return discover.discover(self.paths, http)
 
-    def remove_john(self):
+    def remove_third(self):
         (self.tmp / "sources" / "upstreams.toml").write_text(self.base_upstreams)
 
     def test_removing_an_upstream_drops_what_only_it_listed(self):
         self.run_discover()
-        self.assertEqual(self.catalog()["github.com/j/only"]["seen_in"], ["johninnl"])
-        self.remove_john()
+        self.assertEqual(self.catalog()["github.com/j/only"]["seen_in"], ["tercero"])
+        self.remove_third()
         self.run_discover()
         cat = self.catalog()
         self.assertNotIn("github.com/j/only", cat)
@@ -527,20 +546,20 @@ class RemovedUpstreamTests(DiscoverTests):
         self.assertIn("github.com/a/cool", cat)
 
     def test_sources_that_vanished_from_a_kept_upstream_are_still_kept(self):
-        self.john["payloads"].pop()  # john no lista b/extra
+        self.third["payloads"].pop()  # el tercero no lista b/extra
         self.run_discover()
         self.run_discover(atlas={"payloads": []})  # atlas deja de listarlo
         self.assertEqual(self.catalog()["github.com/b/extra"]["seen_in"], [])  # se conserva como siempre
-        self.remove_john()
+        self.remove_third()
         self.run_discover(atlas={"payloads": []})
-        self.assertIn("github.com/b/extra", self.catalog())  # quitar john no lo toca
+        self.assertIn("github.com/b/extra", self.catalog())  # quitar el tercero no lo toca
 
     def test_override_does_not_keep_a_removed_upstream_payload_alive(self):
         with open(self.paths.overrides, "a") as stream:
             stream.write('\n["github.com/j/only"]\nid = "only-fixed"\nname = "Solo fijo"\n')
         self.run_discover()
         self.assertEqual(self.catalog()["github.com/j/only"]["name"], "Solo fijo")
-        self.remove_john()
+        self.remove_third()
         self.run_discover()
         self.assertNotIn("github.com/j/only", self.catalog())
         self.run_discover()  # tampoco vuelve en la ejecución siguiente
@@ -555,7 +574,7 @@ class RemovedUpstreamTests(DiscoverTests):
             "old": {"checksum": "x", "source_direct": "https://github.com/a/new/releases/download/v1/a.elf"},
             "new": {"checksum": "x", "source_direct": "https://github.com/a/new/releases/download/v1/a.elf"},
         }
-        self.assertEqual(discover.duplicate_slots(sources, state), {"old": "new"})
+        self.assertEqual(published.select(sources, state).duplicates, {"old": "new"})
 
 
 class SyncTests(Workspace):
@@ -610,18 +629,18 @@ class SyncTests(Workspace):
     def test_dry_run_plans_without_writing(self):
         self.setup_catalog()
         http = self.make_http()
-        report = sync.sync(self.paths, http, publish=False)
+        report = run_sync(self.paths, http, publish=False)
         self.assertEqual(report["counts"]["planned"], 2)
         self.assertEqual(report["counts"]["failed"], 1)
         self.assertFalse(self.paths.payloads.exists())
-        self.assertEqual(http.posts, [])
+        self.assertEqual(http.release.uploads, [])
 
     def test_publish_then_unchanged_then_update_then_prune(self):
         self.setup_catalog()
         http = self.make_http()
-        report = sync.sync(self.paths, http, publish=True)
+        report = run_sync(self.paths, http, publish=True)
         self.assertEqual(report["counts"], {"unchanged": 0, "updated": 2, "planned": 0, "failed": 1, "excluded": 1})
-        self.assertEqual(http.stream_uploads, 2)
+        self.assertEqual(len(http.release.uploads), 2)
         doc = json.loads(self.paths.payloads.read_text())
         by_id = {p["id"]: p for p in doc["payloads"]}
         self.assertEqual(by_id["cool"]["filename"], "cool_v1.0.elf")
@@ -650,37 +669,38 @@ class SyncTests(Workspace):
 
         # segunda pasada sin cambios: nada se descarga ni se sube
         http2 = self.make_http()
-        http2.release_exists, http2.release_assets = True, http.release_assets
-        report = sync.sync(self.paths, http2, publish=True)
+        http2.release = http.release
+        uploads = len(http.release.uploads)
+        report = run_sync(self.paths, http2, publish=True)
         self.assertEqual(report["counts"]["unchanged"], 2)
-        self.assertEqual(http2.posts, [])
+        self.assertEqual(len(http.release.uploads), uploads)
 
         # nueva versión: se sube la nueva y prune borra la vieja
         http3 = self.make_http(cool_version="v1.1", cool_bytes=b"\x7fELF-cool-2")
-        http3.release_exists, http3.release_assets = True, dict(http.release_assets)
-        sync.sync(self.paths, http3, publish=True)
-        self.assertIn("cool_v1.1.elf", http3.release_assets)
+        http3.release = http.release
+        run_sync(self.paths, http3, publish=True)
+        self.assertIn("cool_v1.1.elf", http3.release.assets)
         # dentro del margen no se borra nada, solo se anota
-        self.assertEqual(outputs.prune(self.paths, http3, apply=True), [])
-        self.assertIn("cool_v1.0.elf", http3.release_assets)
+        self.assertEqual(run_prune(self.paths, http3, apply=True), [])
+        self.assertIn("cool_v1.0.elf", http3.release.assets)
         self.assertIn("cool_v1.0.elf", json.loads(self.paths.retired.read_text()))
-        listed = outputs.prune(self.paths, http3, apply=False, grace_hours=0)
+        listed = run_prune(self.paths, http3, apply=False, grace_hours=0)
         self.assertEqual(listed, ["cool_v1.0.elf"])
-        self.assertIn("cool_v1.0.elf", http3.release_assets)
-        outputs.prune(self.paths, http3, apply=True, grace_hours=0)
-        self.assertNotIn("cool_v1.0.elf", http3.release_assets)
+        self.assertIn("cool_v1.0.elf", http3.release.assets)
+        run_prune(self.paths, http3, apply=True, grace_hours=0)
+        self.assertNotIn("cool_v1.0.elf", http3.release.assets)
         self.assertEqual(json.loads(self.paths.retired.read_text()), {})
 
     def test_reupload_with_same_version_gets_new_name(self):
         self.setup_catalog()
         http = self.make_http()
-        sync.sync(self.paths, http, publish=True, only="cool")
+        run_sync(self.paths, http, publish=True, only="cool")
         http2 = self.make_http(cool_bytes=b"\x7fELF-cool-1-fixed")
-        http2.release_exists, http2.release_assets = True, dict(http.release_assets)
+        http2.release = http.release
         # el autor re-sube el fichero: cambia el id del asset
         cool = http2.json_routes["https://api.github.com/repos/a/cool/releases?per_page=30"][0]
         cool["assets"][0]["id"] = 99
-        sync.sync(self.paths, http2, publish=True, only="cool")
+        run_sync(self.paths, http2, publish=True, only="cool")
         state = util.read_json(self.paths.state, {})
         self.assertRegex(state["cool"]["filename"], r"^cool_v1\.0_[0-9a-f]{8}\.elf$")
 
@@ -691,23 +711,23 @@ class SyncTests(Workspace):
             "browser_download_url"
         ]
         http.files[url] = b"tampered"
-        report = sync.sync(self.paths, http, publish=True, only="cool")
+        report = run_sync(self.paths, http, publish=True, only="cool")
         self.assertEqual(report["counts"]["failed"], 1)
-        self.assertNotIn("cool_v1.0.elf", http.release_assets)
+        self.assertNotIn("cool_v1.0.elf", http.release.assets)
 
     def test_build_number_tag_is_published_as_date(self):
         self.setup_catalog()
         http = self.make_http(cool_version="48007192576")
-        sync.sync(self.paths, http, publish=True, only="cool")
+        run_sync(self.paths, http, publish=True, only="cool")
         state = util.read_json(self.paths.state, {})
         self.assertEqual(state["cool"]["version"], "2026.12.01")
         self.assertEqual(state["cool"]["filename"], "cool_2026.12.01.elf")
         # una segunda pasada no lo vuelve a subir
         http2 = self.make_http(cool_version="48007192576")
-        http2.release_exists, http2.release_assets = True, dict(http.release_assets)
-        report = sync.sync(self.paths, http2, publish=True, only="cool")
+        http2.release = http.release
+        report = run_sync(self.paths, http2, publish=True, only="cool")
         self.assertEqual(report["counts"]["unchanged"], 1)
-        self.assertEqual(http2.posts, [])
+        self.assertEqual(http.release.uploads, ["cool_2026.12.01.elf"])
 
     def test_two_sources_with_the_same_binary_publish_once(self):
         orig = {
@@ -732,7 +752,7 @@ class SyncTests(Workspace):
             },
             files={url: data},
         )
-        sync.sync(self.paths, http, publish=True)
+        run_sync(self.paths, http, publish=True)
         ids = [p["id"] for p in json.loads(self.paths.payloads.read_text())["payloads"]]
         self.assertEqual(ids, ["vicetuner"])
         self.assertEqual(self.paths.sums.read_text().count("\n"), 1)
@@ -743,7 +763,7 @@ class SyncTests(Workspace):
             self.paths,
             FakeHttp(json_routes={"https://raw/orig.json": orig, "https://raw/atlas.json": {"payloads": []}}),
         )
-        report = sync.sync(self.paths, FakeHttp(), publish=False)
+        report = run_sync(self.paths, FakeHttp(), publish=False)
         self.assertEqual(report["counts"]["excluded"], 1)
 
 
@@ -762,28 +782,26 @@ class FailureTrackingTests(Workspace):
     FAILURE = [{"id": "broken", "status": "failed", "reason": "HTTP 404"}]
 
     def test_repeated_failures_open_one_issue_per_streak_and_never_exclude(self):
-        sync_module = sync
-        http = FakeHttp()
-        with patch.object(sync_module, "FAILURE_WARN_THRESHOLD", 2):
-            sync_module._update_failure_state(self.paths, self.CATALOG, self.FAILURE, http)
-            self.assertEqual(http.posts, [])
+        issues = MemoryIssues()
+        with patch.object(sync, "FAILURE_WARN_THRESHOLD", 2):
+            sync._update_failure_state(self.paths, self.CATALOG, self.FAILURE, issues)
+            self.assertEqual(issues.opened, [])
             for _ in range(30):
-                sync_module._update_failure_state(self.paths, self.CATALOG, self.FAILURE, http)
-            self.assertEqual([name for name, _body in http.posts], ["issue"])
+                sync._update_failure_state(self.paths, self.CATALOG, self.FAILURE, issues)
+            self.assertEqual(len(issues.opened), 1)
             entry = util.read_json(self.paths.failure_state, {})["broken"]
             self.assertEqual(entry["failures"], 31)
             self.assertTrue(entry["warned"])
             # Vuelve a funcionar: contador a cero; una racha nueva abre otra issue.
             ok = [{"id": "broken", "status": "unchanged", "reason": ""}]
-            sync_module._update_failure_state(self.paths, self.CATALOG, ok, http)
+            sync._update_failure_state(self.paths, self.CATALOG, ok, issues)
             self.assertEqual(util.read_json(self.paths.failure_state, {}), {})
-            sync_module._update_failure_state(self.paths, self.CATALOG, self.FAILURE, http)
-            sync_module._update_failure_state(self.paths, self.CATALOG, self.FAILURE, http)
-        self.assertEqual([name for name, _body in http.posts], ["issue", "issue"])
-        issue = json.loads(http.posts[0][1])
+            sync._update_failure_state(self.paths, self.CATALOG, self.FAILURE, issues)
+            sync._update_failure_state(self.paths, self.CATALOG, self.FAILURE, issues)
+        self.assertEqual(len(issues.opened), 2)
+        issue = issues.opened[0]
         self.assertIn("Payload con fallos repetidos: broken", issue["title"])
         self.assertIn("no lo excluye ni lo borra", issue["body"])
-        self.assertFalse((self.tmp / "sources" / "auto-excluded.json").exists())
 
     def test_failing_source_keeps_its_published_copy(self):
         orig = {"payloads": [{"name": "Cool", "source": "https://github.com/a/cool"}]}
@@ -795,67 +813,52 @@ class FailureTrackingTests(Workspace):
         url = "https://api.github.com/repos/a/cool/releases?per_page=30"
         release = gh_release("v1.0", [("cool.elf", data)])
         http = FakeHttp(json_routes={url: [release]}, files={"https://dl.example/v1.0/cool.elf": data})
-        sync.sync(self.paths, http, publish=True)
+        run_sync(self.paths, http, publish=True)
         self.assertEqual([p["id"] for p in json.loads(self.paths.payloads.read_text())["payloads"]], ["cool"])
         http.json_routes[url] = HttpError(404, url, "Not Found")  # el autor borra el repo
         for _ in range(30):
-            report = sync.sync(self.paths, http, publish=True)
+            report = run_sync(self.paths, http, publish=True)
             self.assertEqual(report["counts"]["failed"], 1)
         self.assertEqual([p["id"] for p in json.loads(self.paths.payloads.read_text())["payloads"]], ["cool"])
         self.assertEqual(util.read_json(self.paths.failure_state, {})["cool"]["failures"], 30)
-        outputs.prune(self.paths, http, apply=True)
-        self.assertIn("cool_v1.0.elf", http.release_assets)
+        run_prune(self.paths, http, apply=True)
+        self.assertIn("cool_v1.0.elf", http.release.assets)
 
     def test_failed_github_issue_alerts_are_retried(self):
-        sync_module = sync
-
-        class FlakyIssuesHttp(FakeHttp):
-            fail_next = True
-
-            def request(self, method, url, data=None, headers=None, timeout=60):
-                if method == "POST" and url.endswith("/issues") and self.fail_next:
-                    self.fail_next = False
-                    raise HttpError(403, url, "issues permission required")
-                return super().request(method, url, data, headers, timeout)
-
-        http = FlakyIssuesHttp()
-        with patch.object(sync_module, "FAILURE_WARN_THRESHOLD", 1):
-            sync_module._update_failure_state(self.paths, self.CATALOG, self.FAILURE, http)
+        issues = MemoryIssues(fail_next=True)
+        with patch.object(sync, "FAILURE_WARN_THRESHOLD", 1):
+            sync._update_failure_state(self.paths, self.CATALOG, self.FAILURE, issues)
             self.assertFalse(util.read_json(self.paths.failure_state, {})["broken"]["warned"])
             # Aunque esta ejecución no traiga resultado para él, se reintenta la issue.
-            sync_module._update_failure_state(self.paths, self.CATALOG, [], http)
-        self.assertEqual([name for name, _ in http.posts], ["issue"])
+            sync._update_failure_state(self.paths, self.CATALOG, [], issues)
+        self.assertEqual(len(issues.opened), 1)
         self.assertTrue(util.read_json(self.paths.failure_state, {})["broken"]["warned"])
 
     def test_success_resets_the_consecutive_failure_count(self):
-        sync_module = sync
-        sync_module._update_failure_state(self.paths, self.CATALOG, self.FAILURE, FakeHttp())
-        sync_module._update_failure_state(
-            self.paths, self.CATALOG, [{"id": "broken", "status": "updated", "reason": ""}], FakeHttp()
+        sync._update_failure_state(self.paths, self.CATALOG, self.FAILURE, MemoryIssues())
+        sync._update_failure_state(
+            self.paths, self.CATALOG, [{"id": "broken", "status": "updated", "reason": ""}], MemoryIssues()
         )
         self.assertEqual(util.read_json(self.paths.failure_state, {}), {})
 
     def test_transient_errors_do_not_count(self):
-        sync_module = sync
-        sync_module._update_failure_state(
+        sync._update_failure_state(
             self.paths,
             self.CATALOG,
             [{"id": "broken", "status": "failed", "reason": "HTTP 429", "transient": True}],
-            FakeHttp(),
+            MemoryIssues(),
         )
         self.assertEqual(util.read_json(self.paths.failure_state, {}), {})
 
     def test_sources_no_longer_active_are_forgotten(self):
-        sync_module = sync
-        sync_module._update_failure_state(self.paths, self.CATALOG, self.FAILURE, FakeHttp())
+        sync._update_failure_state(self.paths, self.CATALOG, self.FAILURE, MemoryIssues())
         excluded = {"sources": [{**self.CATALOG["sources"][0], "status": "excluded"}]}
-        sync_module._update_failure_state(self.paths, excluded, [], FakeHttp())
+        sync._update_failure_state(self.paths, excluded, [], MemoryIssues())
         self.assertEqual(util.read_json(self.paths.failure_state, {}), {})
 
 
 class ParallelSyncTests(Workspace):
     def test_sync_processes_independent_sources_concurrently(self):
-        sync_module = sync
         sources = [
             {
                 "id": f"payload-{index}",
@@ -871,7 +874,7 @@ class ParallelSyncTests(Workspace):
         state = {"active": 0, "maximum": 0}
         lock = threading.Lock()
 
-        def fake_sync_one(slot, old, client, release, paths, publish):
+        def fake_sync_one(slot, old, client, release, paths, publish, duplicate_of=None):
             with lock:
                 state["active"] += 1
                 state["maximum"] = max(state["maximum"], state["active"])
@@ -880,8 +883,8 @@ class ParallelSyncTests(Workspace):
                 state["active"] -= 1
             return "planned", None, "test plan"
 
-        with patch.object(sync_module, "sync_one", side_effect=fake_sync_one):
-            report = sync.sync(self.paths, http, publish=False)
+        with patch.object(sync, "sync_one", side_effect=fake_sync_one):
+            report = run_sync(self.paths, http, publish=False)
 
         self.assertEqual(report["counts"]["planned"], 4)
         self.assertGreater(state["maximum"], 1)
@@ -1002,7 +1005,7 @@ class MalformedUpstreamTests(Workspace):
             )
         logged = []
         with patch.object(util, "log", lambda *parts: logged.append(" ".join(map(str, parts)))):
-            discover.load_overrides(self.paths)
+            slots.load_overrides(self.paths)
         warnings = [line for line in logged if "overrides.toml" in line]
         self.assertEqual(len(warnings), 2, warnings)
         self.assertTrue(any("include_prereleases" in line for line in warnings))
@@ -1021,7 +1024,7 @@ class MalformedUpstreamTests(Workspace):
         with open(self.paths.overrides, "a") as stream:
             stream.write('["github.com/a/cool"]\nasset_pattern = "^[unclosed"\n')
         with self.assertRaisesRegex(ValueError, "asset_pattern"):
-            discover.load_overrides(self.paths)
+            slots.load_overrides(self.paths)
 
     def test_a_broken_upstream_hint_pattern_is_ignored(self):
         http = self.http()
@@ -1034,9 +1037,8 @@ class MalformedUpstreamTests(Workspace):
         self.assertTrue(extra["include_prereleases"])
 
     def test_a_damaged_date_in_health_and_retired_is_tolerated(self):
-        self.paths.reports.mkdir(parents=True)
         util.write_json(
-            self.paths.reports / "sync-report.json",
+            self.paths.sync_report,
             {"publish": True, "finished": "2026-12-15T12:00:00+00:00", "counts": {}, "results": []},
         )
         util.write_json(self.paths.catalog, {"counts": {"total": 1, "excluded": 0}})
@@ -1045,11 +1047,11 @@ class MalformedUpstreamTests(Workspace):
         self.assertTrue(outputs.health(self.paths))
 
         http = FakeHttp()
-        http.release_exists = True
-        http.release_assets = {"old.elf": {"id": 1, "name": "old.elf"}}
+        http.release.exists = True
+        http.release.assets = {"old.elf": {"name": "old.elf", "size": 1, "sha256": "x"}}
         util.write_json(self.paths.retired, {"old.elf": "not-a-date"})
-        self.assertEqual(outputs.prune(self.paths, http, apply=True), [])
-        self.assertIn("old.elf", http.release_assets)
+        self.assertEqual(run_prune(self.paths, http, apply=True), [])
+        self.assertIn("old.elf", http.release.assets)
 
     def test_a_broken_asset_pattern_fails_only_that_payload(self):
         util.write_json(
@@ -1081,7 +1083,7 @@ class MalformedUpstreamTests(Workspace):
         http.json_routes["https://api.github.com/repos/a/ok/releases?per_page=30"] = [
             gh_release("v1", [("ok.elf", b"y")])
         ]
-        report = sync.sync(self.paths, http, publish=False)
+        report = run_sync(self.paths, http, publish=False)
         self.assertEqual(report["counts"]["failed"], 1)
         self.assertEqual(report["counts"]["planned"], 1)
         failed = next(r for r in report["results"] if r["status"] == "failed")
@@ -1092,7 +1094,7 @@ class RepoOverridesTests(unittest.TestCase):
     """Las correcciones reales de sources/manual/overrides.toml."""
 
     def test_known_duplicates_are_skipped(self):
-        overrides = discover.load_overrides(Paths(REPO_ROOT))
+        overrides = slots.load_overrides(Paths(REPO_ROOT))
         self.assertTrue(overrides["github.com/hsgod/ps5-fpsunlocker-gta6"]["skip"])
         self.assertNotIn("github.com/hsgod/vicetuner", overrides)
 
@@ -1111,9 +1113,8 @@ class DescriptionTests(unittest.TestCase):
 
 class HealthTests(Workspace):
     def test_health_reports_sources_failing_repeatedly(self):
-        self.paths.reports.mkdir(parents=True)
         util.write_json(
-            self.paths.reports / "sync-report.json",
+            self.paths.sync_report,
             {"publish": True, "finished": "2026-12-15T12:00:00+00:00", "counts": {}, "results": []},
         )
         util.write_json(self.paths.catalog, {"counts": {"total": 2, "excluded": 1}})
@@ -1486,6 +1487,23 @@ class IconPipelineTests(Workspace):
         icons.icons(self.paths, self.http(), open_repo=broken_repo)
         self.assertEqual(util.read_json(self.paths.icon_state, {})["codeberg.org/b/bare"], current)
 
+    def test_a_repo_icon_dropped_because_it_was_not_published_is_searched_again(self):
+        # «found» no se publica en esta ejecución (p. ej. falla su primera sync):
+        # build_outputs deja icons.json solo con lo publicado y su logo se cae.
+        icons.icons(self.paths, self.http(), open_repo=FakeRepo)
+        found = util.read_json(self.paths.icon_state, {})["github.com/f/found"]
+        self.assertEqual(found["origin"], "auto")
+        util.write_json(self.paths.state, {})
+        outputs.build_outputs(self.paths)
+        self.assertNotIn(found["key"], json.loads(self.paths.icons.read_text())["icons"])
+        # Dentro de la semana sin revisar repos, se vuelve a sacar de su repo en vez de
+        # cambiarlo por el de categoría.
+        FakeRepo.opened = []
+        icons.icons(self.paths, self.http(), open_repo=FakeRepo)
+        self.assertEqual(FakeRepo.opened, ["github.com/f/found"])
+        self.assertEqual(util.read_json(self.paths.icon_state, {})["github.com/f/found"], found)
+        self.assertIn(found["key"], json.loads(self.paths.icons.read_text())["icons"])
+
     def test_failed_repo_lookups_are_backed_off_for_a_week(self):
         calls = []
 
@@ -1498,6 +1516,342 @@ class IconPipelineTests(Workspace):
         self.assertGreater(first_count, 0)
         icons.icons(self.paths, self.http(), open_repo=broken_repo)
         self.assertEqual(len(calls), first_count)
+
+
+class SlotLifecycleTests(DiscoverTests):
+    """Las reglas de `slots.merge` a lo largo de varias ejecuciones."""
+
+    def add_override(self, text):
+        self.base_overrides = self.paths.overrides.read_text()
+        with open(self.paths.overrides, "a") as stream:
+            stream.write("\n" + text + "\n")
+
+    def remove_override(self):
+        self.paths.overrides.write_text(self.base_overrides)
+
+    def test_a_skip_for_an_unlisted_repo_registers_it_as_excluded_without_origin(self):
+        self.add_override('["github.com/z/never"]\nskip = true')
+        discover.discover(self.paths, self.http())
+        slot = self.catalog()["github.com/z/never"]
+        self.assertEqual((slot["status"], slot["seen_in"]), ("excluded", []))
+
+    def test_removing_a_skip_does_not_bring_back_an_orphan_as_active(self):
+        self.add_override('["github.com/z/never"]\nskip = true')
+        discover.discover(self.paths, self.http())
+        self.remove_override()
+        discover.discover(self.paths, self.http())
+        self.assertNotIn("github.com/z/never", self.catalog())
+
+    def test_an_excluded_orphan_is_kept_while_its_skip_stays(self):
+        # Como hsgod/ps5-fpsunlocker-gta6: lo listaba un origen, lo excluimos y el origen lo quitó.
+        self.add_override('["github.com/b/extra"]\nskip = true')
+        discover.discover(self.paths, self.http())
+        discover.discover(self.paths, self.http(atlas={"payloads": []}))
+        extra = self.catalog()["github.com/b/extra"]
+        self.assertEqual((extra["status"], extra["seen_in"]), ("excluded", []))
+        self.remove_override()
+        discover.discover(self.paths, self.http(atlas={"payloads": []}))
+        self.assertNotIn("github.com/b/extra", self.catalog())
+
+    def test_an_active_orphan_is_kept(self):
+        discover.discover(self.paths, self.http())
+        discover.discover(self.paths, self.http(atlas={"payloads": []}))
+        extra = self.catalog()["github.com/b/extra"]
+        self.assertEqual((extra["status"], extra["seen_in"]), ("active", []))
+
+    def test_an_orphan_drops_what_a_removed_override_set(self):
+        self.add_override('["github.com/b/extra"]\nname = "Renamed"\ncategory = "Games"')
+        discover.discover(self.paths, self.http())
+        self.assertEqual(self.catalog()["github.com/b/extra"]["name"], "Renamed")
+        discover.discover(self.paths, self.http(atlas={"payloads": []}))  # huérfana: la corrección sigue
+        extra = self.catalog()["github.com/b/extra"]
+        self.assertEqual((extra["name"], extra["category"]), ("Renamed", "Games"))
+        self.remove_override()
+        discover.discover(self.paths, self.http(atlas={"payloads": []}))
+        extra = self.catalog()["github.com/b/extra"]
+        self.assertEqual((extra["name"], extra["category"]), ("Extra", DEFAULT_CATEGORY))
+        self.assertNotIn("overridden", extra)
+
+    def test_an_override_id_only_names_new_sources(self):
+        discover.discover(self.paths, self.http())
+        self.add_override('["github.com/b/extra"]\nid = "renamed-id"')
+        discover.discover(self.paths, self.http())
+        self.assertEqual(self.catalog()["github.com/b/extra"]["id"], "extra")  # el publicado no cambia
+        new = {"payloads": [{"name": "Brand new", "source": "https://github.com/c/new"}]}
+        self.add_override('["github.com/c/new"]\nid = "chosen"')
+        discover.discover(self.paths, self.http(atlas=new))
+        self.assertEqual(self.catalog()["github.com/c/new"]["id"], "chosen")
+
+
+class PublishedSetTests(Workspace):
+    """Un binario repetido se publica una vez y no entra en un bucle de subir y borrar."""
+
+    def setUp(self):
+        super().setUp()
+        orig = {
+            "payloads": [
+                {"id": "vicetuner", "name": "ViceTuner", "source": "https://github.com/hsgod/vicetuner"},
+                {"id": "old-name", "name": "old-name", "source": "https://github.com/hsgod/old-name"},
+            ]
+        }
+        discover.discover(
+            self.paths,
+            FakeHttp(json_routes={"https://raw/orig.json": orig, "https://raw/atlas.json": {"payloads": []}}),
+        )
+
+    def http(self, version="v2.3.0", data=b"\x7fELF-vice"):
+        # GitHub redirige el repo viejo al nuevo: las dos fuentes ven la misma release
+        release = gh_release(version, [(f"ViceTuner_{version}.elf", data)])
+        url = f"https://github.com/HSgod/ViceTuner/releases/download/{version}/ViceTuner_{version}.elf"
+        release["assets"][0]["browser_download_url"] = url
+        return FakeHttp(
+            json_routes={
+                "https://api.github.com/repos/hsgod/vicetuner/releases?per_page=30": [release],
+                "https://api.github.com/repos/hsgod/old-name/releases?per_page=30": [json.loads(json.dumps(release))],
+            },
+            files={url: data},
+        )
+
+    def run_cycle(self, http, release):
+        http.release = release
+        report = run_sync(self.paths, http, publish=True)
+        run_prune(self.paths, http, apply=True, grace_hours=0)
+        return report
+
+    def test_the_duplicate_is_not_uploaded_again_after_prune_deletes_it(self):
+        release = MemoryRelease()
+        self.run_cycle(self.http(), release)  # 1ª vez: las dos son nuevas y se descargan en paralelo
+        self.assertEqual(sorted(release.deleted), ["old-name_v2.3.0.elf"])
+        self.assertEqual([p["id"] for p in json.loads(self.paths.payloads.read_text())["payloads"]], ["vicetuner"])
+        uploads = list(release.uploads)
+        for _ in range(3):
+            report = self.run_cycle(self.http(), release)
+            self.assertEqual(report["counts"]["unchanged"], 2)
+        self.assertEqual(release.uploads, uploads)
+        self.assertEqual(sorted(release.assets), ["vicetuner_v2.3.0.elf"])
+
+    def test_a_new_version_of_the_same_binary_uploads_once(self):
+        release = MemoryRelease()
+        self.run_cycle(self.http(), release)
+        before = len(release.uploads)
+        self.run_cycle(self.http("v2.4.0", b"\x7fELF-vice-2"), release)
+        self.run_cycle(self.http("v2.4.0", b"\x7fELF-vice-2"), release)
+        # Las dos fuentes ven la versión nueva en la misma ejecución: como mucho se
+        # sube una vez la copia repetida, y luego nunca más.
+        self.assertLessEqual(len(release.uploads) - before, 2)
+        self.assertIn("vicetuner_v2.4.0.elf", release.assets)
+        self.assertNotIn("old-name_v2.4.0.elf", release.assets)
+
+    def test_a_changed_listing_of_the_same_binary_is_not_uploaded(self):
+        release = MemoryRelease()
+        self.run_cycle(self.http(), release)
+        uploads = list(release.uploads)
+        http = self.http()
+        # El repo viejo vuelve a listar el mismo fichero con otro id (p. ej. el autor lo re-sube).
+        http.json_routes["https://api.github.com/repos/hsgod/old-name/releases?per_page=30"][0]["assets"][0]["id"] = 99
+        report = self.run_cycle(http, release)
+        self.assertEqual(report["counts"]["updated"], 1)
+        self.assertEqual(release.uploads, uploads)
+
+    def test_the_duplicate_is_published_when_the_kept_source_goes_away(self):
+        release = MemoryRelease()
+        self.run_cycle(self.http(), release)
+        catalog = util.read_json(self.paths.catalog, {})
+        for slot in catalog["sources"]:
+            if slot["id"] == "vicetuner":
+                slot["status"] = "excluded"
+        util.write_json(self.paths.catalog, catalog)
+        self.run_cycle(self.http(), release)
+        self.assertEqual([p["id"] for p in json.loads(self.paths.payloads.read_text())["payloads"]], ["old-name"])
+        self.assertIn("old-name_v2.3.0.elf", release.assets)
+
+
+class GitHubApiHttp(Http):
+    """La API de GitHub de la Release del mirror y de las issues, por URL."""
+
+    def __init__(self, release_exists=True, assets=0):
+        super().__init__(token="test-token")
+        self.release_exists = release_exists
+        self.assets = {f"a{i}.elf": {"id": i, "name": f"a{i}.elf", "size": 1} for i in range(assets)}
+        self.log: list[tuple[str, str]] = []
+        self.issue_error = None
+
+    def get_json(self, url, use_cache=True):
+        self.log.append(("GET", url))
+        if url.endswith(f"/releases/tags/{RELEASE_TAG}"):
+            if not self.release_exists:
+                raise HttpError(404, url)
+            return {"id": 1}
+        if "/releases/1/assets?" in url:
+            query = dict(p.split("=") for p in url.split("?", 1)[1].split("&"))
+            size, page = int(query["per_page"]), int(query["page"])
+            return list(self.assets.values())[(page - 1) * size : page * size]
+        raise AssertionError(url)
+
+    def request(self, method, url, data=None, headers=None, timeout=60):
+        self.log.append((method, url))
+        if method == "POST" and url.endswith("/releases"):
+            self.release_exists = True
+            return 201, {}, b'{"id": 1}'
+        if method == "POST" and url.endswith("/issues"):
+            if self.issue_error:
+                raise self.issue_error
+            return 201, {}, b"{}"
+        if method == "DELETE":
+            return 204, {}, b""
+        raise AssertionError(url)
+
+    def request_file(self, method, url, path, headers=None, timeout=600):
+        self.log.append((method, url))
+        data = path.read_bytes()
+        name = url.split("name=", 1)[1]
+        digest = "sha256:" + sha(data if name != "tampered.elf" else b"other")
+        return 201, {}, json.dumps({"id": 7, "name": name, "size": len(data), "digest": digest}).encode()
+
+
+class GitHubAdapterTests(unittest.TestCase):
+    def test_load_creates_the_release_only_when_asked(self):
+        http = GitHubApiHttp(release_exists=False)
+        self.assertFalse(github.MirrorRelease(http).load(create=False))
+        self.assertNotIn("POST", [m for m, _ in http.log])
+        release = github.MirrorRelease(http)
+        self.assertTrue(release.load(create=True))
+        self.assertEqual(release.assets, {})
+
+    def test_load_reads_every_page_of_assets(self):
+        release = github.MirrorRelease(GitHubApiHttp(assets=github.ASSETS_PAGE + 5))
+        release.load()
+        self.assertEqual(len(release.assets), github.ASSETS_PAGE + 5)
+
+    def test_upload_streams_from_disk_and_checks_the_digest(self):
+        http = GitHubApiHttp()
+        release = github.MirrorRelease(http)
+        release.load()
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "p.elf"
+            path.write_bytes(b"\x7fELF")
+            release.upload(path, "p.elf", sha(b"\x7fELF"))
+            self.assertTrue(release.has("p.elf", 4, sha(b"\x7fELF")))
+            self.assertFalse(release.has("p.elf", 4, sha(b"other")))
+            with self.assertRaises(ValueError):
+                release.upload(path, "tampered.elf", sha(b"\x7fELF"))
+        self.assertIn(("POST", "https://uploads.github.com/repos/" + REPO + "/releases/1/assets?name=p.elf"), http.log)
+
+    def test_delete_goes_by_name(self):
+        http = GitHubApiHttp(assets=2)
+        release = github.MirrorRelease(http)
+        release.load()
+        release.delete("a1.elf")
+        self.assertEqual(list(release.assets), ["a0.elf"])
+        self.assertEqual(http.log[-1], ("DELETE", f"https://api.github.com/repos/{REPO}/releases/assets/1"))
+
+    def test_an_issue_that_cannot_be_opened_returns_false(self):
+        http = GitHubApiHttp()
+        self.assertTrue(github.Issues(http).open("t", "b"))
+        http.issue_error = HttpError(403, "x", "issues permission required")
+        self.assertFalse(github.Issues(http).open("t", "b"))
+
+
+class DownloadTests(unittest.TestCase):
+    class Stream:
+        status = 200
+        headers = {}
+
+        def __init__(self, data):
+            self.data = io.BytesIO(data)
+
+        def read(self, size=-1):
+            return self.data.read(size)
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            return False
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+
+    def test_download_returns_size_and_sha256(self):
+        with patch("mirror.http.urllib.request.urlopen", return_value=self.Stream(b"x" * 70000)):
+            size, digest = Http().download("https://dl/x", self.tmp / "x")
+        self.assertEqual((size, digest), (70000, sha(b"x" * 70000)))
+        self.assertEqual((self.tmp / "x").read_bytes(), b"x" * 70000)
+
+    def test_download_over_the_limit_fails_without_retrying(self):
+        with patch("mirror.http.urllib.request.urlopen", return_value=self.Stream(b"x" * 100)) as open_url:
+            with self.assertRaises(ValueError):
+                Http(attempts=3).download("https://dl/x", self.tmp / "x", limit=50)
+        self.assertEqual(open_url.call_count, 1)
+
+    def test_download_retries_a_server_error(self):
+        error = urllib.error.HTTPError("https://dl/x", 503, "busy", {}, io.BytesIO(b""))
+        with (
+            patch("mirror.http.urllib.request.urlopen", side_effect=[error, self.Stream(b"ok")]),
+            patch("mirror.http.time.sleep"),
+            patch("mirror.http.random.uniform", return_value=0),
+        ):
+            self.assertEqual(Http(attempts=2).download("https://dl/x", self.tmp / "x")[0], 2)
+
+    def test_download_does_not_retry_a_missing_file(self):
+        error = urllib.error.HTTPError("https://dl/x", 404, "gone", {}, io.BytesIO(b""))
+        with patch("mirror.http.urllib.request.urlopen", side_effect=error) as open_url:
+            with self.assertRaises(HttpError) as ctx:
+                Http(attempts=3).download("https://dl/x", self.tmp / "x")
+        self.assertEqual((ctx.exception.status, open_url.call_count), (404, 1))
+
+
+class ZipGuardTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+
+    def archive(self, members, compression=zipfile.ZIP_STORED):
+        path = self.tmp / "a.zip"
+        with zipfile.ZipFile(path, "w", compression) as zf:
+            for name, data in members.items():
+                zf.writestr(name, data)
+        return path
+
+    def extract(self, path, wanted=None):
+        return sync.extract_from_zip(path, wanted, self.tmp / "out")
+
+    def test_extracts_the_only_elf_or_the_named_file(self):
+        self.assertEqual(self.extract(self.archive({"dir/p.elf": b"\x7fELF", "readme.txt": b"hi"})), "dir/p.elf")
+        self.assertEqual((self.tmp / "out").read_bytes(), b"\x7fELF")
+        two = self.archive({"a.elf": b"a", "b.elf": b"b"})
+        self.assertEqual(self.extract(two, "b.elf"), "b.elf")
+
+    def test_needs_exactly_one_payload(self):
+        with self.assertRaisesRegex(ValueError, "único payload"):
+            self.extract(self.archive({"a.elf": b"a", "b.elf": b"b"}))
+        with self.assertRaisesRegex(ValueError, "único payload"):
+            self.extract(self.archive({"readme.txt": b"hi"}))
+
+    def test_too_many_members(self):
+        with patch.object(sync, "MAX_ZIP_MEMBERS", 2), self.assertRaisesRegex(ValueError, "demasiados"):
+            self.extract(self.archive({f"{i}.txt": b"" for i in range(3)}))
+
+    def test_too_much_in_total(self):
+        with patch.object(sync, "MAX_ZIP_TOTAL", 10), self.assertRaisesRegex(ValueError, "en total"):
+            self.extract(self.archive({"p.elf": b"x" * 11}))
+
+    def test_absurd_compression_ratio(self):
+        path = self.archive({"p.elf": b"\0" * 200000}, zipfile.ZIP_DEFLATED)
+        with patch.object(sync, "MAX_ZIP_RATIO", 10), self.assertRaisesRegex(ValueError, "zip bomb"):
+            self.extract(path)
+
+
+class CliTests(unittest.TestCase):
+    def test_generated_files_lists_what_the_workflow_commits(self):
+        out = io.StringIO()
+        with patch("sys.stdout", out):
+            self.assertEqual(mirror_main(["generated-files"]), 0)
+        listed = out.getvalue().split()
+        for name in ("payloads.json", "icons.json", "README.md", "sources/catalog.json", "sources/retired.json"):
+            self.assertIn(name, listed)
+        self.assertNotIn("reports/sync-report.json", listed)
 
 
 if __name__ == "__main__":

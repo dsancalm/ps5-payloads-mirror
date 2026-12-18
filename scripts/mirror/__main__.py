@@ -6,7 +6,7 @@ Pipeline (cada paso consume lo que deja el anterior):
     icons     iconos de los repos de origen, de cada repo de payload o de overrides.toml
               -> icons.json, sources/icon-state.json
     sync      sources/catalog.json + releases de cada autor -> Release propia,
-              sources/state.json, payloads.json, SHA256SUMS
+              sources/state.json; con --publish, también payloads.json y SHA256SUMS
     prune     borra de la Release los ficheros que payloads.json ya no usa
               -> sources/retired.json
     render    payloads.json -> tabla de README.md (inglés) y README.es.md (español)
@@ -25,6 +25,7 @@ import os
 import sys
 
 from . import discover as discover_mod
+from . import github
 from . import icons as icons_mod
 from . import outputs as outputs_mod
 from . import sync as sync_mod
@@ -46,15 +47,22 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--apply", action="store_true", help="borra de verdad (por defecto solo lista)")
     sub.add_parser("health", help="actualiza mirror-health.json")
     sub.add_parser("validate", help="comprueba payloads.json contra su esquema")
+    sub.add_parser("generated-files", help="lista lo que genera el mirror (para commit-generated.sh)")
     args = parser.parse_args(argv)
 
     paths = Paths()
+    if args.command == "generated-files":
+        for path in paths.generated():
+            print(path.relative_to(paths.root).as_posix())
+        return 0
     http = Http(os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN"), paths.cache)
     if args.command == "discover":
         discover_mod.discover(paths, http, open_issue=args.issues)
         http.save_cache()
     elif args.command == "sync":
         report = sync_mod.sync(paths, http, publish=args.publish, only=args.only)
+        if args.publish:
+            outputs_mod.build_outputs(paths)
         if report["counts"]["failed"] and args.only:
             return 1
     elif args.command == "icons":
@@ -63,7 +71,7 @@ def main(argv: list[str] | None = None) -> int:
     elif args.command == "render":
         outputs_mod.render(paths)
     elif args.command == "prune":
-        outputs_mod.prune(paths, http, apply=args.apply)
+        outputs_mod.prune(paths, github.MirrorRelease(http), apply=args.apply)
     elif args.command == "health":
         outputs_mod.health(paths)
     elif args.command == "validate":

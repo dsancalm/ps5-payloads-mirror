@@ -7,7 +7,12 @@
 # main nuevo copiando los ficheros generados: son instantáneas, no diffs.
 set -euo pipefail
 message="$1"
-files=(payloads.json icons.json README.md README.es.md SHA256SUMS mirror-health.json sources/retired.json sources/failure-state.json sources/catalog.json sources/state.json sources/icon-state.json sources/snapshots)
+# La lista de ficheros generados vive en Paths.generated() (scripts/mirror/paths.py).
+mapfile -t files < <(python scripts/mirror.py generated-files)
+if [ "${#files[@]}" -eq 0 ]; then
+  echo "::error::mirror.py generated-files no devolvió nada"
+  exit 1
+fi
 
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
