@@ -42,7 +42,7 @@ ICON_SKIP_WORDS = re.compile(
     r"header|qr"
 )
 SVG_UNSAFE = re.compile(
-    r"<(?:[\w.-]+:)?(?:script|foreignObject)\b|\bon[a-z]+\s*=|javascript:|<!\s*(?:doctype|entity)|"
+    r"<(?:[^\s<>/:]+:)?(?:script|foreignObject)\b|\bon[a-z]+\s*=|javascript:|<!\s*(?:doctype|entity)|"
     # `data:` solo se admite para una imagen raster incrustada (logos exportados así);
     # `url(...)` solo para referencias internas (`url(#g)`, `url('#g')`).
     r"""(?:href|xlink:href)\s*=\s*["']\s*(?:https?:|//|data:(?!image/(?:png|jpe?g|gif|webp)[;,]))|"""

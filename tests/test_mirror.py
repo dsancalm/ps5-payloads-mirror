@@ -1178,6 +1178,7 @@ class IconImageTests(unittest.TestCase):
             (b'<svg viewBox="0 0 10 10"><!-- <script>x</script> --><rect/></svg>', "scripts"),
             (b'<svg xmlns:s="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><s:script>x</s:script></svg>', "scripts"),
             (b'<svg xmlns:s="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><s:foreignObject/></svg>', "scripts"),
+            ('<svg viewBox="0 0 10 10"><s\u00b7x:script/></svg>'.encode(), "scripts"),  # prefijo con ·
             (
                 b'<svg viewBox="0 0 10 10"><style>@import "https://evil.example/t.css";</style><rect/></svg>',
                 "scripts",
