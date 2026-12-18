@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18T12:34:11+00:00",
+  "generated": "2026-12-18T12:36:07+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -19,8 +19,8 @@
   ],
   "counts": {
     "total": 117,
-    "active": 107,
-    "excluded": 10
+    "active": 106,
+    "excluded": 11
   },
   "sources": [
     {
@@ -244,6 +244,9 @@
       "author": "chongchonghaoman",
       "source": "https://github.com/chongchonghaoman/psstats/releases",
       "upstream_id": "psstats",
+      "overridden": {
+        "category": "Utilities & Tools"
+      },
       "status": "active",
       "id": "psstats"
     },
@@ -344,6 +347,9 @@
       "author": "disco-trooper",
       "source": "https://github.com/disco-trooper/hush/releases",
       "upstream_id": "hush",
+      "overridden": {
+        "category": "Utilities & Tools"
+      },
       "status": "active",
       "id": "hush"
     },
@@ -477,6 +483,11 @@
       "hints": [],
       "source": "https://github.com/dsancalm/ps5-force-120hz/releases",
       "id": "force-120hz",
+      "overridden": {
+        "name": null,
+        "description": null,
+        "asset_pattern": null
+      },
       "name": "Force 120Hz",
       "description": "Forces 120 Hz video output in PS5 games when the display supports it. Does nothing else; not compatible with ps-patch-system running at the same time.",
       "asset_pattern": "^120hz-force\\.elf$",
@@ -667,6 +678,9 @@
       "author": "eladharels",
       "source": "https://github.com/eladharels/ps5-60fps/releases",
       "upstream_id": "ps5-60fps",
+      "overridden": {
+        "description": null
+      },
       "description": "Unlocks 60 FPS in supported games on a jailbroken PS5.",
       "status": "active",
       "id": "ps5-60fps"
@@ -901,6 +915,11 @@
       "hints": [],
       "source": "https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases",
       "id": "freesync-vrr-unlock",
+      "overridden": {
+        "name": null,
+        "description": null,
+        "asset_pattern": null
+      },
       "name": "FreeSync VRR Unlock",
       "description": "Turns on VRR for FreeSync monitors over HDMI 2.0, also on firmware 5.00 and older, with built-in LFC. Memory only: a reboot undoes it.",
       "asset_pattern": "^vrr-on\\.elf$",
@@ -1405,6 +1424,9 @@
       "author": "knutwurst",
       "source": "https://github.com/knutwurst/ps5-patchdl/releases",
       "upstream_id": "ps5-patchdl",
+      "overridden": {
+        "category": "Utilities & Tools"
+      },
       "status": "active",
       "id": "ps5-patchdl"
     },
@@ -1601,6 +1623,9 @@
       "author": "michele-m-media",
       "source": "https://github.com/michele-m-media/pizza-hen/releases",
       "upstream_id": "pizza-hen",
+      "overridden": {
+        "description": null
+      },
       "description": "An experimental all-in-one PS5 homebrew environment.",
       "status": "active",
       "id": "pizza-hen"
@@ -1661,6 +1686,9 @@
       "author": "mortyzip",
       "source": "https://github.com/mortyzip/keepawake/releases",
       "upstream_id": "keepawake",
+      "overridden": {
+        "description": null
+      },
       "description": "Keeps the PS5 from entering Rest Mode while a payload or task is running.",
       "status": "active",
       "id": "keepawake"
@@ -1681,6 +1709,9 @@
       "author": "mounirhero",
       "source": "https://github.com/mounirhero/ps-play/releases",
       "upstream_id": "ps-play",
+      "overridden": {
+        "description": null
+      },
       "description": "An all-in-one media hub for jailbroken PS5: DLNA, Stremio, IPTV/Live TV and USB playback.",
       "status": "active",
       "id": "ps-play"
@@ -2027,6 +2058,9 @@
       "asset_pattern": "^pLinux5-NG\\.elf$",
       "source": "https://github.com/plabs5/plinux5-ng/releases",
       "upstream_id": "plinux5-ng",
+      "overridden": {
+        "include_prereleases": null
+      },
       "include_prereleases": true,
       "status": "active",
       "id": "plinux5-ng"
@@ -2578,7 +2612,8 @@
       "source": "https://github.com/windystrife/ps5-mvfg-fsr4/releases",
       "upstream_id": "ps5-mvfg-fsr4",
       "id": "ps5-mvfg-fsr4",
-      "status": "active"
+      "status": "excluded",
+      "reason": "duplicado de windystrife/ps5-vicefx (es el mismo repo renombrado y el mismo binario)"
     },
     {
       "key": "github.com/windystrife/ps5-vicefx",

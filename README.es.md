@@ -35,7 +35,7 @@ Cada entrada lleva su SHA-256, así que Payload Manager rechaza cualquier descar
 ## Payloads
 
 <!-- STATS_START -->
-**106 payloads publicados** de 107 fuentes activas (10 excluidas); iconos: 106/106 (icono de categoría cuando no hay logo). Categorías: Utilities & Tools 53, Networking & Servers 16, Games 10, System & Jailbreak 9, Monitoring & Debugging 6, Loaders 6, Files & Saves 5, Game Patches 1.
+**106 payloads publicados** de 106 fuentes activas (11 excluidas); iconos: 106/106 (icono de categoría cuando no hay logo). Categorías: Utilities & Tools 53, Networking & Servers 16, Games 10, System & Jailbreak 9, Monitoring & Debugging 6, Loaders 6, Files & Saves 5, Game Patches 1.
 <!-- STATS_END -->
 
 <!-- PAYLOADS_START -->

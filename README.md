@@ -35,7 +35,7 @@ Every entry carries its SHA-256, so Payload Manager rejects any tampered downloa
 ## Payloads
 
 <!-- STATS_START -->
-**106 payloads published** from 107 active sources (10 excluded); icon coverage: 106/106 (category icon used when no logo is available). Categories: Utilities & Tools 53, Networking & Servers 16, Games 10, System & Jailbreak 9, Monitoring & Debugging 6, Loaders 6, Files & Saves 5, Game Patches 1.
+**106 payloads published** from 106 active sources (11 excluded); icon coverage: 106/106 (category icon used when no logo is available). Categories: Utilities & Tools 53, Networking & Servers 16, Games 10, System & Jailbreak 9, Monitoring & Debugging 6, Loaders 6, Files & Saves 5, Game Patches 1.
 <!-- STATS_END -->
 
 <!-- PAYLOADS_START -->

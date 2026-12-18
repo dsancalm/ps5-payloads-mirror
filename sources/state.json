@@ -1223,23 +1223,6 @@
     },
     "prerelease": false
   },
-  "ps5-mvfg-fsr4": {
-    "id": "ps5-mvfg-fsr4",
-    "version": "fsr4-f8-20261217",
-    "filename": "ps5-mvfg-fsr4_fsr4-f8-20261217.elf",
-    "checksum": "3e247b93269c85fe9347b82049575d93b82fa4799f617c3f3b57b10cb0dc5a76",
-    "size": 34938064,
-    "last_update": "2026-12-16",
-    "source_asset": "ps5-fg-f8.elf",
-    "source_direct": "https://github.com/windystrife/ps5-vicefx/releases/download/fsr4-f8-20261217/ps5-fg-f8.elf",
-    "fingerprint": {
-      "asset_id": 892452160,
-      "size": 34938064,
-      "updated_at": "2026-12-16T21:03:39Z",
-      "url": "https://github.com/windystrife/ps5-vicefx/releases/download/fsr4-f8-20261217/ps5-fg-f8.elf"
-    },
-    "prerelease": false
-  },
   "ps5-patchdl": {
     "id": "ps5-patchdl",
     "version": "v0.3.17",
