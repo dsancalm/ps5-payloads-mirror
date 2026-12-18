@@ -406,7 +406,7 @@ class IconResolver:
 
 def upstream_icons(paths: Paths, http: Http) -> dict[str, str]:
     out: dict[str, str] = {}
-    for upstream in sorted(load_upstreams(paths), key=lambda u: u.get("priority", 99)):
+    for upstream in load_upstreams(paths):
         url = upstream.get("icons")
         if not isinstance(url, str):
             continue

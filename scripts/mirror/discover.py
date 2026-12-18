@@ -12,7 +12,9 @@ from .paths import SHRINK_FLOOR, SHRINK_RATIO, Paths
 
 
 def load_upstreams(paths: Paths) -> list[dict]:
-    return tomllib.loads(paths.upstreams.read_bytes().decode()).get("upstream", [])
+    """Por prioridad: la primera gana al combinar."""
+    upstreams = tomllib.loads(paths.upstreams.read_bytes().decode()).get("upstream", [])
+    return sorted(upstreams, key=lambda u: u.get("priority", 99))
 
 
 def asset_name_from_url(url: str | None) -> str | None:
@@ -49,7 +51,7 @@ def normalize_upstream(document, upstream: dict) -> list[dict]:
             "asset_hint": upstream_asset,
             "version_hint": item.get("version"),
         }
-        out.append(slots.sanitize({k: v for k, v in entry.items() if v not in (None, "")}, slots.ENTRY_FIELDS))
+        out.append({k: v for k, v in entry.items() if v not in (None, "") and slots.valid_field(k, v)})
     out.sort(key=lambda e: e["key"])
     return out
 
@@ -111,13 +113,12 @@ def fetch_upstream(http: Http, upstream: dict, paths: Paths, report: list) -> li
 
 
 def discover(paths: Paths, http: Http, open_issue: bool = False, issues=None) -> dict:
-    upstreams = load_upstreams(paths)
     overrides = slots.load_overrides(paths)
     previous_doc = util.read_json(paths.catalog, None)
     previous = {s["key"]: s for s in previous_doc["sources"]} if previous_doc else {}
     report: list[dict] = []
     layers = []
-    for upstream in sorted(upstreams, key=lambda u: u.get("priority", 99)):
+    for upstream in load_upstreams(paths):
         layers.append((upstream["label"], fetch_upstream(http, upstream, paths, report)))
     additional = util.read_json(paths.additional, [])
     layers.append(("manual", [{"key": k, "source": u} for u in additional if (k := util.source_key(u))]))

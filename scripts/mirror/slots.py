@@ -32,10 +32,6 @@ def override_field_ok(name: str, value) -> bool:
     return name in OVERRIDE_FIELDS and valid_field(name, value)
 
 
-def sanitize(entry: dict, fields) -> dict:
-    return {k: v for k, v in entry.items() if k in fields and valid_field(k, v)}
-
-
 def load_overrides(paths: Paths) -> dict[str, dict]:
     if not paths.overrides.exists():
         return {}
