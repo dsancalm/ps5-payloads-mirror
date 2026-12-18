@@ -5,7 +5,7 @@ Términos del dominio, tal como se usan en el código (`scripts/mirror/`) y en l
 - **Origen** (upstream): un catálogo ajeno que se vigila, declarado en `sources/upstreams.toml`. Su `label` es lo que aparece en `seen_in`.
 - **Fuente** (slot): una entrada de `sources/catalog.json`. Su identidad es la clave `host/owner/repo` en minúsculas.
 - **id**: el identificador que usa Payload Manager para favoritos y autoload. Una vez publicado no cambia nunca.
-- **Corrección** (override): una tabla de `sources/manual/overrides.toml` para una clave. Cambia campos de la fuente, o la excluye con `skip = true`. Al quitarla, la fuente vuelve a lo que digan los orígenes (en una huérfana, a lo que guardó `overridden`).
+- **Corrección** (override): una tabla de `sources/manual/overrides.toml` para una clave. Cambia campos de la fuente, o la excluye con `skip = true`; un `skip` de un repo que no lista nadie lo registra como excluido sin origen. Su `id` solo vale para fuentes nuevas. Al quitarla, la fuente vuelve a lo que digan los orígenes (en una huérfana, a lo que guardó `overridden`).
 - **Alta manual**: un repo de `sources/manual/additional.json`. Entra como si lo listara un origen llamado `manual`.
 - **Huérfana**: una fuente que ningún origen lista ya (`seen_in: []`). Se conserva con su copia, salvo que solo la listara un origen ya quitado, o que estuviera excluida y ya no tenga `skip`.
 - **Copia** (record): lo que está en la Release para una fuente: fichero, versión y SHA-256. Se guarda en `sources/state.json` por id.
