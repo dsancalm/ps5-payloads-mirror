@@ -39,6 +39,8 @@ for attempt in 1 2 3; do
   git fetch --no-tags origin main
   git reset --hard FETCH_HEAD
   cp -a "$saved/." .
+  # Los README tienen prosa escrita a mano: se parte de la de main y solo se rehace la tabla.
+  git checkout FETCH_HEAD -- README.md README.es.md && python scripts/mirror.py render >/dev/null
   stage
   if git diff --cached --quiet; then
     echo "Sin cambios respecto al main actual"

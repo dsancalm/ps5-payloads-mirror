@@ -8,9 +8,11 @@ import http.client
 import http.server
 import io
 import json
+import os
 import random
 import shutil
 import ssl
+import subprocess
 import sys
 import tempfile
 import threading
@@ -1665,6 +1667,48 @@ class ZipGuardTests(unittest.TestCase):
         ):
             with self.subTest(message), patch.dict(vars(sync), limits), self.assertRaisesRegex(ValueError, message):
                 self.extract(members)
+
+
+@unittest.skipUnless(shutil.which("git"), "necesita git")
+class CommitGeneratedTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tmpdir(self)
+        self.env = {k: v for k, v in os.environ.items() if not k.startswith(("GIT_", "PS5_"))} | {
+            "GIT_CONFIG_GLOBAL": os.devnull,
+            "GIT_CONFIG_NOSYSTEM": "1",
+            "RUNNER_TEMP": str(self.tmp),
+        }
+
+    def git(self, cwd, *args):
+        subprocess.run(["git", "-C", str(cwd), *args], check=True, capture_output=True, env=self.env)
+
+    def test_a_readme_edit_pushed_while_the_mirror_runs_is_kept(self):
+        tmp = self.tmp
+        seed, runner, human = tmp / "seed", tmp / "runner", tmp / "human"
+        shutil.copytree(REPO_ROOT, seed, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+        self.git(tmp, "init", "-q", "--bare", "-b", "main", "origin.git")
+        self.git(seed, "init", "-q", "-b", "main")
+        self.git(seed, "add", "-A")
+        self.git(seed, "-c", "user.name=s", "-c", "user.email=s@x", "commit", "-qm", "seed")
+        self.git(seed, "push", "-q", tmp / "origin.git", "main")
+        for clone in (runner, human):
+            self.git(tmp, "clone", "-q", "origin.git", clone)
+        readme = human / "README.md"
+        readme.write_text("Prosa nueva.\n" + readme.read_text())
+        self.git(human, "-c", "user.name=h", "-c", "user.email=h@x", "commit", "-qam", "prosa")
+        self.git(human, "push", "-q", "origin", "main")
+        health = json.loads((runner / "mirror-health.json").read_text())
+        (runner / "mirror-health.json").write_text(json.dumps(health | {"last_check": "2099-01-01T00:00:00+00:00"}))
+        subprocess.run(
+            ["bash", "scripts/commit-generated.sh", "Actualiza"],
+            cwd=runner,
+            check=True,
+            capture_output=True,
+            env=self.env,
+        )
+        self.git(tmp, "clone", "-q", "origin.git", "final")
+        self.assertTrue((tmp / "final" / "README.md").read_text().startswith("Prosa nueva.\n"))
+        self.assertIn("2099-01-01", (tmp / "final" / "mirror-health.json").read_text())
 
 
 if __name__ == "__main__":
