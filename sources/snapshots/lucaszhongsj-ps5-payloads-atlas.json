@@ -133,7 +133,7 @@
       "category": "Utilities & Tools",
       "author": "dang3rzone",
       "asset_hint": "haul.elf",
-      "version_hint": "v2.1.0"
+      "version_hint": "v2.2.0"
     },
     {
       "key": "github.com/darkatek7/prosperosunshine",
@@ -836,8 +836,8 @@
       "description": "Send games, apps and homebrew to a jailbroken PS5, and manage the console from your computer, phone or browser.",
       "category": "Networking & Servers",
       "author": "phantomptr",
-      "asset_hint": "ps5upload-13.1.40.elf",
-      "version_hint": "v13.1.40"
+      "asset_hint": "ps5upload-13.1.43.elf",
+      "version_hint": "v13.1.43"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
