@@ -573,6 +573,9 @@ class DiscoverTests(DiscoverWorkspace):
             orig={"payloads": [{"id": "cool-renamed", "name": "Cool 2", "source": "https://github.com/a/cool"}]}
         )
         self.assertEqual(self.catalog()["github.com/a/cool"]["id"], "cool")
+        self.discover(**self.only_atlas("a/tool"))
+        self.discover(**self.only_atlas("a/tool", "b/tool"))  # una fuente nueva no toma un id en uso
+        self.assertEqual(self.catalog()["github.com/b/tool"]["id"], "tool-b")
 
     def test_new_sources_open_one_issue_but_not_on_first_run(self):
         http = self.http()
@@ -586,6 +589,8 @@ class DiscoverTests(DiscoverWorkspace):
         self.assertIn("Tool by @\u200boctocat", issue["body"])  # el nombre ajeno no menciona a nadie
 
     def test_failed_or_shrunk_upstream_keeps_previous_snapshot(self):
+        self.discover(atlas=HttpError(500, "x"))  # sin copia anterior: discover sigue
+        self.assertEqual(json.loads(self.paths.catalog.read_text())["upstreams"][1]["status"], "error")
         big = {"payloads": [{"name": f"p{i}", "source": f"https://github.com/o/p{i}"} for i in range(20)]}
         self.discover(atlas=big)
         self.discover(atlas={"payloads": big["payloads"][:13]})  # pierde el 35 %
@@ -593,6 +598,15 @@ class DiscoverTests(DiscoverWorkspace):
         self.assertEqual(json.loads(self.paths.catalog.read_text())["upstreams"][1]["status"], "shrunk")
         self.discover(atlas=HttpError(500, "x"))
         self.assertEqual(sum(1 for k in self.catalog() if k.startswith("github.com/o/")), 20)
+        self.assertEqual(self.catalog()["github.com/o/p0"]["seen_in"], ["atlas"])  # de la copia, no huérfana
+
+    def test_a_catalog_of_at_least_10_may_lose_up_to_30_percent(self):
+        ten = [{"name": f"p{i}", "source": f"https://github.com/o/p{i}"} for i in range(10)]
+        for before, after, status in ((10, 7, "ok"), (10, 6, "shrunk"), (9, 1, "ok")):
+            with self.subTest(before=before, after=after):
+                self.discover(atlas={"payloads": ten[:before]})
+                self.discover(atlas={"payloads": ten[:after]})
+                self.assertEqual(json.loads(self.paths.catalog.read_text())["upstreams"][1]["status"], status)
 
     def test_unchanged_discover_keeps_generated_timestamp(self):
         self.discover()
