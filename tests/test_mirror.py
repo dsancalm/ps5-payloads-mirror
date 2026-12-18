@@ -1678,11 +1678,14 @@ class GitHubApiHttp(Http):
         self.assets = {f"a{i}.elf": {"id": i, "name": f"a{i}.elf", "size": 1} for i in range(assets)}
         self.log: list[tuple[str, str]] = []
         self.upload_timeouts: list[int] = []
-        self.issue_error = None
+        self.bodies: list[dict] = []
+        self.issue_error = self.tag_error = None
 
     def get_json(self, url, use_cache=True):
         self.log.append(("GET", url))
         if url.endswith(f"/releases/tags/{RELEASE_TAG}"):
+            if self.tag_error:
+                raise self.tag_error
             if not self.release_exists:
                 raise HttpError(404, url)
             return {"id": 1}
@@ -1697,7 +1700,10 @@ class GitHubApiHttp(Http):
             payload = data.read_bytes()
             name = url.split("name=", 1)[1]
             digest = "sha256:" + sha(payload if name != "tampered.elf" else b"other")
-            return 201, {}, json.dumps({"id": 7, "name": name, "size": len(payload), "digest": digest}).encode()
+            asset = {"id": 7, "name": name.replace("renamed", "other"), "size": len(payload) - (name == "short.elf")}
+            return 201, {}, json.dumps(asset | {"digest": digest}).encode()
+        if data:
+            self.bodies.append(json.loads(data))
         if url.endswith("/issues") and self.issue_error:
             raise self.issue_error
         return 201, {}, b'{"id": 1}'
@@ -1710,7 +1716,11 @@ class GitHubAdapterTests(unittest.TestCase):
         self.assertNotIn("POST", [m for m, _ in http.log])
         release = github.MirrorRelease(http)
         self.assertTrue(release.load(create=True))
-        self.assertEqual(release.assets, {})
+        self.assertEqual((release.assets, http.bodies[-1]["tag_name"]), ({}, RELEASE_TAG))
+        http.tag_error = HttpError(502, "x")  # no poder leerla no es que no exista
+        with self.assertRaises(HttpError):
+            github.MirrorRelease(http).load(create=True)
+        self.assertEqual([m for m, _ in http.log].count("POST"), 1)
 
     def test_load_reads_every_page_of_assets(self):
         release = github.MirrorRelease(GitHubApiHttp(assets=github.ASSETS_PAGE + 5))
@@ -1726,10 +1736,28 @@ class GitHubAdapterTests(unittest.TestCase):
         release.upload(path, "p.elf", sha(b"\x7fELF"))
         self.assertTrue(release.has("p.elf", 4, sha(b"\x7fELF")))
         self.assertFalse(release.has("p.elf", 4, sha(b"other")))
-        with self.assertRaises(ValueError):
-            release.upload(path, "tampered.elf", sha(b"\x7fELF"))
+        for name in ("tampered.elf", "short.elf", "renamed.elf"):
+            with self.subTest(name), self.assertRaises(ValueError):
+                release.upload(path, name, sha(b"\x7fELF"))
         self.assertIn(("POST", "https://uploads.github.com/repos/" + REPO + "/releases/1/assets?name=p.elf"), http.log)
-        self.assertEqual(http.upload_timeouts, [600, 600])  # un binario grande tarda más que una llamada a la API
+        self.assertEqual(set(http.upload_timeouts), {600})  # un binario grande tarda más que una llamada a la API
+
+    def test_a_half_uploaded_or_different_file_is_not_taken_as_present(self):
+        http = GitHubApiHttp(assets=2)
+        http.assets["a1.elf"]["state"] = "starter"  # subida interrumpida
+        release = github.MirrorRelease(http)
+        release.load()
+        self.assertTrue(release.has("a0.elf", 1, sha(b"x")))  # sin digest, basta el tamaño
+        self.assertFalse(release.has("a0.elf", 2, sha(b"x")))
+        self.assertFalse(release.has("a1.elf", 1, sha(b"x")))
+
+    def test_prune_reads_the_release_and_never_creates_it(self):
+        paths = Paths(tmpdir(self))
+        util.write_json(paths.payloads, {"payloads": [{"filename": "a0.elf"}]})
+        self.assertEqual(outputs.prune(paths, github.MirrorRelease(GitHubApiHttp(assets=2)), False, 0), ["a1.elf"])
+        http = GitHubApiHttp(release_exists=False)
+        self.assertEqual(outputs.prune(paths, github.MirrorRelease(http), apply=True), [])
+        self.assertNotIn("POST", [m for m, _ in http.log])
 
     def test_delete_goes_by_name(self):
         http = GitHubApiHttp(assets=2)
@@ -1742,6 +1770,7 @@ class GitHubAdapterTests(unittest.TestCase):
     def test_an_issue_that_cannot_be_opened_returns_false(self):
         http = GitHubApiHttp()
         self.assertTrue(github.Issues(http).open("t", "b"))
+        self.assertEqual(http.bodies, [{"title": "t", "body": "b"}])
         http.issue_error = HttpError(403, "x", "issues permission required")
         self.assertFalse(github.Issues(http).open("t", "b"))
 
