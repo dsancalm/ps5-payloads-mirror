@@ -6,6 +6,7 @@ import io
 import json
 import random
 import shutil
+import ssl
 import sys
 import tempfile
 import threading
@@ -1962,6 +1963,30 @@ class DownloadTests(unittest.TestCase):
 
     def test_download_retries_a_server_error(self):
         error = urllib.error.HTTPError("https://dl/x", 503, "busy", {}, io.BytesIO(b""))
+        with (
+            patch("mirror.http.urllib.request.urlopen", side_effect=[error, self.Stream(b"ok")]),
+            patch("mirror.http.time.sleep"),
+            patch("mirror.http.random.uniform", return_value=0),
+        ):
+            self.assertEqual(Http(attempts=2).download("https://dl/x", self.tmp / "x")[0], 2)
+
+    def test_download_retries_a_tls_cut_while_reading(self):
+        class Cut(self.Stream):
+            def read(self, size=-1):
+                raise ssl.SSLError(1, "[SSL: DECRYPTION_FAILED_OR_BAD_RECORD_MAC]")
+
+        with (
+            patch("mirror.http.urllib.request.urlopen", side_effect=[Cut(b""), self.Stream(b"ok")]),
+            patch("mirror.http.time.sleep"),
+        ):
+            self.assertEqual(Http(attempts=2).download("https://dl/x", self.tmp / "x")[0], 2)
+
+    def test_a_server_error_whose_body_is_cut_is_still_retried(self):
+        class Cut(io.BytesIO):
+            def read(self, *_args):
+                raise ConnectionResetError("reset")
+
+        error = urllib.error.HTTPError("https://dl/x", 502, "Bad Gateway", {}, Cut())
         with (
             patch("mirror.http.urllib.request.urlopen", side_effect=[error, self.Stream(b"ok")]),
             patch("mirror.http.time.sleep"),

@@ -6,6 +6,7 @@ import hashlib
 import http.client
 import json
 import random
+import ssl
 import threading
 import time
 import urllib.error
@@ -20,6 +21,7 @@ from .paths import MAX_DOWNLOAD, USER_AGENT
 MAX_RATE_WAIT = 120  # segundos: nunca se espera más de esto por una sola petición
 RETRYABLE = (408, 429, 500, 502, 503, 504)
 NETWORK_BACKOFF = 2  # segundos por intento tras un error de red
+NETWORK_ERRORS = (urllib.error.URLError, http.client.HTTPException, TimeoutError, ConnectionError, ssl.SSLError)
 
 
 class _NoCrossHostAuthRedirect(urllib.request.HTTPRedirectHandler):
@@ -133,7 +135,10 @@ class Http:
             try:
                 return once()
             except urllib.error.HTTPError as err:
-                body = err.read().decode("utf-8", "replace")
+                try:
+                    body = err.read().decode("utf-8", "replace")
+                except (OSError, http.client.HTTPException):  # corte al leer el cuerpo: cuenta el código
+                    body = ""
                 if err.code == 304:
                     return 304, dict(err.headers), b""
                 http_err = HttpError(err.code, url, body, dict(err.headers))
@@ -142,7 +147,7 @@ class Http:
                 if attempt < self.attempts and self._wait(url, http_err, attempt):
                     continue
                 raise http_err from None
-            except (urllib.error.URLError, http.client.HTTPException, TimeoutError, ConnectionError) as err:
+            except NETWORK_ERRORS as err:
                 last = err
                 if attempt < self.attempts:
                     time.sleep(NETWORK_BACKOFF * attempt)
