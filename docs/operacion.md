@@ -16,7 +16,7 @@ Las alertas se envían **solo como GitHub Issues**; no se usa webhook. El workfl
 
 ## Binarios duplicados
 
-Si dos fuentes activas dan exactamente el mismo binario (mismo SHA-256; suele ser un repo renombrado que un catálogo de origen sigue listando con el nombre viejo), se publica solo una: la del repo que aloja de verdad el fichero o, si no, la que siguen más catálogos. Lo decide `scripts/mirror/published.py`: `sync` lo consulta para no volver a subir la copia repetida y `build_outputs` para dejarla fuera de `payloads.json`; después `prune` borra de la Release lo que `payloads.json` ya no lista. Solo la primera vez (las dos fuentes son nuevas o reciben a la vez una versión nueva) se sube la copia repetida, que se borra pasadas 24 h. El log de cada ejecución lo anota; si el duplicado no va a cambiar, conviene añadirlo a `overrides.toml` con `skip = true`.
+Si dos fuentes activas dan el mismo binario (mismo SHA-256; suele ser un repo renombrado que un origen sigue listando con el nombre viejo), se publica solo una: la del repo que aloja de verdad el fichero o, si no, la que siguen más catálogos. La otra no se sube ni sale en `payloads.json`; si llegan a la vez (dos fuentes nuevas o una versión nueva en ambas), se sube una vez y `prune` la borra pasadas 24 h. El log lo anota; si el duplicado no va a cambiar, añádelo a `overrides.toml` con `skip = true`.
 
 ## Validación antes de publicar
 
@@ -24,7 +24,7 @@ Si `sync` regeneró `payloads.json`, antes del commit `python scripts/mirror.py 
 
 ## Iconos
 
-Si no se encuentra un logo válido en el catálogo o repositorio de origen, el mirror asigna un icono vectorial neutral de su categoría. No se presenta como el logo oficial del payload; una corrección `icon` en `overrides.toml` lo reemplaza y `icon = false` permite desactivarlo.
+Sin logo válido, el payload lleva el icono de su categoría. En `overrides.toml`, `icon = "<url>"` pone otro e `icon = false` lo quita.
 
 ## Desarrollo
 

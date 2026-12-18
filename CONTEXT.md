@@ -1,7 +1,5 @@
 # Glosario del mirror
 
-Términos del dominio, tal como se usan en el código (`scripts/mirror/`) y en la documentación.
-
 - **Origen** (upstream): un catálogo ajeno que se vigila, declarado en `sources/upstreams.toml`. Su `label` es lo que aparece en `seen_in`.
 - **Fuente** (slot): una entrada de `sources/catalog.json`. Su identidad es la clave `host/owner/repo` en minúsculas.
 - **id**: el identificador que usa Payload Manager para favoritos y autoload. Una vez publicado no cambia nunca.

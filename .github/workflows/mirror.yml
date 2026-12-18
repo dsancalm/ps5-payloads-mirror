@@ -78,8 +78,7 @@ jobs:
         run: python scripts/mirror.py prune --apply
 
       - name: 4. render y commit
-        # Corre aunque sync falle (el job acaba en rojo igualmente), pero no si
-        # sync no llegó a empezar.
+        # Publica lo que dejó sync aunque fallara (el job sigue en rojo).
         if: always() && steps.sync.outcome != 'skipped'
         env:
           SYNC_OUTCOME: ${{ steps.sync.outcome }}
