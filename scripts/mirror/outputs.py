@@ -153,12 +153,8 @@ def render(paths: Paths) -> bool:
 
 
 def prune(paths: Paths, release, apply: bool, grace_hours: float = PRUNE_GRACE_HOURS) -> list[str]:
-    """Borra de la Release los ficheros que `payloads.json` ya no usa, pero solo
-    cuando llevan `grace_hours` sin usarse: raw.githubusercontent sirve el
-    catálogo con caché y la PS5 guarda el suyo, así que un fichero recién
-    retirado aún puede pedirse. `sources/retired.json` guarda desde cuándo está
-    retirado cada fichero y debe publicarse en el mismo commit que `payloads.json`.
-    `release` es la Release del mirror (ver `github`)."""
+    """Borra de la Release lo que `payloads.json` lleva `grace_hours` sin usar: el catálogo se sirve con
+    caché y la PS5 guarda el suyo. `sources/retired.json` va en el mismo commit que `payloads.json`."""
     document = util.read_json(paths.payloads, {"payloads": []})
     wanted = {item["filename"] for item in document["payloads"]}
     if not wanted:
@@ -233,11 +229,7 @@ def health(paths: Paths) -> bool:
 
 
 def validate(paths: Paths) -> list[str]:
-    """Comprueba `payloads.json` contra `payloads.schema.json` antes de publicarlo.
-
-    Devuelve los errores (lista vacía si es válido). Que todo `icon_key` exista
-    en `icons.json` también es un error; la cobertura de iconos solo avisa.
-    """
+    """Errores de `payloads.json` frente al esquema y a `icons.json`; la cobertura de iconos solo avisa."""
     import jsonschema
 
     schema = util.read_json(paths.root / "payloads.schema.json", None)

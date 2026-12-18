@@ -47,7 +47,6 @@ class HttpError(Exception):
         self.headers = {k.lower(): v for k, v in (headers or {}).items()}  # las cabeceras no distinguen grafía
 
     def rate_limited(self) -> bool:
-        """True si GitHub nos está limitando (429 o 403 con cuota agotada)."""
         if self.status == 429:
             return True
         if self.status == 403:
@@ -57,7 +56,7 @@ class HttpError(Exception):
 
 
 def _retry_after(headers: dict) -> float | None:
-    """Segundos a esperar según `Retry-After` o `X-RateLimit-Reset` (`headers` en minúsculas)."""
+    """`headers` en minúsculas."""
     raw = headers.get("retry-after")
     if raw:
         try:
@@ -78,8 +77,6 @@ def _retry_after(headers: dict) -> float | None:
 
 
 class Http:
-    """Cliente mínimo con caché ETag para las APIs de releases."""
-
     def __init__(self, token: str | None = None, cache_path: Path | None = None, attempts: int = 3):
         self.token = token
         self.cache_path = cache_path
@@ -166,11 +163,7 @@ class Http:
     def request_file(
         self, method: str, url: str, path: Path, headers: dict | None = None, timeout: int = 600
     ) -> tuple[int, dict, bytes]:
-        """Sube un fichero del disco sin cargarlo entero en memoria.
-
-        `http.client` lee el objeto fichero por bloques; solo hay que darle el
-        `Content-Length` a mano porque urllib no lo deduce de un fichero.
-        """
+        """Sube un fichero por bloques desde el disco; urllib no deduce el `Content-Length` de un fichero."""
         hdrs = dict(headers or {})
         hdrs.setdefault("Content-Length", str(path.stat().st_size))
 

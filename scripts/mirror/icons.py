@@ -302,12 +302,7 @@ class GitRepo:
 
 
 class IconStore:
-    """`icons.json`: {clave: data URI}, el fichero de iconos que lee Payload Manager.
-
-    Es el único que lo lee y lo escribe. El paso `icons` lo usa como almacén de
-    trabajo y `build_outputs` lo deja solo con los iconos publicados; un icono
-    que se cae así (p. ej. el de un payload cuya primera sync falló) se vuelve a
-    sacar de su repo en la siguiente pasada de `icons`."""
+    """`icons.json` ({clave: data URI}); `build_outputs` lo deja solo con los iconos publicados."""
 
     def __init__(self, path: Path):
         self.path = path
@@ -320,22 +315,17 @@ class IconStore:
         return self._data.get(key)
 
     def add(self, data: str, key: str | None = None) -> str:
-        """Guarda un icono; la clave es la de Payload Manager (SHA-256) salvo que el origen traiga la suya."""
         key = key or icon_key(data)
         self._data[key] = data
         return key
 
     def save(self, keys) -> None:
-        """Escribe `icons.json` con esas claves (las que no tiene se ignoran)."""
         util.write_json(self.path, {"icons": {k: self._data[k] for k in sorted(set(keys)) if k in self._data}})
 
 
 class IconResolver:
-    """Decide el icono de cada fuente activa.
-
-    Orden: `icon` de overrides.toml, icono del repo de origen, búsqueda en el repo
-    del payload (como mucho cada `ICON_RECHECK_DAYS`) y, si no hay, el de su categoría.
-    Devuelve la entrada de `sources/icon-state.json` ({origin, key, ...}) o None (`icon = false`)."""
+    """Icono de cada fuente: `icon` de overrides.toml, el del origen, el de su repo (como mucho cada
+    `ICON_RECHECK_DAYS`) o el de su categoría."""
 
     def __init__(self, paths: Paths, http: Http, store: IconStore, checks: dict, upstream: dict, open_repo):
         self.paths = paths
@@ -415,7 +405,6 @@ class IconResolver:
 
 
 def upstream_icons(paths: Paths, http: Http) -> dict[str, str]:
-    """Iconos de los repos de origen que los publican (`icons` en upstreams.toml)."""
     out: dict[str, str] = {}
     for upstream in sorted(load_upstreams(paths), key=lambda u: u.get("priority", 99)):
         url = upstream.get("icons")

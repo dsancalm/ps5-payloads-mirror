@@ -23,7 +23,6 @@ def valid_field(name: str, value) -> bool:
 
 
 def override_field_ok(name: str, value) -> bool:
-    """Lo que `merge` aplica de un override; el resto se ignora (con aviso al cargar)."""
     if name == "skip":
         return isinstance(value, bool)
     if name == "reason":
@@ -68,16 +67,8 @@ def merge(
     overrides: dict[str, dict],
     previous: dict[str, dict],
 ) -> dict[str, dict]:
-    """Une las capas por `host/owner/repo` y aplica las correcciones.
-
-    - `layers`: [(etiqueta del origen, entradas)]; el orden es la prioridad.
-    - `overrides`: lo que devuelve `load_overrides`.
-    - `previous`: las fuentes de la ejecución anterior, por clave.
-
-    Cada fuente guarda en `overridden` el valor que tenía cada campo antes de
-    su corrección (None si no tenía), para poder deshacerla en una huérfana.
-    El `id` de una corrección solo vale para una fuente nueva (ver assign_ids).
-    """
+    """Une las capas (en orden de prioridad) por clave y aplica las correcciones. `overridden` guarda
+    el valor de cada campo antes de su corrección (None si no tenía) para poder deshacerla en una huérfana."""
     merged: dict[str, dict] = {}
     for label, entries in layers:
         for entry in entries:
@@ -92,16 +83,10 @@ def merge(
                 slot["upstream_id"] = entry["id"]
             if entry.get("asset_hint"):
                 slot["hints"].append({"asset": entry["asset_hint"], "version": entry.get("version_hint")})
-    # Huérfanas: las fuentes que ya teníamos no se pierden aunque desaparezcan de
-    # los orígenes (el mirror conserva su copia), salvo
-    # - las que solo listaba un origen que se ha quitado de upstreams.toml:
-    #   quitar un origen quita lo que solo venía de él;
-    # - las excluidas cuyo `skip` ya no está: no tienen copia que conservar, y
-    #   sin esto volverían como activas al quitar el skip.
+    # Huérfanas: se conservan, salvo si solo las listaba un origen quitado o si estaban
+    # excluidas y su `skip` ya no está (volverían como activas).
     labels = {label for label, _ in layers}
-    # Huérfanas de un catálogo anterior a `overridden`: ya no se sabe qué valor
-    # tenían antes de su corrección, así que no se puede deshacer.
-    unknown_original: set[str] = set()
+    unknown_original: set[str] = set()  # huérfanas anteriores a `overridden`: no se puede deshacer
     for key, old in previous.items():
         if key in merged:
             continue
@@ -110,8 +95,6 @@ def merge(
         if old.get("status") == "excluded" and overrides.get(key, {}).get("skip") is not True:
             continue
         slot = {k: v for k, v in old.items() if k not in ("status", "reason", "overridden")}
-        # Lo que puso una corrección vuelve al valor que tenía antes de ella: si la
-        # corrección sigue en overrides.toml, se aplica otra vez justo debajo.
         if "overridden" not in old:
             unknown_original.add(key)
         for fld, original in (old.get("overridden") or {}).items():
@@ -124,16 +107,12 @@ def merge(
     for key, override in overrides.items():
         skip = override.get("skip") is True  # `skip = "false"` no excluye: se avisa al cargar
         if key not in merged and not skip:
-            # Una corrección no da de alta nada (para eso está additional.json): si no,
-            # un payload de un origen que se quita seguiría vivo por su override.
-            continue
-        # Un skip de un repo que no lista nadie lo registra como excluido (sin origen).
+            continue  # una corrección no da de alta nada: un origen quitado seguiría vivo
         slot = merged.setdefault(key, {"key": key, "seen_in": [], "hints": []})
         for fld, value in override.items():
             if fld in ("skip", "reason") or not override_field_ok(fld, value):
                 continue
-            # El id va aparte (ver assign_ids). En una huérfana de un catálogo antiguo,
-            # un valor igual al de la corrección es que ya estaba corregido: original desconocido.
+            # El id va aparte (assign_ids); en una huérfana antigua, un valor igual ya estaba corregido.
             if fld != "id" and not (key in unknown_original and slot.get(fld) == value):
                 slot.setdefault("overridden", {}).setdefault(fld, slot.get(fld))
             slot[fld] = value

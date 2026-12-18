@@ -278,15 +278,8 @@ def _sync_slot(
 
 
 def _update_failure_state(paths: Paths, catalog: dict, results: list[dict], issues) -> None:
-    """Actualiza `sources/failure-state.json` tras un sync con publicación.
-
-    - Un payload que funciona (o no cambia) borra su contador de fallos.
-    - Los errores transitorios (rate limit, red, 5xx) no cuentan ni borran.
-    - Tras `FAILURE_WARN_THRESHOLD` fallos seguidos se abre una issue, una sola
-      vez por racha; si no se pudo abrir, se reintenta en la siguiente ejecución.
-
-    Solo avisa: la fuente sigue activa y su última copia buena sigue publicada.
-    """
+    """Los errores transitorios (rate limit, red, 5xx) no cuentan ni borran: no dicen nada de la fuente.
+    Una issue por racha; si no se pudo abrir, se reintenta en la siguiente ejecución."""
     failures = util.read_json(paths.failure_state, {})
     copies = util.read_json(paths.state, {})
     by_id = {s["id"]: s for s in catalog["sources"]}
@@ -326,13 +319,8 @@ def _update_failure_state(paths: Paths, catalog: dict, results: list[dict], issu
 
 
 def _upload_missing(catalog, state, http, release, paths, active, duplicate_of, collect) -> None:
-    """Nada se publica sin su fichero en la Release.
-
-    Un duplicado cuyo fichero ya borró `prune` deja de serlo si la fuente que se
-    quedaba cambia de binario (también con `--only` sobre ella): ahora se publica,
-    así que se sube aquí, antes de que `build_outputs` lo ponga en payloads.json.
-    Si no se puede, y no estaba ya publicado, se olvida su copia para que no se
-    publique; la siguiente ejecución lo intenta de nuevo desde cero."""
+    """Nada se publica sin su fichero en la Release: un duplicado que deja de serlo se sube aquí y, si no
+    se puede y no estaba publicado, se olvida su copia hasta la siguiente ejecución."""
     synced = {s["id"] for s in active}
     previous = util.read_json(paths.payloads, None)
     # Sin payloads.json anterior no se sabe qué estaba publicado: no se olvida nada.
@@ -361,9 +349,7 @@ def _upload_missing(catalog, state, http, release, paths, active, duplicate_of, 
 
 
 def sync(paths: Paths, http: Http, publish: bool, only: str | None = None, release=None, issues=None) -> dict:
-    """Actualiza `sources/state.json` y sube a la Release lo nuevo (con `publish`).
-    `release` e `issues` son los adaptadores de `github`; por defecto, los de este repo.
-    `payloads.json` lo escribe después `outputs.build_outputs`."""
+    """Actualiza `sources/state.json` y, con `publish`, sube a la Release lo nuevo."""
     catalog = util.read_json(paths.catalog, None)
     if not catalog:
         raise SystemExit("falta sources/catalog.json: ejecuta antes `discover`")

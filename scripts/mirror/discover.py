@@ -22,7 +22,6 @@ def asset_name_from_url(url: str | None) -> str | None:
 
 
 def normalize_upstream(document, upstream: dict) -> list[dict]:
-    """Convierte el catálogo de un repo de origen a entradas comparables."""
     items = document.get("payloads", []) if isinstance(document, dict) else document
     out = []
     for item in items or []:
@@ -112,7 +111,6 @@ def fetch_upstream(http: Http, upstream: dict, paths: Paths, report: list) -> li
 
 
 def discover(paths: Paths, http: Http, open_issue: bool = False, issues=None) -> dict:
-    """`issues` es el adaptador de issues de `github` (por defecto, el de este repo)."""
     upstreams = load_upstreams(paths)
     overrides = slots.load_overrides(paths)
     previous_doc = util.read_json(paths.catalog, None)
