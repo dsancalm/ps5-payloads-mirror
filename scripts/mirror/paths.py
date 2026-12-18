@@ -5,16 +5,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-
-def _find_root() -> Path:
-    configured = os.environ.get("PS5_MIRROR_ROOT")
-    if configured:
-        return Path(configured).resolve()
-    candidates = (Path.cwd(), Path(__file__).resolve().parents[2])
-    return next((c for c in candidates if (c / "sources" / "upstreams.toml").is_file()), Path.cwd())
-
-
-ROOT = _find_root()
+ROOT = Path(__file__).resolve().parents[2]
 REPO = os.environ.get("GITHUB_REPOSITORY", "dsancalm/ps5-payloads-mirror")
 RELEASE_TAG = "payloads-mirror"
 DEFAULT_CATEGORY = "Utilities & Tools"
