@@ -19,8 +19,8 @@ permissions:
 
 concurrency:
   group: mirror-${{ github.repository }}
-  # No cancelar la ejecución en curso: pudo haber subido ya ficheros. GitHub solo
-  # guarda una pendiente por grupo; si llega otra, sustituye a la anterior.
+  # No cancelar la ejecución en curso: pudo haber subido ya ficheros. GitHub, por
+  # defecto, solo guarda una pendiente por grupo; si llega otra, sustituye a la anterior.
   cancel-in-progress: false
 
 jobs:
