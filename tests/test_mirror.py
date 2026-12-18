@@ -493,6 +493,14 @@ class DiscoverTests(Workspace):
         self.assertIn("ftpsrv", ids)
         self.assertIn("ftpsrv-two", ids)
 
+    def test_a_numbered_id_stays_within_the_schema_length(self):
+        name = "x" * 200
+        atlas = {"payloads": [{"name": name, "source": f"https://github.com/a/r{i}"} for i in (1, 2)]}
+        discover.discover(self.paths, self.http(orig={"payloads": []}, atlas=atlas))
+        ids = {s["id"] for k, s in self.catalog().items() if k.startswith("github.com/a/")}
+        self.assertEqual(len(ids), 2)
+        self.assertLessEqual(max(map(len, ids)), 127)  # maxLength de payloads.schema.json
+
     def test_same_name_from_different_repos_gets_author(self):
         atlas = {
             "payloads": [

@@ -191,7 +191,7 @@ def assign_ids(merged: dict[str, dict], previous: dict[str, dict]) -> None:
             candidate = util.slug(f"{wanted}-{slot['key'].split('/')[1]}")
         n = 2
         while candidate in taken:
-            candidate = f"{wanted}-{n}"
+            candidate = f"{wanted[: 126 - len(str(n))]}-{n}"
             n += 1
         slot["id"] = candidate
         taken.add(candidate)
