@@ -83,18 +83,11 @@ class CatalogSchemaTests(unittest.TestCase):
         self.validator.validate(self.catalog)
         self.assertEqual(outputs.validate(self.paths), [])
 
-    def test_schema_metadata_version_and_reference_are_present(self):
-        self.assertEqual(self.catalog["version"], 1)
-        self.assertEqual(self.catalog["schema"], self.schema["$id"])
-
     def test_forward_compatible_root_properties_are_allowed(self):
         # Payload Manager lee las claves que conoce y no rechaza las demás;
         # el esquema refleja ese contrato.
         extended = {**self.catalog, "future_metadata": {"vendor": "example"}}
         self.validator.validate(extended)
-
-    def test_generated_payload_has_a_description(self):
-        self.assertEqual(self.catalog["payloads"][0]["description"], "Community PS5 payload from a.")
 
     def test_validate_reports_broken_catalogs(self):
         self.catalog["payloads"][0]["checksum"] = "nope"

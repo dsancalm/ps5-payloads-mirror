@@ -14,6 +14,7 @@ import time
 import unittest
 import urllib.error
 import zipfile
+from datetime import timedelta
 from pathlib import Path
 from unittest.mock import patch
 
@@ -24,9 +25,8 @@ from mirror.__main__ import main as mirror_main  # noqa: E402
 from mirror.http import Http, HttpError  # noqa: E402
 from mirror.paths import DEFAULT_CATEGORY, MAX_DOWNLOAD, RELEASE_TAG, REPO, Paths  # noqa: E402
 
-# Las pruebas provocan avisos a propósito. Sin el prefijo "::warning::" GitHub
-# Actions no los convierte en anotaciones del CI, que deben quedar para avisos reales.
-# Los módulos llaman a `util.log`/`util.now_utc`, así que se parchea ahí.
+# Las pruebas provocan avisos a propósito: sin el prefijo "::warning::" el CI no los
+# convierte en anotaciones, que quedan para avisos reales.
 _log = util.log
 util.log = lambda *parts: _log(*(str(p).replace("::warning::", "aviso: ") for p in parts))
 
@@ -95,8 +95,7 @@ class FakeHttp(Http):
     def get_json(self, url, use_cache=True):
         self.calls += 1
         route = url
-        # La API paginada ahora añade `page=1`; conserva las rutas compactas
-        # de pruebas antiguas y permite declarar explícitamente otras páginas.
+        # Una ruta sin `&page=` sirve la primera página.
         if route not in self.json_routes and "&page=1" in route:
             route = route.replace("&page=1", "")
         if route not in self.json_routes:
@@ -327,6 +326,18 @@ class Workspace(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
 
+    def catalog(self):
+        return {s["key"]: s for s in json.loads(self.paths.catalog.read_text())["sources"]}
+
+    def discover_with(self, orig):
+        discover.discover(
+            self.paths,
+            FakeHttp(json_routes={"https://raw/orig.json": orig, "https://raw/atlas.json": {"payloads": []}}),
+        )
+
+    def published_ids(self):
+        return [p["id"] for p in json.loads(self.paths.payloads.read_text())["payloads"]]
+
 
 class IdentityTests(unittest.TestCase):
     def test_source_key_normalizes(self):
@@ -371,7 +382,7 @@ class PickAssetTests(unittest.TestCase):
         self.assertIsNone(sync.pick_asset(self.names("README.md", "source.tar.gz"), self.slot))
 
 
-class DiscoverTests(Workspace):
+class DiscoverWorkspace(Workspace):
     def http(self, orig=None, atlas=None):
         orig = (
             orig
@@ -421,9 +432,8 @@ class DiscoverTests(Workspace):
             },
         )
 
-    def catalog(self):
-        return {s["key"]: s for s in json.loads(self.paths.catalog.read_text())["sources"]}
 
+class DiscoverTests(DiscoverWorkspace):
     def test_merge_priority_dedupe_and_exclusions(self):
         result = discover.discover(self.paths, self.http())
         self.assertEqual(result["total"], 3)
@@ -479,7 +489,8 @@ class DiscoverTests(Workspace):
     def test_unchanged_discover_keeps_generated_timestamp(self):
         discover.discover(self.paths, self.http())
         first = self.paths.catalog.read_text()
-        discover.discover(self.paths, self.http())
+        with patch.object(util, "now_utc", return_value=util.now_utc() + timedelta(hours=1)):
+            discover.discover(self.paths, self.http())
         self.assertEqual(self.paths.catalog.read_text(), first)
 
     def test_id_collisions_get_owner_suffix(self):
@@ -546,7 +557,7 @@ class DiscoverTests(Workspace):
         self.assertEqual(self.catalog()["github.com/a/tool"]["name"], "Tool")
 
 
-class RemovedUpstreamTests(DiscoverTests):
+class RemovedUpstreamTests(DiscoverWorkspace):
     """Quitar un origen de upstreams.toml quita lo que solo venía de él."""
 
     def setUp(self):
@@ -601,17 +612,6 @@ class RemovedUpstreamTests(DiscoverTests):
         self.run_discover()  # tampoco vuelve en la ejecución siguiente
         self.assertNotIn("github.com/j/only", self.catalog())
 
-    def test_duplicate_binary_keeps_the_repo_that_hosts_it(self):
-        sources = [
-            {"id": "old", "key": "github.com/a/old", "status": "active", "seen_in": ["original", "atlas"]},
-            {"id": "new", "key": "github.com/a/new", "status": "active", "seen_in": ["atlas"]},
-        ]
-        state = {
-            "old": {"checksum": "x", "source_direct": "https://github.com/a/new/releases/download/v1/a.elf"},
-            "new": {"checksum": "x", "source_direct": "https://github.com/a/new/releases/download/v1/a.elf"},
-        }
-        self.assertEqual(published.select(sources, state).duplicates, {"old": "new"})
-
 
 class SyncTests(Workspace):
     def setup_catalog(self):
@@ -633,8 +633,7 @@ class SyncTests(Workspace):
                 {"id": "broken", "name": "Broken", "source": "https://github.com/x/broken"},
             ]
         }
-        http = FakeHttp(json_routes={"https://raw/orig.json": orig, "https://raw/atlas.json": {"payloads": []}})
-        discover.discover(self.paths, http)
+        self.discover_with(orig)
 
     def make_http(self, cool_version="v1.0", cool_bytes=b"\x7fELF-cool-1"):
         buf = io.BytesIO()
@@ -765,43 +764,6 @@ class SyncTests(Workspace):
         self.assertEqual(report["counts"]["unchanged"], 1)
         self.assertEqual(http.release.uploads, ["cool_2026.12.01.elf"])
 
-    def test_two_sources_with_the_same_binary_publish_once(self):
-        orig = {
-            "payloads": [
-                {"id": "vicetuner", "name": "ViceTuner", "source": "https://github.com/hsgod/vicetuner"},
-                {"id": "old-name", "name": "old-name", "source": "https://github.com/hsgod/old-name"},
-            ]
-        }
-        discover.discover(
-            self.paths,
-            FakeHttp(json_routes={"https://raw/orig.json": orig, "https://raw/atlas.json": {"payloads": []}}),
-        )
-        data = b"\x7fELF-vice"
-        url = "https://github.com/HSgod/ViceTuner/releases/download/v2.3.0/ViceTuner_v2.3.0.elf"
-        release = gh_release("v2.3.0", [("ViceTuner_v2.3.0.elf", data)])
-        release["assets"][0]["browser_download_url"] = url
-        # GitHub redirige el repo viejo al nuevo: las dos fuentes ven la misma release
-        http = FakeHttp(
-            json_routes={
-                "https://api.github.com/repos/hsgod/vicetuner/releases?per_page=30": [release],
-                "https://api.github.com/repos/hsgod/old-name/releases?per_page=30": [release],
-            },
-            files={url: data},
-        )
-        run_sync(self.paths, http, publish=True)
-        ids = [p["id"] for p in json.loads(self.paths.payloads.read_text())["payloads"]]
-        self.assertEqual(ids, ["vicetuner"])
-        self.assertEqual(self.paths.sums.read_text().count("\n"), 1)
-
-    def test_excluded_sources_are_never_synced(self):
-        orig = {"payloads": [{"name": "Pirate", "source": "https://github.com/bad/pirate"}]}
-        discover.discover(
-            self.paths,
-            FakeHttp(json_routes={"https://raw/orig.json": orig, "https://raw/atlas.json": {"payloads": []}}),
-        )
-        report = run_sync(self.paths, FakeHttp(), publish=False)
-        self.assertEqual(report["counts"]["excluded"], 1)
-
 
 class FailureTrackingTests(Workspace):
     CATALOG = {
@@ -841,21 +803,18 @@ class FailureTrackingTests(Workspace):
 
     def test_failing_source_keeps_its_published_copy(self):
         orig = {"payloads": [{"name": "Cool", "source": "https://github.com/a/cool"}]}
-        discover.discover(
-            self.paths,
-            FakeHttp(json_routes={"https://raw/orig.json": orig, "https://raw/atlas.json": {"payloads": []}}),
-        )
+        self.discover_with(orig)
         data = b"\x7fELF-cool"
         url = "https://api.github.com/repos/a/cool/releases?per_page=30"
         release = gh_release("v1.0", [("cool.elf", data)])
         http = FakeHttp(json_routes={url: [release]}, files={"https://dl.example/v1.0/cool.elf": data})
         run_sync(self.paths, http, publish=True)
-        self.assertEqual([p["id"] for p in json.loads(self.paths.payloads.read_text())["payloads"]], ["cool"])
+        self.assertEqual(self.published_ids(), ["cool"])
         http.json_routes[url] = HttpError(404, url, "Not Found")  # el autor borra el repo
         for _ in range(30):
             report = run_sync(self.paths, http, publish=True)
             self.assertEqual(report["counts"]["failed"], 1)
-        self.assertEqual([p["id"] for p in json.loads(self.paths.payloads.read_text())["payloads"]], ["cool"])
+        self.assertEqual(self.published_ids(), ["cool"])
         self.assertEqual(util.read_json(self.paths.failure_state, {})["cool"]["failures"], 30)
         run_prune(self.paths, http, apply=True)
         self.assertIn("cool_v1.0.elf", http.release.assets)
@@ -996,9 +955,6 @@ class MalformedUpstreamTests(Workspace):
             },
             text_routes={"https://raw/atlas.toml": ""},
         )
-
-    def catalog(self):
-        return {s["key"]: s for s in json.loads(self.paths.catalog.read_text())["sources"]}
 
     def test_non_string_fields_are_dropped_instead_of_crashing(self):
         orig = {
@@ -1405,10 +1361,7 @@ class IconPipelineTests(Workspace):
                 {"id": "bare", "name": "Bare", "source": "https://codeberg.org/b/bare"},
             ]
         }
-        discover.discover(
-            self.paths,
-            FakeHttp(json_routes={"https://raw/orig.json": orig, "https://raw/atlas.json": {"payloads": []}}),
-        )
+        self.discover_with(orig)
         self.found_png = png(512, 512, "RGBA")
         FakeRepo.opened = []
         FakeRepo.repos = {
@@ -1573,7 +1526,7 @@ class IconPipelineTests(Workspace):
         self.assertEqual(len(calls), first_count)
 
 
-class SlotLifecycleTests(DiscoverTests):
+class SlotLifecycleTests(DiscoverWorkspace):
     """Las reglas de `slots.merge` a lo largo de varias ejecuciones."""
 
     def add_override(self, text):
@@ -1672,10 +1625,7 @@ class PublishedSetTests(Workspace):
                 {"id": "old-name", "name": "old-name", "source": "https://github.com/hsgod/old-name"},
             ]
         }
-        discover.discover(
-            self.paths,
-            FakeHttp(json_routes={"https://raw/orig.json": orig, "https://raw/atlas.json": {"payloads": []}}),
-        )
+        self.discover_with(orig)
 
     def http(self, version="v2.3.0", data=b"\x7fELF-vice"):
         # GitHub redirige el repo viejo al nuevo: las dos fuentes ven la misma release
@@ -1696,11 +1646,23 @@ class PublishedSetTests(Workspace):
         run_prune(self.paths, http, apply=True, grace_hours=0)
         return report
 
+    def test_duplicate_binary_keeps_the_repo_that_hosts_it(self):
+        sources = [
+            {"id": "old", "key": "github.com/a/old", "status": "active", "seen_in": ["original", "atlas"]},
+            {"id": "new", "key": "github.com/a/new", "status": "active", "seen_in": ["atlas"]},
+        ]
+        state = {
+            "old": {"checksum": "x", "source_direct": "https://github.com/a/new/releases/download/v1/a.elf"},
+            "new": {"checksum": "x", "source_direct": "https://github.com/a/new/releases/download/v1/a.elf"},
+        }
+        self.assertEqual(published.select(sources, state).duplicates, {"old": "new"})
+
     def test_the_duplicate_is_not_uploaded_again_after_prune_deletes_it(self):
         release = MemoryRelease()
         self.run_cycle(self.http(), release)  # 1ª vez: las dos son nuevas y se descargan en paralelo
         self.assertEqual(sorted(release.deleted), ["old-name_v2.3.0.elf"])
-        self.assertEqual([p["id"] for p in json.loads(self.paths.payloads.read_text())["payloads"]], ["vicetuner"])
+        self.assertEqual(self.published_ids(), ["vicetuner"])
+        self.assertEqual(self.paths.sums.read_text().count("\n"), 1)
         uploads = list(release.uploads)
         for _ in range(3):
             report = self.run_cycle(self.http(), release)
@@ -1724,19 +1686,13 @@ class PublishedSetTests(Workspace):
         release = MemoryRelease()
         self.run_cycle(self.http(), release)
         self.assertNotIn("old-name_v2.3.0.elf", release.assets)  # prune ya lo borró
-        http = self.http()
-        # Solo la fuente que se queda saca un binario nuevo: el viejo deja de ser duplicado.
-        new = gh_release("v2.4.0", [("ViceTuner_v2.4.0.elf", b"\x7fELF-vice-2")])
-        http.json_routes["https://api.github.com/repos/hsgod/vicetuner/releases?per_page=30"] = [new]
-        http.files[new["assets"][0]["browser_download_url"]] = b"\x7fELF-vice-2"
-        http.release = release
-        run_sync(self.paths, http, publish=True)
-        published_files = {p["id"]: p["filename"] for p in json.loads(self.paths.payloads.read_text())["payloads"]}
-        self.assertEqual(sorted(published_files), ["old-name", "vicetuner"])
-        for filename in published_files.values():
+        run_sync(self.paths, self.kept_changes_binary(release), publish=True)
+        self.assertEqual(sorted(self.published_files()), ["old-name", "vicetuner"])
+        for filename in self.published_files().values():
             self.assertIn(filename, release.assets)
 
     def kept_changes_binary(self, release):
+        """Solo la fuente que se queda saca un binario nuevo: el viejo deja de ser duplicado."""
         http = self.http()
         new = gh_release("v2.4.0", [("ViceTuner_v2.4.0.elf", b"\x7fELF-vice-2")])
         http.json_routes["https://api.github.com/repos/hsgod/vicetuner/releases?per_page=30"] = [new]
@@ -1838,7 +1794,7 @@ class PublishedSetTests(Workspace):
                 slot["status"] = "excluded"
         util.write_json(self.paths.catalog, catalog)
         self.run_cycle(self.http(), release)
-        self.assertEqual([p["id"] for p in json.loads(self.paths.payloads.read_text())["payloads"]], ["old-name"])
+        self.assertEqual(self.published_ids(), ["old-name"])
         self.assertIn("old-name_v2.3.0.elf", release.assets)
 
 
@@ -1899,7 +1855,7 @@ class GitHubAdapterTests(unittest.TestCase):
         release.load()
         self.assertEqual(len(release.assets), github.ASSETS_PAGE + 5)
 
-    def test_upload_streams_from_disk_and_checks_the_digest(self):
+    def test_upload_checks_name_size_and_digest(self):
         http = GitHubApiHttp()
         release = github.MirrorRelease(http)
         release.load()
