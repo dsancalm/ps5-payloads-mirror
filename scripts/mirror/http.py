@@ -42,21 +42,21 @@ class HttpError(Exception):
         super().__init__(f"HTTP {status} en {url}: {body[:200]}")
         self.status = status
         self.url = url
-        self.headers = headers or {}
+        self.headers = {k.lower(): v for k, v in (headers or {}).items()}  # las cabeceras no distinguen grafía
 
     def rate_limited(self) -> bool:
         """True si GitHub nos está limitando (429 o 403 con cuota agotada)."""
         if self.status == 429:
             return True
         if self.status == 403:
-            remaining = self.headers.get("X-RateLimit-Remaining") or self.headers.get("x-ratelimit-remaining")
+            remaining = self.headers.get("x-ratelimit-remaining")
             return remaining == "0" or "rate limit" in str(self).lower()
         return False
 
 
 def _retry_after(headers: dict) -> float | None:
-    """Segundos a esperar según `Retry-After` o `X-RateLimit-Reset`."""
-    raw = headers.get("Retry-After") or headers.get("retry-after")
+    """Segundos a esperar según `Retry-After` o `X-RateLimit-Reset` (`headers` en minúsculas)."""
+    raw = headers.get("retry-after")
     if raw:
         try:
             return max(0.0, float(raw))
@@ -66,7 +66,7 @@ def _retry_after(headers: dict) -> float | None:
                 return max(0.0, (when.replace(tzinfo=timezone.utc) - datetime.now(timezone.utc)).total_seconds())
             except ValueError:
                 return None
-    reset = headers.get("X-RateLimit-Reset") or headers.get("x-ratelimit-reset")
+    reset = headers.get("x-ratelimit-reset")
     if reset:
         try:
             return max(0.0, float(reset) - time.time())
@@ -185,7 +185,7 @@ class Http:
         if status == 304 and cached:
             return cached["body"]
         value = json.loads(body.decode("utf-8"))
-        etag = headers.get("ETag") or headers.get("Etag")
+        etag = {k.lower(): v for k, v in headers.items()}.get("etag")
         if use_cache and etag:
             with self._lock:
                 self.cache[url] = {"etag": etag, "body": value}

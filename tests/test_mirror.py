@@ -198,6 +198,33 @@ class HttpClientTests(unittest.TestCase):
         )
         self.assertTrue(error.rate_limited())
 
+    def test_rate_limit_headers_are_read_in_any_case(self):
+        # Un proxy puede reescribir la grafía (Go entrega `X-Ratelimit-Reset`).
+        url = "https://api.github.com/repos/example/repo"
+        headers = {"X-Ratelimit-Remaining": "0", "X-Ratelimit-Reset": str(int(time.time()) + 30)}
+        limited = urllib.error.HTTPError(url, 403, "Forbidden", headers, io.BytesIO(b"forbidden"))
+        with (
+            patch("mirror.http.urllib.request.urlopen", side_effect=[limited, self.Response()]),
+            patch("mirror.http.time.sleep") as sleep,
+            patch("mirror.http.random.uniform", return_value=0),
+        ):
+            status, _headers, _body = Http(attempts=2).request("GET", url)
+        self.assertEqual(status, 200)
+        self.assertGreater(sleep.call_args.args[0], 20)
+
+    def test_etag_is_sent_back_and_304_returns_the_cached_body(self):
+        url = "https://api.github.com/repos/example/repo/releases"
+        for spelling in ("ETag", "etag"):
+            with self.subTest(spelling):
+                first = self.Response(b'[{"tag_name": "v1"}]')
+                first.headers = {spelling: '"abc"'}
+                not_modified = urllib.error.HTTPError(url, 304, "Not Modified", {}, io.BytesIO(b""))
+                with patch("mirror.http.urllib.request.urlopen", side_effect=[first, not_modified]) as open_url:
+                    http = Http(attempts=1)
+                    self.assertEqual(http.get_json(url), [{"tag_name": "v1"}])
+                    self.assertEqual(http.get_json(url), [{"tag_name": "v1"}])
+                self.assertEqual(open_url.call_args.args[0].get_header("If-none-match"), '"abc"')
+
     def test_redirect_to_another_host_does_not_forward_authorization(self):
         import http.server
         import threading
