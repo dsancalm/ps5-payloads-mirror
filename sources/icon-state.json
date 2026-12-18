@@ -484,9 +484,10 @@
     "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/windystrife/ps5-mvfg-fsr4": {
-    "origin": "fallback",
-    "category": "Utilities & Tools",
-    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+    "origin": "auto",
+    "path": "native/tools/vicefx/logo.svg",
+    "blob": "8663d9c88b765e776d2244977187f94a94d11fce",
+    "key": "f2a87e982535206d728bebcd35162e4d52fe5827d22382127ab57a7236648dd9"
   },
   "github.com/windystrife/ps5-vicefx": {
     "origin": "auto",
