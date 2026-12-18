@@ -30,6 +30,8 @@ class _NoCrossHostAuthRedirect(urllib.request.HTTPRedirectHandler):
     `urlopen` copia las cabeceras de la petición original tal cual."""
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if urllib.parse.urlparse(newurl).scheme not in ("http", "https"):  # urllib seguiría a ftp://
+            raise urllib.error.HTTPError(newurl, code, f"redirección no permitida a {newurl}", headers, fp)
         new = super().redirect_request(req, fp, code, msg, headers, newurl)
         if new is not None and urllib.parse.urlparse(newurl).hostname != urllib.parse.urlparse(req.full_url).hostname:
             new.remove_header("Authorization")  # `Request` guarda las cabeceras capitalizadas

@@ -251,14 +251,15 @@ class HttpTests(unittest.TestCase):
             [url.split("/")[2] for url, auth in sent.items() if auth], ["api.github.com", "uploads.github.com"]
         )
 
-    def test_redirect_to_another_host_does_not_forward_authorization(self):
+    def redirecting_server(self, location):
+        """Servidor local: `/y` redirige a `location` (con `{port}`) y lo demás responde `ok`."""
         seen = {}
 
         class Handler(http.server.BaseHTTPRequestHandler):
             def do_GET(self):
-                if self.path == "/y":  # 127.0.0.1 -> localhost: otro host
+                if self.path == "/y":
                     self.send_response(302)
-                    self.send_header("Location", f"http://localhost:{server.server_address[1]}/x")
+                    self.send_header("Location", location.format(port=server.server_address[1]))
                     self.end_headers()
                     return
                 seen["headers"] = dict(self.headers)
@@ -272,10 +273,19 @@ class HttpTests(unittest.TestCase):
         server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
         threading.Thread(target=server.serve_forever, daemon=True).start()
         self.addCleanup(server.shutdown)
-        url = f"http://127.0.0.1:{server.server_address[1]}/y"
+        return f"http://127.0.0.1:{server.server_address[1]}/y", seen
+
+    def test_redirect_to_another_host_does_not_forward_authorization(self):
+        url, seen = self.redirecting_server("http://localhost:{port}/x")  # 127.0.0.1 -> localhost: otro host
         status, _headers, body = Http().request("GET", url, headers={"Authorization": "Bearer SECRET"})
         self.assertEqual((status, body), (200, b"ok"))
         self.assertNotIn("Authorization", seen["headers"])
+
+    def test_a_redirect_to_another_scheme_is_not_followed(self):
+        url, _ = self.redirecting_server("ftp://127.0.0.1:1/p.elf")
+        with self.assertRaises(HttpError) as raised:
+            Http(attempts=1).download(url, self.tmp / "out")
+        self.assertEqual(raised.exception.status, 302)
 
     def test_a_file_is_uploaded_as_a_stream_and_sent_whole_again_on_retry(self):
         path = self.tmp / "payload.elf"
