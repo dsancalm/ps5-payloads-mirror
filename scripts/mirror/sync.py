@@ -199,7 +199,10 @@ def sync_one(
         "updated_at": asset.get("updated_at"),
         "url": source_url,
     }
-    if old and old.get("fingerprint") == fingerprint and old.get("version") == version:
+    is_zip = asset["name"].lower().endswith(".zip")
+    wanted, extracted = slot.get("extract_file"), (old or {}).get("extract_file") or ""
+    new_extract = is_zip and wanted and wanted not in (extracted, extracted.rsplit("/", 1)[-1])
+    if old and old.get("fingerprint") == fingerprint and old.get("version") == version and not new_extract:
         # Un duplicado no se publica, así que da igual que su fichero ya no esté en la Release.
         if release is None or duplicate_of or old.get("filename") in release.assets:
             return "unchanged", old, ""
@@ -217,10 +220,9 @@ def sync_one(
             raise ValueError("el SHA-256 descargado no coincide con el que publica el autor")
         if asset.get("size") and asset["size"] != size:
             raise ValueError("el tamaño descargado no coincide con el que publica el autor")
-        is_zip = asset["name"].lower().endswith(".zip")
         if is_zip:
             payload = workdir / "payload"
-            inner = extract_from_zip(raw, slot.get("extract_file"), payload)
+            inner = extract_from_zip(raw, wanted, payload)
             ext = Path(inner).suffix.lower() if Path(inner).suffix.lower() in PAYLOAD_EXTS else ".elf"
             with open(payload, "rb") as stream:
                 checksum = hashlib.file_digest(stream, "sha256").hexdigest()

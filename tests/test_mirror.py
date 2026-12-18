@@ -682,6 +682,28 @@ class SyncTests(Workspace):
             files=files,
         )
 
+    def test_a_new_extract_file_correction_applies_to_an_unchanged_zip(self):
+        orig = {"payloads": [{"id": "z", "name": "Z", "source": "https://github.com/z/z"}]}
+        self.discover_with(orig)
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as zf:
+            zf.writestr("z.elf", b"\x7fELF-old-loader")
+            zf.writestr("out/z.bin", b"BIN-the-real-payload")
+        rel = gh_release("v1", [("z.zip", buf.getvalue())])
+        http = FakeHttp(
+            json_routes={"https://api.github.com/repos/z/z/releases?per_page=30": [rel]},
+            files={rel["assets"][0]["browser_download_url"]: buf.getvalue()},
+        )
+        run_sync(self.paths, http, publish=True)
+        with open(self.paths.overrides, "a") as stream:
+            stream.write('\n["github.com/z/z"]\nextract_file = "z.bin"\n')
+        self.discover_with(orig)
+        self.assertEqual(run_sync(self.paths, http, publish=True)["counts"]["updated"], 1)
+        payload = json.loads(self.paths.payloads.read_text())["payloads"][0]
+        self.assertEqual(payload["checksum"], sha(b"BIN-the-real-payload"))
+        # Ya aplicada (por nombre sin carpeta, como la extracción), la siguiente pasada no descarga.
+        self.assertEqual(run_sync(self.paths, http, publish=True)["counts"]["unchanged"], 1)
+
     def test_dry_run_plans_without_writing(self):
         self.setup_catalog()
         http = self.make_http()
