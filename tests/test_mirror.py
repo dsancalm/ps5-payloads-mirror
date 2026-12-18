@@ -212,6 +212,13 @@ class HttpTests(unittest.TestCase):
             self.assertEqual(Http(attempts=2).request("GET", self.url)[0], 200)
         self.assertGreater(sleep.call_args.args[0], 20)
 
+    def test_the_rate_limit_reset_only_counts_when_the_quota_is_spent(self):
+        # GitHub manda X-RateLimit-* en todas las respuestas, también en un 503 pasajero.
+        headers = {"X-RateLimit-Remaining": "4990", "X-RateLimit-Reset": str(int(time.time()) + 3000)}
+        with serving(http_error(503, headers), FakeResponse()) as (_, sleep):
+            self.assertEqual(Http(attempts=2).request("GET", self.url)[0], 200)
+        sleep.assert_called_once_with(2)
+
     def test_etag_is_sent_back_and_304_returns_the_cached_body(self):
         for spelling in ("ETag", "etag"):
             with self.subTest(spelling):

@@ -72,7 +72,7 @@ def _retry_after(headers: dict) -> float | None:
             except ValueError:
                 return None
     reset = headers.get("x-ratelimit-reset")
-    if reset:
+    if reset and headers.get("x-ratelimit-remaining") == "0":  # GitHub lo manda en todas las respuestas
         try:
             return max(0.0, float(reset) - time.time())
         except ValueError:
