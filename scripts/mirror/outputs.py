@@ -157,7 +157,7 @@ def prune(paths: Paths, release, apply: bool, grace_hours: float = PRUNE_GRACE_H
     retired_before = util.read_json(paths.retired, {})
     retired: dict[str, str] = {}
     now = util.now_utc()
-    removed, waiting = [], []
+    removed = []
     for name in sorted(release.assets):
         if name in wanted:
             continue
@@ -168,7 +168,6 @@ def prune(paths: Paths, release, apply: bool, grace_hours: float = PRUNE_GRACE_H
             since, age = now.isoformat(), 0.0  # fecha rota: cuenta como recién retirado
         if age < grace_hours * 3600:
             retired[name] = since
-            waiting.append(name)
             continue
         removed.append(name)
         if apply:
@@ -176,7 +175,7 @@ def prune(paths: Paths, release, apply: bool, grace_hours: float = PRUNE_GRACE_H
     if apply and (retired or paths.retired.exists()):
         util.write_json(paths.retired, dict(sorted(retired.items())))
     util.log(
-        f"prune: {len(removed)} ficheros borrados, {len(waiting)} en espera de {grace_hours:g} h"
+        f"prune: {len(removed)} ficheros borrados, {len(retired)} en espera de {grace_hours:g} h"
         + ("" if apply else " (simulación)")
     )
     return removed

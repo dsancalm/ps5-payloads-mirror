@@ -55,7 +55,7 @@ REPO_URL = re.compile(r"^https?://([^/\s]+)/([^/\s]+)/([^/\s#?]+)")
 
 def source_key(url: str | None) -> str | None:
     """`https://GitHub.com/Owner/Repo/releases` -> `github.com/owner/repo`."""
-    if not isinstance(url, str) or not url:
+    if not isinstance(url, str):
         return None
     match = REPO_URL.match(url.strip())
     if not match:
@@ -69,7 +69,7 @@ def source_key(url: str | None) -> str | None:
 
 def repo_url(key: str, display: str | None = None) -> str:
     """URL de navegador del repo; conserva mayúsculas si las conocemos."""
-    if isinstance(display, str) and source_key(display) == key:
+    if source_key(display) == key:
         host, owner, repo = REPO_URL.match(display.strip()).groups()
         return f"https://{host.lower()}/{owner}/{repo.removesuffix('.git')}"
     return f"https://{key}"

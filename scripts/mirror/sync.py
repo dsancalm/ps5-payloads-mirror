@@ -116,10 +116,7 @@ def pick_asset(
             rx = re.compile(pattern, re.I)
         except re.error as err:
             raise ValueError(f"asset_pattern no válido ({err})") from None
-        matches = [a for a in assets if rx.search(a["name"])]
-        if not matches:
-            return None
-        usable = matches
+        usable = [a for a in assets if rx.search(a["name"])]
     hints = ([{"asset": previous_asset, "version": previous_version}] if previous_asset else []) + slot.get("hints", [])
     for hint in hints:
         if hint["asset"] in names and names[hint["asset"]] in usable:
@@ -213,8 +210,7 @@ def sync_one(
     workdir = paths.downloads / slot["id"]
     shutil.rmtree(workdir, ignore_errors=True)
     try:
-        workdir.mkdir(parents=True)
-        raw = workdir / "upstream.bin"
+        raw = workdir / "upstream.bin"  # `download` crea el directorio
         size, digest = http.download(source_url, raw)
         expected = github.asset_digest(asset)
         if expected and expected != digest:
@@ -285,7 +281,6 @@ def _update_failure_state(paths: Paths, catalog: dict, results: list[dict], issu
         slot_id = result["id"]
         if result["status"] in ("updated", "unchanged"):
             failures.pop(slot_id, None)
-            continue
         if result["status"] != "failed" or result.get("transient"):
             continue
         entry = failures.setdefault(slot_id, {"failures": 0, "warned": False})

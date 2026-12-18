@@ -20,7 +20,7 @@ from . import util
 from .paths import MAX_DOWNLOAD, USER_AGENT
 
 MAX_RATE_WAIT = 120  # segundos: nunca se espera más de esto por una sola petición
-RETRYABLE = (408, 429, 500, 502, 503, 504)
+RETRYABLE = (408, 500, 502, 503, 504)  # el 429 va en `rate_limited`
 NETWORK_BACKOFF = 2  # segundos por intento tras un error de red
 NETWORK_ERRORS = (urllib.error.URLError, http.client.HTTPException, TimeoutError, ConnectionError, ssl.SSLError)
 
@@ -33,7 +33,7 @@ class _NoCrossHostAuthRedirect(urllib.request.HTTPRedirectHandler):
         if urllib.parse.urlparse(newurl).scheme not in ("http", "https"):  # urllib seguiría a ftp://
             raise urllib.error.HTTPError(newurl, code, f"redirección no permitida a {newurl}", headers, fp)
         new = super().redirect_request(req, fp, code, msg, headers, newurl)
-        if new is not None and urllib.parse.urlparse(newurl).hostname != urllib.parse.urlparse(req.full_url).hostname:
+        if urllib.parse.urlparse(newurl).hostname != urllib.parse.urlparse(req.full_url).hostname:
             new.remove_header("Authorization")  # `Request` guarda las cabeceras capitalizadas
         return new
 
@@ -54,12 +54,9 @@ class HttpError(Exception):
         self.headers = _lower(headers)
 
     def rate_limited(self) -> bool:
-        if self.status == 429:
-            return True
         if self.status == 403:
-            remaining = self.headers.get("x-ratelimit-remaining")
-            return remaining == "0" or "rate limit" in str(self).lower()
-        return False
+            return self.headers.get("x-ratelimit-remaining") == "0" or "rate limit" in str(self).lower()
+        return self.status == 429
 
 
 def _retry_after(headers: dict) -> float | None:
@@ -75,10 +72,8 @@ def _retry_after(headers: dict) -> float | None:
                 return None
     reset = headers.get("x-ratelimit-reset")
     if reset and headers.get("x-ratelimit-remaining") == "0":  # GitHub lo manda en todas las respuestas
-        try:
+        with contextlib.suppress(ValueError):
             return max(0.0, float(reset) - time.time())
-        except ValueError:
-            return None
     return None
 
 
@@ -103,17 +98,14 @@ class Http:
             self.calls += 1
         return urllib.request.urlopen(req, timeout=timeout)
 
-    def _headers(self, url: str, extra: dict | None = None) -> dict:
+    def _headers(self, url: str, extra: dict) -> dict:
         headers = {"User-Agent": USER_AGENT}
-        host = urllib.parse.urlparse(url).hostname or ""
-        if host in {"api.github.com", "uploads.github.com"}:
+        if urllib.parse.urlparse(url).hostname in {"api.github.com", "uploads.github.com"}:
             headers["Accept"] = "application/vnd.github+json"
             headers["X-GitHub-Api-Version"] = "2022-11-28"
             if self.token:
                 headers["Authorization"] = f"Bearer {self.token}"
-        if extra:
-            headers.update(extra)
-        return headers
+        return headers | extra
 
     def _wait(self, url: str, err: HttpError, attempt: int) -> bool:
         """Espera antes de reintentar; no viola un Retry-After demasiado largo."""
@@ -181,7 +173,7 @@ class Http:
     def get_json(self, url: str, use_cache: bool = True):
         with self._lock:
             cached = self.cache.get(url) if use_cache else None
-        extra = {"If-None-Match": cached["etag"]} if cached and cached.get("etag") else None
+        extra = {"If-None-Match": cached["etag"]} if cached else None
         status, headers, body = self.request("GET", url, headers=extra)
         if status == 304 and cached:
             return cached["body"]

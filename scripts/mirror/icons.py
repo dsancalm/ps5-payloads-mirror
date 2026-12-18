@@ -312,7 +312,7 @@ class IconResolver:
         if isinstance(manual, str):
             return self._manual(slot, old, raw_image_url(manual.strip()))
         wanted = slot.get("icon_key")
-        if isinstance(wanted, str) and wanted:
+        if wanted:
             data = self.upstream.get(wanted) or self.store.get(wanted)
             if valid_icon(data):
                 self.store.add(data, key=wanted)
