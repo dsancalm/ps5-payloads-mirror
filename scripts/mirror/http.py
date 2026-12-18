@@ -95,6 +95,8 @@ class Http:
                 util.write_json(self.cache_path, self.cache)
 
     def _open(self, req: urllib.request.Request, timeout: int):
+        if req.type not in ("http", "https"):  # urllib también abre file://: un forge ajeno leería el disco
+            raise ValueError(f"esquema no permitido: {req.full_url}")
         with self._lock:
             self.calls += 1
         return urllib.request.urlopen(req, timeout=timeout)

@@ -307,6 +307,20 @@ class HttpTests(unittest.TestCase):
             with self.subTest(first), serving(first, FakeResponse(b"ok")):
                 self.assertEqual(Http(attempts=2).download("https://dl/x", self.tmp / "x")[0], 2)
 
+    def test_only_http_and_https_urls_are_fetched(self):
+        # Un forge ajeno podría dar `file:///proc/self/environ` y acabaría en la Release pública.
+        secret = self.tmp / "secret"
+        secret.write_text("GITHUB_TOKEN=x")
+        http = Http(attempts=3)
+        for fetch in (
+            lambda url: http.request("GET", url),
+            lambda url: http.download(url, self.tmp / "out"),
+        ):
+            for url in (secret.as_uri(), "ftp://example.org/p.elf"):
+                with self.subTest(url), self.assertRaises(ValueError):
+                    fetch(url)
+        self.assertFalse((self.tmp / "out").exists())
+
     def test_a_missing_file_fails_at_once_with_the_server_message(self):
         with serving(http_error(404, body=b"private repository")) as (open_url, _):
             with self.assertRaises(HttpError) as raised:
