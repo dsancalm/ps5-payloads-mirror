@@ -1000,6 +1000,9 @@ class FailureTrackingTests(Workspace):
         self.assertEqual(self.published_ids(), ["cool"])
         outputs.prune(self.paths, self.http.release, apply=True)
         self.assertIn("cool_v1.0.elf", self.http.release.assets)
+        self.http.add_release(self.URL, "v1.0", [("cool.elf", b"\x7fELF-cool")])
+        run_sync(self.paths, self.http)
+        self.assertEqual(self.failures(), {})  # volver sin cambios también lo pone a cero
 
     def test_the_issue_does_not_mention_users_named_in_the_error(self):
         self.http.json_routes[self.URL] = LookupError("ningún fichero de la release @octocat encaja")
@@ -1019,8 +1022,11 @@ class FailureTrackingTests(Workspace):
         for status in (0, 429, 503):  # sin respuesta, rate limit, 5xx
             self.fail_sync(status)
             self.assertEqual(self.failures(), {}, status)
+        self.fail_sync(404, times=2)
+        self.fail_sync(503)  # tampoco pone el contador a cero
+        self.assertEqual(self.failures()["cool"]["failures"], 2)
         self.fail_sync(404)
-        self.assertEqual(self.failures()["cool"]["failures"], 1)
+        self.assertEqual(len(self.http.issues.opened), 1)
 
     def test_sources_no_longer_active_are_forgotten(self):
         self.fail_sync()
