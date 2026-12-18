@@ -443,8 +443,26 @@ class UnitTests(unittest.TestCase):
             (["a.elf"], pattern, {}, None),  # ...y puede no encontrar nada
             (["other-ps5.elf", "cool-1.3.elf"], {}, previous, "cool-1.3.elf"),  # sigue el nombre anterior
             (["README.md", "source.tar.gz"], {}, {}, None),
+            (
+                ["cool-ps5.elf", "cool-lite.elf"],
+                {},
+                {"previous_asset": "cool-lite.elf"},
+                "cool-lite.elf",
+            ),  # sin versión
+            (
+                ["cool-ps5.elf", "cool-lite.elf"],
+                {"asset_pattern": "ps5"},
+                {"previous_asset": "cool-lite.elf"},
+                "cool-ps5.elf",
+            ),
+            (["coolpayload.elf", "coolpayload-prospero.elf"], {}, {}, "coolpayload-prospero.elf"),
+            (["x.elf", "coolpayload.elf"], {}, {}, "coolpayload.elf"),  # palabras del repo
+            (["coolpayload-debug.elf", "coolpayload-final-build.elf"], {}, {}, "coolpayload-final-build.elf"),
+            (["coolpayload.bin", "coolpayload.elf"], {}, {}, "coolpayload.elf"),
+            (["coolpayload.elf", "coolpayload.bin"], {"hints": [{"asset": "old.bin"}]}, {}, "coolpayload.bin"),
+            (["other-ps4.elf"], {}, {}, None),  # nada que se parezca: mejor fallar que publicar otro
         ):
-            with self.subTest(names):
+            with self.subTest(names=names, extra=extra, kw=kw):
                 assets = [{"name": n, "browser_download_url": "u/" + n} for n in names]
                 asset = sync.pick_asset(assets, {**slot, **extra}, **kw)
                 self.assertEqual(asset and asset["name"], picked)
@@ -862,6 +880,11 @@ class SyncTests(Workspace):
         self.assertEqual((report["counts"]["planned"], report["counts"]["failed"]), (2, 1))
         self.assertFalse(self.paths.payloads.exists())
         self.assertEqual(http.release.uploads, [])
+        self.assertFalse(self.paths.state.exists() or self.paths.failure_state.exists())  # ni cuenta fallos
+        run_sync(self.paths, http)
+        http.release.delete("cool_v1.0.elf")
+        run_sync(self.paths, self.http(release=http.release), publish=False, only="zipped")
+        self.assertNotIn("cool_v1.0.elf", http.release.assets)  # tampoco sube lo que falta de las demás
 
     def test_publish_then_unchanged_then_update_then_prune(self):
         http = self.http()
@@ -957,6 +980,27 @@ class SyncTests(Workspace):
         self.assertEqual((report["counts"]["failed"], report["counts"]["planned"]), (2, 1))
         cool = next(r for r in report["results"] if r["id"] == "cool")
         self.assertIn("asset_pattern", cool["reason"])
+
+    def test_the_file_an_upstream_points_to_is_the_one_published(self):
+        lite = "https://github.com/o/{0}/releases/download/v1/{0}-lite.elf"
+        self.discover_with(
+            {
+                "payloads": [
+                    {"name": "Tool", "source": "https://github.com/o/tool", "source_direct": lite.format("tool")},
+                    {"name": "Kit", "source": "https://github.com/o/kit", "url": lite.format("kit")},
+                ]
+            }
+        )
+        http = FakeHttp()
+        for name in ("tool", "kit"):
+            http.add_release(
+                gh_api(f"o/{name}"), "v2", [(f"{name}-ps5.elf", b"A"), (f"{name}-lite.elf", name.encode())]
+            )
+        run_sync(self.paths, http)
+        state = util.read_json(self.paths.state, {})
+        self.assertEqual(
+            {k: v["source_asset"] for k, v in state.items()}, {"tool": "tool-lite.elf", "kit": "kit-lite.elf"}
+        )
 
     def test_an_empty_catalog_deletes_nothing(self):
         util.write_json(self.paths.payloads, EMPTY)
