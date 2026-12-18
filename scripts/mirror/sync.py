@@ -61,9 +61,9 @@ def latest_release(http: Http, key: str, include_prereleases: bool) -> dict:
         releases = http.get_json(url)
         if not isinstance(releases, list):
             raise LookupError("respuesta inesperada de la API de releases")
-        published = [r for r in releases if isinstance(r, dict) and not r.get("draft")]
-        saw_published = saw_published or bool(published)
-        for release in published:
+        listed = [r for r in releases if isinstance(r, dict) and not r.get("draft")]
+        saw_published = saw_published or bool(listed)
+        for release in listed:
             if include_prereleases or not release.get("prerelease"):
                 return release
         if len(releases) < PAGE_SIZE:
@@ -235,7 +235,7 @@ def sync_one(
             f"({', '.join(a['name'] for a in assets) or 'sin ficheros'})"
         )
     version = release_version(rel)
-    published = release_date(rel)
+    release_day = release_date(rel)
     source_url = asset["browser_download_url"]
     fingerprint = {
         "asset_id": asset.get("id"),
@@ -288,7 +288,7 @@ def sync_one(
         "filename": name,
         "checksum": checksum,
         "size": size,
-        "last_update": published or util.now_utc().date().isoformat(),
+        "last_update": release_day or util.now_utc().date().isoformat(),
         "source_asset": asset["name"],
         "source_direct": source_url,
         "fingerprint": fingerprint,
@@ -325,7 +325,7 @@ def _update_failure_state(paths: Paths, catalog: dict, results: list[dict], issu
     Solo avisa: la fuente sigue activa y su última copia buena sigue publicada.
     """
     failures = util.read_json(paths.failure_state, {})
-    published = util.read_json(paths.state, {})
+    copies = util.read_json(paths.state, {})
     by_id = {s["id"]: s for s in catalog["sources"]}
     now = util.now_utc().isoformat()
     for result in results:
@@ -348,9 +348,7 @@ def _update_failure_state(paths: Paths, catalog: dict, results: list[dict], issu
         slot = by_id[slot_id]
         safe_reason = util.cell(entry.get("last_error", ""), 300)
         kept = (
-            "sigue publicada su última copia buena"
-            if slot_id in published
-            else "todavía no tiene ninguna copia publicada"
+            "sigue publicada su última copia buena" if slot_id in copies else "todavía no tiene ninguna copia publicada"
         )
         entry["warned"] = issues.open(
             f"Payload con fallos repetidos: {slot_id}",
@@ -380,33 +378,48 @@ def sync(paths: Paths, http: Http, publish: bool, only: str | None = None, relea
     duplicates = published.select(catalog["sources"], state).duplicates
     duplicate_of = {dup: state[kept]["checksum"] for dup, kept in duplicates.items()}
     counts = {"unchanged": 0, "updated": 0, "planned": 0, "failed": 0, "excluded": 0}
-    results = []
+    by_id: dict[str, dict] = {}  # resultado de cada fuente
     active = []
     for slot in catalog["sources"]:
         if only and only not in (slot["id"], slot["key"], slot["name"]):
             continue
         if slot["status"] != "active":
             counts["excluded"] += 1
-            results.append({"id": slot["id"], "status": "excluded", "reason": slot.get("reason")})
+            by_id[slot["id"]] = {"id": slot["id"], "status": "excluded", "reason": slot.get("reason")}
             continue
         active.append(slot)
+
+    def collect(slot, status, record, reason, transient):
+        previous = by_id.get(slot["id"])
+        if previous:
+            counts[previous["status"]] -= 1
+        counts[status] += 1
+        if record is not None:
+            state[slot["id"]] = record
+        if status in ("updated", "planned"):
+            util.log(f"{status}: {slot['id']} {reason}".rstrip())
+        by_id[slot["id"]] = {"id": slot["id"], "status": status, "reason": reason, "transient": transient}
+
     # En paralelo: cada payload es I/O (API + descarga + subida) y su directorio
-    # de trabajo es propio, así que no hay colisiones. El estado se actualiza
-    # en el hilo principal al recoger cada resultado.
+    # de trabajo es propio, así que no hay colisiones.
     with ThreadPoolExecutor(max_workers=SYNC_WORKERS) as pool:
         futures = [
             pool.submit(_sync_slot, slot, state, http, release, paths, publish, duplicate_of.get(slot["id"]))
             for slot in active
         ]
         for future in as_completed(futures):
-            slot, status, record, reason, transient = future.result()
-            counts[status] += 1
-            if record is not None:
-                state[slot["id"]] = record
-            if status in ("updated", "planned"):
-                util.log(f"{status}: {slot['id']} {reason}".rstrip())
-            results.append({"id": slot["id"], "status": status, "reason": reason, "transient": transient})
-    results.sort(key=lambda r: r["id"])
+            collect(*future.result())  # en el hilo principal: el estado no se toca desde los hilos
+    if publish:
+        # Un duplicado cuyo fichero ya se borró deja de serlo si la fuente que se
+        # quedaba ha cambiado de binario en esta misma ejecución: ahora se publica,
+        # así que se sube antes de que build_outputs lo ponga en payloads.json.
+        synced = {s["id"] for s in active}
+        for slot in published.select(catalog["sources"], state).slots:
+            if slot["id"] in synced and state[slot["id"]]["filename"] not in release.assets:
+                collect(*_sync_slot(slot, state, http, release, paths, publish, None))
+                if state[slot["id"]]["filename"] not in release.assets:
+                    util.log(f"::error::{slot['id']}: se publica sin su fichero en la Release")
+    results = sorted(by_id.values(), key=lambda r: r["id"])
     if publish:
         active_ids = {s["id"] for s in catalog["sources"] if s["status"] == "active"}
         state = {k: v for k, v in state.items() if k in active_ids}

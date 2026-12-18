@@ -16,7 +16,7 @@ Las alertas se envían **solo como GitHub Issues**; no se usa webhook. El workfl
 
 ## Binarios duplicados
 
-Si dos fuentes activas dan exactamente el mismo binario (mismo SHA-256; suele ser un repo renombrado que un catálogo de origen sigue listando con el nombre viejo), se publica solo una: la del repo que aloja de verdad el fichero o, si no, la que siguen más catálogos. Lo decide `scripts/mirror/published.py`, y lo consultan los tres pasos que dependen de ello: `sync` no vuelve a subir la copia repetida, `build_outputs` la deja fuera de `payloads.json` y `prune` la borra de la Release. El log de cada ejecución lo anota; si el duplicado no va a cambiar, conviene añadirlo a `overrides.toml` con `skip = true`.
+Si dos fuentes activas dan exactamente el mismo binario (mismo SHA-256; suele ser un repo renombrado que un catálogo de origen sigue listando con el nombre viejo), se publica solo una: la del repo que aloja de verdad el fichero o, si no, la que siguen más catálogos. Lo decide `scripts/mirror/published.py`: `sync` lo consulta para no volver a subir la copia repetida y `build_outputs` para dejarla fuera de `payloads.json`; después `prune` borra de la Release lo que `payloads.json` ya no lista. Solo la primera vez (las dos fuentes son nuevas o reciben a la vez una versión nueva) se sube la copia repetida, que se borra pasadas 24 h. El log de cada ejecución lo anota; si el duplicado no va a cambiar, conviene añadirlo a `overrides.toml` con `skip = true`.
 
 ## Validación antes de publicar
 

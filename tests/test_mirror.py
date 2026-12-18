@@ -1496,10 +1496,17 @@ class IconPipelineTests(Workspace):
         util.write_json(self.paths.state, {})
         outputs.build_outputs(self.paths)
         self.assertNotIn(found["key"], json.loads(self.paths.icons.read_text())["icons"])
-        # Dentro de la semana sin revisar repos, se vuelve a sacar de su repo en vez de
-        # cambiarlo por el de categoría.
+        # El mismo día no se vuelve a abrir el repo, pero tampoco pasa a ser el de categoría.
         FakeRepo.opened = []
         icons.icons(self.paths, self.http(), open_repo=FakeRepo)
+        self.assertEqual(FakeRepo.opened, [])
+        self.assertEqual(util.read_json(self.paths.icon_state, {})["github.com/f/found"], found)
+        # Otro día, dentro de la semana sin revisar repos, se vuelve a sacar de su repo.
+        checks = util.read_json(self.paths.icon_checks, {})
+        checks["github.com/f/found"] = "2000-01-01"
+        util.write_json(self.paths.icon_checks, checks)
+        with patch.object(icons, "ICON_RECHECK_DAYS", 10**6):
+            icons.icons(self.paths, self.http(), open_repo=FakeRepo)
         self.assertEqual(FakeRepo.opened, ["github.com/f/found"])
         self.assertEqual(util.read_json(self.paths.icon_state, {})["github.com/f/found"], found)
         self.assertIn(found["key"], json.loads(self.paths.icons.read_text())["icons"])
@@ -1572,6 +1579,19 @@ class SlotLifecycleTests(DiscoverTests):
         self.assertEqual((extra["name"], extra["category"]), ("Extra", DEFAULT_CATEGORY))
         self.assertNotIn("overridden", extra)
 
+    def test_an_orphan_from_an_older_catalog_keeps_its_corrected_values(self):
+        self.add_override('["github.com/b/extra"]\nname = "Renamed"')
+        discover.discover(self.paths, self.http())
+        catalog = util.read_json(self.paths.catalog, {})
+        for slot in catalog["sources"]:
+            slot.pop("overridden", None)  # catálogo de antes de este campo
+        util.write_json(self.paths.catalog, catalog)
+        discover.discover(self.paths, self.http(atlas={"payloads": []}))
+        self.assertNotIn("overridden", self.catalog()["github.com/b/extra"])
+        self.remove_override()
+        discover.discover(self.paths, self.http(atlas={"payloads": []}))
+        self.assertEqual(self.catalog()["github.com/b/extra"]["name"], "Renamed")  # no se sabe el original
+
     def test_an_override_id_only_names_new_sources(self):
         discover.discover(self.paths, self.http())
         self.add_override('["github.com/b/extra"]\nid = "renamed-id"')
@@ -1641,6 +1661,22 @@ class PublishedSetTests(Workspace):
         self.assertLessEqual(len(release.uploads) - before, 2)
         self.assertIn("vicetuner_v2.4.0.elf", release.assets)
         self.assertNotIn("old-name_v2.4.0.elf", release.assets)
+
+    def test_a_dropped_duplicate_is_uploaded_when_the_kept_source_changes_binary(self):
+        release = MemoryRelease()
+        self.run_cycle(self.http(), release)
+        self.assertNotIn("old-name_v2.3.0.elf", release.assets)  # prune ya lo borró
+        http = self.http()
+        # Solo la fuente que se queda saca un binario nuevo: el viejo deja de ser duplicado.
+        new = gh_release("v2.4.0", [("ViceTuner_v2.4.0.elf", b"\x7fELF-vice-2")])
+        http.json_routes["https://api.github.com/repos/hsgod/vicetuner/releases?per_page=30"] = [new]
+        http.files[new["assets"][0]["browser_download_url"]] = b"\x7fELF-vice-2"
+        http.release = release
+        run_sync(self.paths, http, publish=True)
+        published_files = {p["id"]: p["filename"] for p in json.loads(self.paths.payloads.read_text())["payloads"]}
+        self.assertEqual(sorted(published_files), ["old-name", "vicetuner"])
+        for filename in published_files.values():
+            self.assertIn(filename, release.assets)
 
     def test_a_changed_listing_of_the_same_binary_is_not_uploaded(self):
         release = MemoryRelease()

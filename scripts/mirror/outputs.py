@@ -259,10 +259,10 @@ def validate(paths: Paths) -> list[str]:
         f"payloads.json/{'/'.join(str(p) for p in err.absolute_path)}: {err.message}"
         for err in validator.iter_errors(document)
     ]
-    icons = util.read_json(paths.icons, {}).get("icons", {})
+    store = IconStore(paths.icons)
     items = document.get("payloads") or []
     for item in items:
-        if isinstance(item, dict) and item.get("icon_key") and item["icon_key"] not in icons:
+        if isinstance(item, dict) and item.get("icon_key") and item["icon_key"] not in store:
             errors.append(f"{item.get('id')}: icon_key {item['icon_key']} no está en icons.json")
     with_icon = sum(1 for item in items if isinstance(item, dict) and item.get("icon_key"))
     if items and with_icon < len(items) * ICON_COVERAGE_WARN:

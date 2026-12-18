@@ -12,7 +12,8 @@ Reglas (los tests de `SlotLifecycleTests` las fijan):
 - Huérfana: la fuente que ningún origen lista ya. Se conserva con su copia
   (sin `seen_in`), pero no si venía solo de un origen quitado o si estaba
   excluida y su `skip` ya no está. Al quitar una corrección, sus campos
-  vuelven al valor anterior a ella.
+  vuelven al valor anterior a ella (salvo en huérfanas de antes de que el
+  catálogo guardara `overridden`: esas se quedan con el valor corregido).
 """
 
 from __future__ import annotations
@@ -131,6 +132,9 @@ def merge(
     # - las excluidas cuyo `skip` ya no está: no tienen copia que conservar, y
     #   sin esto volverían como activas al quitar el skip.
     labels = {label for label, _ in layers}
+    # Huérfanas de un catálogo anterior a `overridden`: ya no se sabe qué valor
+    # tenían antes de su corrección, así que no se puede deshacer.
+    unknown_original: set[str] = set()
     for key, old in previous.items():
         if key in merged:
             continue
@@ -141,6 +145,8 @@ def merge(
         slot = {k: v for k, v in old.items() if k not in ("status", "reason", "new", "overridden")}
         # Lo que puso una corrección vuelve al valor que tenía antes de ella: si la
         # corrección sigue en overrides.toml, se aplica otra vez justo debajo.
+        if "overridden" not in old:
+            unknown_original.add(key)
         for fld, original in (old.get("overridden") or {}).items():
             if original is None:
                 slot.pop(fld, None)
@@ -159,7 +165,7 @@ def merge(
         for fld, value in override.items():
             if fld in ("skip", "reason") or not override_field_ok(fld, value):
                 continue
-            if fld != "id":  # el id va aparte: ver assign_ids
+            if fld != "id" and key not in unknown_original:  # el id va aparte: ver assign_ids
                 slot.setdefault("overridden", {}).setdefault(fld, slot.get(fld))
             slot[fld] = value
         if skip:

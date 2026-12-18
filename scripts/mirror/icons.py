@@ -384,13 +384,20 @@ class IconResolver:
             util.log(
                 f"::warning::{key}: el icono {wanted[:12]} del repo de origen no está disponible; lo busco en su repo"
             )
-        auto_kept = old and old.get("origin") == "auto" and old.get("key") in self.store
+        auto = bool(old) and old.get("origin") == "auto"
         last = self.checks.get(key)
         recent = last and (self.today - datetime.fromisoformat(last).date()).days < ICON_RECHECK_DAYS
-        # Un icono del repo que ya no está en icons.json (no se publicó) se vuelve a buscar aunque sea pronto.
-        if recent and (auto_kept or not (old and old.get("origin") == "auto")):
-            # El de categoría se rehace siempre: así sigue al dibujo y a la categoría actuales.
-            return old if auto_kept else self.fallback(slot)
+        if recent:
+            if auto and old.get("key") in self.store:
+                return old
+            # Un icono del repo que ya no está en icons.json (la fuente no se publicó)
+            # se vuelve a buscar aunque sea pronto, como mucho una vez al día; entre
+            # tanto se deja como está para no alternar con el de categoría.
+            if auto and last == self.today.isoformat():
+                return old
+            if not auto:
+                # El de categoría se rehace siempre: así sigue al dibujo y a la categoría actuales.
+                return self.fallback(slot)
         try:
             found = self._search_repo(key, old)
         finally:
