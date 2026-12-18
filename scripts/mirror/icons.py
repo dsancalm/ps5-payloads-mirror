@@ -129,6 +129,8 @@ def image_to_icon(raw: bytes, strict: bool = False) -> str:
         img = ImageOps.exif_transpose(opened)
         if strict and (min(width, height) < ICON_MIN_SIDE or max(width, height) > 2 * min(width, height)):
             raise ValueError(f"imagen de {width}x{height}: no parece un icono")
+        if img.mode in ("I", "I;16"):  # gris de 16 bits: convert("RGB") lo satura a blanco
+            img = img.convert("I").point(lambda v: v / 256, "L")
         alpha = img.mode in ("RGBA", "LA", "PA") or "transparency" in img.info
         img = img.convert("RGBA" if alpha else "RGB")
         if alpha and img.getchannel("A").getextrema()[0] >= 250:

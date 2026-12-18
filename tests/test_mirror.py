@@ -1150,6 +1150,14 @@ class IconImageTests(unittest.TestCase):
         Image.new("RGB", (64, 64), (0, 0, 255)).save(buf, format="WEBP")
         self.assert_payload_manager_icon(icons.image_to_icon(buf.getvalue()))
 
+    def test_16_bit_grayscale_keeps_its_gray(self):
+        img = Image.new("I;16", (64, 64))
+        img.putdata([32768] * 64 * 64)  # gris medio en 16 bits: 128 en 8 bits
+        buf = io.BytesIO()
+        img.save(buf, format="PNG")
+        gray = decode(icons.image_to_icon(buf.getvalue())).convert("L").getpixel((32, 32))
+        self.assertAlmostEqual(gray, 128, delta=2)
+
     def test_automatic_search_rejects_banners_and_favicons(self):
         for size in ((600, 100), (32, 32)):
             with self.assertRaises(ValueError):
