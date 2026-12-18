@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=80", "wheel"]
+requires = ["setuptools>=80"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -14,7 +14,6 @@ dynamic = ["dependencies"]
 [project.optional-dependencies]
 dev = [
   "pre-commit>=4.4,<5",
-  "pytest>=9,<10",
   "ruff==0.17.7",
 ]
 
@@ -31,23 +30,12 @@ dependencies = {file = ["requirements.txt"]}
 where = ["scripts"]
 include = ["mirror*"]
 
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "-ra"
-
 [tool.ruff]
-target-version = "py311"
 line-length = 120
 src = ["scripts"]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I"]
-ignore = ["E501"]
-
-[tool.ruff.lint.per-file-ignores]
-"tests/test_mirror.py" = ["E402"]
 
 [tool.ruff.format]
-quote-style = "double"
-indent-style = "space"
 line-ending = "lf"

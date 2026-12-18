@@ -22,10 +22,10 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from mirror import discover, github, icons, outputs, published, slots, sync, util  # noqa: E402
-from mirror.__main__ import main as mirror_main  # noqa: E402
-from mirror.http import Http, HttpError  # noqa: E402
-from mirror.paths import DEFAULT_CATEGORY, MAX_DOWNLOAD, RELEASE_TAG, REPO, Paths  # noqa: E402
+from mirror import discover, github, icons, outputs, published, slots, sync, util
+from mirror.__main__ import main as mirror_main
+from mirror.http import Http, HttpError
+from mirror.paths import DEFAULT_CATEGORY, MAX_DOWNLOAD, RELEASE_TAG, REPO, Paths
 
 # Las pruebas provocan avisos a propósito: sin el prefijo "::warning::" el CI no los
 # convierte en anotaciones, que quedan para avisos reales.
