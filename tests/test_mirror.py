@@ -1,7 +1,9 @@
 """Tests sin red: un cliente HTTP falso sirve los repos de origen, y la Release del
 mirror y las issues son adaptadores en memoria (los de GitHub se prueban aparte)."""
 
+import base64
 import hashlib
+import http.server
 import io
 import json
 import random
@@ -14,7 +16,7 @@ import time
 import unittest
 import urllib.error
 import zipfile
-from datetime import timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
 from unittest.mock import patch
 
@@ -135,23 +137,26 @@ def run_prune(paths, http, **kw):
     return outputs.prune(paths, http.release, **kw)
 
 
+class FakeResponse:
+    """Lo que devuelve `urlopen`."""
+
+    status = 200
+
+    def __init__(self, body=b'{"ok":true}', headers=None):
+        self.stream = io.BytesIO(body)
+        self.headers = headers or {}
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_args):
+        return False
+
+    def read(self, size=-1):
+        return self.stream.read(size)
+
+
 class HttpClientTests(unittest.TestCase):
-    class Response:
-        status = 200
-        headers = {"Content-Type": "application/json"}
-
-        def __init__(self, body=b'{"ok":true}'):
-            self.body = body
-
-        def __enter__(self):
-            return self
-
-        def __exit__(self, *_args):
-            return False
-
-        def read(self, *_args):
-            return self.body
-
     def test_non_retryable_http_error_keeps_response_body(self):
         url = "https://api.github.com/repos/example/repo"
         error = urllib.error.HTTPError(url, 404, "Not Found", {}, io.BytesIO(b"private repository"))
@@ -166,7 +171,7 @@ class HttpClientTests(unittest.TestCase):
             url, 429, "Too Many Requests", {"Retry-After": "7"}, io.BytesIO(b"slow down")
         )
         with (
-            patch("mirror.http.urllib.request.urlopen", side_effect=[rate_limit, self.Response()]) as open_url,
+            patch("mirror.http.urllib.request.urlopen", side_effect=[rate_limit, FakeResponse()]) as open_url,
             patch("mirror.http.time.sleep") as sleep,
             patch("mirror.http.random.uniform", return_value=0),
         ):
@@ -204,7 +209,7 @@ class HttpClientTests(unittest.TestCase):
         headers = {"X-Ratelimit-Remaining": "0", "X-Ratelimit-Reset": str(int(time.time()) + 30)}
         limited = urllib.error.HTTPError(url, 403, "Forbidden", headers, io.BytesIO(b"forbidden"))
         with (
-            patch("mirror.http.urllib.request.urlopen", side_effect=[limited, self.Response()]),
+            patch("mirror.http.urllib.request.urlopen", side_effect=[limited, FakeResponse()]),
             patch("mirror.http.time.sleep") as sleep,
             patch("mirror.http.random.uniform", return_value=0),
         ):
@@ -216,8 +221,7 @@ class HttpClientTests(unittest.TestCase):
         url = "https://api.github.com/repos/example/repo/releases"
         for spelling in ("ETag", "etag"):
             with self.subTest(spelling):
-                first = self.Response(b'[{"tag_name": "v1"}]')
-                first.headers = {spelling: '"abc"'}
+                first = FakeResponse(b'[{"tag_name": "v1"}]', {spelling: '"abc"'})
                 not_modified = urllib.error.HTTPError(url, 304, "Not Modified", {}, io.BytesIO(b""))
                 with patch("mirror.http.urllib.request.urlopen", side_effect=[first, not_modified]) as open_url:
                     http = Http(attempts=1)
@@ -225,10 +229,30 @@ class HttpClientTests(unittest.TestCase):
                     self.assertEqual(http.get_json(url), [{"tag_name": "v1"}])
                 self.assertEqual(open_url.call_args.args[0].get_header("If-none-match"), '"abc"')
 
-    def test_redirect_to_another_host_does_not_forward_authorization(self):
-        import http.server
-        import threading
+    def test_the_token_only_goes_to_the_github_api(self):
+        sent = {}
 
+        def capture(request, timeout):
+            sent[request.full_url] = request.get_header("Authorization")
+            return FakeResponse()
+
+        http = Http(token="SECRET", attempts=1)
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp, True)
+        with patch("mirror.http.urllib.request.urlopen", side_effect=capture):
+            for url in (
+                "https://api.github.com/repos/o/r/releases",
+                "https://uploads.github.com/repos/o/r/releases/1/assets",
+                "https://codeberg.org/api/v1/repos/o/r/releases",
+                "https://raw.githubusercontent.com/o/r/main/catalog.json",
+            ):
+                http.request("GET", url)
+            http.download("https://github.com/o/r/releases/download/v1/p.elf", tmp / "p")
+        self.assertEqual(
+            [url.split("/")[2] for url, auth in sent.items() if auth], ["api.github.com", "uploads.github.com"]
+        )
+
+    def test_redirect_to_another_host_does_not_forward_authorization(self):
         seen = {}
 
         class Target(http.server.BaseHTTPRequestHandler):
@@ -275,7 +299,7 @@ class HttpClientTests(unittest.TestCase):
                 self.assertFalse(isinstance(request.data, bytes))
                 self.assertEqual(request.get_header("Content-length"), str(len(payload)))
                 self.assertEqual(request.data.read(), payload)
-                return self.Response(b"uploaded")
+                return FakeResponse(b"uploaded")
 
             with patch("mirror.http.urllib.request.urlopen", side_effect=capture):
                 http = Http(attempts=1)
@@ -765,6 +789,16 @@ class SyncTests(Workspace):
         self.assertEqual(http.release.uploads, ["cool_2026.12.01.elf"])
 
 
+class PruneTests(Workspace):
+    def test_an_empty_catalog_deletes_nothing(self):
+        util.write_json(self.paths.payloads, {"payloads": []})
+        release = MemoryRelease()
+        release.exists = True
+        release.assets["cool_v1.0.elf"] = {"name": "cool_v1.0.elf", "size": 1, "sha256": "x"}
+        self.assertEqual(outputs.prune(self.paths, release, apply=True, grace_hours=0), [])
+        self.assertEqual(list(release.assets), ["cool_v1.0.elf"])
+
+
 class FailureTrackingTests(Workspace):
     CATALOG = {
         "sources": [
@@ -837,13 +871,13 @@ class FailureTrackingTests(Workspace):
         self.assertEqual(util.read_json(self.paths.failure_state, {}), {})
 
     def test_transient_errors_do_not_count(self):
-        sync._update_failure_state(
-            self.paths,
-            self.CATALOG,
-            [{"id": "broken", "status": "failed", "reason": "HTTP 429", "transient": True}],
-            MemoryIssues(),
-        )
-        self.assertEqual(util.read_json(self.paths.failure_state, {}), {})
+        self.discover_with({"payloads": [{"name": "Cool", "source": "https://github.com/a/cool"}]})
+        url = "https://api.github.com/repos/a/cool/releases?per_page=30"
+        for status in (0, 429, 503):  # sin respuesta, rate limit, 5xx
+            run_sync(self.paths, FakeHttp(json_routes={url: HttpError(status, url)}), publish=True)
+            self.assertEqual(util.read_json(self.paths.failure_state, {}), {}, status)
+        run_sync(self.paths, FakeHttp(json_routes={url: HttpError(404, url)}), publish=True)
+        self.assertEqual(util.read_json(self.paths.failure_state, {})["cool"]["failures"], 1)
 
     def test_sources_no_longer_active_are_forgotten(self):
         sync._update_failure_state(self.paths, self.CATALOG, self.FAILURE, MemoryIssues())
@@ -854,35 +888,21 @@ class FailureTrackingTests(Workspace):
 
 class ParallelSyncTests(Workspace):
     def test_sync_processes_independent_sources_concurrently(self):
-        sources = [
-            {
-                "id": f"payload-{index}",
-                "key": f"github.com/owner/payload-{index}",
-                "name": f"Payload {index}",
-                "status": "active",
-            }
-            for index in range(4)
-        ]
-        util.write_json(self.paths.catalog, {"sources": sources})
-        http = FakeHttp()
-        http.token = None
-        state = {"active": 0, "maximum": 0}
-        lock = threading.Lock()
+        orig = {"payloads": [{"name": f"P{i}", "source": f"https://github.com/o/p{i}"} for i in range(4)]}
+        self.discover_with(orig)
+        barrier = threading.Barrier(4, timeout=5)  # solo se abre si las cuatro consultas van a la vez
 
-        def fake_sync_one(slot, old, client, release, paths, publish, duplicate_of=None):
-            with lock:
-                state["active"] += 1
-                state["maximum"] = max(state["maximum"], state["active"])
-            time.sleep(0.05)
-            with lock:
-                state["active"] -= 1
-            return "planned", None, "test plan"
+        class ConcurrentHttp(FakeHttp):
+            def get_json(self, url, use_cache=True):
+                barrier.wait()
+                return super().get_json(url, use_cache)
 
-        with patch.object(sync, "sync_one", side_effect=fake_sync_one):
-            report = run_sync(self.paths, http, publish=False)
-
+        routes = {
+            f"https://api.github.com/repos/o/p{i}/releases?per_page=30": [gh_release("v1", [(f"p{i}.elf", b"x")])]
+            for i in range(4)
+        }
+        report = run_sync(self.paths, ConcurrentHttp(json_routes=routes), publish=False)
         self.assertEqual(report["counts"]["planned"], 4)
-        self.assertGreater(state["maximum"], 1)
 
 
 class ReleaseChoiceTests(unittest.TestCase):
@@ -1116,6 +1136,16 @@ class HealthTests(Workspace):
         self.assertTrue(outputs.health(self.paths))
         self.assertEqual(util.read_json(self.paths.health, {})["sources_failing_repeatedly"], 1)
 
+    def test_unchanged_health_is_rewritten_only_after_a_week(self):
+        finished = "2026-12-15T12:00:00+00:00"
+        util.write_json(self.paths.sync_report, {"publish": True, "finished": finished, "counts": {}, "results": []})
+        util.write_json(self.paths.catalog, {"counts": {}})
+        self.assertTrue(outputs.health(self.paths))
+        for days, rewritten in ((6, False), (7, True)):
+            later = datetime.fromisoformat(finished) + timedelta(days=days)
+            with patch.object(util, "now_utc", return_value=later):
+                self.assertEqual(outputs.health(self.paths), rewritten, days)
+
 
 class RenderTests(unittest.TestCase):
     def test_cell_escapes_pipes_and_truncates(self):
@@ -1175,8 +1205,6 @@ def png(width, height, mode="RGB", noise=False) -> bytes:
 
 
 def decode(data: str):
-    import base64
-
     return Image.open(io.BytesIO(base64.b64decode(data.split(",", 1)[1])))
 
 
@@ -1307,14 +1335,10 @@ class IconImageTests(unittest.TestCase):
             self.assertFalse(icons.svg_is_safe(text), text)
 
     def test_valid_icon_checks_the_actual_bytes_not_only_the_prefix(self):
-        import base64
-
         def uri(prefix, raw):
             return prefix + base64.b64encode(raw).decode()
 
-        good_png = icons.image_to_icon(png(64, 64)) if Image else None
-        if good_png:
-            self.assertTrue(icons.valid_icon(good_png))
+        self.assertTrue(icons.valid_icon(icons.image_to_icon(png(64, 64))))
         self.assertFalse(icons.valid_icon(uri("data:image/png;base64,", b"not a png")))
         self.assertFalse(icons.valid_icon("data:image/png;base64,@@@@"))
         self.assertFalse(icons.valid_icon(uri("data:image/svg+xml;base64,", b"<svg><script>alert(1)</script></svg>")))
@@ -1451,31 +1475,29 @@ class IconPipelineTests(Workspace):
         icons.icons(self.paths, self.http(), open_repo=FakeRepo)
         self.assertEqual(util.read_json(self.paths.icon_state, {})["codeberg.org/b/bare"]["path"], "logo.png")
 
-    def test_category_icons_follow_the_current_drawing_without_reopening_repos(self):
+    STALE = "data:image/svg+xml;base64,PHN2Zz48L3N2Zz4="
+
+    def make_fallback_stale(self):
+        """Deja a «bare» con un icono de categoría de una versión anterior del dibujo; devuelve el actual."""
         icons.icons(self.paths, self.http(), open_repo=FakeRepo)
         state = util.read_json(self.paths.icon_state, {})
         current = state["codeberg.org/b/bare"]
-        # Un icono de categoría de una versión anterior del dibujo, aún dentro de la semana sin revisar el repo.
-        stale = "data:image/svg+xml;base64,PHN2Zz48L3N2Zz4="
-        state["codeberg.org/b/bare"] = {**current, "key": icons.icon_key(stale)}
+        state["codeberg.org/b/bare"] = {**current, "key": icons.icon_key(self.STALE)}
         util.write_json(self.paths.icon_state, state)
         store = json.loads(self.paths.icons.read_text())["icons"]
-        util.write_json(self.paths.icons, {"icons": {**store, icons.icon_key(stale): stale}})
+        util.write_json(self.paths.icons, {"icons": {**store, icons.icon_key(self.STALE): self.STALE}})
+        return current
+
+    def test_category_icons_follow_the_current_drawing_without_reopening_repos(self):
+        current = self.make_fallback_stale()  # aún dentro de la semana sin revisar el repo
         FakeRepo.opened = []
         icons.icons(self.paths, self.http(), open_repo=FakeRepo)
         self.assertEqual(FakeRepo.opened, [])
         self.assertEqual(util.read_json(self.paths.icon_state, {})["codeberg.org/b/bare"], current)
-        self.assertNotIn(icons.icon_key(stale), json.loads(self.paths.icons.read_text())["icons"])
+        self.assertNotIn(icons.icon_key(self.STALE), json.loads(self.paths.icons.read_text())["icons"])
 
     def test_category_icon_is_redrawn_when_its_repo_lookup_fails(self):
-        icons.icons(self.paths, self.http(), open_repo=FakeRepo)
-        state = util.read_json(self.paths.icon_state, {})
-        current = state["codeberg.org/b/bare"]
-        stale = "data:image/svg+xml;base64,PHN2Zz48L3N2Zz4="
-        state["codeberg.org/b/bare"] = {**current, "key": icons.icon_key(stale)}
-        util.write_json(self.paths.icon_state, state)
-        store = json.loads(self.paths.icons.read_text())["icons"]
-        util.write_json(self.paths.icons, {"icons": {**store, icons.icon_key(stale): stale}})
+        current = self.make_fallback_stale()
         util.write_json(self.paths.icon_checks, {})  # toca revisar el repo, y falla
 
         def broken_repo(key, _workdir):
@@ -1885,34 +1907,18 @@ class GitHubAdapterTests(unittest.TestCase):
 
 
 class DownloadTests(unittest.TestCase):
-    class Stream:
-        status = 200
-        headers = {}
-
-        def __init__(self, data):
-            self.data = io.BytesIO(data)
-
-        def read(self, size=-1):
-            return self.data.read(size)
-
-        def __enter__(self):
-            return self
-
-        def __exit__(self, *_args):
-            return False
-
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.tmp, True)
 
     def test_download_returns_size_and_sha256(self):
-        with patch("mirror.http.urllib.request.urlopen", return_value=self.Stream(b"x" * 70000)):
+        with patch("mirror.http.urllib.request.urlopen", return_value=FakeResponse(b"x" * 70000)):
             size, digest = Http().download("https://dl/x", self.tmp / "x")
         self.assertEqual((size, digest), (70000, sha(b"x" * 70000)))
         self.assertEqual((self.tmp / "x").read_bytes(), b"x" * 70000)
 
     def test_download_over_the_limit_fails_without_retrying(self):
-        with patch("mirror.http.urllib.request.urlopen", return_value=self.Stream(b"x" * 100)) as open_url:
+        with patch("mirror.http.urllib.request.urlopen", return_value=FakeResponse(b"x" * 100)) as open_url:
             with self.assertRaises(ValueError):
                 Http(attempts=3).download("https://dl/x", self.tmp / "x", limit=50)
         self.assertEqual(open_url.call_count, 1)
@@ -1920,19 +1926,19 @@ class DownloadTests(unittest.TestCase):
     def test_download_retries_a_server_error(self):
         error = urllib.error.HTTPError("https://dl/x", 503, "busy", {}, io.BytesIO(b""))
         with (
-            patch("mirror.http.urllib.request.urlopen", side_effect=[error, self.Stream(b"ok")]),
+            patch("mirror.http.urllib.request.urlopen", side_effect=[error, FakeResponse(b"ok")]),
             patch("mirror.http.time.sleep"),
             patch("mirror.http.random.uniform", return_value=0),
         ):
             self.assertEqual(Http(attempts=2).download("https://dl/x", self.tmp / "x")[0], 2)
 
     def test_download_retries_a_tls_cut_while_reading(self):
-        class Cut(self.Stream):
+        class Cut(FakeResponse):
             def read(self, size=-1):
                 raise ssl.SSLError(1, "[SSL: DECRYPTION_FAILED_OR_BAD_RECORD_MAC]")
 
         with (
-            patch("mirror.http.urllib.request.urlopen", side_effect=[Cut(b""), self.Stream(b"ok")]),
+            patch("mirror.http.urllib.request.urlopen", side_effect=[Cut(b""), FakeResponse(b"ok")]),
             patch("mirror.http.time.sleep"),
         ):
             self.assertEqual(Http(attempts=2).download("https://dl/x", self.tmp / "x")[0], 2)
@@ -1944,7 +1950,7 @@ class DownloadTests(unittest.TestCase):
 
         error = urllib.error.HTTPError("https://dl/x", 502, "Bad Gateway", {}, Cut())
         with (
-            patch("mirror.http.urllib.request.urlopen", side_effect=[error, self.Stream(b"ok")]),
+            patch("mirror.http.urllib.request.urlopen", side_effect=[error, FakeResponse(b"ok")]),
             patch("mirror.http.time.sleep"),
             patch("mirror.http.random.uniform", return_value=0),
         ):
