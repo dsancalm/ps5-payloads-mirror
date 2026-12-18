@@ -121,10 +121,10 @@ def image_to_icon(raw: bytes, strict: bool = False) -> str:
     (búsqueda automática) rechaza banners y miniaturas: un icono es casi cuadrado."""
     if raw.lstrip(b"\xef\xbb\xbf \t\r\n").startswith(b"<") and b"<svg" in raw[:4096]:
         text = raw.decode("utf-8")
-        if not svg_is_safe(text):
-            raise ValueError("SVG con scripts, eventos o referencias externas")
         text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
         text = re.sub(r">\s+<", "><", text).strip()
+        if not svg_is_safe(text):  # después de quitar comentarios: se valida lo que se publica
+            raise ValueError("SVG con scripts, eventos o referencias externas")
         ratio = svg_ratio(text)
         if strict and ratio is None:
             raise ValueError("SVG sin proporciones para confirmar que parece un icono")

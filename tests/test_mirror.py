@@ -1288,6 +1288,14 @@ class IconImageTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 icons.image_to_icon(raw, strict=True)
 
+    def test_a_comment_cannot_hide_active_content(self):
+        for raw in (
+            b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><scr<!-- x -->ipt>alert(1)</script></svg>',
+            b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" on<!-- -->load="alert(1)"><rect/></svg>',
+        ):
+            with self.assertRaises(ValueError):
+                icons.image_to_icon(raw)
+
     def test_svg_internal_references_and_embedded_rasters_are_accepted(self):
         for text in (
             '<svg viewBox="0 0 10 10"><rect fill="url(#g)"/></svg>',
