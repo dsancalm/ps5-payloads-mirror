@@ -14,8 +14,6 @@ from .paths import DEFAULT_CATEGORY, Paths
 STRING_FIELDS = ("name", "description", "category", "icon_key", "author", "asset_pattern", "extract_file")
 BOOL_FIELDS = ("include_prereleases",)
 OVERRIDE_FIELDS = ("id",) + STRING_FIELDS + BOOL_FIELDS
-# `asset_hint`, `version_hint` y `upstream_id` los pone `normalize_upstream`; un override no.
-ENTRY_FIELDS = ("key", "source", "asset_hint", "version_hint", "upstream_id") + OVERRIDE_FIELDS
 
 
 def valid_field(name: str, value) -> bool:
@@ -99,7 +97,7 @@ def merge(
             else:
                 slot[fld] = original
         slot["seen_in"] = []
-        merged[key] = {k: v for k, v in slot.items() if k not in ENTRY_FIELDS or valid_field(k, v)}
+        merged[key] = slot
     for key, override in overrides.items():
         skip = override.get("skip") is True  # `skip = "false"` no excluye: se avisa al cargar
         if key not in merged and not skip:
