@@ -121,9 +121,6 @@ class FakeHttp(Http):
     def request(self, method, url, data=None, headers=None, timeout=60):
         raise AssertionError(f"petición inesperada {method} {url}")
 
-    def request_file(self, method, url, path, headers=None, timeout=600):
-        raise AssertionError(f"subida inesperada {method} {url}")
-
 
 def run_sync(paths, http, publish, only=None):
     """Lo que hace `mirror.py sync`: sync y, al publicar, payloads.json."""
@@ -288,7 +285,7 @@ class HttpClientTests(unittest.TestCase):
         self.assertEqual((status, body), (200, b"ok"))
         self.assertNotIn("Authorization", seen["headers"])
 
-    def test_request_file_passes_a_file_stream_not_a_bytes_buffer(self):
+    def test_a_file_is_uploaded_as_a_stream_not_a_bytes_buffer(self):
         payload = b"large binary content"
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "payload.elf"
@@ -303,7 +300,7 @@ class HttpClientTests(unittest.TestCase):
 
             with patch("mirror.http.urllib.request.urlopen", side_effect=capture):
                 http = Http(attempts=1)
-                status, _headers, body = http.request_file("POST", "https://uploads.github.com/upload", path)
+                status, _headers, body = http.request("POST", "https://uploads.github.com/upload", path, timeout=600)
         self.assertEqual(status, 200)
         self.assertEqual(body, b"uploaded")
         self.assertEqual(http.calls, 1)
@@ -1844,6 +1841,11 @@ class GitHubApiHttp(Http):
 
     def request(self, method, url, data=None, headers=None, timeout=60):
         self.log.append((method, url))
+        if isinstance(data, Path):
+            payload = data.read_bytes()
+            name = url.split("name=", 1)[1]
+            digest = "sha256:" + sha(payload if name != "tampered.elf" else b"other")
+            return 201, {}, json.dumps({"id": 7, "name": name, "size": len(payload), "digest": digest}).encode()
         if method == "POST" and url.endswith("/releases"):
             self.release_exists = True
             return 201, {}, b'{"id": 1}'
@@ -1854,13 +1856,6 @@ class GitHubApiHttp(Http):
         if method == "DELETE":
             return 204, {}, b""
         raise AssertionError(url)
-
-    def request_file(self, method, url, path, headers=None, timeout=600):
-        self.log.append((method, url))
-        data = path.read_bytes()
-        name = url.split("name=", 1)[1]
-        digest = "sha256:" + sha(data if name != "tampered.elf" else b"other")
-        return 201, {}, json.dumps({"id": 7, "name": name, "size": len(data), "digest": digest}).encode()
 
 
 class GitHubAdapterTests(unittest.TestCase):

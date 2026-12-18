@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import http.client
 import json
@@ -43,7 +44,6 @@ class HttpError(Exception):
     def __init__(self, status: int, url: str, body: str = "", headers: dict | None = None):
         super().__init__(f"HTTP {status} en {url}: {body[:200]}")
         self.status = status
-        self.url = url
         self.headers = {k.lower(): v for k, v in (headers or {}).items()}  # las cabeceras no distinguen grafía
 
     def rate_limited(self) -> bool:
@@ -151,25 +151,16 @@ class Http:
         raise HttpError(0, url, str(last))
 
     def request(
-        self, method: str, url: str, data: bytes | None = None, headers: dict | None = None, timeout: int = 60
+        self, method: str, url: str, data: bytes | Path | None = None, headers: dict | None = None, timeout: int = 60
     ) -> tuple[int, dict, bytes]:
-        def once():
-            req = urllib.request.Request(url, data=data, method=method, headers=self._headers(url, headers))
-            with self._open(req, timeout) as resp:
-                return resp.status, dict(resp.headers), resp.read()
-
-        return self._retrying(url, once)
-
-    def request_file(
-        self, method: str, url: str, path: Path, headers: dict | None = None, timeout: int = 600
-    ) -> tuple[int, dict, bytes]:
-        """Sube un fichero por bloques desde el disco; urllib no deduce el `Content-Length` de un fichero."""
-        hdrs = dict(headers or {})
-        hdrs.setdefault("Content-Length", str(path.stat().st_size))
+        """Un `data` que es un fichero se sube por bloques desde el disco; urllib no deduce su `Content-Length`."""
+        headers = dict(headers or {})
+        if isinstance(data, Path):
+            headers.setdefault("Content-Length", str(data.stat().st_size))
 
         def once():
-            with open(path, "rb") as stream:
-                req = urllib.request.Request(url, data=stream, method=method, headers=self._headers(url, hdrs))
+            with open(data, "rb") if isinstance(data, Path) else contextlib.nullcontext(data) as body:
+                req = urllib.request.Request(url, data=body, method=method, headers=self._headers(url, headers))
                 with self._open(req, timeout) as resp:
                     return resp.status, dict(resp.headers), resp.read()
 
@@ -198,17 +189,17 @@ class Http:
         descarga redirigen a otro host y no deben recibir credenciales.
         Más de `limit` bytes: ValueError (no se reintenta)."""
         dest.parent.mkdir(parents=True, exist_ok=True)
-        return self._retrying(url, lambda: self._download_once(url, dest, limit))
 
-    def _download_once(self, url: str, dest: Path, limit: int) -> tuple[int, str]:
-        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-        digest = hashlib.sha256()
-        size = 0
-        with self._open(req, 300) as resp, open(dest, "wb") as out:
-            for chunk in iter(lambda: resp.read(1 << 16), b""):
-                size += len(chunk)
-                if size > limit:
-                    raise ValueError(f"descarga mayor de {limit} bytes")
-                digest.update(chunk)
-                out.write(chunk)
-        return size, digest.hexdigest()
+        def once():
+            digest, size = hashlib.sha256(), 0
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            with self._open(req, 300) as resp, open(dest, "wb") as out:
+                for chunk in iter(lambda: resp.read(1 << 16), b""):
+                    size += len(chunk)
+                    if size > limit:
+                        raise ValueError(f"descarga mayor de {limit} bytes")
+                    digest.update(chunk)
+                    out.write(chunk)
+            return size, digest.hexdigest()
+
+        return self._retrying(url, once)

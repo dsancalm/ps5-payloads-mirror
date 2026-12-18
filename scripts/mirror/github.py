@@ -11,6 +11,7 @@ from . import util
 from .http import Http, HttpError
 from .paths import RELEASE_TAG, REPO
 
+API = f"https://api.github.com/repos/{REPO}"
 ASSETS_PAGE = 100
 
 
@@ -28,7 +29,6 @@ class MirrorRelease:
 
     def __init__(self, http: Http):
         self.http = http
-        self.api = f"https://api.github.com/repos/{REPO}"
         self.release_id: int | None = None
         self.assets: dict[str, dict] = {}
         self._lock = threading.Lock()
@@ -38,7 +38,7 @@ class MirrorRelease:
         Devuelve si existe."""
         self.assets = {}
         try:
-            release = self.http.get_json(f"{self.api}/releases/tags/{RELEASE_TAG}", use_cache=False)
+            release = self.http.get_json(f"{API}/releases/tags/{RELEASE_TAG}", use_cache=False)
         except HttpError as err:
             if err.status != 404:
                 raise
@@ -53,7 +53,7 @@ class MirrorRelease:
             }
             _, _, raw = self.http.request(
                 "POST",
-                f"{self.api}/releases",
+                f"{API}/releases",
                 data=json.dumps(body).encode(),
                 headers={"Content-Type": "application/json"},
             )
@@ -62,7 +62,7 @@ class MirrorRelease:
         page = 1
         while True:
             batch = self.http.get_json(
-                f"{self.api}/releases/{self.release_id}/assets?per_page={ASSETS_PAGE}&page={page}", use_cache=False
+                f"{API}/releases/{self.release_id}/assets?per_page={ASSETS_PAGE}&page={page}", use_cache=False
             )
             for asset in batch:
                 self.assets[asset["name"]] = asset
@@ -82,7 +82,9 @@ class MirrorRelease:
         url = (
             f"https://uploads.github.com/repos/{REPO}/releases/{self.release_id}/assets?name={urllib.parse.quote(name)}"
         )
-        _, _, raw = self.http.request_file("POST", url, path, headers={"Content-Type": "application/octet-stream"})
+        _, _, raw = self.http.request(
+            "POST", url, data=path, headers={"Content-Type": "application/octet-stream"}, timeout=600
+        )
         asset = json.loads(raw)
         if asset.get("name") != name or asset.get("size") != path.stat().st_size:
             raise ValueError(f"la subida de {name} no coincide en nombre o tamaño")
@@ -96,7 +98,7 @@ class MirrorRelease:
     def delete(self, name: str) -> None:
         with self._lock:
             asset = self.assets[name]
-        self.http.request("DELETE", f"{self.api}/releases/assets/{asset['id']}")
+        self.http.request("DELETE", f"{API}/releases/assets/{asset['id']}")
         with self._lock:
             self.assets.pop(name, None)
 
@@ -112,7 +114,7 @@ class Issues:
         try:
             self.http.request(
                 "POST",
-                f"https://api.github.com/repos/{REPO}/issues",
+                f"{API}/issues",
                 data=json.dumps({"title": title, "body": body}).encode(),
                 headers={"Content-Type": "application/json"},
             )
