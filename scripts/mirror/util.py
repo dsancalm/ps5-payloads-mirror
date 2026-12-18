@@ -18,9 +18,6 @@ def now_utc() -> datetime:
     return datetime.now(timezone.utc).replace(microsecond=0)
 
 
-# ─── JSON y texto ───────────────────────────────────────────────────
-
-
 def read_json(path: Path, default):
     try:
         with open(path, encoding="utf-8") as stream:
@@ -52,8 +49,6 @@ def write_text(path: Path, text: str) -> bool:
     _replace(path, text, newline="")
     return True
 
-
-# ─── Identidad de una fuente ────────────────────────────────────────
 
 REPO_URL = re.compile(r"^https?://([^/\s]+)/([^/\s]+)/([^/\s#?]+)")
 

@@ -23,11 +23,8 @@ PAGE_SIZE = 30
 
 
 def latest_release(http: Http, key: str, include_prereleases: bool) -> dict:
-    """La release más reciente publicada. Se lee la lista (la más nueva primero)
-    y no el endpoint `latest`, que algunos Forgejo no tienen y que en GitHub
-    puede apuntar a una release antigua marcada a mano. Se pagina porque un
-    autor con muchas pre-releases seguidas puede dejar la última estable fuera
-    de la primera página."""
+    """La primera de la lista, no el endpoint `latest` (algunos Forgejo no lo tienen; en GitHub puede ser una
+    antigua marcada a mano). Se pagina: muchas pre-releases seguidas dejan la última estable más atrás."""
     host, owner, repo = key.split("/")
     if host == "github.com":
         base = f"https://api.github.com/repos/{owner}/{repo}/releases?per_page={PAGE_SIZE}"
@@ -165,9 +162,6 @@ def extract_from_zip(archive: Path, wanted: str | None, dest: Path) -> str:
         with zf.open(info) as src, open(dest, "wb") as out:
             shutil.copyfileobj(src, out)
         return chosen[0]
-
-
-# ─── sync ───────────────────────────────────────────────────────────
 
 
 def target_name(slot: dict, version: str, ext: str) -> str:
@@ -362,7 +356,7 @@ def sync(paths: Paths, http: Http, publish: bool, only: str | None = None, relea
     duplicates = published.select(catalog["sources"], state).duplicates
     duplicate_of = {dup: state[kept]["checksum"] for dup, kept in duplicates.items()}
     counts = {"unchanged": 0, "updated": 0, "planned": 0, "failed": 0, "excluded": 0}
-    by_id: dict[str, dict] = {}  # resultado de cada fuente
+    by_id: dict[str, dict] = {}
     active = []
     for slot in catalog["sources"]:
         if only and only not in (slot["id"], slot["key"], slot["name"]):

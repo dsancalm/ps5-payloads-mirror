@@ -35,7 +35,7 @@ class _NoCrossHostAuthRedirect(urllib.request.HTTPRedirectHandler):
         return new
 
 
-# Opener global: así todo `urlopen` de este módulo pasa por el manejador de arriba.
+# Global: así todo `urlopen` pasa por el manejador de arriba.
 urllib.request.install_opener(urllib.request.build_opener(_NoCrossHostAuthRedirect()))
 
 

@@ -149,9 +149,6 @@ def render(paths: Paths) -> bool:
     return changed
 
 
-# ─── prune ──────────────────────────────────────────────────────────
-
-
 def prune(paths: Paths, release, apply: bool, grace_hours: float = PRUNE_GRACE_HOURS) -> list[str]:
     """Borra de la Release lo que `payloads.json` lleva `grace_hours` sin usar: el catálogo se sirve con
     caché y la PS5 guarda el suyo. `sources/retired.json` va en el mismo commit que `payloads.json`."""
@@ -188,9 +185,6 @@ def prune(paths: Paths, release, apply: bool, grace_hours: float = PRUNE_GRACE_H
         + ("" if apply else " (simulación)")
     )
     return removed
-
-
-# ─── health ─────────────────────────────────────────────────────────
 
 
 def health(paths: Paths) -> bool:
