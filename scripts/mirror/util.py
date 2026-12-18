@@ -82,10 +82,6 @@ def slug(text: str) -> str:
     return out[:127] or "payload"
 
 
-def safe_part(text: str) -> str:
-    return re.sub(r"[^A-Za-z0-9._-]+", "-", text or "").strip("-.") or "0"
-
-
 def no_mentions(text: str) -> str:
     """Para texto ajeno en una issue: una `@usuario` notificaría a esa persona."""
     return re.sub(r"@(?=\w)", "@\u200b", text)

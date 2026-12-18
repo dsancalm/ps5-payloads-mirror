@@ -17,9 +17,6 @@ dev = [
   "ruff==0.17.7",
 ]
 
-[project.scripts]
-ps5-mirror = "mirror.__main__:main"
-
 [tool.setuptools]
 package-dir = {"" = "scripts"}
 

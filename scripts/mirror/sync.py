@@ -165,7 +165,8 @@ def extract_from_zip(archive: Path, wanted: str | None, dest: Path) -> str:
 
 
 def target_name(slot: dict, version: str, ext: str) -> str:
-    return f"{slot['id']}_{util.safe_part(version)}{ext}"
+    version = re.sub(r"[^A-Za-z0-9._-]+", "-", version).strip("-.") or "0"
+    return f"{slot['id']}_{version}{ext}"
 
 
 def sync_one(
@@ -357,23 +358,17 @@ def sync(paths: Paths, http: Http, publish: bool, only: str | None = None, relea
     issues = issues or github.Issues(http)
     duplicates = published.select(catalog["sources"], state).duplicates
     duplicate_of = {dup: state[kept]["checksum"] for dup, kept in duplicates.items()}
-    counts = {"unchanged": 0, "updated": 0, "planned": 0, "failed": 0, "excluded": 0}
     by_id: dict[str, dict] = {}
     active = []
     for slot in catalog["sources"]:
         if only and only not in (slot["id"], slot["key"], slot["name"]):
             continue
         if slot["status"] != "active":
-            counts["excluded"] += 1
             by_id[slot["id"]] = {"id": slot["id"], "status": "excluded", "reason": slot.get("reason")}
             continue
         active.append(slot)
 
     def collect(slot, status, record, reason, transient):
-        previous = by_id.get(slot["id"])
-        if previous:
-            counts[previous["status"]] -= 1
-        counts[status] += 1
         if record is not None:
             state[slot["id"]] = record
         if status in ("updated", "planned"):
@@ -392,6 +387,9 @@ def sync(paths: Paths, http: Http, publish: bool, only: str | None = None, relea
     if publish:
         _upload_missing(catalog, state, http, release, paths, active, duplicate_of, collect)
     results = sorted(by_id.values(), key=lambda r: r["id"])
+    counts = dict.fromkeys(("unchanged", "updated", "planned", "failed", "excluded"), 0)
+    for result in results:
+        counts[result["status"]] += 1
     if publish:
         active_ids = {s["id"] for s in catalog["sources"] if s["status"] == "active"}
         state = {k: v for k, v in state.items() if k in active_ids}

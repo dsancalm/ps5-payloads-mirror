@@ -123,12 +123,11 @@ def replace_block(content: str, start: str, end: str, body: str) -> str:
     return pattern.sub(lambda _: f"{start}\n{body}\n{end}", content, count=1)
 
 
-def render(paths: Paths) -> bool:
+def render(paths: Paths) -> None:
     document = util.read_json(paths.payloads, {"payloads": []})
     items = document["payloads"]
     counts = util.read_json(paths.catalog, {}).get("counts", {})
     categories = Counter(item["category"] for item in items).most_common()
-    changed = False
     for lang, readme in paths.readmes.items():
         stats = README_TEXT[lang]["stats"].format(
             published=len(items),
@@ -142,10 +141,7 @@ def render(paths: Paths) -> bool:
         content = replace_block(content, "<!-- BADGES_START -->", "<!-- BADGES_END -->", badges)
         content = replace_block(content, "<!-- STATS_START -->", "<!-- STATS_END -->", stats)
         content = replace_block(content, "<!-- PAYLOADS_START -->", "<!-- PAYLOADS_END -->", payload_table(items, lang))
-        updated = util.write_text(readme, content)
-        util.log(f"render: {readme.name} " + ("actualizado" if updated else "sin cambios"))
-        changed |= updated
-    return changed
+        util.log(f"render: {readme.name} " + ("actualizado" if util.write_text(readme, content) else "sin cambios"))
 
 
 def prune(paths: Paths, release, apply: bool, grace_hours: float = PRUNE_GRACE_HOURS) -> list[str]:

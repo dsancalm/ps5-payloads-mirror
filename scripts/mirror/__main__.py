@@ -1,28 +1,9 @@
-"""CLI del mirror: `python -m mirror <comando>` (con `PYTHONPATH=scripts`).
-
-Pipeline (cada paso consume lo que deja el anterior):
-
-    discover  catálogos de los repos de origen + sources/manual/ -> sources/catalog.json
-    icons     iconos de los repos de origen, de cada repo de payload o de overrides.toml
-              -> icons.json, sources/icon-state.json
-    sync      sources/catalog.json + releases de cada autor -> Release propia,
-              sources/state.json; con --publish, también payloads.json y SHA256SUMS
-    prune     borra de la Release los ficheros que payloads.json ya no usa
-              -> sources/retired.json
-    render    payloads.json -> tabla de README.md (inglés) y README.es.md (español)
-    health    mirror-health.json
-    validate  comprueba payloads.json contra payloads.schema.json antes del commit
-
-Solo usa la biblioteca estándar de Python 3.11+, salvo el paso `icons`, que
-necesita Pillow para reducir las imágenes y `git` para leer los repos, y el paso
-`validate`, que necesita jsonschema (ver requirements.txt).
-"""
+"""CLI del mirror: `python scripts/mirror.py <comando>` (o `python -m mirror` con `PYTHONPATH=scripts`)."""
 
 from __future__ import annotations
 
 import argparse
 import os
-import sys
 
 from . import discover as discover_mod
 from . import github
@@ -34,7 +15,7 @@ from .paths import Paths
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(description="Mirror unificado de payloads PS5.")
     sub = parser.add_subparsers(dest="command", required=True)
     p = sub.add_parser("discover", help="une los catálogos de origen en sources/catalog.json")
     p.add_argument("--issues", action="store_true", help="abre una issue con las fuentes nuevas")
@@ -80,4 +61,4 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())
