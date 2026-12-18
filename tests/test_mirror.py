@@ -1736,6 +1736,17 @@ class PublishedSetTests(Workspace):
         self.assertIn("vicetuner", util.read_json(self.paths.state, {}))
         self.assertEqual(list(self.published_files()), ["vicetuner"])
 
+    def test_without_a_previous_catalog_nothing_is_forgotten(self):
+        release = MemoryRelease()
+        self.run_cycle(self.http(), release)
+        release.assets.pop("vicetuner_v2.3.0.elf")
+        self.paths.payloads.unlink()  # no se sabe qué estaba publicado
+        http = self.http()
+        http.files.clear()
+        http.release = release
+        sync.sync(self.paths, http, publish=True, release=release, issues=http.issues)
+        self.assertIn("vicetuner", util.read_json(self.paths.state, {}))
+
     def test_forgetting_one_duplicate_rechecks_the_next_one_of_the_group(self):
         catalog = util.read_json(self.paths.catalog, {})
         old_name = next(slot for slot in catalog["sources"] if slot["id"] == "old-name")
