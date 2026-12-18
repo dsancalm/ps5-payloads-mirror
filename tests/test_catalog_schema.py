@@ -18,7 +18,8 @@ except ImportError:  # pragma: no cover - requirements.txt lo instala
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-import mirror  # noqa: E402
+from mirror import icons, outputs, util  # noqa: E402
+from mirror.paths import Paths  # noqa: E402
 
 
 @unittest.skipUnless(jsonschema, "instala requirements.txt para validar JSON Schema")
@@ -33,13 +34,13 @@ class CatalogSchemaTests(unittest.TestCase):
         (self.tmp / "sources").mkdir()
         shutil.copy(ROOT / "payloads.schema.json", self.tmp / "payloads.schema.json")
         (self.tmp / "sources" / "upstreams.toml").write_text("")
-        self.paths = mirror.Paths(self.tmp)
-        icon = mirror.category_fallback_icon("Games")
-        mirror.write_json(self.paths.icons, {"icons": {mirror.icon_key(icon): icon}})
-        mirror.write_json(
-            self.paths.icon_state, {"github.com/a/cool": {"origin": "fallback", "key": mirror.icon_key(icon)}}
+        self.paths = Paths(self.tmp)
+        icon = icons.category_fallback_icon("Games")
+        util.write_json(self.paths.icons, {"icons": {icons.icon_key(icon): icon}})
+        util.write_json(
+            self.paths.icon_state, {"github.com/a/cool": {"origin": "fallback", "key": icons.icon_key(icon)}}
         )
-        mirror.write_json(
+        util.write_json(
             self.paths.catalog,
             {
                 "sources": [
@@ -56,7 +57,7 @@ class CatalogSchemaTests(unittest.TestCase):
                 ]
             },
         )
-        mirror.write_json(
+        util.write_json(
             self.paths.state,
             {
                 "cool": {
@@ -71,7 +72,7 @@ class CatalogSchemaTests(unittest.TestCase):
                 }
             },
         )
-        mirror.build_outputs(self.paths)
+        outputs.build_outputs(self.paths)
         self.catalog = json.loads(self.paths.payloads.read_text(encoding="utf-8"))
 
     def tearDown(self):
@@ -80,7 +81,7 @@ class CatalogSchemaTests(unittest.TestCase):
     def test_schema_is_valid_and_generated_catalog_conforms(self):
         jsonschema.Draft202012Validator.check_schema(self.schema)
         self.validator.validate(self.catalog)
-        self.assertEqual(mirror.validate(self.paths), [])
+        self.assertEqual(outputs.validate(self.paths), [])
 
     def test_schema_metadata_version_and_reference_are_present(self):
         self.assertEqual(self.catalog["version"], 1)
@@ -98,14 +99,14 @@ class CatalogSchemaTests(unittest.TestCase):
     def test_validate_reports_broken_catalogs(self):
         self.catalog["payloads"][0]["checksum"] = "nope"
         self.catalog["payloads"][0]["icon_key"] = "missing"
-        mirror.write_json(self.paths.payloads, self.catalog)
-        errors = mirror.validate(self.paths)
+        util.write_json(self.paths.payloads, self.catalog)
+        errors = outputs.validate(self.paths)
         self.assertTrue(any("checksum" in e for e in errors))
         self.assertTrue(any("icon_key missing" in e for e in errors))
 
     def test_validate_accepts_an_empty_catalog(self):
-        mirror.write_json(self.paths.payloads, {**self.catalog, "payloads": []})
-        self.assertEqual(mirror.validate(self.paths), [])
+        util.write_json(self.paths.payloads, {**self.catalog, "payloads": []})
+        self.assertEqual(outputs.validate(self.paths), [])
 
 
 if __name__ == "__main__":

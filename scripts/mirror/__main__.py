@@ -23,15 +23,13 @@ from __future__ import annotations
 import argparse
 import os
 import sys
-from importlib import import_module
 
+from . import discover as discover_mod
+from . import icons as icons_mod
+from . import outputs as outputs_mod
+from . import sync as sync_mod
 from .http import Http
 from .paths import Paths
-
-discover_mod = import_module(".discover", __package__)
-icons_mod = import_module(".icons", __package__)
-outputs_mod = import_module(".outputs", __package__)
-sync_mod = import_module(".sync", __package__)
 
 
 def main(argv: list[str] | None = None) -> int:

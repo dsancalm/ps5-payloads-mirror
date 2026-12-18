@@ -19,9 +19,9 @@ import threading
 import urllib.parse
 import zipfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from importlib import import_module
 from pathlib import Path
 
+from . import discover as discover_mod
 from . import util
 from .http import Http, HttpError
 from .paths import (
@@ -33,8 +33,6 @@ from .paths import (
     SYNC_WORKERS,
     Paths,
 )
-
-discover_mod = import_module(".discover", __package__)
 
 MAX_ZIP_MEMBERS = 10_000
 MAX_ZIP_RATIO = 1000  # descomprimido/comprimido: más es una zip bomb

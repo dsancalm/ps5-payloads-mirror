@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import re
 from datetime import datetime
-from importlib import import_module
 
+from . import discover as discover_mod
 from . import util
 from .http import Http
 from .paths import (
@@ -21,8 +21,6 @@ from .paths import (
     Paths,
 )
 from .sync import MirrorRelease, download_url
-
-discover_mod = import_module(".discover", __package__)
 
 ICON_COVERAGE_WARN = 0.95  # por debajo, `validate` avisa (no es un error)
 
