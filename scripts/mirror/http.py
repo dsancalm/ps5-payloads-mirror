@@ -40,11 +40,16 @@ class _NoCrossHostAuthRedirect(urllib.request.HTTPRedirectHandler):
 urllib.request.install_opener(urllib.request.build_opener(_NoCrossHostAuthRedirect()))
 
 
+def _lower(headers) -> dict:
+    """Las cabeceras no distinguen grafía (un proxy puede reescribirla)."""
+    return {k.lower(): v for k, v in (headers or {}).items()}
+
+
 class HttpError(Exception):
     def __init__(self, status: int, url: str, body: str = "", headers: dict | None = None):
         super().__init__(f"HTTP {status} en {url}: {body[:200]}")
         self.status = status
-        self.headers = {k.lower(): v for k, v in (headers or {}).items()}  # las cabeceras no distinguen grafía
+        self.headers = _lower(headers)
 
     def rate_limited(self) -> bool:
         if self.status == 429:
@@ -56,7 +61,6 @@ class HttpError(Exception):
 
 
 def _retry_after(headers: dict) -> float | None:
-    """`headers` en minúsculas."""
     raw = headers.get("retry-after")
     if raw:
         try:
@@ -153,7 +157,8 @@ class Http:
     def request(
         self, method: str, url: str, data: bytes | Path | None = None, headers: dict | None = None, timeout: int = 60
     ) -> tuple[int, dict, bytes]:
-        """Un `data` que es un fichero se sube por bloques desde el disco; urllib no deduce su `Content-Length`."""
+        """Devuelve las cabeceras en minúsculas. Un `data` que es un fichero se sube por bloques desde el disco;
+        urllib no deduce su `Content-Length`."""
         headers = dict(headers or {})
         if isinstance(data, Path):
             headers.setdefault("Content-Length", str(data.stat().st_size))
@@ -164,7 +169,8 @@ class Http:
                 with self._open(req, timeout) as resp:
                     return resp.status, dict(resp.headers), resp.read()
 
-        return self._retrying(url, once)
+        status, response_headers, body = self._retrying(url, once)
+        return status, _lower(response_headers), body
 
     def get_json(self, url: str, use_cache: bool = True):
         with self._lock:
@@ -174,7 +180,7 @@ class Http:
         if status == 304 and cached:
             return cached["body"]
         value = json.loads(body.decode("utf-8"))
-        etag = {k.lower(): v for k, v in headers.items()}.get("etag")
+        etag = headers.get("etag")
         if use_cache and etag:
             with self._lock:
                 self.cache[url] = {"etag": etag, "body": value}
