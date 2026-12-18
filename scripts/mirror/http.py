@@ -150,6 +150,8 @@ class Http:
                 if attempt < self.attempts and self._wait(url, http_err, attempt):
                     continue
                 raise http_err from None
+            except http.client.InvalidURL:  # es una HTTPException, pero reintentar no la arregla
+                raise
             except NETWORK_ERRORS as err:
                 last = err
                 if attempt < self.attempts:

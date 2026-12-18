@@ -4,6 +4,7 @@ mirror y las issues son adaptadores en memoria (los de GitHub se prueban aparte)
 import base64
 import contextlib
 import hashlib
+import http.client
 import http.server
 import io
 import json
@@ -327,6 +328,12 @@ class HttpTests(unittest.TestCase):
                 with self.subTest(url), self.assertRaises(ValueError):
                     fetch(url)
         self.assertFalse((self.tmp / "out").exists())
+
+    def test_a_malformed_url_fails_at_once_and_is_not_a_network_cut(self):
+        with serving(http.client.InvalidURL("URL can't contain control characters"), FakeResponse()) as (open_url, _):
+            with self.assertRaises(http.client.InvalidURL):
+                Http(attempts=3).request("GET", self.url + " x")
+        self.assertEqual(open_url.call_count, 1)
 
     def test_a_missing_file_fails_at_once_with_the_server_message(self):
         with serving(http_error(404, body=b"private repository")) as (open_url, _):
