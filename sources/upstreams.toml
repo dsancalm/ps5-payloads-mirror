@@ -2,6 +2,7 @@
 # públicos (datos); no se copia su código.
 #
 #   label           nombre corto con el que se anota el origen en catalog.json (`seen_in`)
+#   repo            página del repo de origen (solo para quien lee este fichero; el mirror no la usa)
 #   catalog         URL cruda del catálogo
 #   priority        1 = gana al combinar nombre, descripción, categoría y pistas
 #   ids_are_stable  sus `id` siguen el formato de Payload Manager y se reutilizan

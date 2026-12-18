@@ -17,7 +17,7 @@ on:
       - 'scripts/**'
       - 'requirements.txt'
       - 'payloads.schema.json'
-      - '.github/workflows/hourly.yml'
+      - '.github/workflows/mirror.yml'
 
 permissions:
   contents: read

@@ -14,6 +14,10 @@ Si una fuente ha desaparecido para siempre o ya no interesa, exclúyela a mano e
 
 Las alertas se envían **solo como GitHub Issues**; no se usa webhook. El workflow necesita `issues: write`.
 
+## Binarios duplicados
+
+Si dos fuentes activas dan exactamente el mismo binario (mismo SHA-256; suele ser un repo renombrado que un catálogo de origen sigue listando con el nombre viejo), se publica solo una: la del repo que aloja de verdad el fichero o, si no, la que siguen más catálogos. Lo decide `scripts/mirror/published.py`, y lo consultan los tres pasos que dependen de ello: `sync` no vuelve a subir la copia repetida, `build_outputs` la deja fuera de `payloads.json` y `prune` la borra de la Release. El log de cada ejecución lo anota; si el duplicado no va a cambiar, conviene añadirlo a `overrides.toml` con `skip = true`.
+
 ## Validación antes de publicar
 
 Antes de cada commit, `python scripts/mirror.py validate` comprueba `payloads.json` contra [`payloads.schema.json`](../payloads.schema.json) y que todo `icon_key` exista en `icons.json`. Si algo falla, esa ejecución no publica nada y el catálogo anterior sigue en `main`. Si menos del 95 % de los payloads tiene icono, solo avisa.
@@ -25,3 +29,5 @@ Si no se encuentra un logo válido en el catálogo o repositorio de origen, el m
 ## Desarrollo
 
 Instala el proyecto y sus herramientas con `pip install -e '.[dev]'` y los hooks con `pre-commit install`. Antes de subir cambios ejecuta `ruff check scripts tests`, `ruff format --check scripts tests` y `python -m unittest discover -s tests -v`; el CI hace lo mismo.
+
+El código está en `scripts/mirror/`, un módulo por paso (`discover`, `icons`, `sync`, `outputs`) más `slots` (reglas de cada fuente del catálogo), `published` (qué se publica), `github` (la Release del mirror y las issues) y `http`. Los términos están en [`CONTEXT.md`](../CONTEXT.md).
