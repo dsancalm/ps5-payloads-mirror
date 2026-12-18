@@ -19,8 +19,7 @@ permissions:
 
 concurrency:
   group: mirror-${{ github.repository }}
-  # No cancelar la ejecución en curso: pudo haber subido ya ficheros. GitHub, por
-  # defecto, solo guarda una pendiente por grupo; si llega otra, sustituye a la anterior.
+  # No cancelar: la ejecución en curso pudo haber subido ya ficheros.
   cancel-in-progress: false
 
 jobs:
@@ -73,10 +72,7 @@ jobs:
         run: python scripts/mirror.py sync --publish
 
       - name: 3. prune (borrar ficheros obsoletos)
-        # Va antes del commit para que sources/retired.json salga en el mismo
-        # commit que payloads.json. Solo borra lo que lleva 24 h fuera del
-        # catálogo ya publicado, así que no importa que el commit sea posterior.
-        # Sin if: si sync falla, no corre.
+        # Antes del commit, para que retired.json vaya con payloads.json. Sin if: si sync falla, no corre.
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/mirror.py prune --apply
