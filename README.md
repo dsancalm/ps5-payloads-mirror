@@ -159,9 +159,9 @@ A GitHub Actions workflow ([`mirror.yml`](.github/workflows/mirror.yml)) runs ev
 4. **prune** deletes from the Release the files the catalog has not used for 24 hours (the catalog is served with caching and the PS5 keeps its own copy).
 5. **render** regenerates the table in this README and in its Spanish version; **validate** checks `payloads.json` against [its schema](payloads.schema.json) and, if it passes, a single commit is made with all the generated files.
 
-Generated files: `payloads.json` (catalog for Payload Manager), `icons.json` (its icons), `sources/icon-state.json` (where each icon comes from), `SHA256SUMS`, `mirror-health.json`, `sources/catalog.json` (every source, excluded ones too), `sources/state.json`, `sources/failure-state.json` (consecutive failures per payload) and `sources/retired.json` (retired files waiting to be deleted).
+Generated files: `payloads.json` (catalog for Payload Manager), `icons.json` (its icons), `sources/icon-state.json` (where each icon comes from), `SHA256SUMS`, `mirror-health.json`, `sources/catalog.json` (every source, excluded ones too), `sources/state.json`, `sources/failure-state.json` (consecutive failures per payload), `sources/retired.json` (retired files waiting to be deleted) and `sources/snapshots/` (last good copy of each source catalog).
 
-To try it locally (Python 3.11 or newer; the `icons` step and its tests also need `git` and `pip install -r requirements.txt`):
+To try it locally (Python 3.11 or newer and `pip install -r requirements.txt`; the `icons` step also needs `git`):
 
 ```bash
 python scripts/mirror.py discover        # merges the source catalogs

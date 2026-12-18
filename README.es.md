@@ -159,9 +159,9 @@ Un workflow de GitHub Actions ([`mirror.yml`](.github/workflows/mirror.yml)) se 
 4. **prune** borra de la Release los ficheros que el catálogo lleva 24 horas sin usar (el catálogo se sirve con caché y la PS5 guarda el suyo).
 5. **render** regenera la tabla de este README y la de su versión en inglés; **validate** comprueba `payloads.json` contra [su esquema](payloads.schema.json) y, si lo cumple, se hace un único commit con todos los ficheros generados.
 
-Ficheros generados: `payloads.json` (catálogo para Payload Manager), `icons.json` (sus iconos), `sources/icon-state.json` (de dónde sale cada icono), `SHA256SUMS`, `mirror-health.json`, `sources/catalog.json` (todas las fuentes, también las excluidas), `sources/state.json`, `sources/failure-state.json` (fallos seguidos de cada payload) y `sources/retired.json` (ficheros retirados a la espera de borrarse).
+Ficheros generados: `payloads.json` (catálogo para Payload Manager), `icons.json` (sus iconos), `sources/icon-state.json` (de dónde sale cada icono), `SHA256SUMS`, `mirror-health.json`, `sources/catalog.json` (todas las fuentes, también las excluidas), `sources/state.json`, `sources/failure-state.json` (fallos seguidos de cada payload), `sources/retired.json` (ficheros retirados a la espera de borrarse) y `sources/snapshots/` (última copia buena del catálogo de cada origen).
 
-Para probarlo en local (Python 3.11 o superior; el paso `icons` y sus tests necesitan además `git` y `pip install -r requirements.txt`):
+Para probarlo en local (Python 3.11 o superior y `pip install -r requirements.txt`; el paso `icons` necesita además `git`):
 
 ```bash
 python scripts/mirror.py discover        # une los catálogos de origen
