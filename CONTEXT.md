@@ -3,16 +3,16 @@
 Términos del dominio, tal como se usan en el código (`scripts/mirror/`) y en la documentación.
 
 - **Origen** (upstream): un catálogo ajeno que se vigila, declarado en `sources/upstreams.toml`. Su `label` es lo que aparece en `seen_in`.
-- **Fuente** (slot): una entrada de `sources/catalog.json`. Su identidad es la clave `host/owner/repo` en minúsculas. Sus reglas están en `slots.py`.
+- **Fuente** (slot): una entrada de `sources/catalog.json`. Su identidad es la clave `host/owner/repo` en minúsculas.
 - **id**: el identificador que usa Payload Manager para favoritos y autoload. Una vez publicado no cambia nunca.
 - **Corrección** (override): una tabla de `sources/manual/overrides.toml` para una clave. Cambia campos de la fuente, o la excluye con `skip = true`. Al quitarla, la fuente vuelve a lo que digan los orígenes (en una huérfana, a lo que guardó `overridden`).
 - **Alta manual**: un repo de `sources/manual/additional.json`. Entra como si lo listara un origen llamado `manual`.
 - **Huérfana**: una fuente que ningún origen lista ya (`seen_in: []`). Se conserva con su copia, salvo que solo la listara un origen ya quitado, o que estuviera excluida y ya no tenga `skip`.
 - **Copia** (record): lo que está en la Release para una fuente: fichero, versión y SHA-256. Se guarda en `sources/state.json` por id.
-- **Release del mirror**: la Release `payloads-mirror` de este repo, donde se suben los binarios (`github.MirrorRelease`).
-- **Conjunto publicado**: las fuentes que salen en `payloads.json`, es decir, las activas con copia y sin duplicar a otra. Se decide en `published.py`.
+- **Release del mirror**: la Release `payloads-mirror` de este repo, donde se suben los binarios.
+- **Conjunto publicado**: las fuentes que salen en `payloads.json`, es decir, las activas con copia y sin duplicar a otra.
 - **Duplicado**: una fuente activa cuyo binario es idéntico al de otra. Se publica solo una de las dos.
 - **Retirado**: un fichero de la Release que el catálogo publicado ya no usa (`sources/retired.json`). `prune` lo borra pasadas 24 h.
-- **Almacén de iconos**: `icons.json`, de clave a data URI. Se lee y se escribe siempre con `icons.IconStore`. Tras cada publicación solo guarda los iconos publicados.
+- **Almacén de iconos**: `icons.json`, de clave a data URI. Tras cada publicación solo guarda los iconos publicados.
 - **Origen de un icono**: de dónde sale el icono, guardado en `sources/icon-state.json`. Puede ser `upstream` (el original), `auto` (encontrado en el repo), `manual` (la corrección `icon`) o `fallback` (el dibujo de su categoría).
-- **Snapshot**: la última copia buena de un origen (`sources/snapshots/`). Se usa si el origen falla o pierde más del 30 % de sus entradas.
+- **Snapshot**: la última copia buena de un origen (`sources/snapshots/`). Se usa si el origen falla o pierde más del 30 % de sus entradas (si tenía al menos 10).

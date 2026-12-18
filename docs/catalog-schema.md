@@ -8,13 +8,4 @@ Antes de añadir esos campos se comprobó el parser del proyecto [`itsPLK/ps5-pa
 
 Si en el futuro cambia el formato de manera incompatible, debe subirse `version`, actualizar `payloads.schema.json` y volver a verificar el parser antes de publicar.
 
-## Validación local
-
-```bash
-pip install -r requirements.txt
-python scripts/mirror.py validate
-```
-
-El workflow del mirror ejecuta este paso antes de cada commit: si `payloads.json` no cumple el esquema, esa ejecución no publica nada.
-
-El esquema permite propiedades adicionales intencionadamente, para que los campos nuevos no rompan clientes que solo consumen los que conocen.
+El esquema permite propiedades adicionales a propósito, para que los campos nuevos no rompan clientes que solo consumen los que conocen. La validación antes de publicar está en [`operacion.md`](operacion.md#validación-antes-de-publicar).
