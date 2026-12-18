@@ -1314,6 +1314,15 @@ class IconImageTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 icons.image_to_icon(raw)
 
+    def test_a_namespace_prefix_cannot_hide_active_content(self):
+        for element in ("s:script", "s:foreignObject"):
+            raw = (
+                '<svg xmlns="http://www.w3.org/2000/svg" xmlns:s="http://www.w3.org/2000/svg" viewBox="0 0 10 10">'
+                f"<{element}>alert(1)</{element}><rect/></svg>"
+            )
+            with self.assertRaises(ValueError, msg=element):
+                icons.image_to_icon(raw.encode(), strict=True)
+
     def test_svg_internal_references_and_embedded_rasters_are_accepted(self):
         for text in (
             '<svg viewBox="0 0 10 10"><rect fill="url(#g)"/></svg>',
