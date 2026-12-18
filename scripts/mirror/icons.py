@@ -4,7 +4,6 @@ PNG/JPEG/SVG en base64 de 12 288 caracteres como mucho, sin WebP, unos 128x128."
 from __future__ import annotations
 
 import base64
-import binascii
 import hashlib
 import html
 import io
@@ -13,7 +12,7 @@ import re
 import subprocess
 import tempfile
 from datetime import datetime
-from functools import lru_cache
+from functools import cache
 from pathlib import Path
 
 from . import util
@@ -66,7 +65,7 @@ def valid_icon(data) -> bool:
     prefix = next(p for p in ICON_PREFIXES if data.startswith(p))
     try:
         raw = base64.b64decode(data[len(prefix) :], validate=True)
-    except (binascii.Error, ValueError):
+    except ValueError:
         return False
     if prefix == ICON_PREFIXES[0]:
         return raw.startswith(b"\x89PNG\r\n\x1a\n")
@@ -77,11 +76,6 @@ def valid_icon(data) -> bool:
     except UnicodeDecodeError:
         return False
     return "<svg" in text.lower() and svg_is_safe(text)
-
-
-def icon_key(data: str) -> str:
-    """Misma clave que el original: SHA-256 del data URI. Una imagen igual comparte entrada."""
-    return hashlib.sha256(data.encode("ascii")).hexdigest()
 
 
 def raw_image_url(url: str) -> str:
@@ -96,22 +90,13 @@ def raw_image_url(url: str) -> str:
 
 
 def svg_ratio(text: str) -> float | None:
-    match = re.search(r'viewBox\s*=\s*["\']\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)', text)
-    if match:
-        try:
-            width, height = float(match[1]), float(match[2])
-        except ValueError:
-            return None
-    else:
-        width_match = re.search(r"""\bwidth\s*=\s*["']([\d.]+)(?:px)?["']""", text, re.I)
-        height_match = re.search(r"""\bheight\s*=\s*["']([\d.]+)(?:px)?["']""", text, re.I)
-        if not width_match or not height_match:
-            return None
-        try:
-            width, height = float(width_match[1]), float(height_match[1])
-        except ValueError:
-            return None
-    if width <= 0 or height <= 0:
+    box = re.search(r'viewBox\s*=\s*["\']\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)', text)
+    sides = [re.search(rf"""\b{side}\s*=\s*["']([\d.]+)(?:px)?["']""", text, re.I) for side in ("width", "height")]
+    try:
+        width, height = map(float, box.groups() if box else (sides[0][1], sides[1][1]))
+    except (TypeError, ValueError):  # sin medidas o con medidas como `1.2.3`
+        return None
+    if min(width, height) <= 0:
         return None
     return max(width, height) / min(width, height)
 
@@ -165,62 +150,53 @@ def image_to_icon(raw: bytes, strict: bool = False) -> str:
 
 # Glifos de Lucide (https://lucide.dev, lucide-static 1.93.0, licencia ISC: ver
 # THIRD_PARTY_NOTICES.md), copiados tal cual: rejilla de 24x24 y trazo 2.
-# Cada categoría: (color de fondo, nombre del icono en Lucide, contenido del <svg>).
+# Cada categoría: (color de fondo, contenido del <svg>), con el nombre del icono en Lucide al lado.
 _CATEGORY_ART = {
-    "Utilities & Tools": (
+    "Utilities & Tools": (  # wrench
         "#d97706",
-        "wrench",
         '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/>',
     ),
-    "System & Jailbreak": (
+    "System & Jailbreak": (  # lock-keyhole-open
         "#dc2626",
-        "lock-keyhole-open",
         '<circle cx="12" cy="16" r="1"/><rect width="18" height="12" x="3" y="10" rx="2"/><path d="M7 10V7a5 5 0 0 1 9.33-2.5"/>',
     ),
-    "Graphics & Performance": (
+    "Graphics & Performance": (  # gauge
         "#7c3aed",
-        "gauge",
         '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
     ),
-    "Files & Saves": (
+    "Files & Saves": (  # folder-open
         "#2563eb",
-        "folder-open",
         '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>',
     ),
-    "Networking & Servers": (
+    "Networking & Servers": (  # network
         "#059669",
-        "network",
         '<rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/>',
     ),
-    "Games": (
+    "Games": (  # gamepad-2
         "#db2777",
-        "gamepad-2",
         '<line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5"/>',
     ),
-    "Loaders": (
+    "Loaders": (  # rocket
         "#0891b2",
-        "rocket",
         '<path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/>',
     ),
-    "Game Patches": (
+    "Game Patches": (  # puzzle
         "#4d7c0f",
-        "puzzle",
         '<path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/>',
     ),
-    "Monitoring & Debugging": (
+    "Monitoring & Debugging": (  # activity
         "#475569",
-        "activity",
         '<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>',
     ),
 }
 
 
-@lru_cache(maxsize=None)
+@cache
 def category_fallback_icon(category: str) -> str:
     """Icono vectorial neutral por categoría; nunca se presenta como logo oficial.
     El glifo se deja en sus coordenadas de 24x24 y el viewBox añade 9 de margen por lado:
     a 128 px ocupa unos 73 px centrados, sin `transform` que el visor tenga que entender."""
-    color, _, art = _CATEGORY_ART.get(category, _CATEGORY_ART[DEFAULT_CATEGORY])
+    color, art = _CATEGORY_ART.get(category, _CATEGORY_ART[DEFAULT_CATEGORY])
     svg = (
         '<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="-9 -9 42 42">'
         f'<rect x="-9" y="-9" width="42" height="42" rx="9.2" fill="{color}"/>'
@@ -268,17 +244,8 @@ class GitRepo:
 
     def __init__(self, key: str, workdir: Path):
         self.dir = workdir
-        self._git(
-            "clone",
-            "--quiet",
-            "--depth",
-            "1",
-            "--filter=blob:none",
-            "--no-checkout",
-            f"https://{key}.git",
-            str(workdir),
-            cwd=None,
-        )
+        workdir.mkdir(parents=True)
+        self._git("clone", "--quiet", "--depth", "1", "--filter=blob:none", "--no-checkout", f"https://{key}.git", ".")
         self.files: dict[str, str] = {}
         for record in self._git("ls-tree", "-r", "-z", "HEAD").split(b"\0"):
             if not record:
@@ -291,11 +258,9 @@ class GitRepo:
     def read(self, path: str) -> bytes:
         return self._git("cat-file", "blob", self.files[path])
 
-    def _git(self, *args, cwd: Path | None | str = "repo") -> bytes:
+    def _git(self, *args) -> bytes:
         env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}  # repo borrado o privado: error, no pregunta
-        result = subprocess.run(
-            ["git", *args], cwd=self.dir if cwd == "repo" else cwd, env=env, capture_output=True, timeout=GIT_TIMEOUT
-        )
+        result = subprocess.run(["git", *args], cwd=self.dir, env=env, capture_output=True, timeout=GIT_TIMEOUT)
         if result.returncode:
             raise RuntimeError(f"git {args[0]}: {result.stderr.decode('utf-8', 'replace').strip()[:200]}")
         return result.stdout
@@ -315,7 +280,8 @@ class IconStore:
         return self._data.get(key)
 
     def add(self, data: str, key: str | None = None) -> str:
-        key = key or icon_key(data)
+        """Misma clave que el original: SHA-256 del data URI. Una imagen igual comparte entrada."""
+        key = key or hashlib.sha256(data.encode("ascii")).hexdigest()
         self._data[key] = data
         return key
 

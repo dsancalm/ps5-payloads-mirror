@@ -1372,7 +1372,7 @@ class IconPipelineTests(Workspace):
                 '\n["github.com/n/nopic"]\nicon = false\n'
             )
         self.upstream_icon = icons.image_to_icon(png(128, 128))
-        self.upstream_key = icons.icon_key(self.upstream_icon)
+        self.upstream_key = sha(self.upstream_icon.encode())
         orig = {
             "payloads": [
                 {"id": "cool", "name": "Cool", "source": "https://github.com/a/cool", "icon_key": self.upstream_key},
@@ -1479,10 +1479,10 @@ class IconPipelineTests(Workspace):
         icons.icons(self.paths, self.http(), open_repo=FakeRepo)
         state = util.read_json(self.paths.icon_state, {})
         current = state["codeberg.org/b/bare"]
-        state["codeberg.org/b/bare"] = {**current, "key": icons.icon_key(self.STALE)}
+        state["codeberg.org/b/bare"] = {**current, "key": sha(self.STALE.encode())}
         util.write_json(self.paths.icon_state, state)
         store = json.loads(self.paths.icons.read_text())["icons"]
-        util.write_json(self.paths.icons, {"icons": {**store, icons.icon_key(self.STALE): self.STALE}})
+        util.write_json(self.paths.icons, {"icons": {**store, sha(self.STALE.encode()): self.STALE}})
         return current
 
     def test_category_icons_follow_the_current_drawing_without_reopening_repos(self):
@@ -1491,7 +1491,7 @@ class IconPipelineTests(Workspace):
         icons.icons(self.paths, self.http(), open_repo=FakeRepo)
         self.assertEqual(FakeRepo.opened, [])
         self.assertEqual(util.read_json(self.paths.icon_state, {})["codeberg.org/b/bare"], current)
-        self.assertNotIn(icons.icon_key(self.STALE), json.loads(self.paths.icons.read_text())["icons"])
+        self.assertNotIn(sha(self.STALE.encode()), json.loads(self.paths.icons.read_text())["icons"])
 
     def test_category_icon_is_redrawn_when_its_repo_lookup_fails(self):
         current = self.make_fallback_stale()
@@ -1519,7 +1519,7 @@ class IconPipelineTests(Workspace):
         self.assertEqual(FakeRepo.opened, [])
         self.assertEqual(util.read_json(self.paths.icon_state, {})["github.com/f/found"], found)
         by_id, hosted = self.publish()
-        self.assertEqual(by_id["found"]["icon_key"], icons.icon_key(icons.category_fallback_icon(DEFAULT_CATEGORY)))
+        self.assertEqual(by_id["found"]["icon_key"], sha(icons.category_fallback_icon(DEFAULT_CATEGORY).encode()))
         self.assertIn(by_id["found"]["icon_key"], hosted)
         # Otro día, dentro de la semana sin revisar repos, se vuelve a sacar de su repo.
         checks = util.read_json(self.paths.icon_checks, {})

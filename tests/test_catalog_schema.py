@@ -35,11 +35,10 @@ class CatalogSchemaTests(unittest.TestCase):
         shutil.copy(ROOT / "payloads.schema.json", self.tmp / "payloads.schema.json")
         (self.tmp / "sources" / "upstreams.toml").write_text("")
         self.paths = Paths(self.tmp)
-        icon = icons.category_fallback_icon("Games")
-        util.write_json(self.paths.icons, {"icons": {icons.icon_key(icon): icon}})
-        util.write_json(
-            self.paths.icon_state, {"github.com/a/cool": {"origin": "fallback", "key": icons.icon_key(icon)}}
-        )
+        store = icons.IconStore(self.paths.icons)
+        key = store.add(icons.category_fallback_icon("Games"))
+        store.save([key])
+        util.write_json(self.paths.icon_state, {"github.com/a/cool": {"origin": "fallback", "key": key}})
         util.write_json(
             self.paths.catalog,
             {
