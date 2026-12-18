@@ -1010,6 +1010,16 @@ class SyncTests(Workspace):
             {k: v["source_asset"] for k, v in state.items()}, {"tool": "tool-lite.elf", "kit": "kit-lite.elf"}
         )
 
+    def test_a_download_of_the_wrong_size_is_rejected(self):
+        http = self.http()  # «zipped» viene de Gitea, sin digest: solo queda el tamaño
+        http.json_routes["https://codeberg.org/api/v1/repos/z/zipped/releases?limit=30"][0]["assets"][0]["size"] += 1
+        self.assertEqual(run_sync(self.paths, http, only="zipped")["counts"]["failed"], 1)
+        self.assertEqual(http.release.uploads, [])
+
+    def test_odd_characters_in_a_tag_do_not_reach_the_file_name(self):
+        run_sync(self.paths, self.http("v1.0 beta/2"), only="cool")
+        self.assertEqual(util.read_json(self.paths.state, {})["cool"]["filename"], "cool_v1.0-beta-2.elf")
+
     def test_an_empty_catalog_deletes_nothing(self):
         util.write_json(self.paths.payloads, EMPTY)
         release = MemoryRelease("cool_v1.0.elf")
@@ -1095,10 +1105,12 @@ class FailureTrackingTests(Workspace):
         self.assertEqual(len(self.http.issues.opened), 1)
 
     def test_sources_no_longer_active_are_forgotten(self):
+        self.http.add_release(self.URL, "v1.0", [("cool.elf", b"\x7fELF-cool")])
+        run_sync(self.paths, self.http)
         self.fail_sync()
         self.edit_slot("cool", status="excluded")
         run_sync(self.paths, self.http)
-        self.assertEqual(self.failures(), {})
+        self.assertEqual((self.failures(), util.read_json(self.paths.state, {})), ({}, {}))
 
 
 class ReleaseChoiceTests(unittest.TestCase):
@@ -1476,9 +1488,12 @@ class IconPipelineTests(Workspace):
 
     def test_recheck_after_a_week_picks_up_a_new_logo(self):
         self.run_icons()
-        util.write_json(self.paths.icon_checks, {k: "2000-01-01" for k in util.read_json(self.paths.icon_checks, {})})
         self.repos["codeberg.org/b/bare"]["logo.png"] = png(200, 200)
-        self.run_icons()
+        for days, reopened in ((6, False), (7, True)):
+            checked = (util.now_utc().date() - timedelta(days=days)).isoformat()
+            util.write_json(self.paths.icon_checks, dict.fromkeys(util.read_json(self.paths.icon_checks, {}), checked))
+            self.run_icons()
+            self.assertEqual("codeberg.org/b/bare" in self.opened, reopened, days)
         self.assertEqual(self.icon_state("codeberg.org/b/bare")["path"], "logo.png")
 
     def make_fallback_stale(self):
