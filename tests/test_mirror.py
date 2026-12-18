@@ -1309,6 +1309,7 @@ class IconImageTests(unittest.TestCase):
         for raw in (
             b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><scr<!-- x -->ipt>alert(1)</script></svg>',
             b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" on<!-- -->load="alert(1)"><rect/></svg>',
+            b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><!-- <script>x</script> --><rect/></svg>',
         ):
             with self.assertRaises(ValueError):
                 icons.image_to_icon(raw)

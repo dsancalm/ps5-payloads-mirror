@@ -105,10 +105,10 @@ def image_to_icon(raw: bytes, strict: bool = False) -> str:
     """Convierte una imagen en un data URI que Payload Manager acepta. Con `strict`
     (búsqueda automática) rechaza banners y miniaturas: un icono es casi cuadrado."""
     if raw.lstrip(b"\xef\xbb\xbf \t\r\n").startswith(b"<") and b"<svg" in raw[:4096]:
-        text = raw.decode("utf-8")
-        text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+        original = raw.decode("utf-8")
+        text = re.sub(r"<!--.*?-->", "", original, flags=re.S)
         text = re.sub(r">\s+<", "><", text).strip()
-        if not svg_is_safe(text):  # después de quitar comentarios: se valida lo que se publica
+        if not (svg_is_safe(original) and svg_is_safe(text)):  # quitar un comentario puede unir `<scr` e `ipt>`
             raise ValueError("SVG con scripts, eventos o referencias externas")
         ratio = svg_ratio(text)
         if strict and ratio is None:
