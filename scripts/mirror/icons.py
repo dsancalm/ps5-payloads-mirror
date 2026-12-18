@@ -104,7 +104,7 @@ def svg_ratio(text: str) -> float | None:
 def image_to_icon(raw: bytes, strict: bool = False) -> str:
     """Convierte una imagen en un data URI que Payload Manager acepta. Con `strict`
     (búsqueda automática) rechaza banners y miniaturas: un icono es casi cuadrado."""
-    if raw.lstrip(b"\xef\xbb\xbf \t\r\n").startswith(b"<") and b"<svg" in raw[:4096]:
+    if raw.lstrip(b"\xef\xbb\xbf \t\r\n").startswith(b"<") and b"<svg" in raw:
         original = raw.decode("utf-8")
         text = re.sub(r"<!--.*?-->", "", original, flags=re.S)
         text = re.sub(r">\s+<", "><", text).strip()

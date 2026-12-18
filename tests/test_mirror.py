@@ -1165,7 +1165,9 @@ class IconImageTests(unittest.TestCase):
         self.assert_payload_manager_icon(icons.image_to_icon(png(600, 100)))  # a mano sí vale
 
     def test_svg_is_kept_as_svg_unless_it_is_a_banner_or_has_active_content(self):
-        self.assertTrue(icons.image_to_icon(SVG, strict=True).startswith("data:image/svg+xml;base64,"))
+        licensed = SVG.replace(b"<!-- c -->", b"<!-- " + b"License text. " * 400 + b"-->")  # >4 KiB antes de <svg
+        for raw in (SVG, licensed):
+            self.assertTrue(icons.image_to_icon(raw, strict=True).startswith("data:image/svg+xml;base64,"))
         for raw, reason in (
             (SVG.replace(b"0 0 10 10", b"0 0 100 10"), "no cuadrado"),
             (b'<svg width="600" height="100"><rect/></svg>', "no cuadrado"),
