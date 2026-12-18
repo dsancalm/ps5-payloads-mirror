@@ -29,7 +29,8 @@ if git diff --cached --quiet; then
   exit 0
 fi
 
-saved=$(mktemp -d "${RUNNER_TEMP:-/tmp}/generated.XXXXXX")
+saved="${RUNNER_TEMP:-/tmp}/generated-$$"
+rm -rf "$saved" && mkdir -p "$saved"
 for f in "${files[@]}"; do
   if [ -e "$f" ]; then mkdir -p "$saved/$(dirname "$f")" && cp -a "$f" "$saved/$f"; fi
 done
