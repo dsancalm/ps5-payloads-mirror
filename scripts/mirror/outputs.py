@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import re
 from collections import Counter
 from datetime import datetime
@@ -78,6 +79,11 @@ def build_outputs(paths: Paths) -> dict:
     return document
 
 
+BADGES = (
+    "[![CI](https://github.com/{repo}/actions/workflows/verify.yml/badge.svg)](https://github.com/{repo}/actions) "
+    "![payloads](https://img.shields.io/badge/payloads-{published}-blue) "
+    "![{license}](https://img.shields.io/badge/{license}-MIT-green)"
+)
 README_TEXT = {
     "en": {
         "header": "| Payload | Version | Description | Updated | Source | Download |",
@@ -85,10 +91,7 @@ README_TEXT = {
         "download": "Download",
         "stats": "**{published} payloads published** from {active} active sources ({excluded} excluded); "
         "icon coverage: {icons}/{published} (category icon used when no logo is available). Categories: {categories}.",
-        "badges": "[![CI](https://github.com/{repo}/actions/workflows/verify.yml/badge.svg)]"
-        "(https://github.com/{repo}/actions) "
-        "![payloads](https://img.shields.io/badge/payloads-{published}-blue) "
-        "![license](https://img.shields.io/badge/license-MIT-green)",
+        "license": "license",
     },
     "es": {
         "header": "| Payload | Versión | Descripción | Actualizado | Fuente | Descarga |",
@@ -96,10 +99,7 @@ README_TEXT = {
         "download": "Descargar",
         "stats": "**{published} payloads publicados** de {active} fuentes activas ({excluded} excluidas); "
         "iconos: {icons}/{published} (icono de categoría cuando no hay logo). Categorías: {categories}.",
-        "badges": "[![CI](https://github.com/{repo}/actions/workflows/verify.yml/badge.svg)]"
-        "(https://github.com/{repo}/actions) "
-        "![payloads](https://img.shields.io/badge/payloads-{published}-blue) "
-        "![licencia](https://img.shields.io/badge/licencia-MIT-green)",
+        "license": "licencia",
     },
 }
 
@@ -125,9 +125,8 @@ def replace_block(content: str, start: str, end: str, body: str) -> str:
 
 def render(paths: Paths) -> bool:
     document = util.read_json(paths.payloads, {"payloads": []})
-    catalog = util.read_json(paths.catalog, {"counts": {}, "sources": []})
     items = document["payloads"]
-    counts = catalog.get("counts", {})
+    counts = util.read_json(paths.catalog, {}).get("counts", {})
     categories = Counter(item["category"] for item in items).most_common()
     changed = False
     for lang, readme in paths.readmes.items():
@@ -138,7 +137,7 @@ def render(paths: Paths) -> bool:
             icons=sum(bool(item.get("icon_key")) for item in items),
             categories=", ".join(f"{k} {v}" for k, v in categories),
         )
-        badges = README_TEXT[lang]["badges"].format(repo=REPO, published=len(items))
+        badges = BADGES.format(repo=REPO, published=len(items), license=README_TEXT[lang]["license"])
         content = readme.read_text(encoding="utf-8") if readme.exists() else "# PS5 Payloads Mirror\n"
         content = replace_block(content, "<!-- BADGES_START -->", "<!-- BADGES_END -->", badges)
         content = replace_block(content, "<!-- STATS_START -->", "<!-- STATS_END -->", stats)
@@ -208,18 +207,11 @@ def health(paths: Paths) -> bool:
         "failures": [{"id": r["id"], "reason": r["reason"]} for r in report["results"] if r["status"] == "failed"],
     }
     same = {k: v for k, v in old.items() if k != "last_check"} == {k: v for k, v in value.items() if k != "last_check"}
-    if same and old.get("last_check"):
-        try:
-            age = util.now_utc() - datetime.fromisoformat(old["last_check"])
-        except (TypeError, ValueError):
-            age = None
-        if age is not None and age.days < HEALTH_REFRESH_DAYS:
+    with contextlib.suppress(TypeError, ValueError):  # sin fecha o con una rota: se reescribe
+        if same and (util.now_utc() - datetime.fromisoformat(old.get("last_check"))).days < HEALTH_REFRESH_DAYS:
             return False
     util.write_json(paths.health, value)
     return True
-
-
-# ─── validate ───────────────────────────────────────────────────────
 
 
 def validate(paths: Paths) -> list[str]:
