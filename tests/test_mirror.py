@@ -277,20 +277,25 @@ class HttpTests(unittest.TestCase):
         self.assertEqual((status, body), (200, b"ok"))
         self.assertNotIn("Authorization", seen["headers"])
 
-    def test_a_file_is_uploaded_as_a_stream_not_a_bytes_buffer(self):
+    def test_a_file_is_uploaded_as_a_stream_and_sent_whole_again_on_retry(self):
         path = self.tmp / "payload.elf"
         path.write_bytes(b"large binary content")
+        sent = []
 
         def capture(request, timeout):
             self.assertEqual(timeout, 600)
             self.assertFalse(isinstance(request.data, bytes))
             self.assertEqual(request.get_header("Content-length"), "20")
-            self.assertEqual(request.data.read(), b"large binary content")
+            if not sent:  # la conexión se corta a mitad de la subida
+                sent.append(request.data.read(5))
+                raise urllib.error.URLError("connection reset")
+            sent.append(request.data.read())
             return FakeResponse(b"uploaded")
 
-        with patch("mirror.http.urllib.request.urlopen", side_effect=capture):
-            result = Http(attempts=1).request("POST", "https://uploads.github.com/upload", path, timeout=600)
+        with patch("mirror.http.urllib.request.urlopen", side_effect=capture), patch("mirror.http.time.sleep"):
+            result = Http(attempts=2).request("POST", "https://uploads.github.com/upload", path, timeout=600)
         self.assertEqual((result[0], result[2]), (200, b"uploaded"))
+        self.assertEqual(sent, [b"large", b"large binary content"])
 
     def test_download_returns_size_and_sha256(self):
         with serving(FakeResponse(b"x" * 70000)):
@@ -1560,6 +1565,7 @@ class GitHubApiHttp(Http):
         self.release_exists = release_exists
         self.assets = {f"a{i}.elf": {"id": i, "name": f"a{i}.elf", "size": 1} for i in range(assets)}
         self.log: list[tuple[str, str]] = []
+        self.upload_timeouts: list[int] = []
         self.issue_error = None
 
     def get_json(self, url, use_cache=True):
@@ -1575,6 +1581,7 @@ class GitHubApiHttp(Http):
     def request(self, method, url, data=None, headers=None, timeout=60):
         self.log.append((method, url))
         if isinstance(data, Path):
+            self.upload_timeouts.append(timeout)
             payload = data.read_bytes()
             name = url.split("name=", 1)[1]
             digest = "sha256:" + sha(payload if name != "tampered.elf" else b"other")
@@ -1610,6 +1617,7 @@ class GitHubAdapterTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             release.upload(path, "tampered.elf", sha(b"\x7fELF"))
         self.assertIn(("POST", "https://uploads.github.com/repos/" + REPO + "/releases/1/assets?name=p.elf"), http.log)
+        self.assertEqual(http.upload_timeouts, [600, 600])  # un binario grande tarda más que una llamada a la API
 
     def test_delete_goes_by_name(self):
         http = GitHubApiHttp(assets=2)
