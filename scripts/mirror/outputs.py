@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import re
 from datetime import datetime
-from importlib import import_module
 
-from . import util
-from .http import Http
+from . import published, util
+from .github import download_url
+from .icons import IconStore, category_fallback_icon
 from .paths import (
     CATALOG_SCHEMA_URL,
     CATALOG_TITLE,
@@ -20,9 +20,6 @@ from .paths import (
     REPO,
     Paths,
 )
-from .sync import MirrorRelease, download_url
-
-discover_mod = import_module(".discover", __package__)
 
 ICON_COVERAGE_WARN = 0.95  # por debajo, `validate` avisa (no es un error)
 
@@ -40,19 +37,17 @@ def build_outputs(paths: Paths) -> dict:
     catalog = util.read_json(paths.catalog, {"sources": []})
     state = util.read_json(paths.state, {})
     icon_state = util.read_json(paths.icon_state, {})
-    store = util.read_json(paths.icons, {}).get("icons", {})
+    store = IconStore(paths.icons)
     items = []
-    duplicates = discover_mod.duplicate_slots(catalog["sources"], state)
-    for slot in catalog["sources"]:
-        record = state.get(slot["id"])
-        if slot["status"] != "active" or not record:
-            continue
-        if slot["id"] in duplicates:
-            util.log(
-                f"::warning::{slot['id']}: es el mismo fichero que {duplicates[slot['id']]}; no se publica "
-                f"(añade skip en sources/manual/overrides.toml para {slot['key']})"
-            )
-            continue
+    selection = published.select(catalog["sources"], state)
+    by_id = {s["id"]: s for s in catalog["sources"]}
+    for dup, kept in sorted(selection.duplicates.items()):
+        util.log(
+            f"::notice::{dup}: es el mismo fichero que {kept}; no se publica "
+            f"(si no va a cambiar, añade skip en sources/manual/overrides.toml para {by_id[dup]['key']})"
+        )
+    for slot in selection.slots:
+        record = state[slot["id"]]
         item = {
             "id": slot["id"],
             "name": slot["name"],
@@ -67,8 +62,13 @@ def build_outputs(paths: Paths) -> dict:
             "checksum": record["checksum"],
             "author": slot.get("author", ""),
         }
-        icon = icon_state.get(slot["key"], {}).get("key")
-        if icon in store:
+        entry = icon_state.get(slot["key"])
+        icon = entry and entry.get("key")
+        if entry and icon not in store:
+            # Su logo se cayó de icons.json al no publicarse antes; hasta que `icons`
+            # lo vuelva a sacar de su repo, va el de su categoría.
+            icon = store.add(category_fallback_icon(item["category"]))
+        if icon:
             item["icon_key"] = icon
         items.append(item)
     items.sort(key=lambda i: (i["last_update"], i["name"].lower()), reverse=True)
@@ -83,9 +83,7 @@ def build_outputs(paths: Paths) -> dict:
         "payloads": items,
     }
     # Primero los iconos y luego el catálogo que los referencia; sin claves huérfanas.
-    util.write_json(
-        paths.icons, {"icons": {k: store[k] for k in sorted({i["icon_key"] for i in items if i.get("icon_key")})}}
-    )
+    store.save(i["icon_key"] for i in items if i.get("icon_key"))
     util.write_json(paths.payloads, document)
     util.write_text(
         paths.sums, "".join(f"{i['checksum']}  {i['filename']}\n" for i in sorted(items, key=lambda i: i["filename"]))
@@ -169,26 +167,25 @@ def render(paths: Paths) -> bool:
 # ─── prune ──────────────────────────────────────────────────────────
 
 
-def prune(paths: Paths, http: Http, apply: bool, grace_hours: float = PRUNE_GRACE_HOURS) -> list[str]:
+def prune(paths: Paths, release, apply: bool, grace_hours: float = PRUNE_GRACE_HOURS) -> list[str]:
     """Borra de la Release los ficheros que `payloads.json` ya no usa, pero solo
     cuando llevan `grace_hours` sin usarse: raw.githubusercontent sirve el
     catálogo con caché y la PS5 guarda el suyo, así que un fichero recién
     retirado aún puede pedirse. `sources/retired.json` guarda desde cuándo está
-    retirado cada fichero y debe publicarse en el mismo commit que `payloads.json`."""
+    retirado cada fichero y debe publicarse en el mismo commit que `payloads.json`.
+    `release` es la Release del mirror (ver `github`)."""
     document = util.read_json(paths.payloads, {"payloads": []})
     wanted = {item["filename"] for item in document["payloads"]}
     if not wanted:
         util.log("prune: catálogo vacío; no borro nada")
         return []
-    release = MirrorRelease(http)
-    release.load(create=False)
-    if not release.release:
+    if not release.load(create=False):
         return []
     retired_before = util.read_json(paths.retired, {})
     retired: dict[str, str] = {}
     now = util.now_utc()
     removed, waiting = [], []
-    for name, asset in sorted(release.assets.items()):
+    for name in sorted(release.assets):
         if name in wanted:
             continue
         since = retired_before.get(name, now.isoformat())
@@ -202,9 +199,7 @@ def prune(paths: Paths, http: Http, apply: bool, grace_hours: float = PRUNE_GRAC
             continue
         removed.append(name)
         if apply:
-            release.delete(asset)
-        else:
-            retired[name] = since
+            release.delete(name)
     if apply and (retired or paths.retired.exists()):
         util.write_json(paths.retired, dict(sorted(retired.items())))
     util.log(
@@ -218,7 +213,7 @@ def prune(paths: Paths, http: Http, apply: bool, grace_hours: float = PRUNE_GRAC
 
 
 def health(paths: Paths) -> bool:
-    report = util.read_json(paths.reports / "sync-report.json", None)
+    report = util.read_json(paths.sync_report, None)
     if not report or not report.get("publish"):
         return False
     catalog = util.read_json(paths.catalog, {"counts": {}})
@@ -269,10 +264,10 @@ def validate(paths: Paths) -> list[str]:
         f"payloads.json/{'/'.join(str(p) for p in err.absolute_path)}: {err.message}"
         for err in validator.iter_errors(document)
     ]
-    icons = util.read_json(paths.icons, {}).get("icons", {})
+    store = IconStore(paths.icons)
     items = document.get("payloads") or []
     for item in items:
-        if isinstance(item, dict) and item.get("icon_key") and item["icon_key"] not in icons:
+        if isinstance(item, dict) and item.get("icon_key") and item["icon_key"] not in store:
             errors.append(f"{item.get('id')}: icon_key {item['icon_key']} no está en icons.json")
     with_icon = sum(1 for item in items if isinstance(item, dict) and item.get("icon_key"))
     if items and with_icon < len(items) * ICON_COVERAGE_WARN:

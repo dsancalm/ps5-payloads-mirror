@@ -251,14 +251,6 @@ def category_fallback_icon(category: str) -> str:
     return image_to_icon(svg.encode("utf-8"), strict=True)
 
 
-def _fallback_entry(slot: dict, store: dict) -> dict:
-    category = slot.get("category", DEFAULT_CATEGORY)
-    data = category_fallback_icon(category)
-    key = icon_key(data)
-    store[key] = data
-    return {"origin": "fallback", "category": category, "key": key}
-
-
 def icon_candidates(files, key: str) -> list[str]:
     """Rutas del repo que parecen su icono o logo, la más probable primero.
     `icon0.png` es el icono de las apps de PS4/PS5; después van icon/logo cerca de la raíz."""
@@ -329,24 +321,119 @@ class GitRepo:
         return result.stdout
 
 
-def find_repo_icon(key: str, old: dict | None, store: dict, open_repo) -> dict | None:
-    with tempfile.TemporaryDirectory() as tmp:
-        repo = open_repo(key, Path(tmp) / "repo")
-        for path in icon_candidates(repo.files, key)[:ICON_MAX_TRIES]:
-            blob = repo.files[path]
-            if old and old.get("origin") == "auto" and old.get("blob") == blob and old.get("key") in store:
+class IconStore:
+    """`icons.json`: {clave: data URI}, el fichero de iconos que lee Payload Manager.
+
+    Es el único que lo lee y lo escribe. El paso `icons` lo usa como almacén de
+    trabajo y `build_outputs` lo deja solo con los iconos publicados; un icono
+    que se cae así (p. ej. el de un payload cuya primera sync falló) se vuelve a
+    sacar de su repo en la siguiente pasada de `icons`."""
+
+    def __init__(self, path: Path):
+        self.path = path
+        self._data: dict[str, str] = util.read_json(path, {}).get("icons", {})
+
+    def __contains__(self, key) -> bool:
+        return key in self._data
+
+    def get(self, key: str) -> str | None:
+        return self._data.get(key)
+
+    def add(self, data: str, key: str | None = None) -> str:
+        """Guarda un icono; la clave es la de Payload Manager (SHA-256) salvo que el origen traiga la suya."""
+        key = key or icon_key(data)
+        self._data[key] = data
+        return key
+
+    def save(self, keys) -> None:
+        """Escribe `icons.json` con esas claves (las que no tiene se ignoran)."""
+        util.write_json(self.path, {"icons": {k: self._data[k] for k in sorted(set(keys)) if k in self._data}})
+
+
+class IconResolver:
+    """Decide el icono de cada fuente activa.
+
+    Orden: `icon` de overrides.toml, icono del repo de origen, búsqueda en el repo
+    del payload (como mucho cada `ICON_RECHECK_DAYS`) y, si no hay, el de su categoría.
+    Devuelve la entrada de `sources/icon-state.json` ({origin, key, ...}) o None (`icon = false`)."""
+
+    def __init__(
+        self, paths: Paths, http: Http, store: IconStore, checks: dict, upstream: dict, open_repo=None, today=None
+    ):
+        self.paths = paths
+        self.http = http
+        self.store = store
+        self.checks = checks  # {clave de fuente: última búsqueda en su repo}; se actualiza aquí
+        self.upstream = upstream  # iconos de los orígenes: {icon_key: data URI}
+        self.open_repo = open_repo or GitRepo
+        self.today = today or util.now_utc().date()
+
+    def resolve(self, slot: dict, old: dict | None) -> dict | None:
+        key = slot["key"]
+        manual = slot.get("icon")
+        if manual is False:
+            return None
+        if isinstance(manual, str):
+            return self._manual(slot, old, raw_image_url(manual.strip()))
+        wanted = slot.get("icon_key")
+        if isinstance(wanted, str) and wanted:
+            data = self.upstream.get(wanted) or self.store.get(wanted)
+            if valid_icon(data):
+                self.store.add(data, key=wanted)
+                return {"origin": "upstream", "key": wanted}
+            util.log(
+                f"::warning::{key}: el icono {wanted[:12]} del repo de origen no está disponible; lo busco en su repo"
+            )
+        # Un icono del repo que ya no está en icons.json (la fuente no se publicó) se
+        # vuelve a buscar aunque sea pronto, como mucho una vez al día; entre tanto se
+        # deja como está (si se publica antes, build_outputs le pone el de categoría).
+        auto = bool(old) and old.get("origin") == "auto"
+        last = self.checks.get(key)
+        recent = last and (self.today - datetime.fromisoformat(last).date()).days < ICON_RECHECK_DAYS
+        if recent:
+            if auto and (old.get("key") in self.store or last == self.today.isoformat()):
                 return old
-            try:
-                raw = repo.read(path)
-                if len(raw) > ICON_MAX_SOURCE:
-                    raise ValueError(f"{len(raw)} bytes")
-                data = image_to_icon(raw, strict=True)
-            except Exception as err:  # noqa: BLE001 - se prueba el siguiente candidato
-                util.log(f"icons: {key}: descarto {path} ({err})")
-                continue
-            store[icon_key(data)] = data
-            return {"origin": "auto", "path": path, "blob": blob, "key": icon_key(data)}
-    return None
+            if not auto:
+                # El de categoría se rehace siempre: así sigue al dibujo y a la categoría actuales.
+                return self.fallback(slot)
+        try:
+            found = self._search_repo(key, old)
+        finally:
+            self.checks[key] = self.today.isoformat()
+        return found or self.fallback(slot)
+
+    def fallback(self, slot: dict) -> dict:
+        category = slot.get("category", DEFAULT_CATEGORY)
+        return {"origin": "fallback", "category": category, "key": self.store.add(category_fallback_icon(category))}
+
+    def _manual(self, slot: dict, old: dict | None, url: str) -> dict:
+        if old and old.get("origin") == "manual" and old.get("url") == url and old.get("key") in self.store:
+            return old
+        dest = self.paths.downloads / "icons" / util.slug(slot["key"])
+        try:
+            self.http.download(url, dest, limit=ICON_MAX_SOURCE)
+            data = image_to_icon(dest.read_bytes())
+        finally:
+            dest.unlink(missing_ok=True)
+        return {"origin": "manual", "url": url, "key": self.store.add(data)}
+
+    def _search_repo(self, key: str, old: dict | None) -> dict | None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self.open_repo(key, Path(tmp) / "repo")
+            for path in icon_candidates(repo.files, key)[:ICON_MAX_TRIES]:
+                blob = repo.files[path]
+                if old and old.get("origin") == "auto" and old.get("blob") == blob and old.get("key") in self.store:
+                    return old
+                try:
+                    raw = repo.read(path)
+                    if len(raw) > ICON_MAX_SOURCE:
+                        raise ValueError(f"{len(raw)} bytes")
+                    data = image_to_icon(raw, strict=True)
+                except Exception as err:  # noqa: BLE001 - se prueba el siguiente candidato
+                    util.log(f"icons: {key}: descarto {path} ({err})")
+                    continue
+                return {"origin": "auto", "path": path, "blob": blob, "key": self.store.add(data)}
+        return None
 
 
 def upstream_icons(paths: Paths, http: Http) -> dict[str, str]:
@@ -371,48 +458,6 @@ def upstream_icons(paths: Paths, http: Http) -> dict[str, str]:
     return out
 
 
-def resolve_icon(
-    slot: dict, old: dict | None, checks: dict, upstream: dict, store: dict, http: Http, paths: Paths, open_repo, today
-) -> dict | None:
-    """Orden: `icon` de overrides.toml, icono del repo de origen, búsqueda en el repo del payload."""
-    key = slot["key"]
-    manual = slot.get("icon")
-    if manual is False:
-        return None
-    if isinstance(manual, str):
-        url = raw_image_url(manual.strip())
-        if old and old.get("origin") == "manual" and old.get("url") == url and old.get("key") in store:
-            return old
-        dest = paths.downloads / "icons" / util.slug(key)
-        try:
-            http.download(url, dest, limit=ICON_MAX_SOURCE)
-            data = image_to_icon(dest.read_bytes())
-        finally:
-            dest.unlink(missing_ok=True)
-        store[icon_key(data)] = data
-        return {"origin": "manual", "url": url, "key": icon_key(data)}
-    wanted = slot.get("icon_key")
-    if isinstance(wanted, str) and wanted:
-        data = upstream.get(wanted) or store.get(wanted)
-        if valid_icon(data):
-            store[wanted] = data
-            return {"origin": "upstream", "key": wanted}
-        util.log(f"::warning::{key}: el icono {wanted[:12]} del repo de origen no está disponible; lo busco en su repo")
-    last = checks.get(key)
-    if last and (today - datetime.fromisoformat(last).date()).days < ICON_RECHECK_DAYS:
-        if old and old.get("origin") == "auto" and old.get("key") in store:
-            return old
-        # El de categoría se rehace siempre: así sigue al dibujo y a la categoría actuales.
-        return _fallback_entry(slot, store)
-    try:
-        found = find_repo_icon(key, old, store, open_repo)
-    except Exception:
-        checks[key] = today.isoformat()
-        raise
-    checks[key] = today.isoformat()
-    return found or _fallback_entry(slot, store)
-
-
 def icons(paths: Paths, http: Http, open_repo=GitRepo) -> dict:
     catalog = util.read_json(paths.catalog, None)
     if not catalog:
@@ -421,18 +466,17 @@ def icons(paths: Paths, http: Http, open_repo=GitRepo) -> dict:
 
     state = util.read_json(paths.icon_state, {})
     checks = util.read_json(paths.icon_checks, {})
-    store = util.read_json(paths.icons, {}).get("icons", {})
-    upstream = upstream_icons(paths, http)
-    today = util.now_utc().date()
+    store = IconStore(paths.icons)
+    resolver = IconResolver(paths, http, store, checks, upstream_icons(paths, http), open_repo)
     active = {s["key"]: s for s in catalog["sources"] if s["status"] == "active"}
     for key, slot in active.items():
         old = state.get(key)
         try:
-            entry = resolve_icon(slot, old, checks, upstream, store, http, paths, open_repo, today)
+            entry = resolver.resolve(slot, old)
         except Exception as err:  # noqa: BLE001 - un repo caído no para el resto
             util.log(f"::warning::{key}: icono no actualizado ({err})")
             keep = old and old.get("origin") != "fallback" and old.get("key") in store
-            entry = old if keep else _fallback_entry(slot, store)
+            entry = old if keep else resolver.fallback(slot)
         if entry:
             if entry != old:
                 util.log(
@@ -442,10 +486,10 @@ def icons(paths: Paths, http: Http, open_repo=GitRepo) -> dict:
         else:
             state.pop(key, None)
     state = {k: v for k, v in sorted(state.items()) if k in active}
-    # También las claves del payloads.json publicado, hasta que sync lo regenere.
+    # También las claves del payloads.json publicado, hasta que build_outputs lo regenere.
     used = {e["key"] for e in state.values()}
     used |= {p["icon_key"] for p in util.read_json(paths.payloads, {"payloads": []})["payloads"] if p.get("icon_key")}
-    util.write_json(paths.icons, {"icons": {k: store[k] for k in sorted(used) if k in store}})
+    store.save(used)
     util.write_json(paths.icon_state, state)
     util.write_json(paths.icon_checks, checks)
     counts = {

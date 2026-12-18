@@ -55,7 +55,24 @@ class Paths:
         self.readmes = {"en": root / "README.md", "es": root / "README.es.md"}
         self.health = root / "mirror-health.json"
         self.icons = root / "icons.json"
-        self.reports = root / "reports"
+        self.sync_report = root / "reports" / "sync-report.json"  # efímero (no se publica): lo lee `health`
         self.cache = cache / "http-cache.json"
         self.icon_checks = cache / "icon-checks.json"
         self.downloads = cache / "downloads"
+
+    def generated(self) -> list[Path]:
+        """Lo que genera el mirror y publica el workflow en su commit
+        (`scripts/commit-generated.sh` lo pide con `mirror.py generated-files`)."""
+        return [
+            self.payloads,
+            self.icons,
+            *self.readmes.values(),
+            self.sums,
+            self.health,
+            self.retired,
+            self.failure_state,
+            self.catalog,
+            self.state,
+            self.icon_state,
+            self.snapshots,
+        ]

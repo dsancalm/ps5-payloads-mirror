@@ -15,26 +15,20 @@ import hashlib
 import json
 import re
 import shutil
-import threading
-import urllib.parse
 import zipfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from importlib import import_module
 from pathlib import Path
 
-from . import util
-from .http import Http, HttpError
+from . import github, published, util
+from .github import asset_digest
+from .http import RETRYABLE, Http, HttpError
 from .paths import (
     FAILURE_WARN_THRESHOLD,
     MAX_DOWNLOAD,
     PAYLOAD_EXTS,
-    RELEASE_TAG,
-    REPO,
     SYNC_WORKERS,
     Paths,
 )
-
-discover_mod = import_module(".discover", __package__)
 
 MAX_ZIP_MEMBERS = 10_000
 MAX_ZIP_RATIO = 1000  # descomprimido/comprimido: más es una zip bomb
@@ -67,9 +61,9 @@ def latest_release(http: Http, key: str, include_prereleases: bool) -> dict:
         releases = http.get_json(url)
         if not isinstance(releases, list):
             raise LookupError("respuesta inesperada de la API de releases")
-        published = [r for r in releases if isinstance(r, dict) and not r.get("draft")]
-        saw_published = saw_published or bool(published)
-        for release in published:
+        listed = [r for r in releases if isinstance(r, dict) and not r.get("draft")]
+        saw_published = saw_published or bool(listed)
+        for release in listed:
             if include_prereleases or not release.get("prerelease"):
                 return release
         if len(releases) < PAGE_SIZE:
@@ -179,11 +173,6 @@ def pick_asset(
     return best
 
 
-def asset_digest(asset: dict) -> str | None:
-    digest = asset.get("digest") or ""
-    return digest[7:].lower() if digest.startswith("sha256:") else None
-
-
 def extract_from_zip(archive: Path, wanted: str | None, dest: Path) -> str:
     with zipfile.ZipFile(archive) as zf:
         members = [m for m in zf.namelist() if not m.endswith("/")]
@@ -216,87 +205,6 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-# ─── Release propia ─────────────────────────────────────────────────
-
-
-def download_url(name: str) -> str:
-    return f"https://github.com/{REPO}/releases/download/{RELEASE_TAG}/{urllib.parse.quote(name)}"
-
-
-class MirrorRelease:
-    api = f"https://api.github.com/repos/{REPO}"
-
-    def __init__(self, http: Http):
-        self.http = http
-        self.release: dict | None = None
-        self.assets: dict[str, dict] = {}
-        self._lock = threading.Lock()
-
-    def load(self, create: bool = False) -> None:
-        try:
-            self.release = self.http.get_json(f"{self.api}/releases/tags/{RELEASE_TAG}", use_cache=False)
-        except HttpError as err:
-            if err.status != 404:
-                raise
-            if not create:
-                self.release = None
-                self.assets = {}
-                return
-            body = {
-                "tag_name": RELEASE_TAG,
-                "name": "Payloads Mirror",
-                "target_commitish": "main",
-                "body": "Binarios publicados automáticamente. El catálogo es `payloads.json`.",
-            }
-            _, _, raw = self.http.request(
-                "POST",
-                f"{self.api}/releases",
-                data=json.dumps(body).encode(),
-                headers={"Content-Type": "application/json"},
-            )
-            self.release = json.loads(raw)
-        self.assets = {}
-        page = 1
-        while self.release:
-            batch = self.http.get_json(
-                f"{self.api}/releases/{self.release['id']}/assets?per_page=100&page={page}", use_cache=False
-            )
-            for asset in batch:
-                self.assets[asset["name"]] = asset
-            if len(batch) < 100:
-                break
-            page += 1
-
-    def has(self, name: str, size: int, checksum: str) -> bool:
-        with self._lock:
-            asset = self.assets.get(name)
-        if not asset or asset.get("size") != size or asset.get("state", "uploaded") != "uploaded":
-            return False
-        remote = asset_digest(asset)
-        return remote is None or remote == checksum
-
-    def upload(self, path: Path, name: str, checksum: str) -> dict:
-        url = (
-            f"https://uploads.github.com/repos/{REPO}/releases/{self.release['id']}/assets"
-            f"?name={urllib.parse.quote(name)}"
-        )
-        _, _, raw = self.http.request_file("POST", url, path, headers={"Content-Type": "application/octet-stream"})
-        asset = json.loads(raw)
-        if asset.get("name") != name or asset.get("size") != path.stat().st_size:
-            raise ValueError(f"la subida de {name} no coincide en nombre o tamaño")
-        remote = asset_digest(asset)
-        if remote and remote != checksum:
-            raise ValueError(f"la subida de {name} no coincide en SHA-256")
-        with self._lock:
-            self.assets[name] = asset
-        return asset
-
-    def delete(self, asset: dict) -> None:
-        self.http.request("DELETE", f"{self.api}/releases/assets/{asset['id']}")
-        with self._lock:
-            self.assets.pop(asset["name"], None)
-
-
 # ─── sync ───────────────────────────────────────────────────────────
 
 
@@ -305,9 +213,19 @@ def target_name(slot: dict, version: str, ext: str) -> str:
 
 
 def sync_one(
-    slot: dict, old: dict | None, http: Http, release: MirrorRelease | None, paths: Paths, publish: bool
+    slot: dict,
+    old: dict | None,
+    http: Http,
+    release,
+    paths: Paths,
+    publish: bool,
+    duplicate_of: str | None = None,
 ) -> tuple[str, dict | None, str]:
-    """Devuelve (estado, nuevo_registro, motivo). estado: unchanged|updated|planned|failed."""
+    """Devuelve (estado, nuevo_registro, motivo). estado: unchanged|updated|planned|failed.
+
+    `release` es la Release del mirror (ver `github`), o None en una simulación
+    sin token. `duplicate_of` es el SHA-256 del binario que ya se publica en
+    lugar de esta fuente (ver `published`): ese binario no se vuelve a subir."""
     rel = latest_release(http, slot["key"], bool(slot.get("include_prereleases")))
     assets = rel.get("assets") or []
     asset = pick_asset(assets, slot, (old or {}).get("source_asset"), (old or {}).get("version"))
@@ -317,7 +235,7 @@ def sync_one(
             f"({', '.join(a['name'] for a in assets) or 'sin ficheros'})"
         )
     version = release_version(rel)
-    published = release_date(rel)
+    release_day = release_date(rel)
     source_url = asset["browser_download_url"]
     fingerprint = {
         "asset_id": asset.get("id"),
@@ -326,8 +244,8 @@ def sync_one(
         "url": source_url,
     }
     if old and old.get("fingerprint") == fingerprint and old.get("version") == version:
-        mirrored = old.get("filename")
-        if release is None or (mirrored in release.assets):
+        # Un duplicado no se publica, así que da igual que su fichero ya no esté en la Release.
+        if release is None or duplicate_of or old.get("filename") in release.assets:
             return "unchanged", old, ""
     if not publish:
         return "planned", None, f"{(old or {}).get('version', '-')} -> {version} ({asset['name']})"
@@ -356,11 +274,12 @@ def sync_one(
             ext = Path(asset["name"]).suffix.lower()
             checksum = digest
         name = target_name(slot, version, ext)
-        if name in release.assets and not release.has(name, size, checksum):
-            # misma versión con contenido distinto (re-subida del autor): nombre nuevo
-            name = target_name(slot, f"{version}_{checksum[:8]}", ext)
-        if not release.has(name, size, checksum):
-            release.upload(payload, name, checksum)
+        if checksum != duplicate_of:
+            if name in release.assets and not release.has(name, size, checksum):
+                # misma versión con contenido distinto (re-subida del autor): nombre nuevo
+                name = target_name(slot, f"{version}_{checksum[:8]}", ext)
+            if not release.has(name, size, checksum):
+                release.upload(payload, name, checksum)
     finally:
         shutil.rmtree(workdir, ignore_errors=True)
     record = {
@@ -369,7 +288,7 @@ def sync_one(
         "filename": name,
         "checksum": checksum,
         "size": size,
-        "last_update": published or util.now_utc().date().isoformat(),
+        "last_update": release_day or util.now_utc().date().isoformat(),
         "source_asset": asset["name"],
         "source_direct": source_url,
         "fingerprint": fingerprint,
@@ -381,22 +300,21 @@ def sync_one(
 
 
 def _sync_slot(
-    slot: dict, state: dict, http: Http, release: MirrorRelease | None, paths: Paths, publish: bool
+    slot: dict, state: dict, http: Http, release, paths: Paths, publish: bool, duplicate_of: str | None
 ) -> tuple[dict, str, dict | None, str, bool]:
     old = state.get(slot["id"])
     try:
-        status, record, reason = sync_one(slot, old, http, release, paths, publish)
+        status, record, reason = sync_one(slot, old, http, release, paths, publish, duplicate_of)
         transient = False
     except Exception as err:  # noqa: BLE001 - un payload roto no para el resto
         status, record, reason = "failed", None, str(err)
-        transient = isinstance(err, HttpError) and (
-            err.rate_limited() or err.status in (0, 408, 429, 500, 502, 503, 504)
-        )
+        # 0 = sin respuesta (red caída, timeout)
+        transient = isinstance(err, HttpError) and (err.rate_limited() or err.status in (0,) + RETRYABLE)
         util.log(f"::warning::{slot['id']}: {err}")
     return slot, status, record, reason, transient
 
 
-def _update_failure_state(paths: Paths, catalog: dict, results: list[dict], http: Http) -> None:
+def _update_failure_state(paths: Paths, catalog: dict, results: list[dict], issues) -> None:
     """Actualiza `sources/failure-state.json` tras un sync con publicación.
 
     - Un payload que funciona (o no cambia) borra su contador de fallos.
@@ -407,7 +325,7 @@ def _update_failure_state(paths: Paths, catalog: dict, results: list[dict], http
     Solo avisa: la fuente sigue activa y su última copia buena sigue publicada.
     """
     failures = util.read_json(paths.failure_state, {})
-    published = util.read_json(paths.state, {})
+    copies = util.read_json(paths.state, {})
     by_id = {s["id"]: s for s in catalog["sources"]}
     now = util.now_utc().isoformat()
     for result in results:
@@ -430,12 +348,9 @@ def _update_failure_state(paths: Paths, catalog: dict, results: list[dict], http
         slot = by_id[slot_id]
         safe_reason = util.cell(entry.get("last_error", ""), 300)
         kept = (
-            "sigue publicada su última copia buena"
-            if slot_id in published
-            else "todavía no tiene ninguna copia publicada"
+            "sigue publicada su última copia buena" if slot_id in copies else "todavía no tiene ninguna copia publicada"
         )
-        entry["warned"] = discover_mod.create_sync_issue(
-            http,
+        entry["warned"] = issues.open(
             f"Payload con fallos repetidos: {slot_id}",
             f"El paso `sync` lleva {entry['failures']} fallos seguidos con este payload; {kept}.\n\n"
             f"| Payload | Repo | Último error |\n| --- | --- | --- |\n"
@@ -447,48 +362,96 @@ def _update_failure_state(paths: Paths, catalog: dict, results: list[dict], http
     util.write_json(paths.failure_state, dict(sorted(failures.items())))
 
 
-def sync(paths: Paths, http: Http, publish: bool, only: str | None = None) -> dict:
+def _upload_missing(catalog, state, http, release, paths, active, duplicate_of, collect) -> None:
+    """Nada se publica sin su fichero en la Release.
+
+    Un duplicado cuyo fichero ya borró `prune` deja de serlo si la fuente que se
+    quedaba cambia de binario (también con `--only` sobre ella): ahora se publica,
+    así que se sube aquí, antes de que `build_outputs` lo ponga en payloads.json.
+    Si no se puede, y no estaba ya publicado, se olvida su copia para que no se
+    publique; la siguiente ejecución lo intenta de nuevo desde cero."""
+    synced = {s["id"] for s in active}
+    previous = util.read_json(paths.payloads, None)
+    # Sin payloads.json anterior no se sabe qué estaba publicado: no se olvida nada.
+    already = None if previous is None else {p.get("id") for p in previous.get("payloads", [])}
+    seen: set[str] = set()
+    while True:  # olvidar un duplicado puede hacer que se publique otro del mismo grupo
+        pending = [
+            s
+            for s in published.select(catalog["sources"], state).slots
+            if s["id"] not in seen and state[s["id"]]["filename"] not in release.assets
+        ]
+        if not pending:
+            return
+        for slot in pending:
+            slot_id = slot["id"]
+            seen.add(slot_id)
+            if slot_id in duplicate_of or slot_id not in synced:
+                collect(*_sync_slot(slot, state, http, release, paths, True, None))
+                if state[slot_id]["filename"] in release.assets:
+                    continue
+            if already is None or slot_id in already:
+                util.log(f"::error::{slot_id}: su fichero {state[slot_id]['filename']} no está en la Release")
+            else:
+                util.log(f"::warning::{slot_id}: no se publica hasta que se pueda subir su fichero")
+                del state[slot_id]
+
+
+def sync(paths: Paths, http: Http, publish: bool, only: str | None = None, release=None, issues=None) -> dict:
+    """Actualiza `sources/state.json` y sube a la Release lo nuevo (con `publish`).
+    `release` e `issues` son los adaptadores de `github`; por defecto, los de este repo.
+    `payloads.json` lo escribe después `outputs.build_outputs`."""
     catalog = util.read_json(paths.catalog, None)
     if not catalog:
         raise SystemExit("falta sources/catalog.json: ejecuta antes `discover`")
     state = util.read_json(paths.state, {})
-    release = None
-    if publish:
-        release = MirrorRelease(http)
-        release.load(create=True)
-    elif http.token:
-        release = MirrorRelease(http)
-        release.load(create=False)
+    if release is None and (publish or http.token):
+        release = github.MirrorRelease(http)
+    if release is not None:
+        release.load(create=publish)
+    issues = issues or github.Issues(http)
+    duplicates = published.select(catalog["sources"], state).duplicates
+    duplicate_of = {dup: state[kept]["checksum"] for dup, kept in duplicates.items()}
     counts = {"unchanged": 0, "updated": 0, "planned": 0, "failed": 0, "excluded": 0}
-    results = []
+    by_id: dict[str, dict] = {}  # resultado de cada fuente
     active = []
     for slot in catalog["sources"]:
         if only and only not in (slot["id"], slot["key"], slot["name"]):
             continue
         if slot["status"] != "active":
             counts["excluded"] += 1
-            results.append({"id": slot["id"], "status": "excluded", "reason": slot.get("reason")})
+            by_id[slot["id"]] = {"id": slot["id"], "status": "excluded", "reason": slot.get("reason")}
             continue
         active.append(slot)
+
+    def collect(slot, status, record, reason, transient):
+        previous = by_id.get(slot["id"])
+        if previous:
+            counts[previous["status"]] -= 1
+        counts[status] += 1
+        if record is not None:
+            state[slot["id"]] = record
+        if status in ("updated", "planned"):
+            util.log(f"{status}: {slot['id']} {reason}".rstrip())
+        by_id[slot["id"]] = {"id": slot["id"], "status": status, "reason": reason, "transient": transient}
+
     # En paralelo: cada payload es I/O (API + descarga + subida) y su directorio
-    # de trabajo es propio, así que no hay colisiones. El estado se actualiza
-    # en el hilo principal al recoger cada resultado.
+    # de trabajo es propio, así que no hay colisiones.
     with ThreadPoolExecutor(max_workers=SYNC_WORKERS) as pool:
-        futures = [pool.submit(_sync_slot, slot, state, http, release, paths, publish) for slot in active]
+        futures = [
+            pool.submit(_sync_slot, slot, state, http, release, paths, publish, duplicate_of.get(slot["id"]))
+            for slot in active
+        ]
         for future in as_completed(futures):
-            slot, status, record, reason, transient = future.result()
-            counts[status] += 1
-            if record is not None:
-                state[slot["id"]] = record
-            if status in ("updated", "planned"):
-                util.log(f"{status}: {slot['id']} {reason}".rstrip())
-            results.append({"id": slot["id"], "status": status, "reason": reason, "transient": transient})
-    results.sort(key=lambda r: r["id"])
+            collect(*future.result())  # en el hilo principal: el estado no se toca desde los hilos
+    if publish:
+        _upload_missing(catalog, state, http, release, paths, active, duplicate_of, collect)
+    results = sorted(by_id.values(), key=lambda r: r["id"])
     if publish:
         active_ids = {s["id"] for s in catalog["sources"] if s["status"] == "active"}
         state = {k: v for k, v in state.items() if k in active_ids}
         util.write_json(paths.state, dict(sorted(state.items())))
-        _update_failure_state(paths, catalog, results, http)
+        _update_failure_state(paths, catalog, results, issues)
     http.save_cache()
     report = {
         "finished": util.now_utc().isoformat(),
@@ -497,10 +460,6 @@ def sync(paths: Paths, http: Http, publish: bool, only: str | None = None) -> di
         "api_calls": http.calls,
         "results": results,
     }
-    util.write_json(paths.reports / "sync-report.json", report)
+    util.write_json(paths.sync_report, report)
     util.log(f"sync: {json.dumps(counts)}; {http.calls} peticiones HTTP")
-    if publish:
-        from . import outputs
-
-        outputs.build_outputs(paths)
     return report
