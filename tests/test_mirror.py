@@ -215,6 +215,10 @@ class HttpTests(unittest.TestCase):
             self.assertEqual(Http(attempts=2).request("GET", self.url)[0], 200)
         self.assertGreater(sleep.call_args.args[0], 20)
 
+    def test_a_secondary_rate_limit_403_is_retried(self):
+        with serving(http_error(403, body=b"You have exceeded a secondary rate limit"), FakeResponse()):
+            self.assertEqual(Http(attempts=2).request("GET", self.url)[0], 200)
+
     def test_the_rate_limit_reset_only_counts_when_the_quota_is_spent(self):
         # GitHub manda X-RateLimit-* en todas las respuestas, también en un 503 pasajero.
         headers = {"X-RateLimit-Remaining": "4990", "X-RateLimit-Reset": str(int(time.time()) + 3000)}
@@ -248,6 +252,7 @@ class HttpTests(unittest.TestCase):
                 "https://raw.githubusercontent.com/o/r/main/catalog.json",
             ):
                 http.request("GET", url)
+            Http(attempts=1).request("GET", "https://api.github.com/anonymous")  # sin token, sin cabecera
             http.download("https://github.com/o/r/releases/download/v1/p.elf", self.tmp / "p")
         self.assertEqual(
             [url.split("/")[2] for url, auth in sent.items() if auth], ["api.github.com", "uploads.github.com"]
@@ -282,6 +287,9 @@ class HttpTests(unittest.TestCase):
         status, _headers, body = Http().request("GET", url, headers={"Authorization": "Bearer SECRET"})
         self.assertEqual((status, body), (200, b"ok"))
         self.assertNotIn("Authorization", seen["headers"])
+        url, seen = self.redirecting_server("http://127.0.0.1:{port}/x")
+        Http().request("GET", url, headers={"Authorization": "Bearer SECRET"})
+        self.assertEqual(seen["headers"].get("Authorization"), "Bearer SECRET")  # al mismo host, sí
 
     def test_a_redirect_to_another_scheme_is_not_followed(self):
         url, _ = self.redirecting_server("ftp://127.0.0.1:1/p.elf")
@@ -311,8 +319,8 @@ class HttpTests(unittest.TestCase):
 
     def test_download_returns_size_and_sha256(self):
         with serving(FakeResponse(b"x" * 70000)):
-            self.assertEqual(Http().download("https://dl/x", self.tmp / "x"), (70000, sha(b"x" * 70000)))
-        self.assertEqual((self.tmp / "x").read_bytes(), b"x" * 70000)
+            self.assertEqual(Http().download("https://dl/x", self.tmp / "new" / "x"), (70000, sha(b"x" * 70000)))
+        self.assertEqual((self.tmp / "new" / "x").read_bytes(), b"x" * 70000)  # crea el directorio
 
     def test_download_over_the_limit_fails_without_retrying(self):
         with serving(FakeResponse(b"x" * 100)) as (open_url, _), self.assertRaises(ValueError):
@@ -1327,6 +1335,7 @@ class IconImageTests(unittest.TestCase):
             ('<svg><rect fill="url( //evil.example/p.png)"/></svg>', False),
             ('<svg><image href="data:text/html;base64,PGh0bWw+"/></svg>', False),
             ('<svg><image href="data:image/svg+xml,%3Csvg%3E"/></svg>', False),
+            ('<svg><a href="&#106;avascript:alert(1)"><rect/></a></svg>', False),
         ):
             self.assertEqual(icons.svg_is_safe(text), safe, text)
 
