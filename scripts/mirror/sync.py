@@ -371,20 +371,30 @@ def _upload_missing(catalog, state, http, release, paths, active, duplicate_of, 
     Si no se puede, y no estaba ya publicado, se olvida su copia para que no se
     publique; la siguiente ejecución lo intenta de nuevo desde cero."""
     synced = {s["id"] for s in active}
-    already = {p.get("id") for p in util.read_json(paths.payloads, {"payloads": []})["payloads"]}
-    for slot in published.select(catalog["sources"], state).slots:
-        slot_id = slot["id"]
-        if state[slot_id]["filename"] in release.assets:
-            continue
-        if slot_id in duplicate_of or slot_id not in synced:
-            collect(*_sync_slot(slot, state, http, release, paths, True, None))
-            if state[slot_id]["filename"] in release.assets:
-                continue
-        if slot_id in already:
-            util.log(f"::error::{slot_id}: su fichero {state[slot_id]['filename']} no está en la Release")
-        else:
-            util.log(f"::warning::{slot_id}: no se publica hasta que se pueda subir su fichero")
-            del state[slot_id]
+    previous = util.read_json(paths.payloads, None)
+    # Sin payloads.json anterior no se sabe qué estaba publicado: no se olvida nada.
+    already = None if previous is None else {p.get("id") for p in previous.get("payloads", [])}
+    seen: set[str] = set()
+    while True:  # olvidar un duplicado puede hacer que se publique otro del mismo grupo
+        pending = [
+            s
+            for s in published.select(catalog["sources"], state).slots
+            if s["id"] not in seen and state[s["id"]]["filename"] not in release.assets
+        ]
+        if not pending:
+            return
+        for slot in pending:
+            slot_id = slot["id"]
+            seen.add(slot_id)
+            if slot_id in duplicate_of or slot_id not in synced:
+                collect(*_sync_slot(slot, state, http, release, paths, True, None))
+                if state[slot_id]["filename"] in release.assets:
+                    continue
+            if already is None or slot_id in already:
+                util.log(f"::error::{slot_id}: su fichero {state[slot_id]['filename']} no está en la Release")
+            else:
+                util.log(f"::warning::{slot_id}: no se publica hasta que se pueda subir su fichero")
+                del state[slot_id]
 
 
 def sync(paths: Paths, http: Http, publish: bool, only: str | None = None, release=None, issues=None) -> dict:

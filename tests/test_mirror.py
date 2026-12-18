@@ -1496,13 +1496,15 @@ class IconPipelineTests(Workspace):
         util.write_json(self.paths.state, {})
         outputs.build_outputs(self.paths)
         self.assertNotIn(found["key"], json.loads(self.paths.icons.read_text())["icons"])
-        # El mismo día no se vuelve a abrir el repo: va el de categoría, marcado para reintentar.
+        # El mismo día no se vuelve a abrir el repo y su estado no cambia; si se publica
+        # entre tanto, sale con el icono de su categoría, nunca sin icono.
         FakeRepo.opened = []
         icons.icons(self.paths, self.http(), open_repo=FakeRepo)
         self.assertEqual(FakeRepo.opened, [])
-        waiting = util.read_json(self.paths.icon_state, {})["github.com/f/found"]
-        self.assertEqual((waiting["origin"], waiting["retry_auto"]), ("fallback", True))
-        self.assertIn(waiting["key"], json.loads(self.paths.icons.read_text())["icons"])
+        self.assertEqual(util.read_json(self.paths.icon_state, {})["github.com/f/found"], found)
+        by_id, hosted = self.publish()
+        self.assertEqual(by_id["found"]["icon_key"], icons.icon_key(icons.category_fallback_icon(DEFAULT_CATEGORY)))
+        self.assertIn(by_id["found"]["icon_key"], hosted)
         # Otro día, dentro de la semana sin revisar repos, se vuelve a sacar de su repo.
         checks = util.read_json(self.paths.icon_checks, {})
         checks["github.com/f/found"] = "2000-01-01"
@@ -1722,6 +1724,44 @@ class PublishedSetTests(Workspace):
         run_sync(self.paths, self.kept_changes_binary(release), publish=True)
         self.assertEqual(sorted(self.published_files()), ["old-name", "vicetuner"])
         self.assertIn(self.published_files()["old-name"], release.assets)
+
+    def test_a_published_payload_keeps_its_copy_when_its_file_is_gone_and_upstream_fails(self):
+        release = MemoryRelease()
+        self.run_cycle(self.http(), release)
+        release.assets.pop("vicetuner_v2.3.0.elf")  # alguien lo borra a mano de la Release
+        http = self.http()
+        http.files.clear()  # y la descarga falla
+        http.release = release
+        run_sync(self.paths, http, publish=True)
+        self.assertIn("vicetuner", util.read_json(self.paths.state, {}))
+        self.assertEqual(list(self.published_files()), ["vicetuner"])
+
+    def test_forgetting_one_duplicate_rechecks_the_next_one_of_the_group(self):
+        catalog = util.read_json(self.paths.catalog, {})
+        old_name = next(slot for slot in catalog["sources"] if slot["id"] == "old-name")
+        third = {**old_name, "id": "older-name", "key": "github.com/hsgod/older-name", "name": "older"}
+        third["source"] = "https://github.com/hsgod/older-name/releases"
+        catalog["sources"].append(third)
+        util.write_json(self.paths.catalog, catalog)
+
+        def http_for(kept_changes=False, old_download_ok=True):
+            http = self.kept_changes_binary(release) if kept_changes else self.http()
+            routes = http.json_routes
+            routes["https://api.github.com/repos/hsgod/older-name/releases?per_page=30"] = json.loads(
+                json.dumps(routes["https://api.github.com/repos/hsgod/old-name/releases?per_page=30"])
+            )
+            if not old_download_ok:
+                http.files.pop("https://github.com/HSgod/ViceTuner/releases/download/v2.3.0/ViceTuner_v2.3.0.elf")
+            http.release = release
+            return http
+
+        release = MemoryRelease()
+        self.run_cycle(http_for(), release)
+        self.assertEqual(sorted(release.deleted), ["old-name_v2.3.0.elf", "older-name_v2.3.0.elf"])
+        run_sync(self.paths, http_for(kept_changes=True, old_download_ok=False), publish=True)
+        self.assertEqual(list(self.published_files()), ["vicetuner"])
+        for filename in self.published_files().values():
+            self.assertIn(filename, release.assets)
 
     def test_a_changed_listing_of_the_same_binary_is_not_uploaded(self):
         release = MemoryRelease()

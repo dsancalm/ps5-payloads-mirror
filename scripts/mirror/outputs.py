@@ -7,7 +7,7 @@ from datetime import datetime
 
 from . import published, util
 from .github import download_url
-from .icons import IconStore
+from .icons import IconStore, category_fallback_icon
 from .paths import (
     CATALOG_SCHEMA_URL,
     CATALOG_TITLE,
@@ -62,8 +62,13 @@ def build_outputs(paths: Paths) -> dict:
             "checksum": record["checksum"],
             "author": slot.get("author", ""),
         }
-        icon = icon_state.get(slot["key"], {}).get("key")
-        if icon in store:
+        entry = icon_state.get(slot["key"])
+        icon = entry and entry.get("key")
+        if entry and icon not in store:
+            # Su logo se cayó de icons.json al no publicarse antes; hasta que `icons`
+            # lo vuelva a sacar de su repo, va el de su categoría.
+            icon = store.add(category_fallback_icon(item["category"]))
+        if icon:
             item["icon_key"] = icon
         items.append(item)
     items.sort(key=lambda i: (i["last_update"], i["name"].lower()), reverse=True)

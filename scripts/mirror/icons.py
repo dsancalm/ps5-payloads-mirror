@@ -385,17 +385,15 @@ class IconResolver:
                 f"::warning::{key}: el icono {wanted[:12]} del repo de origen no está disponible; lo busco en su repo"
             )
         # Un icono del repo que ya no está en icons.json (la fuente no se publicó) se
-        # vuelve a buscar aunque sea pronto, como mucho una vez al día; entre tanto va
-        # el de categoría con `retry_auto`, para no olvidar que hay que buscarlo.
-        lost_auto = bool(old) and (old.get("origin") == "auto" or old.get("retry_auto") is True)
+        # vuelve a buscar aunque sea pronto, como mucho una vez al día; entre tanto se
+        # deja como está (si se publica antes, build_outputs le pone el de categoría).
+        auto = bool(old) and old.get("origin") == "auto"
         last = self.checks.get(key)
         recent = last and (self.today - datetime.fromisoformat(last).date()).days < ICON_RECHECK_DAYS
         if recent:
-            if old and old.get("origin") == "auto" and old.get("key") in self.store:
+            if auto and (old.get("key") in self.store or last == self.today.isoformat()):
                 return old
-            if lost_auto and last == self.today.isoformat():
-                return {**self.fallback(slot), "retry_auto": True}
-            if not lost_auto:
+            if not auto:
                 # El de categoría se rehace siempre: así sigue al dibujo y a la categoría actuales.
                 return self.fallback(slot)
         try:
