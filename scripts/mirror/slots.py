@@ -1,20 +1,5 @@
-"""Una fuente (slot) del catálogo: cómo se forma a partir de los orígenes, las
-correcciones de `sources/manual/overrides.toml` y la ejecución anterior.
-
-Todo es en memoria: `discover` lee los ficheros y llama a `merge`.
-Reglas (los tests de `SlotLifecycleTests` las fijan):
-
-- Identidad: la clave `host/owner/repo` en minúsculas.
-- El `id` publicado no cambia nunca (Payload Manager guarda favoritos y
-  autoload por él); el `id` de una corrección solo se usa en fuentes nuevas.
-- Una corrección no da de alta nada, salvo un `skip`, que registra el repo
-  como excluido.
-- Huérfana: la fuente que ningún origen lista ya. Se conserva con su copia
-  (sin `seen_in`), pero no si venía solo de un origen quitado o si estaba
-  excluida y su `skip` ya no está. Al quitar una corrección, sus campos
-  vuelven al valor anterior a ella (salvo en huérfanas de antes de que el
-  catálogo guardara `overridden`: esas se quedan con el valor corregido).
-"""
+"""Cómo se forma cada fuente (slot) desde los orígenes, overrides.toml y la ejecución anterior.
+Las reglas (id inmutable, correcciones, huérfanas) están en CONTEXT.md y las fijan `SlotLifecycleTests`."""
 
 from __future__ import annotations
 
@@ -24,34 +9,17 @@ import tomllib
 from . import util
 from .paths import DEFAULT_CATEGORY, Paths
 
-HINT_FIELDS = ("asset_pattern", "extract_file", "include_prereleases")
-TEXT_FIELDS = ("name", "description", "category", "icon_key", "author")
+# Lo que se acepta de un catálogo de origen o de overrides.toml, con su tipo: un
+# nombre que es un número rompería el resto del pipeline.
 STRING_FIELDS = ("name", "description", "category", "icon_key", "author", "asset_pattern", "extract_file")
 BOOL_FIELDS = ("include_prereleases",)
-# Lo que se acepta de un catálogo de origen o de overrides.toml: un nombre que
-# es un número o una descripción que es un objeto rompería el resto del pipeline.
-# `asset_hint`, `version_hint` y `upstream_id` son campos internos de
-# `normalize_upstream`, no los puede poner un override.
-ENTRY_FIELDS = (
-    (
-        "key",
-        "source",
-        "id",
-        "asset_hint",
-        "version_hint",
-        "upstream_id",
-    )
-    + STRING_FIELDS
-    + BOOL_FIELDS
-)
 OVERRIDE_FIELDS = ("id",) + STRING_FIELDS + BOOL_FIELDS
+# `asset_hint`, `version_hint` y `upstream_id` los pone `normalize_upstream`; un override no.
+ENTRY_FIELDS = ("key", "source", "asset_hint", "version_hint", "upstream_id") + OVERRIDE_FIELDS
 
 
 def valid_field(name: str, value) -> bool:
-    """Solo se guardan campos con el tipo esperado; el resto se descarta."""
-    if name in BOOL_FIELDS:
-        return isinstance(value, bool)
-    return isinstance(value, str)
+    return isinstance(value, bool if name in BOOL_FIELDS else str)
 
 
 def override_field_ok(name: str, value) -> bool:
@@ -72,11 +40,10 @@ def sanitize(entry: dict, fields) -> dict:
 def load_overrides(paths: Paths) -> dict[str, dict]:
     if not paths.overrides.exists():
         return {}
-    with open(paths.overrides, "rb") as stream:
-        raw = tomllib.load(stream)
+    raw = tomllib.loads(paths.overrides.read_bytes().decode())
     out = {}
     for key, value in raw.items():
-        norm = util.source_key("https://" + key) if "://" not in key else util.source_key(key)
+        norm = util.source_key(key if "://" in key else "https://" + key)
         if not norm:
             raise ValueError(f"overrides.toml: clave no válida {key!r}")
         if not isinstance(value, dict):
@@ -118,7 +85,7 @@ def merge(
             slot = merged.setdefault(key, {"key": key, "seen_in": [], "hints": []})
             if label not in slot["seen_in"]:
                 slot["seen_in"].append(label)
-            for fld in TEXT_FIELDS + HINT_FIELDS + ("source",):
+            for fld in STRING_FIELDS + BOOL_FIELDS + ("source",):
                 if entry.get(fld) not in (None, "") and fld not in slot:
                     slot[fld] = entry[fld]
             if entry.get("id") and "upstream_id" not in slot:
@@ -142,7 +109,7 @@ def merge(
             continue
         if old.get("status") == "excluded" and overrides.get(key, {}).get("skip") is not True:
             continue
-        slot = {k: v for k, v in old.items() if k not in ("status", "reason", "new", "overridden")}
+        slot = {k: v for k, v in old.items() if k not in ("status", "reason", "overridden")}
         # Lo que puso una corrección vuelve al valor que tenía antes de ella: si la
         # corrección sigue en overrides.toml, se aplica otra vez justo debajo.
         if "overridden" not in old:

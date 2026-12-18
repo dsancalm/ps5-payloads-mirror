@@ -29,34 +29,27 @@ def read_json(path: Path, default):
         return default
 
 
-def write_json(path: Path, value) -> None:
+def _replace(path: Path, text: str, newline: str | None = None) -> None:
     """Escritura atómica: o queda el fichero nuevo entero o el anterior."""
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(prefix=path.name + ".", dir=path.parent)
     try:
-        with os.fdopen(fd, "w", encoding="utf-8") as stream:
-            json.dump(value, stream, indent=2, ensure_ascii=False)
-            stream.write("\n")
-        os.replace(tmp, path)
-    finally:
-        if os.path.exists(tmp):
-            os.unlink(tmp)
-
-
-def write_text(path: Path, text: str) -> bool:
-    """Escribe solo si cambia (y de forma atómica); devuelve True si cambió."""
-    old = path.read_text(encoding="utf-8") if path.exists() else None
-    if old == text:
-        return False
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(prefix=path.name + ".", dir=path.parent)
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8", newline="") as stream:
+        with os.fdopen(fd, "w", encoding="utf-8", newline=newline) as stream:
             stream.write(text)
         os.replace(tmp, path)
     finally:
-        if os.path.exists(tmp):
-            os.unlink(tmp)
+        Path(tmp).unlink(missing_ok=True)
+
+
+def write_json(path: Path, value) -> None:
+    _replace(path, json.dumps(value, indent=2, ensure_ascii=False) + "\n")
+
+
+def write_text(path: Path, text: str) -> bool:
+    """Escribe solo si cambia; devuelve True si cambió."""
+    if path.exists() and path.read_text(encoding="utf-8") == text:
+        return False
+    _replace(path, text, newline="")
     return True
 
 
@@ -73,8 +66,7 @@ def source_key(url: str | None) -> str | None:
     if not match:
         return None
     host, owner, repo = (part.lower() for part in match.groups())
-    if repo.endswith(".git"):
-        repo = repo[:-4]
+    repo = repo.removesuffix(".git")
     if host in {"api.github.com", "raw.githubusercontent.com", "codeload.github.com"}:
         return None
     return f"{host}/{owner}/{repo}"
@@ -83,11 +75,8 @@ def source_key(url: str | None) -> str | None:
 def repo_url(key: str, display: str | None = None) -> str:
     """URL de navegador del repo; conserva mayúsculas si las conocemos."""
     if isinstance(display, str) and source_key(display) == key:
-        match = REPO_URL.match(display.strip())
-        host, owner, repo = match.groups()
-        if repo.endswith(".git"):
-            repo = repo[:-4]
-        return f"https://{host.lower()}/{owner}/{repo}"
+        host, owner, repo = REPO_URL.match(display.strip()).groups()
+        return f"https://{host.lower()}/{owner}/{repo.removesuffix('.git')}"
     return f"https://{key}"
 
 

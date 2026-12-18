@@ -1,7 +1,4 @@
-"""Cliente HTTP mínimo con caché ETag, reintentos y respeto al rate limit.
-
-Hiloseguro: el paso `sync` lo usa desde varios hilos a la vez.
-"""
+"""Cliente HTTP con caché ETag, reintentos y respeto al rate limit. Hiloseguro: `sync` lo usa en paralelo."""
 
 from __future__ import annotations
 
@@ -32,16 +29,12 @@ class _NoCrossHostAuthRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         new = super().redirect_request(req, fp, code, msg, headers, newurl)
         if new is not None and urllib.parse.urlparse(newurl).hostname != urllib.parse.urlparse(req.full_url).hostname:
-            for name in list(new.headers) + list(new.unredirected_hdrs):
-                if name.lower() == "authorization":
-                    new.remove_header(name)
+            new.remove_header("Authorization")  # `Request` guarda las cabeceras capitalizadas
         return new
 
 
-_OPENER = urllib.request.build_opener(_NoCrossHostAuthRedirect())
-# `urlopen` usa el opener global; así todas las llamadas de este módulo pasan
-# por el manejador de redirecciones que no filtra credenciales a otro host.
-urllib.request.install_opener(_OPENER)
+# Opener global: así todo `urlopen` de este módulo pasa por el manejador de arriba.
+urllib.request.install_opener(urllib.request.build_opener(_NoCrossHostAuthRedirect()))
 
 
 class HttpError(Exception):
@@ -98,9 +91,10 @@ class Http:
             with self._lock:
                 util.write_json(self.cache_path, self.cache)
 
-    def _count_call(self) -> None:
+    def _open(self, req: urllib.request.Request, timeout: int):
         with self._lock:
             self.calls += 1
+        return urllib.request.urlopen(req, timeout=timeout)
 
     def _headers(self, url: str, extra: dict | None = None) -> dict:
         headers = {"User-Agent": USER_AGENT}
@@ -159,8 +153,7 @@ class Http:
     ) -> tuple[int, dict, bytes]:
         def once():
             req = urllib.request.Request(url, data=data, method=method, headers=self._headers(url, headers))
-            self._count_call()
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
+            with self._open(req, timeout) as resp:
                 return resp.status, dict(resp.headers), resp.read()
 
         return self._retrying(url, once)
@@ -179,8 +172,7 @@ class Http:
         def once():
             with open(path, "rb") as stream:
                 req = urllib.request.Request(url, data=stream, method=method, headers=self._headers(url, hdrs))
-                self._count_call()
-                with urllib.request.urlopen(req, timeout=timeout) as resp:
+                with self._open(req, timeout) as resp:
                     return resp.status, dict(resp.headers), resp.read()
 
         return self._retrying(url, once)
@@ -214,12 +206,8 @@ class Http:
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         digest = hashlib.sha256()
         size = 0
-        self._count_call()
-        with urllib.request.urlopen(req, timeout=300) as resp, open(dest, "wb") as out:
-            while True:
-                chunk = resp.read(1 << 16)
-                if not chunk:
-                    break
+        with self._open(req, 300) as resp, open(dest, "wb") as out:
+            for chunk in iter(lambda: resp.read(1 << 16), b""):
                 size += len(chunk)
                 if size > limit:
                     raise ValueError(f"descarga mayor de {limit} bytes")

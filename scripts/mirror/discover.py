@@ -1,13 +1,10 @@
-"""Paso `discover`: une los catálogos de los repos de origen en `sources/catalog.json`.
-
-Lee los orígenes (con su copia anterior si fallan) y `sources/manual/`; las
-reglas para formar cada fuente están en `slots`.
-"""
+"""Paso `discover`: une los catálogos de origen y `sources/manual/` en `sources/catalog.json`."""
 
 from __future__ import annotations
 
 import re
 import tomllib
+import urllib.parse
 
 from . import github, slots, util
 from .http import Http
@@ -15,16 +12,12 @@ from .paths import SHRINK_FLOOR, SHRINK_RATIO, Paths
 
 
 def load_upstreams(paths: Paths) -> list[dict]:
-    with open(paths.upstreams, "rb") as stream:
-        data = tomllib.load(stream)
-    return data.get("upstream", [])
+    return tomllib.loads(paths.upstreams.read_bytes().decode()).get("upstream", [])
 
 
 def asset_name_from_url(url: str | None) -> str | None:
     if not isinstance(url, str) or "/releases/download/" not in url:
         return None
-    import urllib.parse
-
     return urllib.parse.unquote(url.rsplit("/", 1)[-1])
 
 
@@ -131,12 +124,7 @@ def discover(paths: Paths, http: Http, open_issue: bool = False, issues=None) ->
     additional = util.read_json(paths.additional, [])
     layers.append(("manual", [{"key": k, "source": u} for u in additional if (k := util.source_key(u))]))
     merged = slots.merge(layers, overrides, previous)
-    new = []
-    if previous_doc is not None:
-        for key, slot in merged.items():
-            if key not in previous:
-                slot["new"] = True
-                new.append(slot)
+    new = [] if previous_doc is None else [s for k, s in merged.items() if k not in previous]
     document = {
         "generated": util.now_utc().isoformat(),
         "upstreams": report,
@@ -145,7 +133,7 @@ def discover(paths: Paths, http: Http, open_issue: bool = False, issues=None) ->
             "active": sum(1 for s in merged.values() if s["status"] == "active"),
             "excluded": sum(1 for s in merged.values() if s["status"] == "excluded"),
         },
-        "sources": [{k: v for k, v in s.items() if k != "new"} for s in merged.values()],
+        "sources": list(merged.values()),
     }
     if previous_doc and {k: v for k, v in previous_doc.items() if k != "generated"} == {
         k: v for k, v in document.items() if k != "generated"

@@ -1,13 +1,5 @@
-"""Paso `sync`: descarga, verifica y publica cada payload en la Release propia.
-
-Los payloads se procesan en paralelo (es I/O puro) y cada subida se hace por
-streaming desde el disco, sin cargar el binario entero en memoria.
-
-También lleva el registro de fallos seguidos por fuente
-(`sources/failure-state.json`): tras `FAILURE_WARN_THRESHOLD` fallos abre una
-issue de aviso. Nunca excluye fuentes ni borra binarios: un payload que falla
-sigue publicado con su última copia buena.
-"""
+"""Paso `sync`: descarga, verifica y sube cada payload a la Release. Lleva la cuenta de fallos seguidos
+(`sources/failure-state.json`) y avisa con una issue; nunca excluye ni borra."""
 
 from __future__ import annotations
 
@@ -20,15 +12,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from . import github, published, util
-from .github import asset_digest
 from .http import RETRYABLE, Http, HttpError
-from .paths import (
-    FAILURE_WARN_THRESHOLD,
-    MAX_DOWNLOAD,
-    PAYLOAD_EXTS,
-    SYNC_WORKERS,
-    Paths,
-)
+from .paths import FAILURE_WARN_THRESHOLD, MAX_DOWNLOAD, PAYLOAD_EXTS, SYNC_WORKERS, Paths
 
 MAX_ZIP_MEMBERS = 10_000
 MAX_ZIP_RATIO = 1000  # descomprimido/comprimido: más es una zip bomb
@@ -37,28 +22,20 @@ MAX_RELEASE_PAGES = 10  # un origen que ignora `page` no debe dejar el sync en b
 PAGE_SIZE = 30
 
 
-def api_base(key: str) -> tuple[str, str]:
-    host, owner, repo = key.split("/")
-    if host == "github.com":
-        return "github", f"https://api.github.com/repos/{owner}/{repo}"
-    return "gitea", f"https://{host}/api/v1/repos/{owner}/{repo}"
-
-
 def latest_release(http: Http, key: str, include_prereleases: bool) -> dict:
     """La release más reciente publicada. Se lee la lista (la más nueva primero)
     y no el endpoint `latest`, que algunos Forgejo no tienen y que en GitHub
     puede apuntar a una release antigua marcada a mano. Se pagina porque un
     autor con muchas pre-releases seguidas puede dejar la última estable fuera
     de la primera página."""
-    kind, base = api_base(key)
+    host, owner, repo = key.split("/")
+    if host == "github.com":
+        base = f"https://api.github.com/repos/{owner}/{repo}/releases?per_page={PAGE_SIZE}"
+    else:
+        base = f"https://{host}/api/v1/repos/{owner}/{repo}/releases?limit={PAGE_SIZE}"
     saw_published = False
     for page in range(1, MAX_RELEASE_PAGES + 1):
-        url = (
-            f"{base}/releases?per_page={PAGE_SIZE}&page={page}"
-            if kind == "github"
-            else f"{base}/releases?limit={PAGE_SIZE}&page={page}"
-        )
-        releases = http.get_json(url)
+        releases = http.get_json(f"{base}&page={page}")
         if not isinstance(releases, list):
             raise LookupError("respuesta inesperada de la API de releases")
         listed = [r for r in releases if isinstance(r, dict) and not r.get("draft")]
@@ -146,10 +123,7 @@ def pick_asset(
         if not matches:
             return None
         usable = matches
-    hints = []
-    if previous_asset:
-        hints.append({"asset": previous_asset, "version": previous_version})
-    hints += slot.get("hints", [])
+    hints = ([{"asset": previous_asset, "version": previous_version}] if previous_asset else []) + slot.get("hints", [])
     for hint in hints:
         if hint["asset"] in names and names[hint["asset"]] in usable:
             return names[hint["asset"]]
@@ -158,11 +132,7 @@ def pick_asset(
             found = [a for a in usable if rx.match(a["name"])]
             if len(found) == 1:
                 return found[0]
-    preferred = ".elf"
-    for hint in hints:
-        if hint["asset"].lower().endswith(".bin"):
-            preferred = ".bin"
-            break
+    preferred = ".bin" if any(h["asset"].lower().endswith(".bin") for h in hints) else ".elf"
     direct = [a for a in usable if is_payload_name(a["name"])]
     pool = direct or [a for a in usable if a["name"].lower().endswith(".zip")]
     if not pool:
@@ -195,14 +165,6 @@ def extract_from_zip(archive: Path, wanted: str | None, dest: Path) -> str:
         with zf.open(info) as src, open(dest, "wb") as out:
             shutil.copyfileobj(src, out)
         return chosen[0]
-
-
-def sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with open(path, "rb") as stream:
-        for chunk in iter(lambda: stream.read(1 << 16), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 # ─── sync ───────────────────────────────────────────────────────────
@@ -256,7 +218,7 @@ def sync_one(
         workdir.mkdir(parents=True)
         raw = workdir / "upstream.bin"
         size, digest = http.download(source_url, raw)
-        expected = asset_digest(asset)
+        expected = github.asset_digest(asset)
         if expected and expected != digest:
             raise ValueError("el SHA-256 descargado no coincide con el que publica el autor")
         if asset.get("size") and asset["size"] != size:
@@ -266,7 +228,8 @@ def sync_one(
             payload = workdir / "payload"
             inner = extract_from_zip(raw, slot.get("extract_file"), payload)
             ext = Path(inner).suffix.lower() if Path(inner).suffix.lower() in PAYLOAD_EXTS else ".elf"
-            checksum = sha256_file(payload)
+            with open(payload, "rb") as stream:
+                checksum = hashlib.file_digest(stream, "sha256").hexdigest()
             size = payload.stat().st_size
         else:
             payload = raw

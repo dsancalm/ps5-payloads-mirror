@@ -3,29 +3,18 @@
 from __future__ import annotations
 
 import re
+from collections import Counter
 from datetime import datetime
 
 from . import published, util
 from .github import download_url
 from .icons import IconStore, category_fallback_icon
-from .paths import (
-    CATALOG_SCHEMA_URL,
-    CATALOG_TITLE,
-    CATALOG_VERSION,
-    DEFAULT_CATEGORY,
-    FAILURE_WARN_THRESHOLD,
-    HEALTH_REFRESH_DAYS,
-    ICONS_URL,
-    PRUNE_GRACE_HOURS,
-    REPO,
-    Paths,
-)
+from .paths import DEFAULT_CATEGORY, FAILURE_WARN_THRESHOLD, HEALTH_REFRESH_DAYS, PRUNE_GRACE_HOURS, REPO, Paths
 
 ICON_COVERAGE_WARN = 0.95  # por debajo, `validate` avisa (no es un error)
 
 
 def payload_description(slot: dict) -> str:
-    """Description upstream or safe neutral fallback for newly discovered entries."""
     description = slot.get("description")
     if isinstance(description, str) and description.strip():
         return description.strip()
@@ -72,14 +61,12 @@ def build_outputs(paths: Paths) -> dict:
             item["icon_key"] = icon
         items.append(item)
     items.sort(key=lambda i: (i["last_update"], i["name"].lower()), reverse=True)
-    # `version` es la versión del esquema (ver payloads.schema.json). Payload
-    # Manager solo extrae los campos que conoce e ignora el resto, así que
-    # añadir campos nuevos en la raíz no rompe la compatibilidad.
+    # Payload Manager ignora los campos de la raíz que no conoce.
     document = {
-        "name": CATALOG_TITLE,
-        "version": CATALOG_VERSION,
-        "schema": CATALOG_SCHEMA_URL,
-        "icons_url": ICONS_URL,
+        "name": "PS5 Payloads Mirror (dsancalm)",
+        "version": 1,  # versión del esquema de payloads.schema.json
+        "schema": "https://raw.githubusercontent.com/dsancalm/ps5-payloads-mirror/main/payloads.schema.json",
+        "icons_url": "icons.json",  # relativa a payloads.json: Payload Manager la resuelve contra su URL
         "payloads": items,
     }
     # Primero los iconos y luego el catálogo que los referencia; sin claves huérfanas.
@@ -141,9 +128,7 @@ def render(paths: Paths) -> bool:
     catalog = util.read_json(paths.catalog, {"counts": {}, "sources": []})
     items = document["payloads"]
     counts = catalog.get("counts", {})
-    categories: dict[str, int] = {}
-    for item in items:
-        categories[item["category"]] = categories.get(item["category"], 0) + 1
+    categories = Counter(item["category"] for item in items).most_common()
     changed = False
     for lang, readme in paths.readmes.items():
         stats = README_TEXT[lang]["stats"].format(
@@ -151,7 +136,7 @@ def render(paths: Paths) -> bool:
             active=counts.get("active", len(items)),
             excluded=counts.get("excluded", 0),
             icons=sum(bool(item.get("icon_key")) for item in items),
-            categories=", ".join(f"{k} {v}" for k, v in sorted(categories.items(), key=lambda kv: -kv[1])),
+            categories=", ".join(f"{k} {v}" for k, v in categories),
         )
         badges = README_TEXT[lang]["badges"].format(repo=REPO, published=len(items))
         content = readme.read_text(encoding="utf-8") if readme.exists() else "# PS5 Payloads Mirror\n"

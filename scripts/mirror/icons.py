@@ -1,9 +1,5 @@
-"""Paso `icons`: construye `icons.json`, el catálogo de iconos de Payload Manager.
-
-Formato de Payload Manager (CUSTOM_REPOSITORIES.md, «Payload Icons», en
-itsPLK/ps5-payload-manager): icons.json = {"icons": {clave: data URI}} con
-PNG, JPEG o SVG en base64 de 12 288 caracteres como mucho, sin WebP, unos 128x128.
-"""
+"""Paso `icons`: `icons.json` en el formato de Payload Manager (CUSTOM_REPOSITORIES.md): data URIs
+PNG/JPEG/SVG en base64 de 12 288 caracteres como mucho, sin WebP, unos 128x128."""
 
 from __future__ import annotations
 
@@ -37,26 +33,10 @@ ICON_MAX_TRIES = 3  # candidatos por repo que se llegan a descargar
 ICON_EXTS = ("png", "jpg", "jpeg", "svg", "webp", "gif")
 ICON_EXT_BONUS = {"png": 6, "jpg": 4, "jpeg": 4, "svg": 3}
 # Carpetas de código ajeno o de recursos de interfaz: sus imágenes no son el logo del payload.
-ICON_SKIP_DIRS = {
-    "node_modules",
-    "external",
-    "extern",
-    "third_party",
-    "thirdparty",
-    "3rdparty",
-    "vendor",
-    "deps",
-    "samples",
-    "sample",
-    "examples",
-    "example",
-    "test",
-    "tests",
-    "icons",
-    "flags",
-    "fonts",
-    "emoji",
-}
+ICON_SKIP_DIRS = set(
+    "node_modules external extern third_party thirdparty 3rdparty vendor deps samples sample examples example "
+    "test tests icons flags fonts emoji".split()
+)
 ICON_SKIP_WORDS = re.compile(
     r"banner|screen|demo|social|thumb|preview|splash|background|wallpaper|button|btn|"
     r"wordmark|badge|donat|sponsor|kofi|paypal|github|discord|twitter|youtube|flag|"
@@ -357,16 +337,14 @@ class IconResolver:
     del payload (como mucho cada `ICON_RECHECK_DAYS`) y, si no hay, el de su categoría.
     Devuelve la entrada de `sources/icon-state.json` ({origin, key, ...}) o None (`icon = false`)."""
 
-    def __init__(
-        self, paths: Paths, http: Http, store: IconStore, checks: dict, upstream: dict, open_repo=None, today=None
-    ):
+    def __init__(self, paths: Paths, http: Http, store: IconStore, checks: dict, upstream: dict, open_repo):
         self.paths = paths
         self.http = http
         self.store = store
         self.checks = checks  # {clave de fuente: última búsqueda en su repo}; se actualiza aquí
         self.upstream = upstream  # iconos de los orígenes: {icon_key: data URI}
-        self.open_repo = open_repo or GitRepo
-        self.today = today or util.now_utc().date()
+        self.open_repo = open_repo
+        self.today = util.now_utc().date()
 
     def resolve(self, slot: dict, old: dict | None) -> dict | None:
         key = slot["key"]
