@@ -409,18 +409,18 @@
   },
   "haul": {
     "id": "haul",
-    "version": "v2.1.0",
-    "filename": "haul_v2.1.0.elf",
-    "checksum": "ff4b93f62d4c9110a1ee638eae973f05a7ecf6cdc3a97a78809573577c815ad1",
-    "size": 1410656,
-    "last_update": "2026-12-17",
+    "version": "v2.2.0",
+    "filename": "haul_v2.2.0.elf",
+    "checksum": "aa837ed8d858195e9b332586112d519e167bea6f9d93d467ab6f9e96556dfe09",
+    "size": 1427040,
+    "last_update": "2026-12-18",
     "source_asset": "haul.elf",
-    "source_direct": "https://github.com/Dang3rZone/Haul/releases/download/v2.1.0/haul.elf",
+    "source_direct": "https://github.com/Dang3rZone/Haul/releases/download/v2.2.0/haul.elf",
     "fingerprint": {
-      "asset_id": 894855818,
-      "size": 1410656,
-      "updated_at": "2026-12-17T08:40:23Z",
-      "url": "https://github.com/Dang3rZone/Haul/releases/download/v2.1.0/haul.elf"
+      "asset_id": 900579132,
+      "size": 1427040,
+      "updated_at": "2026-12-18T10:33:12Z",
+      "url": "https://github.com/Dang3rZone/Haul/releases/download/v2.2.0/haul.elf"
     },
     "prerelease": false
   },
@@ -1480,18 +1480,18 @@
   },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v13.1.40",
-    "filename": "ps5upload_v13.1.40.elf",
-    "checksum": "58f0f9e0da149c8b5da06101ad02e4eb885811a1ce27f6f5d87b85bd303118a6",
+    "version": "v13.1.41",
+    "filename": "ps5upload_v13.1.41.elf",
+    "checksum": "e668e3c27509ed3d42d0434c9d88089ece54c20a22ebc6e70079f79ae0d68c4c",
     "size": 12531224,
-    "last_update": "2026-12-17",
-    "source_asset": "ps5upload-13.1.40.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.40/ps5upload-13.1.40.elf",
+    "last_update": "2026-12-18",
+    "source_asset": "ps5upload-13.1.41.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.41/ps5upload-13.1.41.elf",
     "fingerprint": {
-      "asset_id": 897651544,
+      "asset_id": 900347328,
       "size": 12531224,
-      "updated_at": "2026-12-17T20:17:48Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.40/ps5upload-13.1.40.elf"
+      "updated_at": "2026-12-18T09:29:04Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.41/ps5upload-13.1.41.elf"
     },
     "prerelease": false
   },
