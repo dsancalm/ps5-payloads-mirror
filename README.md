@@ -155,7 +155,7 @@ A GitHub Actions workflow ([`mirror.yml`](.github/workflows/mirror.yml)) runs ev
 
 1. **discover** reads the source catalogs ([`sources/upstreams.toml`](sources/upstreams.toml)), merges them by repo (`host/owner/repo`) and applies the fixes in [`sources/manual/overrides.toml`](sources/manual/overrides.toml). If a source catalog fails or loses more than 30 % of its entries, its last good copy is used instead.
 2. **icons** builds [`icons.json`](icons.json), the icon catalog Payload Manager reads. For each payload it takes the first one it finds: the `icon` in `overrides.toml`, the icon from the original mirror, or a near-square `icon0.png`, `icon` or `logo` from the payload's own repo (checked once a week). If there's none, it uses a category icon drawn with [Lucide](https://lucide.dev) glyphs (ISC license, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
-3. **sync** gets each author's latest stable release, picks the payload file, downloads it, checks its SHA-256 against the one GitHub publishes, uploads it to the Release and checks it again. Only then it updates the entry in `payloads.json`. If two sources ship the exact same binary, it's published once.
+3. **sync** gets each author's latest stable release, picks the payload file, downloads it, checks its SHA-256 against the one GitHub publishes, uploads it to the Release and checks it again. Only then does it update the entry in `payloads.json`. If two sources ship the exact same binary, it's published once.
 4. **prune** deletes from the Release the files the catalog hasn't used for 24 hours. They aren't deleted right away because the catalog is cached and the PS5 keeps its own copy.
 5. **render** rebuilds the table in this README and in the Spanish one. **validate** checks `payloads.json` against [its schema](payloads.schema.json). If it passes, everything generated goes in one commit, including `SHA256SUMS`, `mirror-health.json` and the state in `sources/`. In `sources/`, only `upstreams.toml` and `manual/` are edited by hand.
 
@@ -179,5 +179,5 @@ Each payload belongs to its author and keeps its own license. The "Source" link 
 The code in this repo is original and under the [MIT](LICENSE) license, except `scripts/commit-generated.sh`, which is adapted from ps5-payloads-atlas and keeps its MIT notice. Ideas taken from other projects:
 
 - The aggregated catalog with manual fixes, and the protection against catalogs that shrink: [ps5-payloads-atlas](https://github.com/lucaszhongsj/ps5-payloads-atlas) (MIT).
-- Publishing in two verified phases: [yanlong1989/ps5-payloads-mirror](https://github.com/yanlong1989/ps5-payloads-mirror).
+- Two-phase verified publishing: [yanlong1989/ps5-payloads-mirror](https://github.com/yanlong1989/ps5-payloads-mirror).
 - The catalog and icon format: the original mirror by [itsPLK](https://github.com/itsPLK/ps5-payloads-mirror).

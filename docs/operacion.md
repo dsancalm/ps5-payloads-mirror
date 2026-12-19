@@ -16,7 +16,7 @@ Los avisos solo llegan como issues de GitHub, no hay webhook. Por eso el workflo
 
 ## Binarios duplicados
 
-Si dos fuentes activas dan el mismo binario (mismo SHA-256), se publica solo una. Suele ser un repo renombrado que un origen sigue listando con el nombre viejo. Se queda la del repo que aloja de verdad el fichero y, si ninguna lo aloja, la que siguen más catálogos. La otra no se sube ni sale en `payloads.json`. Si el duplicado solo se ve al descargar (una fuente nueva o una versión nueva), se sube una vez y `prune` lo borra pasadas 24 h. El log lo apunta. Si el duplicado no va a cambiar, ponlo en `overrides.toml` con `skip = true`.
+Si dos fuentes activas dan el mismo binario (mismo SHA-256), se publica solo una. Suele ser un repo renombrado que un origen sigue listando con el nombre viejo. Se queda la del repo que aloja de verdad el fichero y, si eso no decide, la que siguen más catálogos. La otra no se sube ni sale en `payloads.json`. Si el duplicado solo se ve al descargar (una fuente nueva o una versión nueva), se sube una vez y `prune` lo borra pasadas 24 h. El log lo apunta. Si el duplicado no va a cambiar, ponlo en `overrides.toml` con `skip = true`.
 
 ## Validación antes de publicar
 
