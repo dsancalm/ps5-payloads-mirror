@@ -24,7 +24,7 @@ En el panel de [Payload Manager](https://github.com/itsPLK/ps5-payload-manager) 
 https://raw.githubusercontent.com/dsancalm/ps5-payloads-mirror/main/payloads.json
 ```
 
-Cada entrada lleva su SHA-256, así que Payload Manager rechaza cualquier descarga alterada. El formato del catálogo está versionado (`version: 1`) y documentado en [`payloads.schema.json`](payloads.schema.json); el parser actual de Payload Manager ignora estos metadatos adicionales en la raíz. Consulta [las notas de compatibilidad](docs/catalog-schema.md).
+Cada entrada lleva su SHA-256, así que Payload Manager rechaza cualquier descarga alterada. El formato (`version: 1`) está descrito en [`payloads.schema.json`](payloads.schema.json); Payload Manager ignora los campos adicionales de la raíz.
 
 ### Compatibilidad probada
 
@@ -154,14 +154,12 @@ Cada entrada lleva su SHA-256, así que Payload Manager rechaza cualquier descar
 Un workflow de GitHub Actions ([`mirror.yml`](.github/workflows/mirror.yml)) se ejecuta cada 6 horas y también cuando cambia algo en `sources/manual/`, `sources/upstreams.toml` o `scripts/`:
 
 1. **discover** lee los catálogos de los repos de origen ([`sources/upstreams.toml`](sources/upstreams.toml)), los une por repositorio (`host/owner/repo`) y aplica las correcciones de [`sources/manual/overrides.toml`](sources/manual/overrides.toml). Si un catálogo de origen falla o pierde más del 30 % de sus entradas, se usa su última copia buena.
-2. **icons** prepara [`icons.json`](icons.json), el catálogo de iconos que lee Payload Manager. Para cada payload usa, por este orden, el `icon` de `overrides.toml`, el icono que le da el mirror original (copiado aquí con la misma clave) o una imagen de su propio repo: el `icon0.png` de app de PS5 o un `icon`/`logo` cercano a la raíz, siempre casi cuadrada. Cada repo se vuelve a mirar una vez por semana. Si no hay ninguno, pone un icono de categoría dibujado con glifos de [Lucide](https://lucide.dev) (licencia ISC, ver [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
+2. **icons** prepara [`icons.json`](icons.json), el catálogo de iconos que lee Payload Manager. Para cada payload usa, por este orden, el `icon` de `overrides.toml`, el icono del mirror original o un `icon0.png`, `icon` o `logo` casi cuadrado de su propio repo (revisado cada semana); si no, pone un icono de categoría dibujado con glifos de [Lucide](https://lucide.dev) (licencia ISC, ver [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
 3. **sync** consulta la última release estable de cada autor, elige el fichero del payload, lo descarga, comprueba su SHA-256 con el que publica GitHub, lo sube a la Release y vuelve a comprobarlo. Solo entonces actualiza la entrada en `payloads.json`. Si dos fuentes dan exactamente el mismo binario, se publica una sola vez.
 4. **prune** borra de la Release los ficheros que el catálogo lleva 24 horas sin usar (el catálogo se sirve con caché y la PS5 guarda el suyo).
-5. **render** regenera la tabla de este README y la de su versión en inglés; **validate** comprueba `payloads.json` contra [su esquema](payloads.schema.json) y, si lo cumple, se hace un único commit con todos los ficheros generados.
+5. **render** regenera la tabla de este README y la de su versión en inglés; **validate** comprueba `payloads.json` contra [su esquema](payloads.schema.json) y, si lo cumple, todo lo generado (también `SHA256SUMS`, `mirror-health.json` y el estado de `sources/`) va en un único commit. En `sources/` solo se editan a mano `upstreams.toml` y `manual/`.
 
-Ficheros generados: `payloads.json` (catálogo para Payload Manager), `icons.json` (sus iconos), `sources/icon-state.json` (de dónde sale cada icono), `SHA256SUMS`, `mirror-health.json`, `sources/catalog.json` (todas las fuentes, también las excluidas), `sources/state.json`, `sources/failure-state.json` (fallos seguidos de cada payload) y `sources/retired.json` (ficheros retirados a la espera de borrarse).
-
-Para probarlo en local (Python 3.11 o superior; el paso `icons` y sus tests necesitan además `git` y `pip install -r requirements.txt`):
+Para probarlo en local (Python 3.11 o superior y `pip install -r requirements.txt`; el paso `icons` necesita además `git`):
 
 ```bash
 python scripts/mirror.py discover        # une los catálogos de origen

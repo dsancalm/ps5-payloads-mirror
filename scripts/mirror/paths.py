@@ -5,25 +5,9 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-
-def _find_root() -> Path:
-    configured = os.environ.get("PS5_MIRROR_ROOT")
-    if configured:
-        return Path(configured).resolve()
-    candidates = (Path.cwd(), Path(__file__).resolve().parents[2])
-    for candidate in candidates:
-        if (candidate / "sources" / "upstreams.toml").is_file():
-            return candidate
-    return Path.cwd()
-
-
-ROOT = _find_root()
+ROOT = Path(__file__).resolve().parents[2]
 REPO = os.environ.get("GITHUB_REPOSITORY", "dsancalm/ps5-payloads-mirror")
 RELEASE_TAG = "payloads-mirror"
-CATALOG_TITLE = "PS5 Payloads Mirror (dsancalm)"
-CATALOG_VERSION = 1  # versión del esquema de payloads.json (ver payloads.schema.json)
-CATALOG_SCHEMA_URL = "https://raw.githubusercontent.com/dsancalm/ps5-payloads-mirror/main/payloads.schema.json"
-ICONS_URL = "icons.json"  # relativa a payloads.json: Payload Manager la resuelve contra la URL del catálogo
 DEFAULT_CATEGORY = "Utilities & Tools"
 PAYLOAD_EXTS = (".elf", ".bin")
 MAX_DOWNLOAD = 512 * 1024 * 1024  # límite de descarga de Payload Manager
@@ -51,7 +35,6 @@ class Paths:
         self.failure_state = sources / "failure-state.json"
         self.payloads = root / "payloads.json"
         self.sums = root / "SHA256SUMS"
-        # README de cada idioma: el inglés es el principal.
         self.readmes = {"en": root / "README.md", "es": root / "README.es.md"}
         self.health = root / "mirror-health.json"
         self.icons = root / "icons.json"
@@ -61,8 +44,7 @@ class Paths:
         self.downloads = cache / "downloads"
 
     def generated(self) -> list[Path]:
-        """Lo que genera el mirror y publica el workflow en su commit
-        (`scripts/commit-generated.sh` lo pide con `mirror.py generated-files`)."""
+        """Lo que `scripts/commit-generated.sh` publica en su commit."""
         return [
             self.payloads,
             self.icons,

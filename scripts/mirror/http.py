@@ -1,14 +1,13 @@
-"""Cliente HTTP mínimo con caché ETag, reintentos y respeto al rate limit.
-
-Hiloseguro: el paso `sync` lo usa desde varios hilos a la vez.
-"""
+"""Cliente HTTP con caché ETag, reintentos y respeto al rate limit. Hiloseguro: `sync` lo usa en paralelo."""
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import http.client
 import json
 import random
+import ssl
 import threading
 import time
 import urllib.error
@@ -21,8 +20,9 @@ from . import util
 from .paths import MAX_DOWNLOAD, USER_AGENT
 
 MAX_RATE_WAIT = 120  # segundos: nunca se espera más de esto por una sola petición
-RETRYABLE = (408, 429, 500, 502, 503, 504)
+RETRYABLE = (408, 500, 502, 503, 504)  # el 429 va en `rate_limited`
 NETWORK_BACKOFF = 2  # segundos por intento tras un error de red
+NETWORK_ERRORS = (urllib.error.URLError, http.client.HTTPException, TimeoutError, ConnectionError, ssl.SSLError)
 
 
 class _NoCrossHostAuthRedirect(urllib.request.HTTPRedirectHandler):
@@ -30,40 +30,37 @@ class _NoCrossHostAuthRedirect(urllib.request.HTTPRedirectHandler):
     `urlopen` copia las cabeceras de la petición original tal cual."""
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if urllib.parse.urlparse(newurl).scheme not in ("http", "https"):  # urllib seguiría a ftp://
+            raise urllib.error.HTTPError(newurl, code, f"redirección no permitida a {newurl}", headers, fp)
         new = super().redirect_request(req, fp, code, msg, headers, newurl)
-        if new is not None and urllib.parse.urlparse(newurl).hostname != urllib.parse.urlparse(req.full_url).hostname:
-            for name in list(new.headers) + list(new.unredirected_hdrs):
-                if name.lower() == "authorization":
-                    new.remove_header(name)
+        if urllib.parse.urlparse(newurl).hostname != urllib.parse.urlparse(req.full_url).hostname:
+            new.remove_header("Authorization")  # `Request` guarda las cabeceras capitalizadas
         return new
 
 
-_OPENER = urllib.request.build_opener(_NoCrossHostAuthRedirect())
-# `urlopen` usa el opener global; así todas las llamadas de este módulo pasan
-# por el manejador de redirecciones que no filtra credenciales a otro host.
-urllib.request.install_opener(_OPENER)
+# Global: así todo `urlopen` pasa por el manejador de arriba.
+urllib.request.install_opener(urllib.request.build_opener(_NoCrossHostAuthRedirect()))
+
+
+def _lower(headers) -> dict:
+    """Las cabeceras no distinguen grafía (un proxy puede reescribirla)."""
+    return {k.lower(): v for k, v in (headers or {}).items()}
 
 
 class HttpError(Exception):
     def __init__(self, status: int, url: str, body: str = "", headers: dict | None = None):
         super().__init__(f"HTTP {status} en {url}: {body[:200]}")
         self.status = status
-        self.url = url
-        self.headers = headers or {}
+        self.headers = _lower(headers)
 
     def rate_limited(self) -> bool:
-        """True si GitHub nos está limitando (429 o 403 con cuota agotada)."""
-        if self.status == 429:
-            return True
         if self.status == 403:
-            remaining = self.headers.get("X-RateLimit-Remaining") or self.headers.get("x-ratelimit-remaining")
-            return remaining == "0" or "rate limit" in str(self).lower()
-        return False
+            return self.headers.get("x-ratelimit-remaining") == "0" or "rate limit" in str(self).lower()
+        return self.status == 429
 
 
 def _retry_after(headers: dict) -> float | None:
-    """Segundos a esperar según `Retry-After` o `X-RateLimit-Reset`."""
-    raw = headers.get("Retry-After") or headers.get("retry-after")
+    raw = headers.get("retry-after")
     if raw:
         try:
             return max(0.0, float(raw))
@@ -73,18 +70,14 @@ def _retry_after(headers: dict) -> float | None:
                 return max(0.0, (when.replace(tzinfo=timezone.utc) - datetime.now(timezone.utc)).total_seconds())
             except ValueError:
                 return None
-    reset = headers.get("X-RateLimit-Reset") or headers.get("x-ratelimit-reset")
-    if reset:
-        try:
+    reset = headers.get("x-ratelimit-reset")
+    if reset and headers.get("x-ratelimit-remaining") == "0":  # GitHub lo manda en todas las respuestas
+        with contextlib.suppress(ValueError):
             return max(0.0, float(reset) - time.time())
-        except ValueError:
-            return None
     return None
 
 
 class Http:
-    """Cliente mínimo con caché ETag para las APIs de releases."""
-
     def __init__(self, token: str | None = None, cache_path: Path | None = None, attempts: int = 3):
         self.token = token
         self.cache_path = cache_path
@@ -98,21 +91,21 @@ class Http:
             with self._lock:
                 util.write_json(self.cache_path, self.cache)
 
-    def _count_call(self) -> None:
+    def _open(self, req: urllib.request.Request, timeout: int):
+        if req.type not in ("http", "https"):  # urllib también abre file://: un forge ajeno leería el disco
+            raise ValueError(f"esquema no permitido: {req.full_url}")
         with self._lock:
             self.calls += 1
+        return urllib.request.urlopen(req, timeout=timeout)
 
-    def _headers(self, url: str, extra: dict | None = None) -> dict:
+    def _headers(self, url: str, extra: dict) -> dict:
         headers = {"User-Agent": USER_AGENT}
-        host = urllib.parse.urlparse(url).hostname or ""
-        if host in {"api.github.com", "uploads.github.com"}:
+        if urllib.parse.urlparse(url).hostname in {"api.github.com", "uploads.github.com"}:
             headers["Accept"] = "application/vnd.github+json"
             headers["X-GitHub-Api-Version"] = "2022-11-28"
             if self.token:
                 headers["Authorization"] = f"Bearer {self.token}"
-        if extra:
-            headers.update(extra)
-        return headers
+        return headers | extra
 
     def _wait(self, url: str, err: HttpError, attempt: int) -> bool:
         """Espera antes de reintentar; no viola un Retry-After demasiado largo."""
@@ -139,7 +132,10 @@ class Http:
             try:
                 return once()
             except urllib.error.HTTPError as err:
-                body = err.read().decode("utf-8", "replace")
+                try:
+                    body = err.read().decode("utf-8", "replace")
+                except (OSError, http.client.HTTPException):  # corte al leer el cuerpo: cuenta el código
+                    body = ""
                 if err.code == 304:
                     return 304, dict(err.headers), b""
                 http_err = HttpError(err.code, url, body, dict(err.headers))
@@ -148,52 +144,41 @@ class Http:
                 if attempt < self.attempts and self._wait(url, http_err, attempt):
                     continue
                 raise http_err from None
-            except (urllib.error.URLError, http.client.HTTPException, TimeoutError, ConnectionError) as err:
+            except http.client.InvalidURL:  # es una HTTPException, pero reintentar no la arregla
+                raise
+            except NETWORK_ERRORS as err:
                 last = err
                 if attempt < self.attempts:
                     time.sleep(NETWORK_BACKOFF * attempt)
         raise HttpError(0, url, str(last))
 
     def request(
-        self, method: str, url: str, data: bytes | None = None, headers: dict | None = None, timeout: int = 60
+        self, method: str, url: str, data: bytes | Path | None = None, headers: dict | None = None, timeout: int = 60
     ) -> tuple[int, dict, bytes]:
-        def once():
-            req = urllib.request.Request(url, data=data, method=method, headers=self._headers(url, headers))
-            self._count_call()
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                return resp.status, dict(resp.headers), resp.read()
-
-        return self._retrying(url, once)
-
-    def request_file(
-        self, method: str, url: str, path: Path, headers: dict | None = None, timeout: int = 600
-    ) -> tuple[int, dict, bytes]:
-        """Sube un fichero del disco sin cargarlo entero en memoria.
-
-        `http.client` lee el objeto fichero por bloques; solo hay que darle el
-        `Content-Length` a mano porque urllib no lo deduce de un fichero.
-        """
-        hdrs = dict(headers or {})
-        hdrs.setdefault("Content-Length", str(path.stat().st_size))
+        """Devuelve las cabeceras en minúsculas. Un `data` que es un fichero se sube por bloques desde el disco;
+        urllib no deduce su `Content-Length`."""
+        headers = dict(headers or {})
+        if isinstance(data, Path):
+            headers.setdefault("Content-Length", str(data.stat().st_size))
 
         def once():
-            with open(path, "rb") as stream:
-                req = urllib.request.Request(url, data=stream, method=method, headers=self._headers(url, hdrs))
-                self._count_call()
-                with urllib.request.urlopen(req, timeout=timeout) as resp:
+            with open(data, "rb") if isinstance(data, Path) else contextlib.nullcontext(data) as body:
+                req = urllib.request.Request(url, data=body, method=method, headers=self._headers(url, headers))
+                with self._open(req, timeout) as resp:
                     return resp.status, dict(resp.headers), resp.read()
 
-        return self._retrying(url, once)
+        status, response_headers, body = self._retrying(url, once)
+        return status, _lower(response_headers), body
 
     def get_json(self, url: str, use_cache: bool = True):
         with self._lock:
             cached = self.cache.get(url) if use_cache else None
-        extra = {"If-None-Match": cached["etag"]} if cached and cached.get("etag") else None
+        extra = {"If-None-Match": cached["etag"]} if cached else None
         status, headers, body = self.request("GET", url, headers=extra)
         if status == 304 and cached:
             return cached["body"]
         value = json.loads(body.decode("utf-8"))
-        etag = headers.get("ETag") or headers.get("Etag")
+        etag = headers.get("etag")
         if use_cache and etag:
             with self._lock:
                 self.cache[url] = {"etag": etag, "body": value}
@@ -208,21 +193,17 @@ class Http:
         descarga redirigen a otro host y no deben recibir credenciales.
         Más de `limit` bytes: ValueError (no se reintenta)."""
         dest.parent.mkdir(parents=True, exist_ok=True)
-        return self._retrying(url, lambda: self._download_once(url, dest, limit))
 
-    def _download_once(self, url: str, dest: Path, limit: int) -> tuple[int, str]:
-        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-        digest = hashlib.sha256()
-        size = 0
-        self._count_call()
-        with urllib.request.urlopen(req, timeout=300) as resp, open(dest, "wb") as out:
-            while True:
-                chunk = resp.read(1 << 16)
-                if not chunk:
-                    break
-                size += len(chunk)
-                if size > limit:
-                    raise ValueError(f"descarga mayor de {limit} bytes")
-                digest.update(chunk)
-                out.write(chunk)
-        return size, digest.hexdigest()
+        def once():
+            digest, size = hashlib.sha256(), 0
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            with self._open(req, 300) as resp, open(dest, "wb") as out:
+                for chunk in iter(lambda: resp.read(1 << 16), b""):
+                    size += len(chunk)
+                    if size > limit:
+                        raise ValueError(f"descarga mayor de {limit} bytes")
+                    digest.update(chunk)
+                    out.write(chunk)
+            return size, digest.hexdigest()
+
+        return self._retrying(url, once)

@@ -2,30 +2,20 @@
 
 from __future__ import annotations
 
+import contextlib
 import re
+from collections import Counter
 from datetime import datetime
 
 from . import published, util
 from .github import download_url
 from .icons import IconStore, category_fallback_icon
-from .paths import (
-    CATALOG_SCHEMA_URL,
-    CATALOG_TITLE,
-    CATALOG_VERSION,
-    DEFAULT_CATEGORY,
-    FAILURE_WARN_THRESHOLD,
-    HEALTH_REFRESH_DAYS,
-    ICONS_URL,
-    PRUNE_GRACE_HOURS,
-    REPO,
-    Paths,
-)
+from .paths import DEFAULT_CATEGORY, FAILURE_WARN_THRESHOLD, HEALTH_REFRESH_DAYS, PRUNE_GRACE_HOURS, REPO, Paths
 
 ICON_COVERAGE_WARN = 0.95  # por debajo, `validate` avisa (no es un error)
 
 
 def payload_description(slot: dict) -> str:
-    """Description upstream or safe neutral fallback for newly discovered entries."""
     description = slot.get("description")
     if isinstance(description, str) and description.strip():
         return description.strip()
@@ -72,25 +62,32 @@ def build_outputs(paths: Paths) -> dict:
             item["icon_key"] = icon
         items.append(item)
     items.sort(key=lambda i: (i["last_update"], i["name"].lower()), reverse=True)
-    # `version` es la versión del esquema (ver payloads.schema.json). Payload
-    # Manager solo extrae los campos que conoce e ignora el resto, así que
-    # añadir campos nuevos en la raíz no rompe la compatibilidad.
+    # Payload Manager ignora los campos de la raíz que no conoce.
     document = {
-        "name": CATALOG_TITLE,
-        "version": CATALOG_VERSION,
-        "schema": CATALOG_SCHEMA_URL,
-        "icons_url": ICONS_URL,
+        "name": "PS5 Payloads Mirror (dsancalm)",
+        "version": 1,  # versión del esquema de payloads.schema.json
+        "schema": "https://raw.githubusercontent.com/dsancalm/ps5-payloads-mirror/main/payloads.schema.json",
+        "icons_url": "icons.json",  # relativa a payloads.json: Payload Manager la resuelve contra su URL
         "payloads": items,
     }
     # Primero los iconos y luego el catálogo que los referencia; sin claves huérfanas.
     store.save(i["icon_key"] for i in items if i.get("icon_key"))
     util.write_json(paths.payloads, document)
+    retired = util.read_json(paths.retired, {})
+    if back := retired.keys() & {i["filename"] for i in items}:
+        # Vuelve a publicarse: deja de estar retirado aunque `prune` falle en esta ejecución.
+        util.write_json(paths.retired, {k: v for k, v in retired.items() if k not in back})
     util.write_text(
         paths.sums, "".join(f"{i['checksum']}  {i['filename']}\n" for i in sorted(items, key=lambda i: i["filename"]))
     )
     return document
 
 
+BADGES = (
+    "[![CI](https://github.com/{repo}/actions/workflows/verify.yml/badge.svg)](https://github.com/{repo}/actions) "
+    "![payloads](https://img.shields.io/badge/payloads-{published}-blue) "
+    "![{license}](https://img.shields.io/badge/{license}-MIT-green)"
+)
 README_TEXT = {
     "en": {
         "header": "| Payload | Version | Description | Updated | Source | Download |",
@@ -98,10 +95,7 @@ README_TEXT = {
         "download": "Download",
         "stats": "**{published} payloads published** from {active} active sources ({excluded} excluded); "
         "icon coverage: {icons}/{published} (category icon used when no logo is available). Categories: {categories}.",
-        "badges": "[![CI](https://github.com/{repo}/actions/workflows/verify.yml/badge.svg)]"
-        "(https://github.com/{repo}/actions) "
-        "![payloads](https://img.shields.io/badge/payloads-{published}-blue) "
-        "![license](https://img.shields.io/badge/license-MIT-green)",
+        "license": "license",
     },
     "es": {
         "header": "| Payload | Versión | Descripción | Actualizado | Fuente | Descarga |",
@@ -109,10 +103,7 @@ README_TEXT = {
         "download": "Descargar",
         "stats": "**{published} payloads publicados** de {active} fuentes activas ({excluded} excluidas); "
         "iconos: {icons}/{published} (icono de categoría cuando no hay logo). Categorías: {categories}.",
-        "badges": "[![CI](https://github.com/{repo}/actions/workflows/verify.yml/badge.svg)]"
-        "(https://github.com/{repo}/actions) "
-        "![payloads](https://img.shields.io/badge/payloads-{published}-blue) "
-        "![licencia](https://img.shields.io/badge/licencia-MIT-green)",
+        "license": "licencia",
     },
 }
 
@@ -136,44 +127,30 @@ def replace_block(content: str, start: str, end: str, body: str) -> str:
     return pattern.sub(lambda _: f"{start}\n{body}\n{end}", content, count=1)
 
 
-def render(paths: Paths) -> bool:
+def render(paths: Paths) -> None:
     document = util.read_json(paths.payloads, {"payloads": []})
-    catalog = util.read_json(paths.catalog, {"counts": {}, "sources": []})
     items = document["payloads"]
-    counts = catalog.get("counts", {})
-    categories: dict[str, int] = {}
-    for item in items:
-        categories[item["category"]] = categories.get(item["category"], 0) + 1
-    changed = False
+    counts = util.read_json(paths.catalog, {}).get("counts", {})
+    categories = Counter(item["category"] for item in items).most_common()
     for lang, readme in paths.readmes.items():
         stats = README_TEXT[lang]["stats"].format(
             published=len(items),
             active=counts.get("active", len(items)),
             excluded=counts.get("excluded", 0),
             icons=sum(bool(item.get("icon_key")) for item in items),
-            categories=", ".join(f"{k} {v}" for k, v in sorted(categories.items(), key=lambda kv: -kv[1])),
+            categories=", ".join(f"{k} {v}" for k, v in categories),
         )
-        badges = README_TEXT[lang]["badges"].format(repo=REPO, published=len(items))
+        badges = BADGES.format(repo=REPO, published=len(items), license=README_TEXT[lang]["license"])
         content = readme.read_text(encoding="utf-8") if readme.exists() else "# PS5 Payloads Mirror\n"
         content = replace_block(content, "<!-- BADGES_START -->", "<!-- BADGES_END -->", badges)
         content = replace_block(content, "<!-- STATS_START -->", "<!-- STATS_END -->", stats)
         content = replace_block(content, "<!-- PAYLOADS_START -->", "<!-- PAYLOADS_END -->", payload_table(items, lang))
-        updated = util.write_text(readme, content)
-        util.log(f"render: {readme.name} " + ("actualizado" if updated else "sin cambios"))
-        changed |= updated
-    return changed
-
-
-# ─── prune ──────────────────────────────────────────────────────────
+        util.log(f"render: {readme.name} " + ("actualizado" if util.write_text(readme, content) else "sin cambios"))
 
 
 def prune(paths: Paths, release, apply: bool, grace_hours: float = PRUNE_GRACE_HOURS) -> list[str]:
-    """Borra de la Release los ficheros que `payloads.json` ya no usa, pero solo
-    cuando llevan `grace_hours` sin usarse: raw.githubusercontent sirve el
-    catálogo con caché y la PS5 guarda el suyo, así que un fichero recién
-    retirado aún puede pedirse. `sources/retired.json` guarda desde cuándo está
-    retirado cada fichero y debe publicarse en el mismo commit que `payloads.json`.
-    `release` es la Release del mirror (ver `github`)."""
+    """Borra de la Release lo que `payloads.json` lleva `grace_hours` sin usar: el catálogo se sirve con
+    caché y la PS5 guarda el suyo. `sources/retired.json` va en el mismo commit que `payloads.json`."""
     document = util.read_json(paths.payloads, {"payloads": []})
     wanted = {item["filename"] for item in document["payloads"]}
     if not wanted:
@@ -184,7 +161,7 @@ def prune(paths: Paths, release, apply: bool, grace_hours: float = PRUNE_GRACE_H
     retired_before = util.read_json(paths.retired, {})
     retired: dict[str, str] = {}
     now = util.now_utc()
-    removed, waiting = [], []
+    removed = []
     for name in sorted(release.assets):
         if name in wanted:
             continue
@@ -195,7 +172,6 @@ def prune(paths: Paths, release, apply: bool, grace_hours: float = PRUNE_GRACE_H
             since, age = now.isoformat(), 0.0  # fecha rota: cuenta como recién retirado
         if age < grace_hours * 3600:
             retired[name] = since
-            waiting.append(name)
             continue
         removed.append(name)
         if apply:
@@ -203,13 +179,10 @@ def prune(paths: Paths, release, apply: bool, grace_hours: float = PRUNE_GRACE_H
     if apply and (retired or paths.retired.exists()):
         util.write_json(paths.retired, dict(sorted(retired.items())))
     util.log(
-        f"prune: {len(removed)} ficheros borrados, {len(waiting)} en espera de {grace_hours:g} h"
+        f"prune: {len(removed)} ficheros borrados, {len(retired)} en espera de {grace_hours:g} h"
         + ("" if apply else " (simulación)")
     )
     return removed
-
-
-# ─── health ─────────────────────────────────────────────────────────
 
 
 def health(paths: Paths) -> bool:
@@ -233,26 +206,15 @@ def health(paths: Paths) -> bool:
         "failures": [{"id": r["id"], "reason": r["reason"]} for r in report["results"] if r["status"] == "failed"],
     }
     same = {k: v for k, v in old.items() if k != "last_check"} == {k: v for k, v in value.items() if k != "last_check"}
-    if same and old.get("last_check"):
-        try:
-            age = util.now_utc() - datetime.fromisoformat(old["last_check"])
-        except (TypeError, ValueError):
-            age = None
-        if age is not None and age.days < HEALTH_REFRESH_DAYS:
+    with contextlib.suppress(TypeError, ValueError):  # sin fecha o con una rota: se reescribe
+        if same and (util.now_utc() - datetime.fromisoformat(old.get("last_check"))).days < HEALTH_REFRESH_DAYS:
             return False
     util.write_json(paths.health, value)
     return True
 
 
-# ─── validate ───────────────────────────────────────────────────────
-
-
 def validate(paths: Paths) -> list[str]:
-    """Comprueba `payloads.json` contra `payloads.schema.json` antes de publicarlo.
-
-    Devuelve los errores (lista vacía si es válido). Que todo `icon_key` exista
-    en `icons.json` también es un error; la cobertura de iconos solo avisa.
-    """
+    """Errores de `payloads.json` frente al esquema y a `icons.json`; la cobertura de iconos solo avisa."""
     import jsonschema
 
     schema = util.read_json(paths.root / "payloads.schema.json", None)

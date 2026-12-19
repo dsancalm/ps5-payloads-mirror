@@ -1,13 +1,5 @@
-"""Paso `sync`: descarga, verifica y publica cada payload en la Release propia.
-
-Los payloads se procesan en paralelo (es I/O puro) y cada subida se hace por
-streaming desde el disco, sin cargar el binario entero en memoria.
-
-También lleva el registro de fallos seguidos por fuente
-(`sources/failure-state.json`): tras `FAILURE_WARN_THRESHOLD` fallos abre una
-issue de aviso. Nunca excluye fuentes ni borra binarios: un payload que falla
-sigue publicado con su última copia buena.
-"""
+"""Paso `sync`: descarga, verifica y sube cada payload a la Release. Lleva la cuenta de fallos seguidos
+(`sources/failure-state.json`) y avisa con una issue; nunca excluye ni borra."""
 
 from __future__ import annotations
 
@@ -20,15 +12,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from . import github, published, util
-from .github import asset_digest
 from .http import RETRYABLE, Http, HttpError
-from .paths import (
-    FAILURE_WARN_THRESHOLD,
-    MAX_DOWNLOAD,
-    PAYLOAD_EXTS,
-    SYNC_WORKERS,
-    Paths,
-)
+from .paths import FAILURE_WARN_THRESHOLD, MAX_DOWNLOAD, PAYLOAD_EXTS, SYNC_WORKERS, Paths
 
 MAX_ZIP_MEMBERS = 10_000
 MAX_ZIP_RATIO = 1000  # descomprimido/comprimido: más es una zip bomb
@@ -37,28 +22,17 @@ MAX_RELEASE_PAGES = 10  # un origen que ignora `page` no debe dejar el sync en b
 PAGE_SIZE = 30
 
 
-def api_base(key: str) -> tuple[str, str]:
+def latest_release(http: Http, key: str, include_prereleases: bool) -> dict:
+    """La primera de la lista, no el endpoint `latest` (algunos Forgejo no lo tienen; en GitHub puede ser una
+    antigua marcada a mano). Se pagina: muchas pre-releases seguidas dejan la última estable más atrás."""
     host, owner, repo = key.split("/")
     if host == "github.com":
-        return "github", f"https://api.github.com/repos/{owner}/{repo}"
-    return "gitea", f"https://{host}/api/v1/repos/{owner}/{repo}"
-
-
-def latest_release(http: Http, key: str, include_prereleases: bool) -> dict:
-    """La release más reciente publicada. Se lee la lista (la más nueva primero)
-    y no el endpoint `latest`, que algunos Forgejo no tienen y que en GitHub
-    puede apuntar a una release antigua marcada a mano. Se pagina porque un
-    autor con muchas pre-releases seguidas puede dejar la última estable fuera
-    de la primera página."""
-    kind, base = api_base(key)
+        base = f"https://api.github.com/repos/{owner}/{repo}/releases?per_page={PAGE_SIZE}"
+    else:
+        base = f"https://{host}/api/v1/repos/{owner}/{repo}/releases?limit={PAGE_SIZE}"
     saw_published = False
     for page in range(1, MAX_RELEASE_PAGES + 1):
-        url = (
-            f"{base}/releases?per_page={PAGE_SIZE}&page={page}"
-            if kind == "github"
-            else f"{base}/releases?limit={PAGE_SIZE}&page={page}"
-        )
-        releases = http.get_json(url)
+        releases = http.get_json(f"{base}&page={page}")
         if not isinstance(releases, list):
             raise LookupError("respuesta inesperada de la API de releases")
         listed = [r for r in releases if isinstance(r, dict) and not r.get("draft")]
@@ -142,14 +116,8 @@ def pick_asset(
             rx = re.compile(pattern, re.I)
         except re.error as err:
             raise ValueError(f"asset_pattern no válido ({err})") from None
-        matches = [a for a in assets if rx.search(a["name"])]
-        if not matches:
-            return None
-        usable = matches
-    hints = []
-    if previous_asset:
-        hints.append({"asset": previous_asset, "version": previous_version})
-    hints += slot.get("hints", [])
+        usable = [a for a in assets if rx.search(a["name"])]
+    hints = ([{"asset": previous_asset, "version": previous_version}] if previous_asset else []) + slot.get("hints", [])
     for hint in hints:
         if hint["asset"] in names and names[hint["asset"]] in usable:
             return names[hint["asset"]]
@@ -158,11 +126,7 @@ def pick_asset(
             found = [a for a in usable if rx.match(a["name"])]
             if len(found) == 1:
                 return found[0]
-    preferred = ".elf"
-    for hint in hints:
-        if hint["asset"].lower().endswith(".bin"):
-            preferred = ".bin"
-            break
+    preferred = ".bin" if any(h["asset"].lower().endswith(".bin") for h in hints) else ".elf"
     direct = [a for a in usable if is_payload_name(a["name"])]
     pool = direct or [a for a in usable if a["name"].lower().endswith(".zip")]
     if not pool:
@@ -197,19 +161,9 @@ def extract_from_zip(archive: Path, wanted: str | None, dest: Path) -> str:
         return chosen[0]
 
 
-def sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with open(path, "rb") as stream:
-        for chunk in iter(lambda: stream.read(1 << 16), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
-# ─── sync ───────────────────────────────────────────────────────────
-
-
 def target_name(slot: dict, version: str, ext: str) -> str:
-    return f"{slot['id']}_{util.safe_part(version)}{ext}"
+    version = re.sub(r"[^A-Za-z0-9._-]+", "-", version).strip("-.") or "0"
+    return f"{slot['id']}_{version}{ext}"
 
 
 def sync_one(
@@ -243,7 +197,10 @@ def sync_one(
         "updated_at": asset.get("updated_at"),
         "url": source_url,
     }
-    if old and old.get("fingerprint") == fingerprint and old.get("version") == version:
+    is_zip = asset["name"].lower().endswith(".zip")
+    wanted, extracted = slot.get("extract_file"), (old or {}).get("extract_file") or ""
+    new_extract = is_zip and wanted and wanted not in (extracted, extracted.rsplit("/", 1)[-1])
+    if old and old.get("fingerprint") == fingerprint and old.get("version") == version and not new_extract:
         # Un duplicado no se publica, así que da igual que su fichero ya no esté en la Release.
         if release is None or duplicate_of or old.get("filename") in release.assets:
             return "unchanged", old, ""
@@ -251,22 +208,20 @@ def sync_one(
         return "planned", None, f"{(old or {}).get('version', '-')} -> {version} ({asset['name']})"
 
     workdir = paths.downloads / slot["id"]
-    shutil.rmtree(workdir, ignore_errors=True)
     try:
-        workdir.mkdir(parents=True)
-        raw = workdir / "upstream.bin"
+        raw = workdir / "upstream.bin"  # `download` crea el directorio
         size, digest = http.download(source_url, raw)
-        expected = asset_digest(asset)
+        expected = github.asset_digest(asset)
         if expected and expected != digest:
             raise ValueError("el SHA-256 descargado no coincide con el que publica el autor")
         if asset.get("size") and asset["size"] != size:
             raise ValueError("el tamaño descargado no coincide con el que publica el autor")
-        is_zip = asset["name"].lower().endswith(".zip")
         if is_zip:
             payload = workdir / "payload"
-            inner = extract_from_zip(raw, slot.get("extract_file"), payload)
+            inner = extract_from_zip(raw, wanted, payload)
             ext = Path(inner).suffix.lower() if Path(inner).suffix.lower() in PAYLOAD_EXTS else ".elf"
-            checksum = sha256_file(payload)
+            with open(payload, "rb") as stream:
+                checksum = hashlib.file_digest(stream, "sha256").hexdigest()
             size = payload.stat().st_size
         else:
             payload = raw
@@ -315,24 +270,16 @@ def _sync_slot(
 
 
 def _update_failure_state(paths: Paths, catalog: dict, results: list[dict], issues) -> None:
-    """Actualiza `sources/failure-state.json` tras un sync con publicación.
-
-    - Un payload que funciona (o no cambia) borra su contador de fallos.
-    - Los errores transitorios (rate limit, red, 5xx) no cuentan ni borran.
-    - Tras `FAILURE_WARN_THRESHOLD` fallos seguidos se abre una issue, una sola
-      vez por racha; si no se pudo abrir, se reintenta en la siguiente ejecución.
-
-    Solo avisa: la fuente sigue activa y su última copia buena sigue publicada.
-    """
+    """Los errores transitorios (rate limit, red, 5xx) no cuentan ni borran: no dicen nada de la fuente.
+    Una issue por racha; si no se pudo abrir, se reintenta en la siguiente ejecución."""
     failures = util.read_json(paths.failure_state, {})
-    copies = util.read_json(paths.state, {})
+    shown = {s["id"] for s in published.select(catalog["sources"], util.read_json(paths.state, {})).slots}
     by_id = {s["id"]: s for s in catalog["sources"]}
     now = util.now_utc().isoformat()
     for result in results:
         slot_id = result["id"]
         if result["status"] in ("updated", "unchanged"):
             failures.pop(slot_id, None)
-            continue
         if result["status"] != "failed" or result.get("transient"):
             continue
         entry = failures.setdefault(slot_id, {"failures": 0, "warned": False})
@@ -346,9 +293,9 @@ def _update_failure_state(paths: Paths, catalog: dict, results: list[dict], issu
         if entry["failures"] < FAILURE_WARN_THRESHOLD or entry.get("warned"):
             continue
         slot = by_id[slot_id]
-        safe_reason = util.cell(entry.get("last_error", ""), 300)
+        safe_reason = util.no_mentions(util.cell(entry.get("last_error", ""), 300))
         kept = (
-            "sigue publicada su última copia buena" if slot_id in copies else "todavía no tiene ninguna copia publicada"
+            "sigue publicada su última copia buena" if slot_id in shown else "todavía no tiene ninguna copia publicada"
         )
         entry["warned"] = issues.open(
             f"Payload con fallos repetidos: {slot_id}",
@@ -363,13 +310,8 @@ def _update_failure_state(paths: Paths, catalog: dict, results: list[dict], issu
 
 
 def _upload_missing(catalog, state, http, release, paths, active, duplicate_of, collect) -> None:
-    """Nada se publica sin su fichero en la Release.
-
-    Un duplicado cuyo fichero ya borró `prune` deja de serlo si la fuente que se
-    quedaba cambia de binario (también con `--only` sobre ella): ahora se publica,
-    así que se sube aquí, antes de que `build_outputs` lo ponga en payloads.json.
-    Si no se puede, y no estaba ya publicado, se olvida su copia para que no se
-    publique; la siguiente ejecución lo intenta de nuevo desde cero."""
+    """Nada se publica sin su fichero en la Release: un duplicado que deja de serlo se sube aquí y, si no
+    se puede y no estaba publicado, se olvida su copia hasta la siguiente ejecución."""
     synced = {s["id"] for s in active}
     previous = util.read_json(paths.payloads, None)
     # Sin payloads.json anterior no se sabe qué estaba publicado: no se olvida nada.
@@ -398,9 +340,7 @@ def _upload_missing(catalog, state, http, release, paths, active, duplicate_of, 
 
 
 def sync(paths: Paths, http: Http, publish: bool, only: str | None = None, release=None, issues=None) -> dict:
-    """Actualiza `sources/state.json` y sube a la Release lo nuevo (con `publish`).
-    `release` e `issues` son los adaptadores de `github`; por defecto, los de este repo.
-    `payloads.json` lo escribe después `outputs.build_outputs`."""
+    """Actualiza `sources/state.json` y, con `publish`, sube a la Release lo nuevo."""
     catalog = util.read_json(paths.catalog, None)
     if not catalog:
         raise SystemExit("falta sources/catalog.json: ejecuta antes `discover`")
@@ -412,23 +352,17 @@ def sync(paths: Paths, http: Http, publish: bool, only: str | None = None, relea
     issues = issues or github.Issues(http)
     duplicates = published.select(catalog["sources"], state).duplicates
     duplicate_of = {dup: state[kept]["checksum"] for dup, kept in duplicates.items()}
-    counts = {"unchanged": 0, "updated": 0, "planned": 0, "failed": 0, "excluded": 0}
-    by_id: dict[str, dict] = {}  # resultado de cada fuente
+    by_id: dict[str, dict] = {}
     active = []
     for slot in catalog["sources"]:
         if only and only not in (slot["id"], slot["key"], slot["name"]):
             continue
         if slot["status"] != "active":
-            counts["excluded"] += 1
             by_id[slot["id"]] = {"id": slot["id"], "status": "excluded", "reason": slot.get("reason")}
             continue
         active.append(slot)
 
     def collect(slot, status, record, reason, transient):
-        previous = by_id.get(slot["id"])
-        if previous:
-            counts[previous["status"]] -= 1
-        counts[status] += 1
         if record is not None:
             state[slot["id"]] = record
         if status in ("updated", "planned"):
@@ -447,6 +381,9 @@ def sync(paths: Paths, http: Http, publish: bool, only: str | None = None, relea
     if publish:
         _upload_missing(catalog, state, http, release, paths, active, duplicate_of, collect)
     results = sorted(by_id.values(), key=lambda r: r["id"])
+    counts = dict.fromkeys(("unchanged", "updated", "planned", "failed", "excluded"), 0)
+    for result in results:
+        counts[result["status"]] += 1
     if publish:
         active_ids = {s["id"] for s in catalog["sources"] if s["status"] == "active"}
         state = {k: v for k, v in state.items() if k in active_ids}

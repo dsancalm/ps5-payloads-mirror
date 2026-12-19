@@ -1,27 +1,16 @@
-"""Qué se publica en `payloads.json` y qué no, decidido en un solo sitio.
-
-`sync` lo consulta antes de subir nada, `build_outputs` lo escribe y `prune`
-borra de la Release lo que se queda fuera. Si cada uno decidiera por su cuenta,
-un binario que solo `build_outputs` descarta se subiría, se borraría y se
-volvería a subir en bucle.
-
-Se publica una fuente si está activa, tiene una copia en `sources/state.json` y
-no es un duplicado: dos fuentes activas con exactamente el mismo binario (p. ej.
-un repo renombrado que sigue en el catálogo con su nombre viejo) se publican una
-sola vez.
-"""
+"""Qué se publica, decidido en un solo sitio para `sync`, `build_outputs` y `prune`: si cada uno
+decidiera por su cuenta, un binario se subiría y borraría en bucle."""
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from typing import NamedTuple
 
 from . import util
 
 
-@dataclass
-class Selection:
-    slots: list[dict] = field(default_factory=list)  # las que se publican, en el orden del catálogo
-    duplicates: dict[str, str] = field(default_factory=dict)  # {id que no se publica: id que se queda}
+class Selection(NamedTuple):
+    slots: list[dict]  # las que se publican, en el orden del catálogo
+    duplicates: dict[str, str]  # {id que no se publica: id que se queda}
 
 
 def select(sources: list[dict], state: dict) -> Selection:

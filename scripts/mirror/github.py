@@ -1,13 +1,4 @@
-"""Adaptadores del propio repo en GitHub: la Release del mirror y las issues de aviso.
-
-`sync`, `prune` y `discover` los reciben como parámetro; en producción son
-estos, que hablan con la API de GitHub por `Http`, y en los tests, versiones en
-memoria con la misma interfaz:
-
-- Release: `load(create) -> bool`, `assets` ({nombre: asset}),
-  `has(nombre, tamaño, sha256)`, `upload(ruta, nombre, sha256)`, `delete(nombre)`.
-- Issues: `open(título, cuerpo) -> bool` (False si no se pudo; nunca lanza).
-"""
+"""Adaptadores de la Release del mirror y de las issues de aviso; los tests usan dobles en memoria."""
 
 from __future__ import annotations
 
@@ -20,6 +11,7 @@ from . import util
 from .http import Http, HttpError
 from .paths import RELEASE_TAG, REPO
 
+API = f"https://api.github.com/repos/{REPO}"
 ASSETS_PAGE = 100
 
 
@@ -35,11 +27,8 @@ def asset_digest(asset: dict) -> str | None:
 class MirrorRelease:
     """La Release `payloads-mirror` de este repo. Hiloseguro: sync sube en paralelo."""
 
-    def __init__(self, http: Http, repo: str = REPO, tag: str = RELEASE_TAG):
+    def __init__(self, http: Http):
         self.http = http
-        self.repo = repo
-        self.tag = tag
-        self.api = f"https://api.github.com/repos/{repo}"
         self.release_id: int | None = None
         self.assets: dict[str, dict] = {}
         self._lock = threading.Lock()
@@ -49,7 +38,7 @@ class MirrorRelease:
         Devuelve si existe."""
         self.assets = {}
         try:
-            release = self.http.get_json(f"{self.api}/releases/tags/{self.tag}", use_cache=False)
+            release = self.http.get_json(f"{API}/releases/tags/{RELEASE_TAG}", use_cache=False)
         except HttpError as err:
             if err.status != 404:
                 raise
@@ -57,14 +46,14 @@ class MirrorRelease:
                 self.release_id = None
                 return False
             body = {
-                "tag_name": self.tag,
+                "tag_name": RELEASE_TAG,
                 "name": "Payloads Mirror",
                 "target_commitish": "main",
                 "body": "Binarios publicados automáticamente. El catálogo es `payloads.json`.",
             }
             _, _, raw = self.http.request(
                 "POST",
-                f"{self.api}/releases",
+                f"{API}/releases",
                 data=json.dumps(body).encode(),
                 headers={"Content-Type": "application/json"},
             )
@@ -73,7 +62,7 @@ class MirrorRelease:
         page = 1
         while True:
             batch = self.http.get_json(
-                f"{self.api}/releases/{self.release_id}/assets?per_page={ASSETS_PAGE}&page={page}", use_cache=False
+                f"{API}/releases/{self.release_id}/assets?per_page={ASSETS_PAGE}&page={page}", use_cache=False
             )
             for asset in batch:
                 self.assets[asset["name"]] = asset
@@ -91,10 +80,11 @@ class MirrorRelease:
 
     def upload(self, path: Path, name: str, checksum: str) -> dict:
         url = (
-            f"https://uploads.github.com/repos/{self.repo}/releases/{self.release_id}/assets"
-            f"?name={urllib.parse.quote(name)}"
+            f"https://uploads.github.com/repos/{REPO}/releases/{self.release_id}/assets?name={urllib.parse.quote(name)}"
         )
-        _, _, raw = self.http.request_file("POST", url, path, headers={"Content-Type": "application/octet-stream"})
+        _, _, raw = self.http.request(
+            "POST", url, data=path, headers={"Content-Type": "application/octet-stream"}, timeout=600
+        )
         asset = json.loads(raw)
         if asset.get("name") != name or asset.get("size") != path.stat().st_size:
             raise ValueError(f"la subida de {name} no coincide en nombre o tamaño")
@@ -108,7 +98,7 @@ class MirrorRelease:
     def delete(self, name: str) -> None:
         with self._lock:
             asset = self.assets[name]
-        self.http.request("DELETE", f"{self.api}/releases/assets/{asset['id']}")
+        self.http.request("DELETE", f"{API}/releases/assets/{asset['id']}")
         with self._lock:
             self.assets.pop(name, None)
 
@@ -116,16 +106,15 @@ class MirrorRelease:
 class Issues:
     """Issues de aviso en este repo (fallos repetidos, payloads nuevos)."""
 
-    def __init__(self, http: Http, repo: str = REPO):
+    def __init__(self, http: Http):
         self.http = http
-        self.url = f"https://api.github.com/repos/{repo}/issues"
 
     def open(self, title: str, body: str) -> bool:
         """Abre una issue; si no se puede, deja un aviso en el log y devuelve False."""
         try:
             self.http.request(
                 "POST",
-                self.url,
+                f"{API}/issues",
                 data=json.dumps({"title": title, "body": body}).encode(),
                 headers={"Content-Type": "application/json"},
             )

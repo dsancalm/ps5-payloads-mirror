@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compatibilidad CLI: implementación en el paquete `scripts/mirror/`."""
+"""Entrada de `python scripts/mirror.py` (la que usa el workflow); el código está en `scripts/mirror/`."""
 
 from mirror.__main__ import main
 

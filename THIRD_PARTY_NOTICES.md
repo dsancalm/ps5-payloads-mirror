@@ -1,7 +1,5 @@
 # Third-party notices / Avisos de terceros
 
-The category icons generated for payloads without their own logo use glyphs from Lucide, under the ISC license below.
-
 ## Lucide
 
 Los iconos de categoría que el paso `icons` genera para los payloads sin logo propio
