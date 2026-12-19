@@ -1,4 +1,4 @@
-"""Cliente HTTP con caché ETag, reintentos y respeto al rate limit. Hiloseguro: `sync` lo usa en paralelo."""
+"""Cliente HTTP con caché ETag, reintentos y respeto al rate limit. Aguanta varios hilos: `sync` lo usa en paralelo."""
 
 from __future__ import annotations
 
