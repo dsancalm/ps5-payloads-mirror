@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18T22:07:50+00:00",
+  "generated": "2026-12-19T05:23:40+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -535,7 +535,7 @@
       "hints": [
         {
           "asset": "garlic-worker-ps5.elf",
-          "version": "v1.7.9"
+          "version": "v1.7.10"
         }
       ],
       "name": "garlic-worker",
@@ -1987,16 +1987,16 @@
       ],
       "hints": [
         {
-          "asset": "ps5upload-13.1.40.elf",
-          "version": "v13.1.40"
+          "asset": "ps5upload-13.1.44.elf",
+          "version": "v13.1.44"
         },
         {
-          "asset": "ps5upload-13.1.42.elf",
-          "version": "v13.1.42"
+          "asset": "ps5upload-13.1.44.elf",
+          "version": "v13.1.44"
         },
         {
-          "asset": "ps5upload-13.1.43.elf",
-          "version": "v13.1.43"
+          "asset": "ps5upload-13.1.44.elf",
+          "version": "v13.1.44"
         }
       ],
       "name": "ps5upload",
