@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T17:23:11+00:00",
+  "generated": "2026-12-19T21:31:16+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -14,12 +14,12 @@
     {
       "upstream": "lucaszhongsj-ps5-payloads-atlas",
       "status": "ok",
-      "count": 111
+      "count": 112
     }
   ],
   "counts": {
-    "total": 117,
-    "active": 106,
+    "total": 119,
+    "active": 108,
     "excluded": 11
   },
   "sources": [
@@ -1451,6 +1451,25 @@
       "id": "lpz-framegen"
     },
     {
+      "key": "github.com/mangoscango/ps5-account-tools",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5-account-tools-v1.3.elf",
+          "version": "v1.3"
+        }
+      ],
+      "name": "ps5-account-tools",
+      "category": "Utilities & Tools",
+      "author": "mangoscango",
+      "source": "https://github.com/mangoscango/ps5-account-tools/releases",
+      "upstream_id": "ps5-account-tools",
+      "status": "active",
+      "id": "ps5-account-tools"
+    },
+    {
       "key": "github.com/marice/ps5-exporter",
       "seen_in": [
         "original",
@@ -2516,10 +2535,28 @@
       "id": "kabuki-ps5"
     },
     {
-      "key": "github.com/swordpdf/ps5-mvfg",
+      "key": "github.com/swordpdf/ps5-fgng",
       "seen_in": [
         "atlas"
       ],
+      "hints": [
+        {
+          "asset": "ps5-fg-ng-1.0.0.elf",
+          "version": "v1.0.0"
+        }
+      ],
+      "name": "ps5-fgng",
+      "description": "FGNG (FrameGen NextGeneration): frame generation for PS5 and PS5 Pro. 30 → 60, 40 → 120 and 60 → 120, set from the game's own menu or your phone.",
+      "category": "Utilities & Tools",
+      "author": "Swordpdf",
+      "source": "https://github.com/swordpdf/ps5-fgng/releases",
+      "upstream_id": "ps5-fgng",
+      "status": "active",
+      "id": "ps5-fgng"
+    },
+    {
+      "key": "github.com/swordpdf/ps5-mvfg",
+      "seen_in": [],
       "hints": [
         {
           "asset": "auto-mvfg120.elf",
@@ -2533,8 +2570,8 @@
       "asset_pattern": "^auto-mvfg",
       "source": "https://github.com/swordpdf/ps5-mvfg/releases",
       "upstream_id": "ps5-mvfg",
-      "status": "active",
-      "id": "ps5-mvfg"
+      "id": "ps5-mvfg",
+      "status": "active"
     },
     {
       "key": "github.com/techsociology/ps5_appcache_remove",

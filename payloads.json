@@ -20,6 +20,21 @@
       "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0"
     },
     {
+      "id": "ps5-fgng",
+      "name": "ps5-fgng",
+      "filename": "ps5-fgng_v1.0.0.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-fgng_v1.0.0.elf",
+      "source": "https://github.com/swordpdf/ps5-fgng/releases",
+      "source_direct": "https://github.com/Swordpdf/ps5-fgng/releases/download/v1.0.0/ps5-fg-ng-1.0.0.elf",
+      "description": "FGNG (FrameGen NextGeneration): frame generation for PS5 and PS5 Pro. 30 → 60, 40 → 120 and 60 → 120, set from the game's own menu or your phone.",
+      "version": "v1.0.0",
+      "last_update": "2026-12-19",
+      "category": "Utilities & Tools",
+      "checksum": "9b79acc5b03b15d8e711c2a06d507e2817a5af99eeb4b23b517629880c884156",
+      "author": "Swordpdf",
+      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+    },
+    {
       "id": "ps5-dump-forge",
       "name": "ps5-dump-forge",
       "filename": "ps5-dump-forge_v0.7.0.elf",
@@ -33,6 +48,21 @@
       "checksum": "f7d33b34ae368b5b9b5d4ab778d300d9230d6e62fcf9ae53e2c76bac6f547824",
       "author": "quer3q",
       "icon_key": "5ab5a0df9580b7ed460face021e302fe2c4496183699aeffc891232046288261"
+    },
+    {
+      "id": "ps5-account-tools",
+      "name": "ps5-account-tools",
+      "filename": "ps5-account-tools_v1.3.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-account-tools_v1.3.elf",
+      "source": "https://github.com/mangoscango/ps5-account-tools/releases",
+      "source_direct": "https://github.com/MangoScango/ps5-account-tools/releases/download/v1.3/ps5-account-tools-v1.3.elf",
+      "description": "Community PS5 payload from mangoscango.",
+      "version": "v1.3",
+      "last_update": "2026-12-19",
+      "category": "Utilities & Tools",
+      "checksum": "1fab0ad19b8cea680935417b35d7263a62979a85dab6b5e8e20fd99ff3d9d91e",
+      "author": "mangoscango",
+      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
     },
     {
       "id": "kraken-mount",

@@ -3,7 +3,7 @@
 **English** · [Español](README.es.md)
 
 <!-- BADGES_START -->
-[![CI](https://img.shields.io/github/actions/workflow/status/dsancalm/ps5-payloads-mirror/verify.yml?branch=main&label=CI)](https://github.com/dsancalm/ps5-payloads-mirror/actions) ![payloads](https://img.shields.io/badge/payloads-106-blue) ![license](https://img.shields.io/badge/license-MIT-green)
+[![CI](https://img.shields.io/github/actions/workflow/status/dsancalm/ps5-payloads-mirror/verify.yml?branch=main&label=CI)](https://github.com/dsancalm/ps5-payloads-mirror/actions) ![payloads](https://img.shields.io/badge/payloads-108-blue) ![license](https://img.shields.io/badge/license-MIT-green)
 <!-- BADGES_END -->
 
 Mirror of PS5 payloads. It pulls the payloads from three community mirrors into one catalog, checks every 6 hours if their authors put out new versions, and keeps a verified copy of each binary in the [`payloads-mirror` Release](../../releases/tag/payloads-mirror).
@@ -35,14 +35,16 @@ Every entry has its SHA-256, so Payload Manager rejects a tampered download. The
 ## Payloads
 
 <!-- STATS_START -->
-**106 payloads published** from 106 active sources (11 excluded); icon coverage: 106/106 (category icon used when no logo is available). Categories: Utilities & Tools 53, Networking & Servers 16, Games 10, System & Jailbreak 9, Monitoring & Debugging 6, Loaders 6, Files & Saves 5, Game Patches 1.
+**108 payloads published** from 108 active sources (11 excluded); icon coverage: 108/108 (category icon used when no logo is available). Categories: Utilities & Tools 55, Networking & Servers 16, Games 10, System & Jailbreak 9, Monitoring & Debugging 6, Loaders 6, Files & Saves 5, Game Patches 1.
 <!-- STATS_END -->
 
 <!-- PAYLOADS_START -->
 | Payload | Version | Description | Updated | Source | Download |
 | --- | --- | --- | --- | --- | --- |
 | **ps5upload** | `v13.1.45` | Fast, reliable transfers from your computer to your PS5 (requires PC app) | `2026-12-19` | [Source](https://github.com/phantomptr/ps5upload/releases) | [Download](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5upload_v13.1.45.elf) |
+| **ps5-fgng** | `v1.0.0` | FGNG (FrameGen NextGeneration): frame generation for PS5 and PS5 Pro. 30 → 60, 40 → 120 and 60 → 120, set from the game's own menu or your… | `2026-12-19` | [Source](https://github.com/swordpdf/ps5-fgng/releases) | [Download](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-fgng_v1.0.0.elf) |
 | **ps5-dump-forge** | `v0.7.0` | A toolkit for working with PS5 game dumps | `2026-12-19` | [Source](https://github.com/quer3q/ps5-dump-forge/releases) | [Download](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-dump-forge_v0.7.0.elf) |
+| **ps5-account-tools** | `v1.3` | Community PS5 payload from mangoscango. | `2026-12-19` | [Source](https://github.com/mangoscango/ps5-account-tools/releases) | [Download](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-account-tools_v1.3.elf) |
 | **kraken-mount** | `v0.6.0` | Mounts PS5 game dumps from PKG, folders, and compressed images. | `2026-12-19` | [Source](https://github.com/quer3q/kraken-mount/releases) | [Download](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/kraken-mount_v0.6.0.elf) |
 | **garlic-savemgr** | `v2.0.8` | PS5 save decrypt/encrypt/browse with embedded web UI. | `2026-12-19` | [Source](https://github.com/earthonion/garlic-savemgr/releases) | [Download](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/garlic-savemgr_v2.0.8.elf) |
 | **Haul** | `v2.2.0` | PS5 game storage and file manager for jailbroken consoles. See every game on every drive, move them safely between internal storage, M.2 an… | `2026-12-18` | [Source](https://github.com/dang3rzone/haul/releases) | [Download](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/haul_v2.2.0.elf) |

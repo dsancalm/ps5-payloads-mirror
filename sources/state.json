@@ -951,6 +951,23 @@
     },
     "prerelease": false
   },
+  "ps5-account-tools": {
+    "id": "ps5-account-tools",
+    "version": "v1.3",
+    "filename": "ps5-account-tools_v1.3.elf",
+    "checksum": "1fab0ad19b8cea680935417b35d7263a62979a85dab6b5e8e20fd99ff3d9d91e",
+    "size": 1596648,
+    "last_update": "2026-12-19",
+    "source_asset": "ps5-account-tools-v1.3.elf",
+    "source_direct": "https://github.com/MangoScango/ps5-account-tools/releases/download/v1.3/ps5-account-tools-v1.3.elf",
+    "fingerprint": {
+      "asset_id": 906490681,
+      "size": 1596648,
+      "updated_at": "2026-12-19T15:20:13Z",
+      "url": "https://github.com/MangoScango/ps5-account-tools/releases/download/v1.3/ps5-account-tools-v1.3.elf"
+    },
+    "prerelease": false
+  },
   "ps5-airplay": {
     "id": "ps5-airplay",
     "version": "v0.1.2",
@@ -1135,6 +1152,23 @@
       "size": 119664,
       "updated_at": "2026-08-08T16:37:45Z",
       "url": "https://github.com/owendswang/ps5-fan-control/releases/download/v0.3/ps5-fan-control-v0.3.elf"
+    },
+    "prerelease": false
+  },
+  "ps5-fgng": {
+    "id": "ps5-fgng",
+    "version": "v1.0.0",
+    "filename": "ps5-fgng_v1.0.0.elf",
+    "checksum": "9b79acc5b03b15d8e711c2a06d507e2817a5af99eeb4b23b517629880c884156",
+    "size": 1518800,
+    "last_update": "2026-12-19",
+    "source_asset": "ps5-fg-ng-1.0.0.elf",
+    "source_direct": "https://github.com/Swordpdf/ps5-fgng/releases/download/v1.0.0/ps5-fg-ng-1.0.0.elf",
+    "fingerprint": {
+      "asset_id": 907467073,
+      "size": 1518800,
+      "updated_at": "2026-12-19T19:50:28Z",
+      "url": "https://github.com/Swordpdf/ps5-fgng/releases/download/v1.0.0/ps5-fg-ng-1.0.0.elf"
     },
     "prerelease": false
   },

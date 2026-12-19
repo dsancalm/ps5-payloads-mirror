@@ -1,10 +1,15 @@
 {
   "repository": "dsancalm/ps5-payloads-mirror",
-  "last_check": "2026-12-18T12:36:19+00:00",
-  "sources_total": 117,
+  "last_check": "2026-12-19T21:31:26+00:00",
+  "sources_total": 119,
   "sources_excluded": 11,
   "sources_failing_repeatedly": 0,
-  "payloads_published": 106,
-  "failed_last_run": 0,
-  "failures": []
+  "payloads_published": 108,
+  "failed_last_run": 1,
+  "failures": [
+    {
+      "id": "ps5-mvfg",
+      "reason": "ningún fichero de la release v1.0.0 encaja (fgng-lsfg4-kit-2.tar.xz, ps5-fg-ng-1.0.0-lsfg4.elf, ps5-fg-ng-1.0.0.elf, SHA256SUMS.txt)"
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "upstream": "lucaszhongsj-ps5-payloads-atlas",
   "catalog": "https://raw.githubusercontent.com/lucaszhongsj/ps5-payloads-atlas/main/payloads.json",
-  "count": 111,
+  "count": 112,
   "entries": [
     {
       "key": "codeberg.org/elmonomalva0/any-pad-ps5",
@@ -586,6 +586,16 @@
       "version_hint": "v2.0"
     },
     {
+      "key": "github.com/mangoscango/ps5-account-tools",
+      "source": "https://github.com/mangoscango/ps5-account-tools",
+      "id": "ps5-account-tools",
+      "name": "ps5-account-tools",
+      "category": "Utilities & Tools",
+      "author": "mangoscango",
+      "asset_hint": "ps5-account-tools-v1.3.elf",
+      "version_hint": "v1.3"
+    },
+    {
       "key": "github.com/marice/ps5-exporter",
       "source": "https://github.com/marice/ps5-exporter",
       "id": "ps5-exporter",
@@ -1053,16 +1063,15 @@
       "version_hint": "v0.2.0-rc.1"
     },
     {
-      "key": "github.com/swordpdf/ps5-mvfg",
-      "source": "https://github.com/swordpdf/ps5-mvfg",
-      "id": "ps5-mvfg",
-      "name": "ps5-mvfg",
-      "description": "Frame generation for PS5 games on a jailbroken PS5 or PS5 Pro: 30 → 60 and 40 → 120 fps, with an in-game menu",
+      "key": "github.com/swordpdf/ps5-fgng",
+      "source": "https://github.com/swordpdf/ps5-fgng",
+      "id": "ps5-fgng",
+      "name": "ps5-fgng",
+      "description": "FGNG (FrameGen NextGeneration): frame generation for PS5 and PS5 Pro. 30 → 60, 40 → 120 and 60 → 120, set from the game's own menu or your phone.",
       "category": "Utilities & Tools",
       "author": "Swordpdf",
-      "asset_hint": "auto-mvfg120.elf",
-      "version_hint": "v0.9",
-      "asset_pattern": "^auto-mvfg"
+      "asset_hint": "ps5-fg-ng-1.0.0.elf",
+      "version_hint": "v1.0.0"
     },
     {
       "key": "github.com/techsociology/ps5_appcache_remove",
