@@ -358,18 +358,18 @@
   },
   "garlic-worker": {
     "id": "garlic-worker",
-    "version": "v1.7.9",
-    "filename": "garlic-worker_v1.7.9.elf",
-    "checksum": "d538deae83e8c56e388446a90273e460b0125042cdab46d2e778a97ffae9ed83",
-    "size": 247880,
-    "last_update": "2026-12-09",
+    "version": "v1.7.10",
+    "filename": "garlic-worker_v1.7.10.elf",
+    "checksum": "53fcd1aa5ae7bb259ef6966fed5a33a9ededed0545471451c772d61ecb387b19",
+    "size": 264128,
+    "last_update": "2026-12-18",
     "source_asset": "garlic-worker-ps5.elf",
-    "source_direct": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.9/garlic-worker-ps5.elf",
+    "source_direct": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.10/garlic-worker-ps5.elf",
     "fingerprint": {
-      "asset_id": 853813314,
-      "size": 247880,
-      "updated_at": "2026-12-09T05:05:13Z",
-      "url": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.9/garlic-worker-ps5.elf"
+      "asset_id": 903395309,
+      "size": 264128,
+      "updated_at": "2026-12-18T22:51:39Z",
+      "url": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.10/garlic-worker-ps5.elf"
     },
     "prerelease": false
   },
@@ -1463,18 +1463,18 @@
   },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v13.1.41",
-    "filename": "ps5upload_v13.1.41.elf",
-    "checksum": "e668e3c27509ed3d42d0434c9d88089ece54c20a22ebc6e70079f79ae0d68c4c",
-    "size": 12531224,
-    "last_update": "2026-12-18",
-    "source_asset": "ps5upload-13.1.41.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.41/ps5upload-13.1.41.elf",
+    "version": "v13.1.44",
+    "filename": "ps5upload_v13.1.44.elf",
+    "checksum": "2c3a1c49a16b88475a3eeb3f448a7b9547f493c0d1db16e91b374a7b46ae092f",
+    "size": 12531264,
+    "last_update": "2026-12-19",
+    "source_asset": "ps5upload-13.1.44.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.44/ps5upload-13.1.44.elf",
     "fingerprint": {
-      "asset_id": 900347328,
-      "size": 12531224,
-      "updated_at": "2026-12-18T09:29:04Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.41/ps5upload-13.1.41.elf"
+      "asset_id": 903652639,
+      "size": 12531264,
+      "updated_at": "2026-12-19T00:11:22Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.44/ps5upload-13.1.44.elf"
     },
     "prerelease": false
   },
