@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/dsancalm/ps5-payloads-mirror/main/payloads.schema.json",
   "title": "PS5 Payloads Mirror catalog",
-  "description": "Versioned catalog consumed by itsPLK/ps5-payload-manager. Unknown properties are intentionally allowed for forward compatibility.",
+  "description": "Versioned catalog read by itsPLK/ps5-payload-manager. Unknown properties are allowed on purpose, so new fields don't break older readers.",
   "type": "object",
   "required": ["name", "version", "schema", "icons_url", "payloads"],
   "properties": {
@@ -12,7 +12,7 @@
     },
     "version": {
       "const": 1,
-      "description": "Catalog schema version. Increment when the contract changes incompatibly, after re-checking the parser (src/repository.c) of itsPLK/ps5-payload-manager."
+      "description": "Catalog schema version. Bump it only for a breaking change, and check the itsPLK/ps5-payload-manager parser (src/repository.c) first."
     },
     "schema": {
       "const": "https://raw.githubusercontent.com/dsancalm/ps5-payloads-mirror/main/payloads.schema.json"

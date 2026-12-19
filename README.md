@@ -6,31 +6,31 @@
 [![CI](https://github.com/dsancalm/ps5-payloads-mirror/actions/workflows/verify.yml/badge.svg)](https://github.com/dsancalm/ps5-payloads-mirror/actions) ![payloads](https://img.shields.io/badge/payloads-106-blue) ![license](https://img.shields.io/badge/license-MIT-green)
 <!-- BADGES_END -->
 
-Unified mirror of PS5 payloads. It gathers the payloads from three community mirrors into a single catalog, checks every 6 hours whether their authors have published new versions, and keeps a verified copy of each binary in the [`payloads-mirror` Release](../../releases/tag/payloads-mirror).
+Mirror of PS5 payloads. It pulls the payloads from three community mirrors into one catalog, checks every 6 hours if their authors put out new versions, and keeps a verified copy of each binary in the [`payloads-mirror` Release](../../releases/tag/payloads-mirror).
 
-Source repos being watched:
+Source repos:
 
 - [itsPLK/ps5-payloads-mirror](https://github.com/itsPLK/ps5-payloads-mirror) (the original)
 - [yanlong1989/ps5-payloads-mirror](https://github.com/yanlong1989/ps5-payloads-mirror)
 - [lucaszhongsj/ps5-payloads-atlas](https://github.com/lucaszhongsj/ps5-payloads-atlas)
 
-If any of them adds a payload that is not here yet, it is added on the next run and an issue is opened to review it.
+If one of them adds a payload that isn't here yet, it gets added on the next run and an issue is opened to review it.
 
 ## Using it in Payload Manager
 
-In the [Payload Manager](https://github.com/itsPLK/ps5-payload-manager) panel, go to **Settings → Manage Sources → Add Source** and paste:
+In [Payload Manager](https://github.com/itsPLK/ps5-payload-manager), go to **Settings → Manage Sources → Add Source** and paste:
 
 ```
 https://raw.githubusercontent.com/dsancalm/ps5-payloads-mirror/main/payloads.json
 ```
 
-Every entry carries its SHA-256, so Payload Manager rejects any tampered download. The format (`version: 1`) is described in [`payloads.schema.json`](payloads.schema.json); Payload Manager ignores the extra top-level fields.
+Every entry has its SHA-256, so Payload Manager rejects a tampered download. The format (`version: 1`) is in [`payloads.schema.json`](payloads.schema.json). Payload Manager ignores the extra top-level fields.
 
 ### Tested compatibility
 
 | Console | Firmware | Payload Manager | Result | Date |
 | --- | --- | --- | --- | --- |
-| PS5 | 13.60 | 0.6.6 | Works without issues | 2026-12-10 |
+| PS5 | 13.60 | 0.6.6 | Works fine | 2026-12-10 |
 
 ## Payloads
 
@@ -151,15 +151,15 @@ Every entry carries its SHA-256, so Payload Manager rejects any tampered downloa
 
 ## How it works
 
-A GitHub Actions workflow ([`mirror.yml`](.github/workflows/mirror.yml)) runs every 6 hours and also whenever something changes in `sources/manual/`, `sources/upstreams.toml` or `scripts/`:
+A GitHub Actions workflow ([`mirror.yml`](.github/workflows/mirror.yml)) runs every 6 hours, and also when something changes in `sources/manual/`, `sources/upstreams.toml` or `scripts/`:
 
-1. **discover** reads the catalogs of the source repos ([`sources/upstreams.toml`](sources/upstreams.toml)), merges them by repository (`host/owner/repo`) and applies the fixes in [`sources/manual/overrides.toml`](sources/manual/overrides.toml). If a source catalog fails or loses more than 30 % of its entries, its last good copy is used.
-2. **icons** builds [`icons.json`](icons.json), the icon catalog that Payload Manager reads. For each payload it uses, in this order, the `icon` from `overrides.toml`, the icon from the original mirror or a near-square `icon0.png`, `icon` or `logo` from its own repo (checked weekly); otherwise, a category icon drawn with [Lucide](https://lucide.dev) glyphs (ISC license, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
-3. **sync** looks up each author's latest stable release, picks the payload file, downloads it, checks its SHA-256 against the one GitHub publishes, uploads it to the Release and checks it again. Only then does it update the entry in `payloads.json`. If two sources ship exactly the same binary, it is published only once.
-4. **prune** deletes from the Release the files the catalog has not used for 24 hours (the catalog is served with caching and the PS5 keeps its own copy).
-5. **render** regenerates the table in this README and in its Spanish version; **validate** checks `payloads.json` against [its schema](payloads.schema.json) and, if it passes, everything generated (including `SHA256SUMS`, `mirror-health.json` and the state in `sources/`) goes into a single commit. In `sources/`, only `upstreams.toml` and `manual/` are edited by hand.
+1. **discover** reads the source catalogs ([`sources/upstreams.toml`](sources/upstreams.toml)), merges them by repo (`host/owner/repo`) and applies the fixes in [`sources/manual/overrides.toml`](sources/manual/overrides.toml). If a source catalog fails or loses more than 30 % of its entries, its last good copy is used instead.
+2. **icons** builds [`icons.json`](icons.json), the icon catalog Payload Manager reads. For each payload it takes the first one it finds: the `icon` in `overrides.toml`, the icon from the original mirror, or a near-square `icon0.png`, `icon` or `logo` from the payload's own repo (checked once a week). If there's none, it uses a category icon drawn with [Lucide](https://lucide.dev) glyphs (ISC license, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
+3. **sync** gets each author's latest stable release, picks the payload file, downloads it, checks its SHA-256 against the one GitHub publishes, uploads it to the Release and checks it again. Only then does it update the entry in `payloads.json`. If two sources ship the exact same binary, it's published once.
+4. **prune** deletes from the Release the files the catalog hasn't used for 24 hours. They aren't deleted right away because the catalog is cached and the PS5 keeps its own copy.
+5. **render** rebuilds the table in this README and in the Spanish one. **validate** checks `payloads.json` against [its schema](payloads.schema.json). If it passes, everything generated goes in one commit, including `SHA256SUMS`, `mirror-health.json` and the state in `sources/`. In `sources/`, only `upstreams.toml` and `manual/` are edited by hand.
 
-To try it locally (Python 3.11 or newer and `pip install -r requirements.txt`; the `icons` step also needs `git`):
+To run it locally you need Python 3.11 or newer and `pip install -r requirements.txt`. The `icons` step also needs `git`.
 
 ```bash
 python scripts/mirror.py discover        # merges the source catalogs
@@ -170,10 +170,14 @@ python -m unittest discover -s tests     # tests
 
 ## What gets published
 
-Only open-source `.elf` or `.bin` payloads with releases on GitHub or Gitea. Excluded sources (duplicates or repos that no longer exist) and the reason for each are in [`sources/manual/overrides.toml`](sources/manual/overrides.toml).
+Only open-source `.elf` or `.bin` payloads with releases on GitHub or Gitea. The excluded sources (duplicates or repos that no longer exist) and the reason for each are in [`sources/manual/overrides.toml`](sources/manual/overrides.toml).
 
-Each payload belongs to its author and keeps its own license; the "Source" link on each row leads to its code and to the original release. The same goes for the icons: they are each project's logo, taken from its own repo or from the original mirror, and are only used to identify it in Payload Manager. If you are an author and would prefer a different icon or none at all, open an issue. Installing third-party content is the responsibility of whoever installs it.
+Each payload belongs to its author and keeps its own license. The "Source" link on each row goes to its code and to the original release. Same with the icons: they're each project's logo, taken from its own repo or from the original mirror, and they're only there so you can tell the payloads apart in Payload Manager. If you're an author and want a different icon or none at all, open an issue. You install third-party payloads at your own risk.
 
 ## Credits and license
 
-The code in this repository is original and released under the [MIT](LICENSE) license, except `scripts/commit-generated.sh`, adapted from ps5-payloads-atlas with its MIT notice. The idea of an aggregated catalog with manual fixes and the protection against shrinking catalogs come from [ps5-payloads-atlas](https://github.com/lucaszhongsj/ps5-payloads-atlas) (MIT); the two-phase verified publishing, from [yanlong1989/ps5-payloads-mirror](https://github.com/yanlong1989/ps5-payloads-mirror); and the catalog and icon format, from the original mirror by [itsPLK](https://github.com/itsPLK/ps5-payloads-mirror).
+The code in this repo is original and under the [MIT](LICENSE) license, except `scripts/commit-generated.sh`, which is adapted from ps5-payloads-atlas and keeps its MIT notice. Ideas taken from other projects:
+
+- The aggregated catalog with manual fixes, and the protection against catalogs that shrink: [ps5-payloads-atlas](https://github.com/lucaszhongsj/ps5-payloads-atlas) (MIT).
+- Two-phase verified publishing: [yanlong1989/ps5-payloads-mirror](https://github.com/yanlong1989/ps5-payloads-mirror).
+- The catalog and icon format: the original mirror by [itsPLK](https://github.com/itsPLK/ps5-payloads-mirror).

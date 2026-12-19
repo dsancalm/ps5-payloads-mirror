@@ -25,7 +25,7 @@ def asset_digest(asset: dict) -> str | None:
 
 
 class MirrorRelease:
-    """La Release `payloads-mirror` de este repo. Hiloseguro: sync sube en paralelo."""
+    """La Release `payloads-mirror` de este repo. Se puede usar desde varios hilos: `sync` sube en paralelo."""
 
     def __init__(self, http: Http):
         self.http = http
