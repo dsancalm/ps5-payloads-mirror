@@ -73,6 +73,10 @@ def build_outputs(paths: Paths) -> dict:
     # Primero los iconos y luego el catálogo que los referencia; sin claves huérfanas.
     store.save(i["icon_key"] for i in items if i.get("icon_key"))
     util.write_json(paths.payloads, document)
+    retired = util.read_json(paths.retired, {})
+    if back := retired.keys() & {i["filename"] for i in items}:
+        # Vuelve a publicarse: deja de estar retirado aunque `prune` falle en esta ejecución.
+        util.write_json(paths.retired, {k: v for k, v in retired.items() if k not in back})
     util.write_text(
         paths.sums, "".join(f"{i['checksum']}  {i['filename']}\n" for i in sorted(items, key=lambda i: i["filename"]))
     )

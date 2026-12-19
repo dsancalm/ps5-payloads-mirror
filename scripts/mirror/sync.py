@@ -273,7 +273,7 @@ def _update_failure_state(paths: Paths, catalog: dict, results: list[dict], issu
     """Los errores transitorios (rate limit, red, 5xx) no cuentan ni borran: no dicen nada de la fuente.
     Una issue por racha; si no se pudo abrir, se reintenta en la siguiente ejecución."""
     failures = util.read_json(paths.failure_state, {})
-    copies = util.read_json(paths.state, {})
+    shown = {s["id"] for s in published.select(catalog["sources"], util.read_json(paths.state, {})).slots}
     by_id = {s["id"]: s for s in catalog["sources"]}
     now = util.now_utc().isoformat()
     for result in results:
@@ -295,7 +295,7 @@ def _update_failure_state(paths: Paths, catalog: dict, results: list[dict], issu
         slot = by_id[slot_id]
         safe_reason = util.no_mentions(util.cell(entry.get("last_error", ""), 300))
         kept = (
-            "sigue publicada su última copia buena" if slot_id in copies else "todavía no tiene ninguna copia publicada"
+            "sigue publicada su última copia buena" if slot_id in shown else "todavía no tiene ninguna copia publicada"
         )
         entry["warned"] = issues.open(
             f"Payload con fallos repetidos: {slot_id}",

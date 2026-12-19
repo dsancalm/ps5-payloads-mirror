@@ -881,6 +881,20 @@ class SyncTests(Workspace):
         self.assertNotIn("cool_v1.0.elf", release.assets)
         self.assertEqual(json.loads(self.paths.retired.read_text()), {})
 
+    def test_a_file_published_again_is_not_left_retired_when_prune_fails(self):
+        http = self.http()
+        run_sync(self.paths, http)
+        self.edit_slot("cool", status="excluded")
+        run_sync(self.paths, http)
+        with patch.object(util, "now_utc", return_value=util.now_utc() - timedelta(hours=25)):
+            outputs.prune(self.paths, http.release, apply=True)
+        self.edit_slot("cool", status="active")
+        run_sync(self.paths, http)  # vuelve a publicarse y `prune` no llega a correr
+        self.assertEqual(util.read_json(self.paths.retired, {}), {})
+        self.edit_slot("cool", status="excluded")
+        run_sync(self.paths, http)
+        self.assertEqual(outputs.prune(self.paths, http.release, apply=True), [])  # vuelve a esperar 24 h
+
     def test_reupload_with_same_version_gets_new_name(self):
         http = self.http()
         run_sync(self.paths, http, only="cool")
@@ -1580,6 +1594,16 @@ class PublishedSetTests(Workspace):
         http.json_routes[gh_api("hsgod/old-name")][0]["assets"][0]["id"] = 99
         self.assertEqual(self.run_cycle(http)["counts"]["updated"], 1)
         self.assertEqual(self.release.uploads, uploads)
+
+    def test_the_issue_of_a_failing_duplicate_does_not_say_it_is_published(self):
+        self.run_cycle(self.http())
+        http = self.http()
+        http.json_routes[gh_api("hsgod/old-name")] = HttpError(404, "old-name")
+        for _ in range(3):
+            run_sync(self.paths, http)
+        [issue] = http.issues.opened
+        self.assertIn("old-name", issue["title"])
+        self.assertIn("todavía no tiene ninguna copia publicada", issue["body"])
 
     def test_the_duplicate_is_published_when_the_kept_source_goes_away(self):
         self.run_cycle(self.http())
