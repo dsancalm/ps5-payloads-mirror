@@ -836,8 +836,8 @@
       "description": "Send games, apps and homebrew to a jailbroken PS5, and manage the console from your computer, phone or browser.",
       "category": "Networking & Servers",
       "author": "phantomptr",
-      "asset_hint": "ps5upload-13.1.44.elf",
-      "version_hint": "v13.1.44"
+      "asset_hint": "ps5upload-13.1.45.elf",
+      "version_hint": "v13.1.45"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -956,11 +956,11 @@
       "source": "https://github.com/quer3q/ps5-dump-forge",
       "id": "ps5-dump-forge",
       "name": "ps5-dump-forge",
-      "description": "A toolkit for working with PS5 game dumps. Cross-platform - including the PS5 itself.",
+      "description": "A toolkit for working with PS5/PS4 game dumps. Cross-platform - including the PS5 itself.",
       "category": "Utilities & Tools",
       "author": "quer3q",
-      "asset_hint": "ps5-dump-forge-0.6.4-ps5.elf",
-      "version_hint": "v0.6.4"
+      "asset_hint": "ps5-dump-forge-0.7.0-ps5.elf",
+      "version_hint": "v0.7.0"
     },
     {
       "key": "github.com/ramalhoboss/browserps5",
