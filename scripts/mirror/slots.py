@@ -1,5 +1,5 @@
 """Cómo se forma cada fuente (slot) desde los orígenes, overrides.toml y la ejecución anterior.
-Las reglas (id inmutable, correcciones, huérfanas) están en CONTEXT.md y las fijan `SlotLifecycleTests`."""
+Las reglas (id inmutable, correcciones, huérfanas) están en CONTEXT.md y las fijan `DiscoverTests` y `OrphanTests`."""
 
 from __future__ import annotations
 

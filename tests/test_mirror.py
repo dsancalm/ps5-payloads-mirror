@@ -197,34 +197,25 @@ class HttpTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tmpdir(self)
 
-    def test_429_honors_retry_after_and_retries(self):
-        with serving(http_error(429, {"Retry-After": "7"}), FakeResponse()) as (_, sleep):
-            self.assertEqual(Http(attempts=2).request("GET", self.url)[0], 200)
-        sleep.assert_called_once_with(7.0)
+    def test_a_rate_limit_or_a_5xx_waits_what_the_server_asks_and_retries(self):
+        reset = str(int(time.time()) + 30)
+        for error, low, high in (
+            (http_error(429, {"Retry-After": "7"}), 7, 7),
+            # Un proxy puede reescribir la grafía (Go entrega `X-Ratelimit-Reset`).
+            (http_error(403, {"X-Ratelimit-Remaining": "0", "X-Ratelimit-Reset": reset}), 20, 30),
+            (http_error(403, body=b"You have exceeded a secondary rate limit"), 2, 2),
+            # GitHub manda X-RateLimit-* en todas las respuestas, también en un 503 pasajero.
+            (http_error(503, {"X-RateLimit-Remaining": "4990", "X-RateLimit-Reset": reset}), 2, 2),
+        ):
+            with self.subTest(error.code), serving(error, FakeResponse()) as (_, sleep):
+                self.assertEqual(Http(attempts=2).request("GET", self.url)[0], 200)
+            self.assertTrue(low <= sleep.call_args.args[0] <= high, sleep.call_args)
 
     def test_long_retry_after_is_not_violated_or_retried_early(self):
         with serving(http_error(429, {"Retry-After": "300"})) as (open_url, sleep), self.assertRaises(HttpError):
             Http(attempts=3).request("GET", self.url)
         self.assertEqual(open_url.call_count, 1)
         sleep.assert_not_called()
-
-    def test_rate_limit_headers_are_read_in_any_case(self):
-        # Un proxy puede reescribir la grafía (Go entrega `X-Ratelimit-Reset`).
-        headers = {"X-Ratelimit-Remaining": "0", "X-Ratelimit-Reset": str(int(time.time()) + 30)}
-        with serving(http_error(403, headers), FakeResponse()) as (_, sleep):
-            self.assertEqual(Http(attempts=2).request("GET", self.url)[0], 200)
-        self.assertGreater(sleep.call_args.args[0], 20)
-
-    def test_a_secondary_rate_limit_403_is_retried(self):
-        with serving(http_error(403, body=b"You have exceeded a secondary rate limit"), FakeResponse()):
-            self.assertEqual(Http(attempts=2).request("GET", self.url)[0], 200)
-
-    def test_the_rate_limit_reset_only_counts_when_the_quota_is_spent(self):
-        # GitHub manda X-RateLimit-* en todas las respuestas, también en un 503 pasajero.
-        headers = {"X-RateLimit-Remaining": "4990", "X-RateLimit-Reset": str(int(time.time()) + 3000)}
-        with serving(http_error(503, headers), FakeResponse()) as (_, sleep):
-            self.assertEqual(Http(attempts=2).request("GET", self.url)[0], 200)
-        sleep.assert_called_once_with(2)
 
     def test_etag_is_sent_back_and_304_returns_the_cached_body(self):
         for spelling in ("ETag", "etag"):
@@ -322,11 +313,6 @@ class HttpTests(unittest.TestCase):
             self.assertEqual(Http().download("https://dl/x", self.tmp / "new" / "x"), (70000, sha(b"x" * 70000)))
         self.assertEqual((self.tmp / "new" / "x").read_bytes(), b"x" * 70000)  # crea el directorio
 
-    def test_download_over_the_limit_fails_without_retrying(self):
-        with serving(FakeResponse(b"x" * 100)) as (open_url, _), self.assertRaises(ValueError):
-            Http(attempts=3).download("https://dl/x", self.tmp / "x", limit=50)
-        self.assertEqual(open_url.call_count, 1)
-
     def test_download_retries_server_errors_and_cut_connections(self):
         class TlsCut(FakeResponse):
             def read(self, size=-1):
@@ -345,26 +331,23 @@ class HttpTests(unittest.TestCase):
         secret = self.tmp / "secret"
         secret.write_text("GITHUB_TOKEN=x")
         http = Http(attempts=3)
-        for fetch in (
-            lambda url: http.request("GET", url),
-            lambda url: http.download(url, self.tmp / "out"),
-        ):
+        for fetch in (lambda url: http.request("GET", url), lambda url: http.download(url, self.tmp / "out")):
             for url in (secret.as_uri(), "ftp://example.org/p.elf"):
                 with self.subTest(url), self.assertRaises(ValueError):
                     fetch(url)
         self.assertFalse((self.tmp / "out").exists())
 
-    def test_a_malformed_url_fails_at_once_and_is_not_a_network_cut(self):
-        with serving(http.client.InvalidURL("URL can't contain control characters"), FakeResponse()) as (open_url, _):
-            with self.assertRaises(http.client.InvalidURL):
-                Http(attempts=3).request("GET", self.url + " x")
-        self.assertEqual(open_url.call_count, 1)
-
-    def test_a_missing_file_fails_at_once_with_the_server_message(self):
-        with serving(http_error(404, body=b"private repository")) as (open_url, _):
-            with self.assertRaises(HttpError) as raised:
-                Http(attempts=3).download("https://dl/x", self.tmp / "x")
-        self.assertEqual((raised.exception.status, open_url.call_count), (404, 1))
+    def test_what_a_retry_cannot_fix_fails_at_once(self):
+        for response, error in (
+            (FakeResponse(b"x" * 100), ValueError),  # más que `limit`
+            (http.client.InvalidURL("URL can't contain control characters"), http.client.InvalidURL),
+            (http_error(404, body=b"private repository"), HttpError),
+        ):
+            with self.subTest(error), serving(response, FakeResponse()) as (open_url, _):
+                with self.assertRaises(error) as raised:
+                    Http(attempts=3).download("https://dl/x", self.tmp / "x", limit=50)
+                self.assertEqual(open_url.call_count, 1)
+        self.assertEqual(raised.exception.status, 404)
         self.assertIn("private repository", str(raised.exception))
 
 
@@ -411,8 +394,16 @@ class Workspace(unittest.TestCase):
     def published_ids(self):
         return [p["id"] for p in json.loads(self.paths.payloads.read_text())["payloads"]]
 
-    def write_sync_report(self, finished="2026-12-15T12:00:00+00:00"):
-        util.write_json(self.paths.sync_report, {"publish": True, "finished": finished, "counts": {}, "results": []})
+    def publish_copies(self, days):
+        """Da una copia a cada id de `days` ({id: fecha}) y devuelve lo que publica payloads.json."""
+        record = {"source_direct": "d", "version": "1"}
+        state = {i: {**record, "filename": i, "last_update": d, "checksum": sha(i.encode())} for i, d in days.items()}
+        util.write_json(self.paths.state, state)
+        return outputs.build_outputs(self.paths)["payloads"]
+
+    def write_sync_report(self, finished="2026-12-15T12:00:00+00:00", **fields):
+        report = {"publish": True, "finished": finished, "counts": {}, "results": []}
+        util.write_json(self.paths.sync_report, report | fields)
 
 
 class UnitTests(unittest.TestCase):
@@ -440,29 +431,15 @@ class UnitTests(unittest.TestCase):
         slot = {"key": "github.com/someone/coolpayload", "name": "coolpayload", "hints": []}
         pattern = {"asset_pattern": r"^special\.elf$"}
         previous = {"previous_asset": "cool-1.2.elf", "previous_version": "v1.2"}
+        lite = {"previous_asset": "cool-lite.elf"}  # sin versión
         for names, extra, kw, picked in (
-            (
-                ["coolpayload-ps4.elf", "coolpayload-ps5.elf", "coolpayload-helper.elf", "x.tar.gz"],
-                {},
-                {},
-                "coolpayload-ps5.elf",
-            ),
+            (["coolpayload-ps4.elf", "coolpayload-ps5.elf", "coolpayload-helper.elf"], {}, {}, "coolpayload-ps5.elf"),
             (["a.elf", "special.elf"], pattern, {}, "special.elf"),  # asset_pattern gana...
             (["a.elf"], pattern, {}, None),  # ...y puede no encontrar nada
             (["other-ps5.elf", "cool-1.3.elf"], {}, previous, "cool-1.3.elf"),  # sigue el nombre anterior
             (["README.md", "source.tar.gz"], {}, {}, None),
-            (
-                ["cool-ps5.elf", "cool-lite.elf"],
-                {},
-                {"previous_asset": "cool-lite.elf"},
-                "cool-lite.elf",
-            ),  # sin versión
-            (
-                ["cool-ps5.elf", "cool-lite.elf"],
-                {"asset_pattern": "ps5"},
-                {"previous_asset": "cool-lite.elf"},
-                "cool-ps5.elf",
-            ),
+            (["cool-ps5.elf", "cool-lite.elf"], {}, lite, "cool-lite.elf"),
+            (["cool-ps5.elf", "cool-lite.elf"], {"asset_pattern": "ps5"}, lite, "cool-ps5.elf"),
             (["coolpayload.elf", "coolpayload-prospero.elf"], {}, {}, "coolpayload-prospero.elf"),
             (["x.elf", "coolpayload.elf"], {}, {}, "coolpayload.elf"),  # palabras del repo
             (["coolpayload-debug.elf", "coolpayload-final-build.elf"], {}, {}, "coolpayload-final-build.elf"),
@@ -599,9 +576,10 @@ class DiscoverTests(DiscoverWorkspace):
             orig={"payloads": [{"id": "cool-renamed", "name": "Cool 2", "source": "https://github.com/a/cool"}]}
         )
         self.assertEqual(self.catalog()["github.com/a/cool"]["id"], "cool")
-        self.discover(**self.only_atlas("a/tool"))
+        self.discover(**self.only_atlas("b/tool"))
         self.discover(**self.only_atlas("a/tool", "b/tool"))  # una fuente nueva no toma un id en uso
-        self.assertEqual(self.catalog()["github.com/b/tool"]["id"], "tool-b")
+        ids = {k: v["id"] for k, v in self.catalog().items() if k.endswith("/tool")}
+        self.assertEqual(ids, {"github.com/a/tool": "tool-a", "github.com/b/tool": "tool"})
 
     def test_new_sources_open_one_issue_but_not_on_first_run(self):
         http = self.http()
@@ -650,25 +628,15 @@ class DiscoverTests(DiscoverWorkspace):
         self.assertLessEqual(max(map(len, ids)), 127)  # maxLength de payloads.schema.json
 
     def test_same_name_from_different_repos_gets_author(self):
-        atlas = {
-            "payloads": [
-                {
-                    "id": "ps5-tailscale",
-                    "name": "ps5-tailscale",
-                    "source": "https://github.com/holdmysocks/ps5-tailscale",
-                },
-                {
-                    "id": "ps5-tailscale-2",
-                    "name": "ps5-tailscale",
-                    "source": "https://github.com/neokuze/ps5-tailscale",
-                    "author": "neokuze",
-                },
-                {"id": "solo", "name": "Solo", "source": "https://github.com/s/solo"},
-                {"name": "ps5-tailscale", "source": "https://github.com/bad/pirate"},  # excluida: no cuenta
-            ]
-        }
+        tailscale = "https://github.com/{}/ps5-tailscale"
+        payloads = [
+            {"id": "ps5-tailscale", "name": "ps5-tailscale", "source": tailscale.format("holdmysocks")},
+            {"id": "ps5-tailscale-2", "name": "ps5-tailscale", "source": tailscale.format("neokuze")},
+            {"id": "solo", "name": "Solo", "source": "https://github.com/s/solo"},
+            {"name": "ps5-tailscale", "source": "https://github.com/bad/pirate"},  # excluida: no cuenta
+        ]
         for _ in range(2):  # una segunda pasada no vuelve a añadir el autor
-            self.discover(orig=EMPTY, atlas=atlas)
+            self.discover(orig=EMPTY, atlas={"payloads": payloads})
             cat = self.catalog()
             for key, name in (
                 ("holdmysocks/ps5-tailscale", "ps5-tailscale (holdmysocks)"),
@@ -708,29 +676,21 @@ class DiscoverTests(DiscoverWorkspace):
             self.assertNotIn(field, cat["github.com/a/weird"])
         self.assertEqual(cat["github.com/a/ok"]["description"], "texto")
 
-    def test_override_values_with_the_wrong_type_are_ignored(self):
+    def test_wrong_or_unknown_override_fields_are_warned_about_and_ignored(self):
         self.add_override(
-            '["github.com/a/cool"]\nname = 7\nasset_pattern = 3\ninclude_prereleases = "yes"\nskip = "false"\n\n'
-            '["github.com/b/extra"]\nskip = true\nreason = 5'
+            '["github.com/a/cool"]\nname = 7\nasset_pattern = 3\ninclude_prereleases = "yes"\nskip = "false"\n'
+            'nmae = "Typo"\ndescription = "Bien"\nicon = false\n\n["github.com/b/extra"]\nskip = true\nreason = 5'
         )
-        self.discover()
+        logged = []
+        with patch.object(util, "log", lambda *parts: logged.append(" ".join(map(str, parts)))):
+            self.discover()
+        warned = [line.split("'")[3] for line in logged if "overrides.toml" in line]
+        self.assertEqual(warned, ["name", "asset_pattern", "include_prereleases", "skip", "nmae", "reason"])
         cool, extra = self.catalog()["github.com/a/cool"], self.catalog()["github.com/b/extra"]
         self.assertEqual((cool["name"], cool["status"]), ("Cool", "active"))
         self.assertNotIn("asset_pattern", cool)
         self.assertNotIn("include_prereleases", cool)
         self.assertEqual((extra["status"], extra["reason"]), ("excluded", "excluido a mano"))
-
-    def test_a_wrong_or_unknown_override_field_is_warned_about(self):
-        self.add_override(
-            '["github.com/a/cool"]\ninclude_prereleases = "true"\nnmae = "Typo"\ndescription = "Bien"\nicon = false'
-        )
-        logged = []
-        with patch.object(util, "log", lambda *parts: logged.append(" ".join(map(str, parts)))):
-            slots.load_overrides(self.paths)
-        warnings = [line for line in logged if "overrides.toml" in line]
-        self.assertEqual(len(warnings), 2, warnings)
-        self.assertTrue(any("include_prereleases" in line for line in warnings))
-        self.assertTrue(any("nmae" in line for line in warnings))
 
     def test_a_broken_override_pattern_stops_discover(self):
         self.add_override('["github.com/a/cool"]\nasset_pattern = "^[unclosed"')
@@ -762,16 +722,18 @@ class OrphanTests(DiscoverWorkspace):
     def extra(self):
         return self.catalog()["github.com/b/extra"]
 
-    def test_removing_an_upstream_drops_what_only_it_listed(self):
+    def test_removing_an_upstream_drops_what_only_it_listed_even_if_overridden(self):
         self.add_third(THIRD)
+        self.add_override('["github.com/j/only"]\nid = "only-fixed"\nname = "Solo fijo"')
         self.discover()
-        self.assertEqual(self.catalog()["github.com/j/only"]["seen_in"], ["tercero"])
+        only = self.catalog()["github.com/j/only"]
+        self.assertEqual((only["seen_in"], only["name"]), (["tercero"], "Solo fijo"))
         self.remove_third()
-        self.discover()
-        cat = self.catalog()
-        self.assertNotIn("github.com/j/only", cat)
-        self.assertEqual(cat["github.com/b/extra"]["seen_in"], ["atlas"])  # lo tiene otro origen
-        self.assertIn("github.com/a/cool", cat)
+        for _ in range(2):  # tampoco vuelve en la ejecución siguiente
+            self.discover()
+            self.assertNotIn("github.com/j/only", self.catalog())
+        self.assertEqual(self.extra()["seen_in"], ["atlas"])  # lo tiene otro origen
+        self.assertIn("github.com/a/cool", self.catalog())
 
     def test_an_active_orphan_is_kept_even_if_its_last_upstream_goes(self):
         self.add_third({"payloads": THIRD["payloads"][:1]})
@@ -782,34 +744,17 @@ class OrphanTests(DiscoverWorkspace):
         self.discover(atlas=EMPTY)
         self.assertIn("github.com/b/extra", self.catalog())
 
-    def test_override_does_not_keep_a_removed_upstream_payload_alive(self):
-        self.add_third(THIRD)
-        self.add_override('["github.com/j/only"]\nid = "only-fixed"\nname = "Solo fijo"')
-        self.discover()
-        self.assertEqual(self.catalog()["github.com/j/only"]["name"], "Solo fijo")
-        self.remove_third()
-        for _ in range(2):  # tampoco vuelve en la ejecución siguiente
-            self.discover()
-            self.assertNotIn("github.com/j/only", self.catalog())
-
-    def test_a_skip_registers_an_unlisted_repo_until_it_is_removed(self):
-        self.add_override('["github.com/z/never"]\nskip = true')
-        self.discover()
-        never = self.catalog()["github.com/z/never"]
-        self.assertEqual((never["status"], never["seen_in"]), ("excluded", []))
-        self.remove_overrides()
-        self.discover()
-        self.assertNotIn("github.com/z/never", self.catalog())
-
-    def test_an_excluded_orphan_is_kept_while_its_skip_stays(self):
-        # Como hsgod/ps5-fpsunlocker-gta6: lo listaba un origen, lo excluimos y el origen lo quitó.
-        self.add_override('["github.com/b/extra"]\nskip = true')
-        self.discover()
-        self.discover(atlas=EMPTY)
-        self.assertEqual((self.extra()["status"], self.extra()["seen_in"]), ("excluded", []))
-        self.remove_overrides()
-        self.discover(atlas=EMPTY)
-        self.assertNotIn("github.com/b/extra", self.catalog())
+    def test_a_skipped_orphan_is_kept_while_its_skip_stays(self):
+        # b/extra es como hsgod/ps5-fpsunlocker-gta6: lo listaba un origen, lo excluimos y el origen lo quitó.
+        for key in ("github.com/z/never", "github.com/b/extra"):
+            with self.subTest(key):
+                self.add_override(f'["{key}"]\nskip = true')
+                self.discover()
+                self.discover(atlas=EMPTY)
+                self.assertEqual((self.catalog()[key]["status"], self.catalog()[key]["seen_in"]), ("excluded", []))
+                self.remove_overrides()
+                self.discover(atlas=EMPTY)
+                self.assertNotIn(key, self.catalog())
 
     def test_an_orphan_drops_what_a_removed_override_set(self):
         self.add_override('["github.com/b/extra"]\nname = "Renamed"\ncategory = "Games"')
@@ -852,9 +797,9 @@ class OrphanTests(DiscoverWorkspace):
         self.assertEqual(self.catalog()["github.com/c/new"]["id"], "chosen")
 
 
-def make_zip(members, compression=zipfile.ZIP_DEFLATED) -> bytes:
+def make_zip(members) -> bytes:
     buf = io.BytesIO()
-    with zipfile.ZipFile(buf, "w", compression) as zf:
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
         for name, data in members.items():
             zf.writestr(name, data)
     return buf.getvalue()
@@ -944,13 +889,6 @@ class SyncTests(Workspace):
         run_sync(self.paths, http, only="cool")
         self.assertRegex(util.read_json(self.paths.state, {})["cool"]["filename"], r"^cool_v1\.0_[0-9a-f]{8}\.elf$")
 
-    def test_digest_mismatch_is_rejected(self):
-        http = self.http()
-        http.files["https://dl.example/v1.0/cool-v1.0.elf"] = b"\x7fELF-cool-X"  # mismo tamaño
-        report = run_sync(self.paths, http, only="cool")
-        self.assertEqual(report["counts"]["failed"], 1)
-        self.assertEqual(http.release.uploads, [])
-
     def test_build_number_tag_is_published_as_date_once(self):
         http = self.http("48007192576")
         run_sync(self.paths, http, only="cool")
@@ -1010,10 +948,12 @@ class SyncTests(Workspace):
             {k: v["source_asset"] for k, v in state.items()}, {"tool": "tool-lite.elf", "kit": "kit-lite.elf"}
         )
 
-    def test_a_download_of_the_wrong_size_is_rejected(self):
-        http = self.http()  # «zipped» viene de Gitea, sin digest: solo queda el tamaño
+    def test_a_download_that_does_not_match_its_listing_is_rejected(self):
+        http = self.http()
+        http.files["https://dl.example/v1.0/cool-v1.0.elf"] = b"\x7fELF-cool-X"  # mismo tamaño, otro SHA-256
+        # «zipped» viene de Gitea, sin digest: solo queda el tamaño
         http.json_routes["https://codeberg.org/api/v1/repos/z/zipped/releases?limit=30"][0]["assets"][0]["size"] += 1
-        self.assertEqual(run_sync(self.paths, http, only="zipped")["counts"]["failed"], 1)
+        self.assertEqual(run_sync(self.paths, http)["counts"]["failed"], 3)
         self.assertEqual(http.release.uploads, [])
 
     def test_odd_characters_in_a_tag_do_not_reach_the_file_name(self):
@@ -1051,8 +991,8 @@ class FailureTrackingTests(Workspace):
         self.discover_with({"payloads": [{"name": "Cool", "source": "https://github.com/a/cool"}]})
         self.http = FakeHttp()
 
-    def fail_sync(self, status=404, times=1):
-        self.http.json_routes[self.URL] = HttpError(status, self.URL)
+    def fail_sync(self, status=404, times=1, error=None):
+        self.http.json_routes[self.URL] = error or HttpError(status, self.URL)
         for _ in range(times):
             run_sync(self.paths, self.http)
 
@@ -1080,19 +1020,14 @@ class FailureTrackingTests(Workspace):
         run_sync(self.paths, self.http)
         self.assertEqual(self.failures(), {})  # volver sin cambios también lo pone a cero
 
-    def test_the_issue_does_not_mention_users_named_in_the_error(self):
-        self.http.json_routes[self.URL] = LookupError("ningún fichero de la release @octocat encaja")
-        for _ in range(3):
-            run_sync(self.paths, self.http)
-        [issue] = self.http.issues.opened
-        self.assertIn("release @\u200boctocat encaja", issue["body"])
-
     def test_an_issue_that_could_not_be_opened_is_retried(self):
         self.http.issues.fail_next = True
-        self.fail_sync(times=3)
+        octocat = LookupError("ningún fichero de la release @octocat encaja")
+        self.fail_sync(times=3, error=octocat)
         self.assertEqual(self.http.issues.opened, [])
-        self.fail_sync()
-        self.assertEqual(len(self.http.issues.opened), 1)
+        self.fail_sync(error=octocat)
+        [issue] = self.http.issues.opened
+        self.assertIn("release @\u200boctocat encaja", issue["body"])  # el error ajeno no menciona a nadie
 
     def test_transient_errors_do_not_count(self):
         for status in (0, 429, 503):  # sin respuesta, rate limit, 5xx
@@ -1123,47 +1058,37 @@ class ReleaseChoiceTests(unittest.TestCase):
         with self.assertRaisesRegex(LookupError, "pre-releases"):
             sync.latest_release(FakeHttp(json_routes={url: releases[:2]}), "github.com/o/r", False)
 
-    def test_paginates_until_it_finds_a_stable_release(self):
+    def test_paginates_until_it_finds_a_stable_release_up_to_10_pages(self):
         nightly = [{"tag_name": f"nightly-{i}", "prerelease": True} for i in range(30)]
-        routes = {f"{gh_api('o/r')}&page={page}": nightly for page in range(1, 6)}
+        routes = {f"{gh_api('o/r')}&page={page}": nightly for page in range(1, 12)}  # o un host que ignora `page`
+        http = FakeHttp(json_routes=routes)
+        with self.assertRaisesRegex(LookupError, "pre-releases"):
+            sync.latest_release(http, "github.com/o/r", False)
+        self.assertEqual(http.calls, 10)
         routes[f"{gh_api('o/r')}&page=6"] = [{"tag_name": "v1.0.0"}]
         http = FakeHttp(json_routes=routes)
         self.assertEqual(sync.latest_release(http, "github.com/o/r", False)["tag_name"], "v1.0.0")
         self.assertEqual(http.calls, 6)
 
-    def test_a_host_that_ignores_the_page_parameter_does_not_loop_forever(self):
-        class EndlessHttp(FakeHttp):
-            def get_json(self, url, use_cache=True):
-                self.calls += 1
-                return [{"tag_name": f"nightly-{i}", "prerelease": True} for i in range(30)]
-
-        http = EndlessHttp()
-        with self.assertRaisesRegex(LookupError, "pre-releases"):
-            sync.latest_release(http, "github.com/o/r", False)
-        self.assertEqual(http.calls, 10)
-
 
 class HealthTests(Workspace):
     def test_health_reports_the_failures_of_the_last_published_run(self):
+        self.enterContext(
+            patch.object(util, "now_utc", return_value=datetime.fromisoformat("2026-12-16T12:00:00+00:00"))
+        )
         results = [{"id": "dead", "status": "failed", "reason": "404"}, {"id": "ok", "status": "updated"}]
-        report = {
-            "publish": False,
-            "finished": "2026-12-15T12:00:00+00:00",
-            "counts": {"failed": 1},
-            "results": results,
-        }
-        util.write_json(self.paths.sync_report, report)
+        self.write_sync_report(publish=False, counts={"failed": 1}, results=results)
         util.write_json(self.paths.catalog, {"counts": {"total": 2, "excluded": 1}})
         util.write_json(self.paths.payloads, {"payloads": [{"id": "active"}]})
         util.write_json(self.paths.failure_state, {"dead": {"failures": 3}, "flaky": {"failures": 2}})
         self.assertFalse(outputs.health(self.paths))  # una simulación no cuenta
-        util.write_json(self.paths.sync_report, report | {"publish": True})
+        self.write_sync_report(counts={"failed": 1}, results=results)
         self.assertTrue(outputs.health(self.paths))
         health = util.read_json(self.paths.health, {})
         self.assertEqual(
             (health["sources_failing_repeatedly"], health["failures"]), (1, [{"id": "dead", "reason": "404"}])
         )
-        util.write_json(self.paths.sync_report, report | {"publish": True, "results": []})
+        self.write_sync_report(counts={"failed": 1})
         self.assertTrue(outputs.health(self.paths))  # un cambio no espera a la semana
 
     def test_unchanged_health_is_rewritten_only_after_a_week(self):
@@ -1204,21 +1129,12 @@ class HealthTests(Workspace):
         sources = [{"id": i, "key": f"github.com/o/{i}", "name": i, "source": "s", "status": "active"} for i in "abc"]
         util.write_json(self.paths.catalog, {"sources": sources})
         days = {"a": "2026-01-02", "b": "2026-03-01", "c": "2026-01-02"}
-        record = {"source_direct": "d", "version": "1"}
-        state = {i: {**record, "filename": i, "last_update": d, "checksum": sha(i.encode())} for i, d in days.items()}
-        util.write_json(self.paths.state, state)
-        self.assertEqual([p["id"] for p in outputs.build_outputs(self.paths)["payloads"]], ["b", "c", "a"])
+        self.assertEqual([p["id"] for p in self.publish_copies(days)], ["b", "c", "a"])
 
     def test_render_stats_include_icon_coverage(self):
-        item = {
-            "name": "One",
-            "version": "v1",
-            "last_update": "2026-12-01",
-            "source": "s",
-            "url": "u",
-            "icon_key": "k",
-            "category": "Tools",
-        }
+        item = dict(
+            name="One", version="v1", last_update="2026-12-01", source="s", url="u", icon_key="k", category="Tools"
+        )
         util.write_json(self.paths.payloads, {"payloads": [item]})
         util.write_json(self.paths.catalog, {"counts": {"active": 1, "excluded": 0}})
         outputs.render(self.paths)
@@ -1324,10 +1240,7 @@ class IconImageTests(unittest.TestCase):
             (b'<svg xmlns:s="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><s:script>x</s:script></svg>', "scripts"),
             (b'<svg xmlns:s="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><s:foreignObject/></svg>', "scripts"),
             ('<svg viewBox="0 0 10 10"><s\u00b7x:script/></svg>'.encode(), "scripts"),  # prefijo con ·
-            (
-                b'<svg viewBox="0 0 10 10"><style>@import "https://evil.example/t.css";</style><rect/></svg>',
-                "scripts",
-            ),
+            (b'<svg viewBox="0 0 10 10"><style>@import "https://evil.example/t.css";</style><rect/></svg>', "scripts"),
             (b'<svg viewBox="0 0 10 10"><rect fill="url(https://evil.example/p.png)"/></svg>', "scripts"),
             (b'<svg viewBox="0 0 10 10"><image href="data:image/svg+xml;base64,PHN2Zz48L3N2Zz4="/></svg>', "scripts"),
             (b'<svg viewBox="0 0 10 10"><rect onclick="&#x61;lert(1)"/></svg>', "scripts"),
@@ -1440,20 +1353,7 @@ class IconPipelineTests(Workspace):
 
     def publish(self):
         ids = [s["id"] for s in self.catalog().values() if s["status"] == "active"]
-        util.write_json(
-            self.paths.state,
-            {
-                i: {
-                    "filename": i,
-                    "source_direct": "https://x/" + i,
-                    "version": "v1",
-                    "last_update": "2026-12-01",
-                    "checksum": sha(i.encode()),
-                }
-                for i in ids
-            },
-        )
-        return {p["id"]: p for p in outputs.build_outputs(self.paths)["payloads"]}, self.hosted()
+        return {p["id"]: p for p in self.publish_copies(dict.fromkeys(ids, "2026-12-01"))}, self.hosted()
 
     def test_icons_are_hosted_here_and_found_in_each_repo(self):
         counts = self.run_icons()
@@ -1518,6 +1418,8 @@ class IconPipelineTests(Workspace):
         util.write_json(self.paths.icon_checks, {})  # toca revisar el repo, y falla
         self.run_icons(open_repo=self.broken_repo)
         self.assertEqual(self.icon_state("codeberg.org/b/bare"), current)
+        self.run_icons(open_repo=self.broken_repo)  # el fallo también espera una semana
+        self.assertEqual(self.opened, [])
 
     def test_a_repo_icon_dropped_because_it_was_not_published_is_searched_again(self):
         # «found» no se publica en esta ejecución (p. ej. falla su primera sync):
@@ -1544,12 +1446,6 @@ class IconPipelineTests(Workspace):
         self.assertEqual(self.opened, ["github.com/f/found"])
         self.assertEqual(self.icon_state("github.com/f/found"), found)
         self.assertIn(found["key"], self.hosted())
-
-    def test_failed_repo_lookups_are_backed_off_for_a_week(self):
-        self.run_icons(open_repo=self.broken_repo)
-        self.assertTrue(self.opened)
-        self.run_icons(open_repo=self.broken_repo)
-        self.assertEqual(self.opened, [])
 
 
 VICE_DL = "https://github.com/HSgod/ViceTuner/releases/download"
@@ -1746,10 +1642,14 @@ class GitHubAdapterTests(unittest.TestCase):
             github.MirrorRelease(http).load(create=True)
         self.assertEqual([m for m, _ in http.log].count("POST"), 1)
 
-    def test_load_reads_every_page_of_assets(self):
-        release = github.MirrorRelease(GitHubApiHttp(assets=github.ASSETS_PAGE + 5))
+    def test_load_reads_every_page_of_assets_and_delete_goes_by_name(self):
+        http = GitHubApiHttp(assets=github.ASSETS_PAGE + 5)
+        release = github.MirrorRelease(http)
         release.load()
         self.assertEqual(len(release.assets), github.ASSETS_PAGE + 5)
+        release.delete("a1.elf")
+        self.assertEqual((len(release.assets), "a1.elf" in release.assets), (github.ASSETS_PAGE + 4, False))
+        self.assertEqual(http.log[-1], ("DELETE", f"https://api.github.com/repos/{REPO}/releases/assets/1"))
 
     def test_upload_checks_name_size_and_digest(self):
         http = GitHubApiHttp()
@@ -1782,14 +1682,6 @@ class GitHubAdapterTests(unittest.TestCase):
         http = GitHubApiHttp(release_exists=False)
         self.assertEqual(outputs.prune(paths, github.MirrorRelease(http), apply=True), [])
         self.assertNotIn("POST", [m for m, _ in http.log])
-
-    def test_delete_goes_by_name(self):
-        http = GitHubApiHttp(assets=2)
-        release = github.MirrorRelease(http)
-        release.load()
-        release.delete("a1.elf")
-        self.assertEqual(list(release.assets), ["a0.elf"])
-        self.assertEqual(http.log[-1], ("DELETE", f"https://api.github.com/repos/{REPO}/releases/assets/1"))
 
     def test_an_issue_that_cannot_be_opened_returns_false(self):
         http = GitHubApiHttp()
@@ -1826,41 +1718,44 @@ class ZipGuardTests(unittest.TestCase):
 class CommitGeneratedTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tmpdir(self)
-        self.env = {k: v for k, v in os.environ.items() if not k.startswith(("GIT_", "PS5_"))} | {
+        self.env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")} | {
+            "PATH": os.pathsep.join([os.path.dirname(sys.executable), os.environ.get("PATH", "")]),
             "GIT_CONFIG_GLOBAL": os.devnull,
             "GIT_CONFIG_NOSYSTEM": "1",
             "RUNNER_TEMP": str(self.tmp),
         }
 
-    def git(self, cwd, *args):
-        subprocess.run(["git", "-C", str(cwd), *args], check=True, capture_output=True, env=self.env)
+    def run_in(self, cwd, *args):
+        subprocess.run(args, cwd=cwd, check=True, capture_output=True, env=self.env)
 
     def test_a_readme_edit_pushed_while_the_mirror_runs_is_kept(self):
         tmp = self.tmp
         seed, runner, human = tmp / "seed", tmp / "runner", tmp / "human"
-        shutil.copytree(REPO_ROOT, seed, ignore=shutil.ignore_patterns(".git", "__pycache__"))
-        self.git(tmp, "init", "-q", "--bare", "-b", "main", "origin.git")
-        self.git(seed, "init", "-q", "-b", "main")
-        self.git(seed, "add", "-A")
-        self.git(seed, "-c", "user.name=s", "-c", "user.email=s@x", "commit", "-qm", "seed")
-        self.git(seed, "push", "-q", tmp / "origin.git", "main")
+        ignore = shutil.ignore_patterns(".git", "__pycache__", ".venv", ".cache", "build", ".ruff_cache")
+        shutil.copytree(REPO_ROOT, seed, ignore=ignore)
+        self.run_in(tmp, "git", "init", "-q", "--bare", "-b", "main", "origin.git")
+        self.run_in(seed, "git", "init", "-q", "-b", "main")
+        self.run_in(seed, "git", "add", "-A")
+        self.run_in(seed, "git", "-c", "user.name=s", "-c", "user.email=s@x", "commit", "-qm", "seed")
+        self.run_in(seed, "git", "push", "-q", tmp / "origin.git", "main")
         for clone in (runner, human):
-            self.git(tmp, "clone", "-q", "origin.git", clone)
+            self.run_in(tmp, "git", "clone", "-q", "origin.git", clone)
         readme = human / "README.md"
         readme.write_text("Prosa nueva.\n" + readme.read_text())
-        self.git(human, "-c", "user.name=h", "-c", "user.email=h@x", "commit", "-qam", "prosa")
-        self.git(human, "push", "-q", "origin", "main")
+        self.run_in(human, "git", "-c", "user.name=h", "-c", "user.email=h@x", "commit", "-qam", "prosa")
+        self.run_in(human, "git", "push", "-q", "origin", "main")
         health = json.loads((runner / "mirror-health.json").read_text())
         (runner / "mirror-health.json").write_text(json.dumps(health | {"last_check": "2099-01-01T00:00:00+00:00"}))
-        subprocess.run(
-            ["bash", "scripts/commit-generated.sh", "Actualiza"],
-            cwd=runner,
-            check=True,
-            capture_output=True,
-            env=self.env,
-        )
-        self.git(tmp, "clone", "-q", "origin.git", "final")
-        self.assertTrue((tmp / "final" / "README.md").read_text().startswith("Prosa nueva.\n"))
+        catalog = json.loads((runner / "payloads.json").read_text())
+        gone = f"**{catalog['payloads'].pop(0)['name']}**"
+        (runner / "payloads.json").write_text(json.dumps(catalog))
+        self.run_in(runner, sys.executable, "scripts/mirror.py", "render")
+        self.assertIn(gone, readme.read_text())
+        self.run_in(runner, "bash", "scripts/commit-generated.sh", "Actualiza")
+        self.run_in(tmp, "git", "clone", "-q", "origin.git", "final")
+        final = (tmp / "final" / "README.md").read_text()
+        self.assertTrue(final.startswith("Prosa nueva.\n"))
+        self.assertNotIn(gone, final)
         self.assertIn("2099-01-01", (tmp / "final" / "mirror-health.json").read_text())
 
 

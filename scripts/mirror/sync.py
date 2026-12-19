@@ -208,7 +208,6 @@ def sync_one(
         return "planned", None, f"{(old or {}).get('version', '-')} -> {version} ({asset['name']})"
 
     workdir = paths.downloads / slot["id"]
-    shutil.rmtree(workdir, ignore_errors=True)
     try:
         raw = workdir / "upstream.bin"  # `download` crea el directorio
         size, digest = http.download(source_url, raw)
