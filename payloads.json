@@ -35,6 +35,36 @@
       "icon_key": "5ab5a0df9580b7ed460face021e302fe2c4496183699aeffc891232046288261"
     },
     {
+      "id": "kraken-mount",
+      "name": "kraken-mount",
+      "filename": "kraken-mount_v0.6.0.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/kraken-mount_v0.6.0.elf",
+      "source": "https://github.com/quer3q/kraken-mount/releases",
+      "source_direct": "https://github.com/quer3q/kraken-mount/releases/download/v0.6.0/kraken-mount.elf",
+      "description": "Mounts PS5 game dumps from PKG, folders, and compressed images.",
+      "version": "v0.6.0",
+      "last_update": "2026-12-19",
+      "category": "Games",
+      "checksum": "a537692f940034c70371f72fada42314cddecc1500140fe1cf9df60b4f77bf83",
+      "author": "quer3q",
+      "icon_key": "2f3e6724de008b9a5db8d6ec44a976be35a30aa17cad7788a5e8a469f87f6a7e"
+    },
+    {
+      "id": "garlic-savemgr",
+      "name": "garlic-savemgr",
+      "filename": "garlic-savemgr_v2.0.8.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/garlic-savemgr_v2.0.8.elf",
+      "source": "https://github.com/earthonion/garlic-savemgr/releases",
+      "source_direct": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.8/garlic-savemgr.elf",
+      "description": "PS5 save decrypt/encrypt/browse with embedded web UI.",
+      "version": "v2.0.8",
+      "last_update": "2026-12-19",
+      "category": "Files & Saves",
+      "checksum": "136da378b5660e8c5a5a6702e45234adb386a88827a6911c43d77bdc5e981ded",
+      "author": "earthonion",
+      "icon_key": "2cc3ca2be798749bb50ba4dc2afcb00a321542352e95087aa89b0e53c9b3e2ed"
+    },
+    {
       "id": "haul",
       "name": "Haul",
       "filename": "haul_v2.2.0.elf",
@@ -78,21 +108,6 @@
       "checksum": "f2d4877d42f0a8ecb5595772eea76ecc415da4a71084e89151d745adf32c5515",
       "author": "aydencharles",
       "icon_key": "9c0353458e7f31df4fe6c588f15dbac7df982893b87cf9f84b472487e61a4576"
-    },
-    {
-      "id": "garlic-savemgr",
-      "name": "garlic-savemgr",
-      "filename": "garlic-savemgr_v2.0.6.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/garlic-savemgr_v2.0.6.elf",
-      "source": "https://github.com/earthonion/garlic-savemgr/releases",
-      "source_direct": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.6/garlic-savemgr.elf",
-      "description": "PS5 save decrypt/encrypt/browse with embedded web UI.",
-      "version": "v2.0.6",
-      "last_update": "2026-12-17",
-      "category": "Files & Saves",
-      "checksum": "1b1ecbace7762c0e5b11ff0b9bd6160c13bb62cea2dd2962c40d25d35fe8b647",
-      "author": "earthonion",
-      "icon_key": "2cc3ca2be798749bb50ba4dc2afcb00a321542352e95087aa89b0e53c9b3e2ed"
     },
     {
       "id": "vicetuner",
@@ -273,21 +288,6 @@
       "checksum": "b8b663587daa186e5978f724abe1f8bb3120bcedfd76b61c417c1fd59dbf990e",
       "author": "MasterShivnath007",
       "icon_key": "79484795d25b2249592dc78fa3bea03d6280e328756b78a6ef4521cd24e1d4ab"
-    },
-    {
-      "id": "kraken-mount",
-      "name": "kraken-mount",
-      "filename": "kraken-mount_v0.5.1.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/kraken-mount_v0.5.1.elf",
-      "source": "https://github.com/quer3q/kraken-mount/releases",
-      "source_direct": "https://github.com/quer3q/kraken-mount/releases/download/v0.5.1/kraken-mount.elf",
-      "description": "Mounts PS5 game dumps from PKG, folders, and compressed images.",
-      "version": "v0.5.1",
-      "last_update": "2026-12-14",
-      "category": "Games",
-      "checksum": "7afb715058e9dbf4c82b1d5523bac1a7a2d624812a85339c3375677ae79de642",
-      "author": "quer3q",
-      "icon_key": "2f3e6724de008b9a5db8d6ec44a976be35a30aa17cad7788a5e8a469f87f6a7e"
     },
     {
       "id": "gta6-voice-loader",
@@ -517,8 +517,8 @@
     {
       "id": "ps5-mvfg",
       "name": "ps5-mvfg",
-      "filename": "ps5-mvfg_v0.9_b951778e.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-mvfg_v0.9_b951778e.elf",
+      "filename": "ps5-mvfg_v0.9.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-mvfg_v0.9.elf",
       "source": "https://github.com/swordpdf/ps5-mvfg/releases",
       "source_direct": "https://github.com/Swordpdf/ps5-mvfg/releases/download/v0.9/auto-mvfg120.elf",
       "description": "Frame generation for PS5 games on a jailbroken PS5 or PS5 Pro: 30 → 60 and 40 → 120 fps, with an in-game menu",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T12:25:33+00:00",
+  "generated": "2026-12-19T17:23:11+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -509,11 +509,11 @@
         },
         {
           "asset": "garlic-savemgr.elf",
-          "version": "v2.0.6"
+          "version": "v2.0.8"
         },
         {
           "asset": "garlic-savemgr.elf",
-          "version": "v2.0.6"
+          "version": "v2.0.8"
         }
       ],
       "name": "garlic-savemgr",
@@ -2281,11 +2281,11 @@
       "hints": [
         {
           "asset": "kraken-mount.elf",
-          "version": "v0.5.1"
+          "version": "v0.6.0"
         },
         {
           "asset": "kraken-mount.elf",
-          "version": "v0.5.1"
+          "version": "v0.6.0"
         }
       ],
       "name": "kraken-mount",

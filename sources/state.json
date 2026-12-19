@@ -341,18 +341,18 @@
   },
   "garlic-savemgr": {
     "id": "garlic-savemgr",
-    "version": "v2.0.6",
-    "filename": "garlic-savemgr_v2.0.6.elf",
-    "checksum": "1b1ecbace7762c0e5b11ff0b9bd6160c13bb62cea2dd2962c40d25d35fe8b647",
-    "size": 1867392,
-    "last_update": "2026-12-17",
+    "version": "v2.0.8",
+    "filename": "garlic-savemgr_v2.0.8.elf",
+    "checksum": "136da378b5660e8c5a5a6702e45234adb386a88827a6911c43d77bdc5e981ded",
+    "size": 1885080,
+    "last_update": "2026-12-19",
     "source_asset": "garlic-savemgr.elf",
-    "source_direct": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.6/garlic-savemgr.elf",
+    "source_direct": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.8/garlic-savemgr.elf",
     "fingerprint": {
-      "asset_id": 896010951,
-      "size": 1867392,
-      "updated_at": "2026-12-17T13:39:20Z",
-      "url": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.6/garlic-savemgr.elf"
+      "asset_id": 905922281,
+      "size": 1885080,
+      "updated_at": "2026-12-19T12:37:35Z",
+      "url": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.8/garlic-savemgr.elf"
     },
     "prerelease": false
   },
@@ -511,18 +511,18 @@
   },
   "kraken-mount": {
     "id": "kraken-mount",
-    "version": "v0.5.1",
-    "filename": "kraken-mount_v0.5.1.elf",
-    "checksum": "7afb715058e9dbf4c82b1d5523bac1a7a2d624812a85339c3375677ae79de642",
-    "size": 6439880,
-    "last_update": "2026-12-14",
+    "version": "v0.6.0",
+    "filename": "kraken-mount_v0.6.0.elf",
+    "checksum": "a537692f940034c70371f72fada42314cddecc1500140fe1cf9df60b4f77bf83",
+    "size": 7947952,
+    "last_update": "2026-12-19",
     "source_asset": "kraken-mount.elf",
-    "source_direct": "https://github.com/quer3q/kraken-mount/releases/download/v0.5.1/kraken-mount.elf",
+    "source_direct": "https://github.com/quer3q/kraken-mount/releases/download/v0.6.0/kraken-mount.elf",
     "fingerprint": {
-      "asset_id": 880285809,
-      "size": 6439880,
-      "updated_at": "2026-12-14T15:15:26Z",
-      "url": "https://github.com/quer3q/kraken-mount/releases/download/v0.5.1/kraken-mount.elf"
+      "asset_id": 905793657,
+      "size": 7947952,
+      "updated_at": "2026-12-19T12:00:26Z",
+      "url": "https://github.com/quer3q/kraken-mount/releases/download/v0.6.0/kraken-mount.elf"
     },
     "prerelease": false
   },
@@ -1209,7 +1209,7 @@
   "ps5-mvfg": {
     "id": "ps5-mvfg",
     "version": "v0.9",
-    "filename": "ps5-mvfg_v0.9_b951778e.elf",
+    "filename": "ps5-mvfg_v0.9.elf",
     "checksum": "b951778e8807ce9f00bb077ce418446aa9c10b4f4e3f8f6ddc8b99704ecd514e",
     "size": 23009112,
     "last_update": "2026-12-04",
