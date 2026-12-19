@@ -3,7 +3,7 @@
 **English** · [Español](README.es.md)
 
 <!-- BADGES_START -->
-[![CI](https://github.com/dsancalm/ps5-payloads-mirror/actions/workflows/verify.yml/badge.svg)](https://github.com/dsancalm/ps5-payloads-mirror/actions) ![payloads](https://img.shields.io/badge/payloads-106-blue) ![license](https://img.shields.io/badge/license-MIT-green)
+[![CI](https://img.shields.io/github/actions/workflow/status/dsancalm/ps5-payloads-mirror/verify.yml?branch=main&label=CI)](https://github.com/dsancalm/ps5-payloads-mirror/actions) ![payloads](https://img.shields.io/badge/payloads-106-blue) ![license](https://img.shields.io/badge/license-MIT-green)
 <!-- BADGES_END -->
 
 Mirror of PS5 payloads. It pulls the payloads from three community mirrors into one catalog, checks every 6 hours if their authors put out new versions, and keeps a verified copy of each binary in the [`payloads-mirror` Release](../../releases/tag/payloads-mirror).

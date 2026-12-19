@@ -84,7 +84,7 @@ def build_outputs(paths: Paths) -> dict:
 
 
 BADGES = (
-    "[![CI](https://github.com/{repo}/actions/workflows/verify.yml/badge.svg)](https://github.com/{repo}/actions) "
+    "[![CI](https://img.shields.io/github/actions/workflow/status/{repo}/verify.yml?branch=main&label=CI)](https://github.com/{repo}/actions) "
     "![payloads](https://img.shields.io/badge/payloads-{published}-blue) "
     "![{license}](https://img.shields.io/badge/{license}-MIT-green)"
 )
