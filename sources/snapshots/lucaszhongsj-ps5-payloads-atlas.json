@@ -369,8 +369,8 @@
       "description": "Unofficial etaHEN 2.5B unified PS5 11.00-13.60 port: Toolbox, plugins and PS4/PS5 FPS. Original etaHEN by LightningMods and contributors.",
       "category": "System & Jailbreak",
       "author": "GronedWaffel",
-      "asset_hint": "etaHEN-11.00-13.60.elf",
-      "version_hint": "v2.5B-unified.1"
+      "asset_hint": "etaHEN-14.00-14.10-experimental.elf",
+      "version_hint": "v2.5B-14x-experimental.1"
     },
     {
       "key": "github.com/heni0xyz/ps5save",
