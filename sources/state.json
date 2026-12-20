@@ -273,18 +273,18 @@
   },
   "freesync-vrr-unlock": {
     "id": "freesync-vrr-unlock",
-    "version": "v1.3.3",
-    "filename": "freesync-vrr-unlock_v1.3.3.elf",
-    "checksum": "265d1ffb23b0c56a62fb15f16533b7a66f3f2d9f61252619681a38e2dc40588f",
-    "size": 164832,
+    "version": "v1.3.5",
+    "filename": "freesync-vrr-unlock_v1.3.5.elf",
+    "checksum": "2664b6e2fb58f56c4e17c3846f44cfd1e293c61a9cb3ecdc7a3c90123edbe21e",
+    "size": 164800,
     "last_update": "2026-12-20",
     "source_asset": "vrr-on.elf",
-    "source_direct": "https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases/download/v1.3.3/vrr-on.elf",
+    "source_direct": "https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases/download/v1.3.5/vrr-on.elf",
     "fingerprint": {
-      "asset_id": 909183692,
-      "size": 164832,
-      "updated_at": "2026-12-20T05:22:34Z",
-      "url": "https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases/download/v1.3.3/vrr-on.elf"
+      "asset_id": 910227300,
+      "size": 164800,
+      "updated_at": "2026-12-20T10:54:02Z",
+      "url": "https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases/download/v1.3.5/vrr-on.elf"
     },
     "prerelease": false
   },
@@ -409,18 +409,18 @@
   },
   "haul": {
     "id": "haul",
-    "version": "v2.2.0",
-    "filename": "haul_v2.2.0.elf",
-    "checksum": "aa837ed8d858195e9b332586112d519e167bea6f9d93d467ab6f9e96556dfe09",
+    "version": "v2.3.0",
+    "filename": "haul_v2.3.0.elf",
+    "checksum": "d674a0ce6b1eb0694447a8f089398c598e0f0c7a28c7e862d4c41cc70528a612",
     "size": 1427040,
-    "last_update": "2026-12-18",
+    "last_update": "2026-12-20",
     "source_asset": "haul.elf",
-    "source_direct": "https://github.com/Dang3rZone/Haul/releases/download/v2.2.0/haul.elf",
+    "source_direct": "https://github.com/Dang3rZone/Haul/releases/download/v2.3.0/haul.elf",
     "fingerprint": {
-      "asset_id": 900579132,
+      "asset_id": 910075847,
       "size": 1427040,
-      "updated_at": "2026-12-18T10:33:12Z",
-      "url": "https://github.com/Dang3rZone/Haul/releases/download/v2.2.0/haul.elf"
+      "updated_at": "2026-12-20T10:11:55Z",
+      "url": "https://github.com/Dang3rZone/Haul/releases/download/v2.3.0/haul.elf"
     },
     "prerelease": false
   },
@@ -1497,18 +1497,18 @@
   },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v13.1.47",
-    "filename": "ps5upload_v13.1.47.elf",
-    "checksum": "4fbe7a1003aa3ab14192e77e98a607c8eb273365be7b12283be9dc4d59c85b31",
-    "size": 12531168,
+    "version": "v13.1.49",
+    "filename": "ps5upload_v13.1.49.elf",
+    "checksum": "5fc9427d114fa318340ea83312eb869b2c0f0e332d5234cc40afde9e62526c5f",
+    "size": 12531704,
     "last_update": "2026-12-20",
-    "source_asset": "ps5upload-13.1.47.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.47/ps5upload-13.1.47.elf",
+    "source_asset": "ps5upload-13.1.49.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.49/ps5upload-13.1.49.elf",
     "fingerprint": {
-      "asset_id": 908833566,
-      "size": 12531168,
-      "updated_at": "2026-12-20T03:18:30Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.47/ps5upload-13.1.47.elf"
+      "asset_id": 910114156,
+      "size": 12531704,
+      "updated_at": "2026-12-20T10:21:35Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.49/ps5upload-13.1.49.elf"
     },
     "prerelease": false
   },
