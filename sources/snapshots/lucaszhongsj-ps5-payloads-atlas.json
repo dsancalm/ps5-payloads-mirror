@@ -1114,8 +1114,8 @@
       "description": "ViceFX: FSR4 upscaling and frame generation for GTA VI on PS5 (fork of Swordpdf/ps5-mvfg)",
       "category": "Utilities & Tools",
       "author": "windystrife",
-      "asset_hint": "ps5-fg-f8.elf",
-      "version_hint": "fsr4-f8-20261217"
+      "asset_hint": "ps5-vicefx-1.0.0.elf",
+      "version_hint": "v1.0.0"
     },
     {
       "key": "github.com/x-f1reball-x/hearbridge-ps5",

@@ -239,18 +239,18 @@
   },
   "etahen-2": {
     "id": "etahen-2",
-    "version": "v2.5B-unified.1",
-    "filename": "etahen-2_v2.5B-unified.1.elf",
-    "checksum": "46c161473b27d12f1fa5e2d1d10466ce587db841ed9e8d71a219424d8fcf637f",
-    "size": 36746616,
-    "last_update": "2026-10-05",
-    "source_asset": "etaHEN-11.00-13.60.elf",
-    "source_direct": "https://github.com/GronedWaffel/etahen-11.00-13.60/releases/download/v2.5B-unified.1/etaHEN-11.00-13.60.elf",
+    "version": "v2.5B-14x-experimental.1",
+    "filename": "etahen-2_v2.5B-14x-experimental.1.elf",
+    "checksum": "dabe95f9c0fa91871bfbbafadc018eb7ce9ec049d612f4e9cb697c4fd2d122bb",
+    "size": 35010744,
+    "last_update": "2026-12-20",
+    "source_asset": "etaHEN-14.00-14.10-experimental.elf",
+    "source_direct": "https://github.com/GronedWaffel/etahen-11.00-13.60/releases/download/v2.5B-14x-experimental.1/etaHEN-14.00-14.10-experimental.elf",
     "fingerprint": {
-      "asset_id": 613020530,
-      "size": 36746616,
-      "updated_at": "2026-10-05T16:00:19Z",
-      "url": "https://github.com/GronedWaffel/etahen-11.00-13.60/releases/download/v2.5B-unified.1/etaHEN-11.00-13.60.elf"
+      "asset_id": 912567284,
+      "size": 35010744,
+      "updated_at": "2026-12-20T21:09:19Z",
+      "url": "https://github.com/GronedWaffel/etahen-11.00-13.60/releases/download/v2.5B-14x-experimental.1/etaHEN-14.00-14.10-experimental.elf"
     },
     "prerelease": false
   },
@@ -273,18 +273,18 @@
   },
   "freesync-vrr-unlock": {
     "id": "freesync-vrr-unlock",
-    "version": "v1.3.5",
-    "filename": "freesync-vrr-unlock_v1.3.5.elf",
-    "checksum": "2664b6e2fb58f56c4e17c3846f44cfd1e293c61a9cb3ecdc7a3c90123edbe21e",
+    "version": "v1.3.6",
+    "filename": "freesync-vrr-unlock_v1.3.6.elf",
+    "checksum": "42c40a090c9a5676faec220d3e84dceff4ea2192a13bc00cf44686a3b66a6fdd",
     "size": 164800,
     "last_update": "2026-12-20",
     "source_asset": "vrr-on.elf",
-    "source_direct": "https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases/download/v1.3.5/vrr-on.elf",
+    "source_direct": "https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases/download/v1.3.6/vrr-on.elf",
     "fingerprint": {
-      "asset_id": 910227300,
+      "asset_id": 911662249,
       "size": 164800,
-      "updated_at": "2026-12-20T10:54:02Z",
-      "url": "https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases/download/v1.3.5/vrr-on.elf"
+      "updated_at": "2026-12-20T17:03:29Z",
+      "url": "https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases/download/v1.3.6/vrr-on.elf"
     },
     "prerelease": false
   },
@@ -1378,18 +1378,18 @@
   },
   "ps5-vicefx": {
     "id": "ps5-vicefx",
-    "version": "fsr4-f8-20261217",
-    "filename": "ps5-vicefx_fsr4-f8-20261217.elf",
-    "checksum": "3e247b93269c85fe9347b82049575d93b82fa4799f617c3f3b57b10cb0dc5a76",
-    "size": 34938064,
-    "last_update": "2026-12-16",
-    "source_asset": "ps5-fg-f8.elf",
-    "source_direct": "https://github.com/windystrife/ps5-vicefx/releases/download/fsr4-f8-20261217/ps5-fg-f8.elf",
+    "version": "v1.0.0",
+    "filename": "ps5-vicefx_v1.0.0.elf",
+    "checksum": "9f2f118c01ebe27ff1a759c3122684d59df95ff0707fae3f041250a9cb457fe3",
+    "size": 35849104,
+    "last_update": "2026-12-20",
+    "source_asset": "ps5-vicefx-1.0.0.elf",
+    "source_direct": "https://github.com/windystrife/ps5-vicefx/releases/download/v1.0.0/ps5-vicefx-1.0.0.elf",
     "fingerprint": {
-      "asset_id": 892452160,
-      "size": 34938064,
-      "updated_at": "2026-12-16T21:03:39Z",
-      "url": "https://github.com/windystrife/ps5-vicefx/releases/download/fsr4-f8-20261217/ps5-fg-f8.elf"
+      "asset_id": 912032723,
+      "size": 35849104,
+      "updated_at": "2026-12-20T18:40:31Z",
+      "url": "https://github.com/windystrife/ps5-vicefx/releases/download/v1.0.0/ps5-vicefx-1.0.0.elf"
     },
     "prerelease": false
   },
