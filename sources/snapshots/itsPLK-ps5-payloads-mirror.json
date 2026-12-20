@@ -68,7 +68,7 @@
       "category": "Files & Saves",
       "icon_key": "2cc3ca2be798749bb50ba4dc2afcb00a321542352e95087aa89b0e53c9b3e2ed",
       "asset_hint": "garlic-savemgr.elf",
-      "version_hint": "v2.0.6"
+      "version_hint": "v2.0.8"
     },
     {
       "key": "github.com/echostretch/kstuff-lite",
@@ -189,7 +189,7 @@
       "category": "Files & Saves",
       "icon_key": "a70cf8ec24e00969dc832395bd378be25ae43e54e3537450e3b599da68ad74a4",
       "asset_hint": "bfpilot.elf",
-      "version_hint": "v0.4.4"
+      "version_hint": "v0.5.0"
     },
     {
       "key": "github.com/itsplk/pldmgr",
@@ -331,8 +331,8 @@
       "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
       "category": "Networking & Servers",
       "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0",
-      "asset_hint": "ps5upload-13.1.44.elf",
-      "version_hint": "v13.1.44"
+      "asset_hint": "ps5upload-13.1.47.elf",
+      "version_hint": "v13.1.47"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -419,8 +419,8 @@
       "description": "A toolkit for working with PS5 game dumps",
       "category": "Games",
       "icon_key": "5ab5a0df9580b7ed460face021e302fe2c4496183699aeffc891232046288261",
-      "asset_hint": "ps5-dump-forge-0.6.4-ps5.elf",
-      "version_hint": "v0.6.4"
+      "asset_hint": "ps5-dump-forge-0.7.0-ps5.elf",
+      "version_hint": "v0.7.0"
     },
     {
       "key": "github.com/saawant12/orbit-play-ps5",

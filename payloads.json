@@ -7,17 +7,47 @@
     {
       "id": "ps5upload",
       "name": "ps5upload",
-      "filename": "ps5upload_v13.1.45.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5upload_v13.1.45.elf",
+      "filename": "ps5upload_v13.1.47.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5upload_v13.1.47.elf",
       "source": "https://github.com/phantomptr/ps5upload/releases",
-      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.45/ps5upload-13.1.45.elf",
+      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.47/ps5upload-13.1.47.elf",
       "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
-      "version": "v13.1.45",
-      "last_update": "2026-12-19",
+      "version": "v13.1.47",
+      "last_update": "2026-12-20",
       "category": "Networking & Servers",
-      "checksum": "4d97df6fd17574ffb8fc233d68a2e8d05b510b2cf4a2664be535dba6b6c80a0d",
+      "checksum": "4fbe7a1003aa3ab14192e77e98a607c8eb273365be7b12283be9dc4d59c85b31",
       "author": "phantomptr",
       "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0"
+    },
+    {
+      "id": "poords4",
+      "name": "PoorDS4",
+      "filename": "poords4_v0.3.0.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/poords4_v0.3.0.elf",
+      "source": "https://github.com/itsblurf/poords4/releases",
+      "source_direct": "https://github.com/ItsBlurf/PoorDS4/releases/download/v0.3.0/PoorDS4.elf",
+      "description": "Use a wireless DualShock 4 in native PS5 games on jailbroken consoles.",
+      "version": "v0.3.0",
+      "last_update": "2026-12-20",
+      "category": "Utilities & Tools",
+      "checksum": "713ccc43852b30c9b4022b82cad0c13a1abf0802c8b8079f0df9687392a2c194",
+      "author": "itsblurf",
+      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+    },
+    {
+      "id": "freesync-vrr-unlock",
+      "name": "FreeSync VRR Unlock",
+      "filename": "freesync-vrr-unlock_v1.3.3.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/freesync-vrr-unlock_v1.3.3.elf",
+      "source": "https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases",
+      "source_direct": "https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases/download/v1.3.3/vrr-on.elf",
+      "description": "Turns on VRR for FreeSync monitors over HDMI 2.0, also on firmware 5.00 and older, with built-in LFC. Memory only: a reboot undoes it.",
+      "version": "v1.3.3",
+      "last_update": "2026-12-20",
+      "category": "Utilities & Tools",
+      "checksum": "265d1ffb23b0c56a62fb15f16533b7a66f3f2d9f61252619681a38e2dc40588f",
+      "author": "hadobedo",
+      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
     },
     {
       "id": "ps5-fgng",
@@ -93,6 +123,21 @@
       "checksum": "136da378b5660e8c5a5a6702e45234adb386a88827a6911c43d77bdc5e981ded",
       "author": "earthonion",
       "icon_key": "2cc3ca2be798749bb50ba4dc2afcb00a321542352e95087aa89b0e53c9b3e2ed"
+    },
+    {
+      "id": "bfpilot",
+      "name": "BFpilot",
+      "filename": "bfpilot_v0.5.0.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/bfpilot_v0.5.0.elf",
+      "source": "https://github.com/ItsBlurf/BFpilot/releases",
+      "source_direct": "https://github.com/ItsBlurf/BFpilot/releases/download/v0.5.0/bfpilot.elf",
+      "description": "Lightweight PS5 file manager, browser based",
+      "version": "v0.5.0",
+      "last_update": "2026-12-19",
+      "category": "Files & Saves",
+      "checksum": "a27b950bc3465f998bc83ab63770be5441327a19f2c4f9b0e93188f3a7920bfd",
+      "author": "itsblurf",
+      "icon_key": "a70cf8ec24e00969dc832395bd378be25ae43e54e3537450e3b599da68ad74a4"
     },
     {
       "id": "haul",
@@ -423,21 +468,6 @@
       "checksum": "89f73c67fd9e3ed0c8239bafb9aac89e3c4e3359ed07a5ae8595e44e7883b131",
       "author": "marice",
       "icon_key": "6625b3ac7758d58db0a59eb72c12909b0555c05d3fa59630b89fb1448f455c43"
-    },
-    {
-      "id": "freesync-vrr-unlock",
-      "name": "FreeSync VRR Unlock",
-      "filename": "freesync-vrr-unlock_v1.3.2.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/freesync-vrr-unlock_v1.3.2.elf",
-      "source": "https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases",
-      "source_direct": "https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases/download/v1.3.2/vrr-on.elf",
-      "description": "Turns on VRR for FreeSync monitors over HDMI 2.0, also on firmware 5.00 and older, with built-in LFC. Memory only: a reboot undoes it.",
-      "version": "v1.3.2",
-      "last_update": "2026-12-09",
-      "category": "Utilities & Tools",
-      "checksum": "81c4e30f4306defc612d473c9323ba6a5c4e39564b1b1b4a43dafa5226f8e4fd",
-      "author": "hadobedo",
-      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
     },
     {
       "id": "ps-patch-system",
@@ -950,21 +980,6 @@
       "icon_key": "6625b3ac7758d58db0a59eb72c12909b0555c05d3fa59630b89fb1448f455c43"
     },
     {
-      "id": "poords4",
-      "name": "PoorDS4",
-      "filename": "poords4_v0.2.0.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/poords4_v0.2.0.elf",
-      "source": "https://github.com/itsblurf/poords4/releases",
-      "source_direct": "https://github.com/ItsBlurf/PoorDS4/releases/download/v0.2.0/PoorDS4.elf",
-      "description": "Use a wireless DualShock 4 in native PS5 games on jailbroken consoles.",
-      "version": "v0.2.0",
-      "last_update": "2026-10-21",
-      "category": "Utilities & Tools",
-      "checksum": "c5f257ca2bf2f95949d09f95dd6feb3353b2ad37e24c972d09fccc3beb11301c",
-      "author": "itsblurf",
-      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
-    },
-    {
       "id": "ftpsrv-streamextract",
       "name": "ftpsrv-streamextract",
       "filename": "ftpsrv-streamextract_1.0.1.elf",
@@ -1398,21 +1413,6 @@
       "checksum": "e3392379d5bc6ca4e44cb0d2a1d8921083b2c3ea480725f68378831874542d8d",
       "author": "mounirhero",
       "icon_key": "4914bf88b961b17a3d2181163e14bed037c53e4ef0280737f249249a46e5775e"
-    },
-    {
-      "id": "bfpilot",
-      "name": "BFpilot",
-      "filename": "bfpilot_v0.4.4.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/bfpilot_v0.4.4.elf",
-      "source": "https://github.com/ItsBlurf/BFpilot/releases",
-      "source_direct": "https://github.com/ItsBlurf/BFpilot/releases/download/v0.4.4/bfpilot.elf",
-      "description": "Lightweight PS5 file manager, browser based",
-      "version": "v0.4.4",
-      "last_update": "2026-08-11",
-      "category": "Files & Saves",
-      "checksum": "5a8237630260026ad054d71fbbe661e433ac9ffa2cb4eea2785769c1eb7ee1c1",
-      "author": "itsblurf",
-      "icon_key": "a70cf8ec24e00969dc832395bd378be25ae43e54e3537450e3b599da68ad74a4"
     },
     {
       "id": "ps5-fan-control",

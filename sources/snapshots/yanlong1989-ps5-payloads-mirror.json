@@ -174,7 +174,7 @@
       "description": "Lightweight PS5 file manager, browser based",
       "category": "Files & Saves",
       "asset_hint": "bfpilot.elf",
-      "version_hint": "v0.4.4"
+      "version_hint": "v0.5.0"
     },
     {
       "key": "github.com/itsplk/pldmgr",
@@ -286,8 +286,8 @@
       "name": "ps5upload",
       "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
       "category": "Networking & Servers",
-      "asset_hint": "ps5upload-13.1.45.elf",
-      "version_hint": "v13.1.45"
+      "asset_hint": "ps5upload-13.1.47.elf",
+      "version_hint": "v13.1.47"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T21:31:16+00:00",
+  "generated": "2026-12-20T05:23:35+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -505,7 +505,7 @@
       "hints": [
         {
           "asset": "garlic-savemgr.elf",
-          "version": "v2.0.6"
+          "version": "v2.0.8"
         },
         {
           "asset": "garlic-savemgr.elf",
@@ -1092,15 +1092,15 @@
       "hints": [
         {
           "asset": "bfpilot.elf",
-          "version": "v0.4.4"
+          "version": "v0.5.0"
         },
         {
           "asset": "bfpilot.elf",
-          "version": "v0.4.4"
+          "version": "v0.5.0"
         },
         {
           "asset": "bfpilot.elf",
-          "version": "v0.4.4"
+          "version": "v0.5.0"
         }
       ],
       "name": "BFpilot",
@@ -1142,7 +1142,7 @@
       "hints": [
         {
           "asset": "PoorDS4.elf",
-          "version": "v0.2.0"
+          "version": "v0.3.0"
         }
       ],
       "name": "PoorDS4",
@@ -2006,16 +2006,16 @@
       ],
       "hints": [
         {
-          "asset": "ps5upload-13.1.44.elf",
-          "version": "v13.1.44"
+          "asset": "ps5upload-13.1.47.elf",
+          "version": "v13.1.47"
         },
         {
-          "asset": "ps5upload-13.1.45.elf",
-          "version": "v13.1.45"
+          "asset": "ps5upload-13.1.47.elf",
+          "version": "v13.1.47"
         },
         {
-          "asset": "ps5upload-13.1.45.elf",
-          "version": "v13.1.45"
+          "asset": "ps5upload-13.1.47.elf",
+          "version": "v13.1.47"
         }
       ],
       "name": "ps5upload",
@@ -2326,8 +2326,8 @@
       ],
       "hints": [
         {
-          "asset": "ps5-dump-forge-0.6.4-ps5.elf",
-          "version": "v0.6.4"
+          "asset": "ps5-dump-forge-0.7.0-ps5.elf",
+          "version": "v0.7.0"
         },
         {
           "asset": "ps5-dump-forge-0.7.0-ps5.elf",

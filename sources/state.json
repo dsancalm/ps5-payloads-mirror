@@ -52,18 +52,18 @@
   },
   "bfpilot": {
     "id": "bfpilot",
-    "version": "v0.4.4",
-    "filename": "bfpilot_v0.4.4.elf",
-    "checksum": "5a8237630260026ad054d71fbbe661e433ac9ffa2cb4eea2785769c1eb7ee1c1",
-    "size": 1810632,
-    "last_update": "2026-08-11",
+    "version": "v0.5.0",
+    "filename": "bfpilot_v0.5.0.elf",
+    "checksum": "a27b950bc3465f998bc83ab63770be5441327a19f2c4f9b0e93188f3a7920bfd",
+    "size": 4503704,
+    "last_update": "2026-12-19",
     "source_asset": "bfpilot.elf",
-    "source_direct": "https://github.com/ItsBlurf/BFpilot/releases/download/v0.4.4/bfpilot.elf",
+    "source_direct": "https://github.com/ItsBlurf/BFpilot/releases/download/v0.5.0/bfpilot.elf",
     "fingerprint": {
-      "asset_id": 510464985,
-      "size": 1810632,
-      "updated_at": "2026-08-11T18:08:09Z",
-      "url": "https://github.com/ItsBlurf/BFpilot/releases/download/v0.4.4/bfpilot.elf"
+      "asset_id": 908050879,
+      "size": 4503704,
+      "updated_at": "2026-12-19T22:53:35Z",
+      "url": "https://github.com/ItsBlurf/BFpilot/releases/download/v0.5.0/bfpilot.elf"
     },
     "prerelease": false
   },
@@ -273,18 +273,18 @@
   },
   "freesync-vrr-unlock": {
     "id": "freesync-vrr-unlock",
-    "version": "v1.3.2",
-    "filename": "freesync-vrr-unlock_v1.3.2.elf",
-    "checksum": "81c4e30f4306defc612d473c9323ba6a5c4e39564b1b1b4a43dafa5226f8e4fd",
-    "size": 163896,
-    "last_update": "2026-12-09",
+    "version": "v1.3.3",
+    "filename": "freesync-vrr-unlock_v1.3.3.elf",
+    "checksum": "265d1ffb23b0c56a62fb15f16533b7a66f3f2d9f61252619681a38e2dc40588f",
+    "size": 164832,
+    "last_update": "2026-12-20",
     "source_asset": "vrr-on.elf",
-    "source_direct": "https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases/download/v1.3.2/vrr-on.elf",
+    "source_direct": "https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases/download/v1.3.3/vrr-on.elf",
     "fingerprint": {
-      "asset_id": 857113226,
-      "size": 163896,
-      "updated_at": "2026-12-09T20:25:36Z",
-      "url": "https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases/download/v1.3.2/vrr-on.elf"
+      "asset_id": 909183692,
+      "size": 164832,
+      "updated_at": "2026-12-20T05:22:34Z",
+      "url": "https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases/download/v1.3.3/vrr-on.elf"
     },
     "prerelease": false
   },
@@ -817,18 +817,18 @@
   },
   "poords4": {
     "id": "poords4",
-    "version": "v0.2.0",
-    "filename": "poords4_v0.2.0.elf",
-    "checksum": "c5f257ca2bf2f95949d09f95dd6feb3353b2ad37e24c972d09fccc3beb11301c",
-    "size": 330224,
-    "last_update": "2026-10-21",
+    "version": "v0.3.0",
+    "filename": "poords4_v0.3.0.elf",
+    "checksum": "713ccc43852b30c9b4022b82cad0c13a1abf0802c8b8079f0df9687392a2c194",
+    "size": 347512,
+    "last_update": "2026-12-20",
     "source_asset": "PoorDS4.elf",
-    "source_direct": "https://github.com/ItsBlurf/PoorDS4/releases/download/v0.2.0/PoorDS4.elf",
+    "source_direct": "https://github.com/ItsBlurf/PoorDS4/releases/download/v0.3.0/PoorDS4.elf",
     "fingerprint": {
-      "asset_id": 661169927,
-      "size": 330224,
-      "updated_at": "2026-10-21T02:56:16Z",
-      "url": "https://github.com/ItsBlurf/PoorDS4/releases/download/v0.2.0/PoorDS4.elf"
+      "asset_id": 908279928,
+      "size": 347512,
+      "updated_at": "2026-12-20T00:08:28Z",
+      "url": "https://github.com/ItsBlurf/PoorDS4/releases/download/v0.3.0/PoorDS4.elf"
     },
     "prerelease": false
   },
@@ -1497,18 +1497,18 @@
   },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v13.1.45",
-    "filename": "ps5upload_v13.1.45.elf",
-    "checksum": "4d97df6fd17574ffb8fc233d68a2e8d05b510b2cf4a2664be535dba6b6c80a0d",
+    "version": "v13.1.47",
+    "filename": "ps5upload_v13.1.47.elf",
+    "checksum": "4fbe7a1003aa3ab14192e77e98a607c8eb273365be7b12283be9dc4d59c85b31",
     "size": 12531168,
-    "last_update": "2026-12-19",
-    "source_asset": "ps5upload-13.1.45.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.45/ps5upload-13.1.45.elf",
+    "last_update": "2026-12-20",
+    "source_asset": "ps5upload-13.1.47.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.47/ps5upload-13.1.47.elf",
     "fingerprint": {
-      "asset_id": 905079905,
+      "asset_id": 908833566,
       "size": 12531168,
-      "updated_at": "2026-12-19T08:23:55Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.45/ps5upload-13.1.45.elf"
+      "updated_at": "2026-12-20T03:18:30Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.47/ps5upload-13.1.47.elf"
     },
     "prerelease": false
   },
