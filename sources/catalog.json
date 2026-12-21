@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20T21:48:45+00:00",
+  "generated": "2026-12-21T05:57:24+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -2006,16 +2006,16 @@
       ],
       "hints": [
         {
-          "asset": "ps5upload-13.1.47.elf",
-          "version": "v13.1.47"
+          "asset": "ps5upload-13.1.51.elf",
+          "version": "v13.1.51"
         },
         {
-          "asset": "ps5upload-13.1.49.elf",
-          "version": "v13.1.49"
+          "asset": "ps5upload-13.1.51.elf",
+          "version": "v13.1.51"
         },
         {
-          "asset": "ps5upload-13.1.49.elf",
-          "version": "v13.1.49"
+          "asset": "ps5upload-13.1.51.elf",
+          "version": "v13.1.51"
         }
       ],
       "name": "ps5upload",

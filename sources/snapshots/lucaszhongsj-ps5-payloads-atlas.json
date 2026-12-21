@@ -846,8 +846,8 @@
       "description": "Send games, apps and homebrew to a jailbroken PS5, and manage the console from your computer, phone or browser.",
       "category": "Networking & Servers",
       "author": "phantomptr",
-      "asset_hint": "ps5upload-13.1.49.elf",
-      "version_hint": "v13.1.49"
+      "asset_hint": "ps5upload-13.1.51.elf",
+      "version_hint": "v13.1.51"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",

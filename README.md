@@ -41,7 +41,7 @@ Every entry has its SHA-256, so Payload Manager rejects a tampered download. The
 <!-- PAYLOADS_START -->
 | Payload | Version | Description | Updated | Source | Download |
 | --- | --- | --- | --- | --- | --- |
-| **ps5upload** | `v13.1.49` | Fast, reliable transfers from your computer to your PS5 (requires PC app) | `2026-12-20` | [Source](https://github.com/phantomptr/ps5upload/releases) | [Download](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5upload_v13.1.49.elf) |
+| **ps5upload** | `v13.1.51` | Fast, reliable transfers from your computer to your PS5 (requires PC app) | `2026-12-21` | [Source](https://github.com/phantomptr/ps5upload/releases) | [Download](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5upload_v13.1.51.elf) |
 | **ps5-vicefx** | `v1.0.0` | ViceFX: FSR4 upscaling and frame generation for GTA VI on PS5 (fork of Swordpdf/ps5-mvfg) | `2026-12-20` | [Source](https://github.com/windystrife/ps5-vicefx/releases) | [Download](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-vicefx_v1.0.0.elf) |
 | **PoorDS4** | `v0.3.0` | Use a wireless DualShock 4 in native PS5 games on jailbroken consoles. | `2026-12-20` | [Source](https://github.com/itsblurf/poords4/releases) | [Download](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/poords4_v0.3.0.elf) |
 | **Haul** | `v2.3.0` | PS5 game storage and file manager for jailbroken consoles. See every game on every drive, move them safely between internal storage, M.2 an… | `2026-12-20` | [Source](https://github.com/dang3rzone/haul/releases) | [Download](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/haul_v2.3.0.elf) |
