@@ -273,18 +273,18 @@
   },
   "freesync-vrr-unlock": {
     "id": "freesync-vrr-unlock",
-    "version": "v1.3.6",
-    "filename": "freesync-vrr-unlock_v1.3.6.elf",
-    "checksum": "42c40a090c9a5676faec220d3e84dceff4ea2192a13bc00cf44686a3b66a6fdd",
+    "version": "v1.3.7",
+    "filename": "freesync-vrr-unlock_v1.3.7.elf",
+    "checksum": "5a01532c9174d9350703169eb71bc3ae2cb5898a63b3bc16cd29eb8b897469bb",
     "size": 164800,
-    "last_update": "2026-12-20",
+    "last_update": "2026-12-21",
     "source_asset": "vrr-on.elf",
-    "source_direct": "https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases/download/v1.3.6/vrr-on.elf",
+    "source_direct": "https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases/download/v1.3.7/vrr-on.elf",
     "fingerprint": {
-      "asset_id": 911662249,
+      "asset_id": 914358729,
       "size": 164800,
-      "updated_at": "2026-12-20T17:03:29Z",
-      "url": "https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases/download/v1.3.6/vrr-on.elf"
+      "updated_at": "2026-12-21T06:21:52Z",
+      "url": "https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases/download/v1.3.7/vrr-on.elf"
     },
     "prerelease": false
   },
@@ -1259,18 +1259,18 @@
   },
   "ps5-patchdl": {
     "id": "ps5-patchdl",
-    "version": "v0.3.17",
-    "filename": "ps5-patchdl_v0.3.17.elf",
-    "checksum": "d231fe2efc0564de7ecc75c0da55c7354ae609b78f862ae1c4d875606b103106",
-    "size": 10482440,
-    "last_update": "2026-12-15",
-    "source_asset": "patchdl_0.3.17.elf",
-    "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.17/patchdl_0.3.17.elf",
+    "version": "v0.3.18",
+    "filename": "ps5-patchdl_v0.3.18.elf",
+    "checksum": "e991d715f24ea23949d9684c8de7f08157b9addfe65fdf2725341f41f69eb560",
+    "size": 10483128,
+    "last_update": "2026-12-21",
+    "source_asset": "patchdl_0.3.18.elf",
+    "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.18/patchdl_0.3.18.elf",
     "fingerprint": {
-      "asset_id": 886609403,
-      "size": 10482440,
-      "updated_at": "2026-12-15T18:48:23Z",
-      "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.17/patchdl_0.3.17.elf"
+      "asset_id": 914894796,
+      "size": 10483128,
+      "updated_at": "2026-12-21T08:52:09Z",
+      "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.18/patchdl_0.3.18.elf"
     },
     "prerelease": false
   },
@@ -1379,16 +1379,16 @@
   "ps5-vicefx": {
     "id": "ps5-vicefx",
     "version": "v1.0.0",
-    "filename": "ps5-vicefx_v1.0.0.elf",
-    "checksum": "9f2f118c01ebe27ff1a759c3122684d59df95ff0707fae3f041250a9cb457fe3",
-    "size": 35849104,
+    "filename": "ps5-vicefx_v1.0.0_a1f9216b.elf",
+    "checksum": "a1f9216ba68a06be6af0c0767852184b9716e31ec3f2fef65e054606dc7a879f",
+    "size": 36543648,
     "last_update": "2026-12-20",
     "source_asset": "ps5-vicefx-1.0.0.elf",
     "source_direct": "https://github.com/windystrife/ps5-vicefx/releases/download/v1.0.0/ps5-vicefx-1.0.0.elf",
     "fingerprint": {
-      "asset_id": 912032723,
-      "size": 35849104,
-      "updated_at": "2026-12-20T18:40:31Z",
+      "asset_id": 915682279,
+      "size": 36543648,
+      "updated_at": "2026-12-21T12:09:19Z",
       "url": "https://github.com/windystrife/ps5-vicefx/releases/download/v1.0.0/ps5-vicefx-1.0.0.elf"
     },
     "prerelease": false
@@ -1497,18 +1497,18 @@
   },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v13.1.51",
-    "filename": "ps5upload_v13.1.51.elf",
-    "checksum": "b4ee479aac07c7e63f2f93eaf9fe6609d17cefbedcf6ef86db7e66eca46c5da6",
+    "version": "v13.1.52",
+    "filename": "ps5upload_v13.1.52.elf",
+    "checksum": "b74b1db8ea0a1e552be121f445d06a8a377c1fd7f2afd6572154e17b28893d0f",
     "size": 12531776,
     "last_update": "2026-12-21",
-    "source_asset": "ps5upload-13.1.51.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.51/ps5upload-13.1.51.elf",
+    "source_asset": "ps5upload-13.1.52.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.52/ps5upload-13.1.52.elf",
     "fingerprint": {
-      "asset_id": 913513389,
+      "asset_id": 914627530,
       "size": 12531776,
-      "updated_at": "2026-12-21T02:01:10Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.51/ps5upload-13.1.51.elf"
+      "updated_at": "2026-12-21T07:40:54Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.52/ps5upload-13.1.52.elf"
     },
     "prerelease": false
   },
