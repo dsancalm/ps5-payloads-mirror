@@ -135,16 +135,17 @@ class Issues:
                 return out
             page += 1
 
-    def close(self, number: int, comment: str) -> None:
+    def close(self, number: int, comment: str, state_reason: str = "completed") -> None:
+        """Cierra antes de comentar: si el cierre falla, al día siguiente no se repite el comentario."""
+        self.http.request(
+            "PATCH",
+            f"{API}/issues/{number}",
+            data=json.dumps({"state": "closed", "state_reason": state_reason}).encode(),
+            headers={"Content-Type": "application/json"},
+        )
         self.http.request(
             "POST",
             f"{API}/issues/{number}/comments",
             data=json.dumps({"body": comment}).encode(),
-            headers={"Content-Type": "application/json"},
-        )
-        self.http.request(
-            "PATCH",
-            f"{API}/issues/{number}",
-            data=json.dumps({"state": "closed", "state_reason": "completed"}).encode(),
             headers={"Content-Type": "application/json"},
         )

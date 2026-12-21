@@ -106,7 +106,7 @@ class MemoryIssues:
     def list_open(self):
         return [i for i in self.opened if i["number"] not in {n for n, _ in self.closed}]
 
-    def close(self, number, comment):
+    def close(self, number, comment, state_reason="completed"):
         self.closed.append((number, comment))
 
 
@@ -1148,6 +1148,49 @@ class SkipFailingTests(Workspace):
         self.run_task(days=8)
         self.assertEqual((self.overrides()["github.com/a/cool"], self.issues.closed), ({"skip": False}, []))
 
+    def test_no_skip_without_a_real_failure_7_days_after_the_issue(self):
+        """failure-state.json puede quedarse congelado (sync roto, solo errores pasajeros): no basta con `warned`."""
+        self.fail_sync()
+        failures = util.read_json(self.paths.failure_state, {})
+        failures["cool"]["last_failure"] = (self.OPENED + timedelta(days=6)).isoformat()
+        util.write_json(self.paths.failure_state, failures)
+        self.run_task(days=30)
+        self.assertEqual((self.overrides().keys(), self.issues.closed), ({"github.com/bad/pirate"}, []))
+
+    def test_with_two_issues_for_one_payload_the_newest_counts_and_both_are_closed(self):
+        self.fail_sync()
+        self.issues.created_at = (self.OPENED + timedelta(days=5)).isoformat()
+        self.issues.open(sync.FAILING_ISSUE_TITLE + "cool", "otra racha")
+        self.run_task(days=8)  # la antigua tiene 8 días, la nueva 3
+        self.assertEqual((self.overrides().keys(), self.issues.closed), ({"github.com/bad/pirate"}, []))
+        self.run_task(days=12)
+        self.assertIn("(2026-12-06)", self.overrides()["github.com/a/cool"]["reason"])
+        self.assertEqual(sorted(n for n, _ in self.issues.closed), [1, 2])
+
+    def test_a_payload_no_longer_in_the_catalog_has_its_issue_closed_without_skip(self):
+        self.fail_sync()
+        catalog = util.read_json(self.paths.catalog, {})
+        catalog["sources"] = [s for s in catalog["sources"] if s["id"] != "cool"]
+        util.write_json(self.paths.catalog, catalog)
+        self.run_task(days=30)
+        self.assertNotIn("github.com/a/cool", self.overrides())
+        [(_, comment)] = self.issues.closed
+        self.assertIn("Ya no está en el catálogo", comment)
+
+    def test_without_a_catalog_nothing_is_closed(self):
+        """Sin catálogo todos los ids parecerían «ya no está» y se cerrarían todas las issues."""
+        self.fail_sync()
+        self.paths.catalog.unlink()
+        with self.assertRaises(SystemExit):
+            skip_failing.skip_failing(self.paths, self.issues, close=True, now=self.OPENED + timedelta(days=30))
+        self.assertEqual(self.issues.closed, [])
+
+    def test_an_override_table_at_the_end_of_the_file_without_newline_gets_the_skip(self):
+        text = skip_failing.add_skip('["github.com/a/cool"]', "github.com/a/cool", "r")
+        self.assertEqual(slots.parse_overrides(text)["github.com/a/cool"], {"skip": True, "reason": "r"})
+        inline = '"github.com/x/y" = { description = "y" }\n'  # tabla en línea: no se toca
+        self.assertEqual(skip_failing.add_skip(inline, "github.com/x/y", "r"), inline)
+
     def test_a_skip_reason_with_quotes_and_control_characters_stays_valid_toml(self):
         text = skip_failing.add_skip(OVERRIDES, "github.com/a/cool", 'error "raro" \\ con\x07control')
         self.assertEqual(slots.parse_overrides(text)["github.com/a/cool"]["reason"], 'error "raro" \\ con control')
@@ -1811,11 +1854,12 @@ class GitHubAdapterTests(unittest.TestCase):
         http.json_routes[f"{github.API}/issues?state=open&per_page=100&page=2"] = [{"number": 999}]
         self.assertEqual(len(github.Issues(http).list_open()), github.ISSUES_PAGE)
 
-    def test_closing_an_issue_comments_first(self):
+    def test_closing_an_issue_closes_before_commenting(self):
+        """Si el cierre falla, la tarea lo reintenta al día siguiente: no debe dejar un comentario cada día."""
         http = GitHubApiHttp()
-        github.Issues(http).close(4, "hecho")
-        self.assertEqual(http.log, [("POST", f"{github.API}/issues/4/comments"), ("PATCH", f"{github.API}/issues/4")])
-        self.assertEqual(http.bodies, [{"body": "hecho"}, {"state": "closed", "state_reason": "completed"}])
+        github.Issues(http).close(4, "hecho", "not_planned")
+        self.assertEqual(http.log, [("PATCH", f"{github.API}/issues/4"), ("POST", f"{github.API}/issues/4/comments")])
+        self.assertEqual(http.bodies, [{"state": "closed", "state_reason": "not_planned"}, {"body": "hecho"}])
 
 
 class ZipGuardTests(unittest.TestCase):

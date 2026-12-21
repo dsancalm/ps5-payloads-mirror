@@ -23,8 +23,8 @@ SECTION = "# Excluidas por la tarea diaria de fallos repetidos (skip-failing.yml
 
 COMMENTS = {
     "skipped": (
-        "Está excluido con `skip = true` en `sources/manual/overrides.toml`. Deja de publicarse en la próxima "
-        "ejecución del mirror y `prune` borra su binario de la Release 24 h después. "
+        "Está excluido con `skip = true` en `sources/manual/overrides.toml`. Si se acaba de excluir, deja de "
+        "publicarse en la próxima ejecución del mirror y `prune` borra su binario de la Release 24 h después. "
         "Para recuperarlo, quita ese `skip`."
     ),
     "recovered": "Ha vuelto a funcionar, así que se cierra sin excluirlo.",
@@ -57,12 +57,19 @@ def plan(paths: Paths, open_issues: list[dict], now: datetime) -> dict[str, tupl
             action = "skipped"
         elif not entry.get("warned"):  # sin racha avisada: la de la issue acabó con un éxito
             action = "recovered"
-        elif now - newest >= timedelta(days=SKIP_AFTER_DAYS):
+        elif now - newest >= timedelta(days=SKIP_AFTER_DAYS) and _failed_since(entry, newest):
             action = "skip"
         else:
             action = None
         out[slot_id] = (action, issues)
     return out
+
+
+def _failed_since(entry: dict, opened: datetime) -> bool:
+    """Ha habido un fallo de verdad 7 días después de abrir la issue. Si `sync` deja de escribir
+    failure-state.json o la fuente solo da errores pasajeros, `warned` se queda puesto sin decir nada."""
+    last = entry.get("last_failure")
+    return bool(last) and datetime.fromisoformat(last) >= opened + timedelta(days=SKIP_AFTER_DAYS)
 
 
 def _toml_string(text: str) -> str:
@@ -83,11 +90,13 @@ def add_skip(text: str, key: str, reason: str) -> str:
     if {"skip", "reason"} & set(raw[existing]):  # `skip = false` o un `reason` suelto: decisión a mano
         util.log(f"::warning::overrides.toml: {existing!r} ya tiene skip o reason; no lo toco")
         return text
-    header = re.compile(rf"^\[\s*([\"']){re.escape(existing)}\1\s*\][^\n]*\n", re.MULTILINE)
+    header = re.compile(rf"^\[\s*([\"']){re.escape(existing)}\1\s*\][^\n]*(?:\n|\Z)", re.MULTILINE)
     match = header.search(text)
-    if not match:
-        raise ValueError(f"overrides.toml: no encuentro la cabecera de {existing!r}")
-    return text[: match.end()] + lines + text[match.end() :]
+    if not match:  # tabla en línea o con claves con puntos: mejor a mano que tocar algo que no se entiende
+        util.log(f"::warning::overrides.toml: no encuentro la cabecera de {existing!r}; no lo toco")
+        return text
+    head = text[: match.end()] if text[: match.end()].endswith("\n") else text[: match.end()] + "\n"
+    return head + lines + text[match.end() :]
 
 
 def skip_failing(paths: Paths, issues, close: bool = False, now: datetime | None = None) -> int:
@@ -123,7 +132,11 @@ def skip_failing(paths: Paths, issues, close: bool = False, now: datetime | None
             continue
         for issue in found:
             try:
-                issues.close(issue["number"], COMMENTS[action] + "\n\n_Cerrada por la tarea diaria `skip-failing`._")
+                issues.close(
+                    issue["number"],
+                    COMMENTS[action] + "\n\n_Cerrada por la tarea diaria `skip-failing`._",
+                    "completed" if action == "recovered" else "not_planned",
+                )
             except Exception as err:  # noqa: BLE001 - una issue que no se cierra no frena las demás
                 util.log(f"::error::no se pudo cerrar la issue #{issue['number']} ({slot_id}): {err}")
                 errors += 1
