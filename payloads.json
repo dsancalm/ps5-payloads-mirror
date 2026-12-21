@@ -35,6 +35,21 @@
       "icon_key": "1c4ac040504d89e16705bff96a0f10eeba0c8d074fc5c2053b1747bcce210dc6"
     },
     {
+      "id": "hearbridge-ps5",
+      "name": "HearBridge-PS5",
+      "filename": "hearbridge-ps5_v1.5.1.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/hearbridge-ps5_v1.5.1.elf",
+      "source": "https://github.com/x-f1reball-x/hearbridge-ps5/releases",
+      "source_direct": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.5.1/HearBridge-1.5.1.elf",
+      "description": "Play PS5 game audio on any Bluetooth headphones or earbuds. Payload for jailbroken PS5",
+      "version": "v1.5.1",
+      "last_update": "2026-12-21",
+      "category": "Utilities & Tools",
+      "checksum": "ca6255a7c1efbc36faa25841959ed057fa87307df8528357a2862e894b7bdb3d",
+      "author": "x-f1reball-x",
+      "icon_key": "cc34cc096ba6e53246b559a489ce9b8f6cf4c07d182e6ed152beefab9128f0b8"
+    },
+    {
       "id": "freesync-vrr-unlock",
       "name": "FreeSync VRR Unlock",
       "filename": "freesync-vrr-unlock_v1.3.7.elf",
@@ -453,21 +468,6 @@
       "checksum": "03e2de13b59fb7f845e3344e90757a96df6dc851b7261eb952dfcb0166807bfa",
       "author": "Darkatek7",
       "icon_key": "5302a9fc91515f58d78f74f695f4c93bb2724cb5139299cecef919e99d5d0bf2"
-    },
-    {
-      "id": "hearbridge-ps5",
-      "name": "HearBridge-PS5",
-      "filename": "hearbridge-ps5_v1.5.0.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/hearbridge-ps5_v1.5.0.elf",
-      "source": "https://github.com/x-f1reball-x/hearbridge-ps5/releases",
-      "source_direct": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.5.0/HearBridge-1.5.0.elf",
-      "description": "Play PS5 game audio on any Bluetooth headphones or earbuds. Payload for jailbroken PS5",
-      "version": "v1.5.0",
-      "last_update": "2026-12-12",
-      "category": "Utilities & Tools",
-      "checksum": "a99c94b742378e0abb6d432b7f73adb661d5d0a3e0d8b99b6f39411f7435dccf",
-      "author": "x-f1reball-x",
-      "icon_key": "cc34cc096ba6e53246b559a489ce9b8f6cf4c07d182e6ed152beefab9128f0b8"
     },
     {
       "id": "ps5-exporter",

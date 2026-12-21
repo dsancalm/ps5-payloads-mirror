@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21T13:42:55+00:00",
+  "generated": "2026-12-21T15:51:50+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -139,7 +139,7 @@
         },
         {
           "asset": "OnionHEN.elf",
-          "version": "v1.0.0-beta9"
+          "version": "v1.0.0-beta10"
         },
         {
           "asset": "OnionHEN.elf",
@@ -1414,8 +1414,8 @@
       ],
       "hints": [
         {
-          "asset": "patchdl_0.3.17.elf",
-          "version": "v0.3.17"
+          "asset": "patchdl_0.3.18.elf",
+          "version": "v0.3.18"
         }
       ],
       "name": "ps5-patchdl",
@@ -2014,8 +2014,8 @@
           "version": "v13.1.52"
         },
         {
-          "asset": "ps5upload-13.1.51.elf",
-          "version": "v13.1.51"
+          "asset": "ps5upload-13.1.52.elf",
+          "version": "v13.1.52"
         }
       ],
       "name": "ps5upload",
@@ -2679,8 +2679,8 @@
       ],
       "hints": [
         {
-          "asset": "HearBridge-1.5.0.elf",
-          "version": "v1.5.0"
+          "asset": "HearBridge-1.5.1.elf",
+          "version": "v1.5.1"
         }
       ],
       "name": "HearBridge-PS5",

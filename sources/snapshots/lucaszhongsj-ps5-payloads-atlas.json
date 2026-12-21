@@ -571,8 +571,8 @@
       "description": "Official updates for your PS5 and PS4 games, from any browser. PatchDL runs on the PS5, finds the newest update for every installed game, downloads it with parallel connections and resume, and installs it on the console. Web UI for phone, laptop and TV, plus a home-screen tile. Runs on firmware 1.00 to 13.60.",
       "category": "Utilities & Tools",
       "author": "knutwurst",
-      "asset_hint": "patchdl_0.3.17.elf",
-      "version_hint": "v0.3.17"
+      "asset_hint": "patchdl_0.3.18.elf",
+      "version_hint": "v0.3.18"
     },
     {
       "key": "github.com/lilpez/lpz-framegen",
@@ -846,8 +846,8 @@
       "description": "Send games, apps and homebrew to a jailbroken PS5, and manage the console from your computer, phone or browser.",
       "category": "Networking & Servers",
       "author": "phantomptr",
-      "asset_hint": "ps5upload-13.1.51.elf",
-      "version_hint": "v13.1.51"
+      "asset_hint": "ps5upload-13.1.52.elf",
+      "version_hint": "v13.1.52"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -1125,8 +1125,8 @@
       "description": "Play PS5 game audio on any Bluetooth headphones or earbuds. Payload for jailbroken PS5",
       "category": "Utilities & Tools",
       "author": "x-f1reball-x",
-      "asset_hint": "HearBridge-1.5.0.elf",
-      "version_hint": "v1.5.0"
+      "asset_hint": "HearBridge-1.5.1.elf",
+      "version_hint": "v1.5.1"
     },
     {
       "key": "github.com/x1nons/prefbar",
