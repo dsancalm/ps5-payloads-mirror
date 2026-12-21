@@ -33,7 +33,11 @@ def override_field_ok(name: str, value) -> bool:
 def load_overrides(paths: Paths) -> dict[str, dict]:
     if not paths.overrides.exists():
         return {}
-    raw = tomllib.loads(paths.overrides.read_bytes().decode())
+    return parse_overrides(paths.overrides.read_bytes().decode())
+
+
+def parse_overrides(text: str) -> dict[str, dict]:
+    raw = tomllib.loads(text)
     out = {}
     for key, value in raw.items():
         norm = util.source_key(key if "://" in key else "https://" + key)

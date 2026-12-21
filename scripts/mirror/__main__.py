@@ -9,6 +9,7 @@ from . import discover as discover_mod
 from . import github
 from . import icons as icons_mod
 from . import outputs as outputs_mod
+from . import skip_failing as skip_failing_mod
 from . import sync as sync_mod
 from .http import Http
 from .paths import Paths
@@ -28,6 +29,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--apply", action="store_true", help="borra de verdad (por defecto solo lista)")
     sub.add_parser("health", help="actualiza mirror-health.json")
     sub.add_parser("validate", help="comprueba payloads.json contra su esquema")
+    p = sub.add_parser("skip-failing", help="excluye lo que lleva 7 días fallando (tarea diaria)")
+    p.add_argument("--close", action="store_true", help="cierra las issues ya resueltas (tras el push)")
     sub.add_parser("generated-files", help="lista lo que genera el mirror (para commit-generated.sh)")
     args = parser.parse_args(argv)
 
@@ -57,6 +60,8 @@ def main(argv: list[str] | None = None) -> int:
         outputs_mod.health(paths)
     elif args.command == "validate":
         return 1 if outputs_mod.validate(paths) else 0
+    elif args.command == "skip-failing":
+        return skip_failing_mod.skip_failing(paths, github.Issues(http), close=args.close)
     return 0
 
 

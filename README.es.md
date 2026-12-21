@@ -161,6 +161,8 @@ Un workflow de GitHub Actions ([`mirror.yml`](.github/workflows/mirror.yml)) se 
 4. **prune** borra de la Release los ficheros que el catálogo lleva 24 horas sin usar. No se borran al momento porque el catálogo se sirve con caché y la PS5 guarda el suyo.
 5. **render** rehace la tabla de este README y la del README en inglés. **validate** comprueba `payloads.json` contra [su esquema](payloads.schema.json). Si pasa, todo lo generado va en un solo commit, también `SHA256SUMS`, `mirror-health.json` y el estado de `sources/`. En `sources/` solo se tocan a mano `upstreams.toml` y `manual/`.
 
+Una vez al día, otro workflow ([`skip-failing.yml`](.github/workflows/skip-failing.yml)) repasa las issues que abre `sync` para los payloads que fallan una y otra vez. Si un payload sigue fallando 7 días después de abrirse su issue, le pone `skip = true` en `overrides.toml` y cierra la issue. Si vuelve a funcionar antes, cierra la issue sin excluirlo. Los detalles están en [docs/operacion.md](docs/operacion.md).
+
 Para probarlo en local necesitas Python 3.11 o superior y `pip install -r requirements.txt`. El paso `icons` necesita además `git`.
 
 ```bash
@@ -172,7 +174,7 @@ python -m unittest discover -s tests     # tests
 
 ## Qué se publica
 
-Solo payloads `.elf` o `.bin` de código abierto con releases en GitHub o Gitea. Las fuentes excluidas (duplicados o repos que ya no existen) y el motivo de cada una están en [`sources/manual/overrides.toml`](sources/manual/overrides.toml).
+Solo payloads `.elf` o `.bin` de código abierto con releases en GitHub o Gitea. Las fuentes excluidas (duplicados, repos que ya no existen o payloads que llevan 7 días fallando) y el motivo de cada una están en [`sources/manual/overrides.toml`](sources/manual/overrides.toml).
 
 Cada payload es de su autor y mantiene su licencia. El enlace «Fuente» de cada fila lleva a su código y a la release original. Con los iconos pasa lo mismo: son el logo de cada proyecto, sacado de su repo o del mirror original, y solo están para distinguir los payloads en Payload Manager. Si eres autor y quieres otro icono o ninguno, abre una issue. Lo que instales de terceros corre de tu cuenta.
 

@@ -13,6 +13,7 @@ from .paths import RELEASE_TAG, REPO
 
 API = f"https://api.github.com/repos/{REPO}"
 ASSETS_PAGE = 100
+ISSUES_PAGE = 100
 
 
 def download_url(name: str) -> str:
@@ -123,3 +124,27 @@ class Issues:
             return False
         util.log(f"issue creada: {title}")
         return True
+
+    def list_open(self) -> list[dict]:
+        """Las issues abiertas, sin los pull requests (la API los mezcla)."""
+        out, page = [], 1
+        while True:
+            batch = self.http.get_json(f"{API}/issues?state=open&per_page={ISSUES_PAGE}&page={page}", use_cache=False)
+            out += [issue for issue in batch if "pull_request" not in issue]
+            if len(batch) < ISSUES_PAGE:
+                return out
+            page += 1
+
+    def close(self, number: int, comment: str) -> None:
+        self.http.request(
+            "POST",
+            f"{API}/issues/{number}/comments",
+            data=json.dumps({"body": comment}).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        self.http.request(
+            "PATCH",
+            f"{API}/issues/{number}",
+            data=json.dumps({"state": "closed", "state_reason": "completed"}).encode(),
+            headers={"Content-Type": "application/json"},
+        )

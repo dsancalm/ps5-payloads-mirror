@@ -17,6 +17,7 @@ PRUNE_GRACE_HOURS = 24  # margen antes de borrar: raw.githubusercontent y la PS5
 HEALTH_REFRESH_DAYS = 7  # commit periódico: GitHub desactiva el cron tras 60 días sin actividad
 SYNC_WORKERS = 8  # hilos en paralelo del paso sync (es I/O puro)
 FAILURE_WARN_THRESHOLD = 3  # fallos seguidos antes de abrir una issue de aviso
+SKIP_AFTER_DAYS = 7  # días con la issue de fallos abierta antes de excluir el payload
 USER_AGENT = "ps5-payloads-mirror (+https://github.com/" + REPO + ")"
 
 

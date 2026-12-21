@@ -27,7 +27,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from mirror import discover, github, icons, outputs, published, slots, sync, util
+from mirror import discover, github, icons, outputs, published, skip_failing, slots, sync, util
 from mirror.__main__ import main as mirror_main
 from mirror.http import Http, HttpError
 from mirror.paths import DEFAULT_CATEGORY, MAX_DOWNLOAD, RELEASE_TAG, REPO, Paths
@@ -88,14 +88,26 @@ class MemoryIssues:
 
     def __init__(self):
         self.opened: list[dict] = []
+        self.closed: list[tuple[int, str]] = []
         self.fail_next = False
+        self.created_at = "2026-12-01T10:00:00Z"  # fecha de las issues que se abran
 
     def open(self, title, body):
         if self.fail_next:
             self.fail_next = False
             return False
-        self.opened.append({"title": title, "body": body})
+        number = len(self.opened) + 1
+        user = {"login": skip_failing.BOT}
+        self.opened.append(
+            {"number": number, "title": title, "body": body, "user": user, "created_at": self.created_at}
+        )
         return True
+
+    def list_open(self):
+        return [i for i in self.opened if i["number"] not in {n for n, _ in self.closed}]
+
+    def close(self, number, comment):
+        self.closed.append((number, comment))
 
 
 class FakeHttp(Http):
@@ -1025,7 +1037,7 @@ class FailureTrackingTests(Workspace):
         first, second = self.http.issues.opened
         self.assertIn("Payload con fallos repetidos: cool", first["title"])
         self.assertIn("todavía no tiene ninguna copia publicada", first["body"])
-        self.assertIn("no lo excluye ni lo borra", first["body"])
+        self.assertIn("7 días después de abrir esta issue, la tarea diaria lo excluye", first["body"])
         self.assertIn("sigue publicada su última copia buena", second["body"])
         self.assertEqual(self.published_ids(), ["cool"])
         outputs.prune(self.paths, self.http.release, apply=True)
@@ -1060,6 +1072,85 @@ class FailureTrackingTests(Workspace):
         self.edit_slot("cool", status="excluded")
         run_sync(self.paths, self.http)
         self.assertEqual((self.failures(), util.read_json(self.paths.state, {})), ({}, {}))
+
+
+class SkipFailingTests(Workspace):
+    """La tarea diaria: solo excluye lo que sigue fallando 7 días después de la issue, y solo con issues del mirror."""
+
+    URL = gh_api("a/cool")
+    OPENED = datetime.fromisoformat("2026-12-01T10:00:00+00:00")
+
+    def setUp(self):
+        super().setUp()
+        self.discover_with({"payloads": [{"name": "Cool", "source": "https://github.com/a/cool"}]})
+        self.http = FakeHttp()
+        self.issues = self.http.issues
+
+    def fail_sync(self, times=3):
+        self.http.json_routes[self.URL] = HttpError(404, self.URL)
+        for _ in range(times):
+            run_sync(self.paths, self.http)
+
+    def run_task(self, days):
+        """Lo que hace el workflow: editar overrides.toml y, tras el push, cerrar las issues resueltas."""
+        now = self.OPENED + timedelta(days=days)
+        self.assertEqual(skip_failing.skip_failing(self.paths, self.issues, now=now), 0)
+        self.assertEqual(skip_failing.skip_failing(self.paths, self.issues, close=True, now=now), 0)
+
+    def overrides(self):
+        return slots.load_overrides(self.paths)
+
+    def test_a_payload_still_failing_7_days_after_its_issue_is_skipped_and_the_issue_closed(self):
+        self.fail_sync()
+        [issue] = self.issues.opened
+        self.run_task(days=6.9)  # antes de 7 días no se toca nada
+        self.assertEqual((self.overrides().keys(), self.issues.closed), ({"github.com/bad/pirate"}, []))
+        self.run_task(days=7)
+        cool = self.overrides()["github.com/a/cool"]
+        self.assertIs(cool["skip"], True)
+        self.assertIn(f"issue #{issue['number']}", cool["reason"])
+        self.assertTrue(self.paths.overrides.read_text().startswith(OVERRIDES))  # lo escrito a mano se queda igual
+        [(number, comment)] = self.issues.closed
+        self.assertEqual(number, issue["number"])
+        self.assertIn("skip = true", comment)
+        self.discover_with({"payloads": [{"name": "Cool", "source": "https://github.com/a/cool"}]})
+        self.assertEqual(self.catalog()["github.com/a/cool"]["status"], "excluded")
+        self.run_task(days=8)  # al día siguiente no queda nada que hacer
+        self.assertEqual(len(self.issues.closed), 1)
+
+    def test_a_payload_that_works_again_has_its_issue_closed_without_skip(self):
+        self.fail_sync()
+        self.http.add_release(self.URL, "v1.0", [("cool.elf", b"\x7fELF-cool")])
+        run_sync(self.paths, self.http)
+        self.fail_sync(times=1)  # una racha nueva sin avisar todavía no es la de la issue
+        self.run_task(days=30)
+        self.assertNotIn("github.com/a/cool", self.overrides())
+        [(_, comment)] = self.issues.closed
+        self.assertIn("Ha vuelto a funcionar", comment)
+
+    def test_issues_not_opened_by_the_mirror_are_ignored(self):
+        """Cualquiera puede abrir una issue con ese título: no debe poder excluir un payload."""
+        self.fail_sync()
+        self.issues.opened[0]["user"] = {"login": "someone"}
+        self.run_task(days=30)
+        self.assertEqual((self.overrides().keys(), self.issues.closed), ({"github.com/bad/pirate"}, []))
+
+    def test_the_skip_goes_into_the_existing_override_and_a_manual_skip_false_is_respected(self):
+        self.add_override('["github.com/a/cool"]  # nota\ndescription = "Hace cosas"')
+        self.fail_sync()
+        self.run_task(days=7)
+        self.assertEqual(
+            {k: v for k, v in self.overrides()["github.com/a/cool"].items() if k != "reason"},
+            {"description": "Hace cosas", "skip": True},
+        )
+        self.paths.overrides.write_text(OVERRIDES + '\n["github.com/a/cool"]\nskip = false\n')
+        self.issues.closed.clear()
+        self.run_task(days=8)
+        self.assertEqual((self.overrides()["github.com/a/cool"], self.issues.closed), ({"skip": False}, []))
+
+    def test_a_skip_reason_with_quotes_and_control_characters_stays_valid_toml(self):
+        text = skip_failing.add_skip(OVERRIDES, "github.com/a/cool", 'error "raro" \\ con\x07control')
+        self.assertEqual(slots.parse_overrides(text)["github.com/a/cool"]["reason"], 'error "raro" \\ con control')
 
 
 class ReleaseChoiceTests(unittest.TestCase):
@@ -1713,6 +1804,18 @@ class GitHubAdapterTests(unittest.TestCase):
         self.assertEqual(http.bodies, [{"title": "t", "body": "b"}])
         http.issue_error = HttpError(403, "x", "issues permission required")
         self.assertFalse(github.Issues(http).open("t", "b"))
+
+    def test_open_issues_skip_pull_requests_and_read_every_page(self):
+        page = [{"number": i} for i in range(github.ISSUES_PAGE - 1)] + [{"number": -1, "pull_request": {}}]
+        http = FakeHttp(json_routes={f"{github.API}/issues?state=open&per_page=100&page=1": page})
+        http.json_routes[f"{github.API}/issues?state=open&per_page=100&page=2"] = [{"number": 999}]
+        self.assertEqual(len(github.Issues(http).list_open()), github.ISSUES_PAGE)
+
+    def test_closing_an_issue_comments_first(self):
+        http = GitHubApiHttp()
+        github.Issues(http).close(4, "hecho")
+        self.assertEqual(http.log, [("POST", f"{github.API}/issues/4/comments"), ("PATCH", f"{github.API}/issues/4")])
+        self.assertEqual(http.bodies, [{"body": "hecho"}, {"state": "closed", "state_reason": "completed"}])
 
 
 class ZipGuardTests(unittest.TestCase):

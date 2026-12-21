@@ -1,5 +1,5 @@
 """Paso `sync`: descarga, verifica y sube cada payload a la Release. Lleva la cuenta de fallos seguidos
-(`sources/failure-state.json`) y avisa con una issue; nunca excluye ni borra."""
+(`sources/failure-state.json`) y avisa con una issue; nunca excluye ni borra (eso lo hace `skip-failing`)."""
 
 from __future__ import annotations
 
@@ -13,13 +13,14 @@ from pathlib import Path
 
 from . import github, published, util
 from .http import RETRYABLE, Http, HttpError
-from .paths import FAILURE_WARN_THRESHOLD, MAX_DOWNLOAD, PAYLOAD_EXTS, SYNC_WORKERS, Paths
+from .paths import FAILURE_WARN_THRESHOLD, MAX_DOWNLOAD, PAYLOAD_EXTS, SKIP_AFTER_DAYS, SYNC_WORKERS, Paths
 
 MAX_ZIP_MEMBERS = 10_000
 MAX_ZIP_RATIO = 1000  # descomprimido/comprimido: más es una zip bomb
 MAX_ZIP_TOTAL = 2 * MAX_DOWNLOAD  # descomprimido total máximo de un ZIP
 MAX_RELEASE_PAGES = 10  # un origen que ignora `page` no debe dejar el sync en bucle
 PAGE_SIZE = 30
+FAILING_ISSUE_TITLE = "Payload con fallos repetidos: "  # `skip-failing` busca las issues por este título
 
 
 def latest_release(http: Http, key: str, include_prereleases: bool) -> dict:
@@ -298,13 +299,13 @@ def _update_failure_state(paths: Paths, catalog: dict, results: list[dict], issu
             "sigue publicada su última copia buena" if slot_id in shown else "todavía no tiene ninguna copia publicada"
         )
         entry["warned"] = issues.open(
-            f"Payload con fallos repetidos: {slot_id}",
+            FAILING_ISSUE_TITLE + slot_id,
             f"El paso `sync` lleva {entry['failures']} fallos seguidos con este payload; {kept}.\n\n"
             f"| Payload | Repo | Último error |\n| --- | --- | --- |\n"
             f"| {slot_id} | {util.repo_url(slot['key'], slot.get('source'))} | {safe_reason} |\n\n"
-            "El mirror no lo excluye ni lo borra. Si el repo ha desaparecido o ya no se quiere seguir, "
-            "añádelo a `sources/manual/overrides.toml` con `skip = true`. "
-            "Cuando vuelva a funcionar, el contador se pone a cero y una racha nueva abrirá otra issue.",
+            f"Si sigue fallando {SKIP_AFTER_DAYS} días después de abrir esta issue, la tarea diaria lo excluye "
+            "con `skip = true` en `sources/manual/overrides.toml` y cierra la issue. "
+            "Si vuelve a funcionar antes, la cierra sin excluirlo, y una racha nueva abrirá otra issue.",
         )
     util.write_json(paths.failure_state, dict(sorted(failures.items())))
 
