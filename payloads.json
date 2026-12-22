@@ -35,6 +35,21 @@
       "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0"
     },
     {
+      "id": "haul",
+      "name": "Haul",
+      "filename": "haul_v2.4.0.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/haul_v2.4.0.elf",
+      "source": "https://github.com/dang3rzone/haul/releases",
+      "source_direct": "https://github.com/Dang3rZone/Haul/releases/download/v2.4.0/haul.elf",
+      "description": "PS5 game storage and file manager for jailbroken consoles. See every game on every drive, move them safely between internal storage, M.2 and USB, back them up to your PC, clean up leftovers and remove languages you don't use.",
+      "version": "v2.4.0",
+      "last_update": "2026-12-22",
+      "category": "Utilities & Tools",
+      "checksum": "ab07b58b766e08d22fe6d8c7bf6204e4f7de33207bb80889934643c09013de2d",
+      "author": "dang3rzone",
+      "icon_key": "7a92134309b2d52f0cfd1d31f552f487a2f450c292dfaca3598f843cf0b0d84c"
+    },
+    {
       "id": "ps5-patchdl",
       "name": "ps5-patchdl",
       "filename": "ps5-patchdl_v0.3.18.elf",
@@ -123,21 +138,6 @@
       "checksum": "713ccc43852b30c9b4022b82cad0c13a1abf0802c8b8079f0df9687392a2c194",
       "author": "itsblurf",
       "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
-    },
-    {
-      "id": "haul",
-      "name": "Haul",
-      "filename": "haul_v2.3.0.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/haul_v2.3.0.elf",
-      "source": "https://github.com/dang3rzone/haul/releases",
-      "source_direct": "https://github.com/Dang3rZone/Haul/releases/download/v2.3.0/haul.elf",
-      "description": "PS5 game storage and file manager for jailbroken consoles. See every game on every drive, move them safely between internal storage, M.2 and USB, back them up to your PC, clean up leftovers and remove languages you don't use.",
-      "version": "v2.3.0",
-      "last_update": "2026-12-20",
-      "category": "Utilities & Tools",
-      "checksum": "d674a0ce6b1eb0694447a8f089398c598e0f0c7a28c7e862d4c41cc70528a612",
-      "author": "dang3rzone",
-      "icon_key": "7a92134309b2d52f0cfd1d31f552f487a2f450c292dfaca3598f843cf0b0d84c"
     },
     {
       "id": "etahen-2",
