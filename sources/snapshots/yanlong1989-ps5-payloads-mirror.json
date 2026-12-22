@@ -58,8 +58,8 @@
       "category": "Games",
       "extract_file": "shadowmountplus.elf",
       "include_prereleases": true,
-      "asset_hint": "ShadowMountPlus_1.7beta12.zip",
-      "version_hint": "1.7beta12"
+      "asset_hint": "ShadowMountPlus_1.7beta13.zip",
+      "version_hint": "1.7beta13"
     },
     {
       "key": "github.com/earthonion/garlic-savemgr",
@@ -277,8 +277,8 @@
       "name": "ps5-web-file-manager",
       "description": "A file manager for PS5 with a web UI",
       "category": "Files & Saves",
-      "asset_hint": "web-file-mgr-v1.17.elf",
-      "version_hint": "v1.17"
+      "asset_hint": "web-file-mgr-v1.18.elf",
+      "version_hint": "v1.18"
     },
     {
       "key": "github.com/phantomptr/ps5upload",
@@ -360,7 +360,7 @@
       "category": "Games",
       "asset_pattern": "^kraken-mount\\.elf$",
       "asset_hint": "kraken-mount.elf",
-      "version_hint": "v0.6.0"
+      "version_hint": "v0.6.1"
     },
     {
       "key": "github.com/quer3q/ps5-dump-forge",
@@ -369,8 +369,8 @@
       "description": "A toolkit for working with PS5 game dumps",
       "category": "Games",
       "asset_pattern": "^ps5-dump-forge-[^/]+-ps5\\.elf$",
-      "asset_hint": "ps5-dump-forge-0.7.0-ps5.elf",
-      "version_hint": "v0.7.0"
+      "asset_hint": "ps5-dump-forge-0.7.1-ps5.elf",
+      "version_hint": "v0.7.1"
     },
     {
       "key": "github.com/saawant12/orbit-play-ps5",

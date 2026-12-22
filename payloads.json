@@ -5,6 +5,21 @@
   "icons_url": "icons.json",
   "payloads": [
     {
+      "id": "wfm-7-zip-helper",
+      "name": "wfm-7zip-helper",
+      "filename": "wfm-7-zip-helper_v26.06-1.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/wfm-7-zip-helper_v26.06-1.elf",
+      "source": "https://github.com/owendswang/wfm-7zip-helper/releases",
+      "source_direct": "https://github.com/owendswang/wfm-7zip-helper/releases/download/v26.06-1/wfm-7zip-helper-v26.06-1.elf",
+      "description": "A separate extraction helper based on 7zip for PS5 Web File Manager.",
+      "version": "v26.06-1",
+      "last_update": "2026-12-22",
+      "category": "Utilities & Tools",
+      "checksum": "d9ed8bfba5d674cb23ccbf51ac5c68248bc4e8439093ab68c33544b31115d03e",
+      "author": "owendswang",
+      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+    },
+    {
       "id": "vicetuner",
       "name": "ViceTuner",
       "filename": "vicetuner_v2.4.1.elf",
@@ -18,6 +33,21 @@
       "checksum": "18abbee9eb4b72bae6858fa64c327fb18b18f4cfc11ab6a722990c23c3c506f6",
       "author": "HSgod",
       "icon_key": "15077edac3d26a56e243b0cfd672d3308d3ff2f8e477cc97aa74704c5faf76d4"
+    },
+    {
+      "id": "shadowmountplus",
+      "name": "ShadowMountPlus",
+      "filename": "shadowmountplus_1.7beta13.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/shadowmountplus_1.7beta13.elf",
+      "source": "https://github.com/drakmor/ShadowMountPlus/releases",
+      "source_direct": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.7beta13/ShadowMountPlus_1.7beta13.zip",
+      "description": "A fully automated, background 'Auto-Mounter' payload for Jailbroken PlayStation 5 consoles.",
+      "version": "1.7beta13",
+      "last_update": "2026-12-22",
+      "category": "Games",
+      "checksum": "726728b27aa1954e6bc1bf5a7559da0c5c7981abc890cb517c219700ceab37cb",
+      "author": "drakmor",
+      "icon_key": "2d83b692b57d424d0165cad9be37d9e0abe47a17dca0d7c6b9c05c30c4a0ab90"
     },
     {
       "id": "ps5upload",
@@ -35,13 +65,73 @@
       "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0"
     },
     {
+      "id": "ps5_appcache_remove",
+      "name": "ps5_appcache_remove",
+      "filename": "ps5_appcache_remove_v1.0.1.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5_appcache_remove_v1.0.1.elf",
+      "source": "https://github.com/techsociology/ps5_appcache_remove/releases",
+      "source_direct": "https://github.com/Techsociology/ps5_appcache_remove/releases/download/v1.0.1/Browser_appCache_remove.elf",
+      "description": "A PS5 payload that wipes WebKit browser cache, cookies, appcache, localstorage, and resource-load-statistics for every user account on the console.",
+      "version": "v1.0.1",
+      "last_update": "2026-12-22",
+      "category": "Utilities & Tools",
+      "checksum": "f0bd183b7bc92000c64562915c29dd297641f85226aa2da5cad70608652ac6fa",
+      "author": "Techsociology",
+      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+    },
+    {
+      "id": "ps5-web-file-manager",
+      "name": "ps5-web-file-manager",
+      "filename": "ps5-web-file-manager_v1.18.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-web-file-manager_v1.18.elf",
+      "source": "https://github.com/owendswang/ps5-web-file-manager/releases",
+      "source_direct": "https://github.com/owendswang/ps5-web-file-manager/releases/download/v1.18/web-file-mgr-v1.18.elf",
+      "description": "A file manager for PS5 with a web UI",
+      "version": "v1.18",
+      "last_update": "2026-12-22",
+      "category": "Files & Saves",
+      "checksum": "256cea35bffa7e3135561af3dab61e6aa258e91ecd6b6b41348e9a5f382cd9f8",
+      "author": "owendswang",
+      "icon_key": "913addf010d2f20c451b452813163931b4635f45c3a0606120f15f22df6314dd"
+    },
+    {
+      "id": "ps5-dump-forge",
+      "name": "ps5-dump-forge",
+      "filename": "ps5-dump-forge_v0.7.1.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-dump-forge_v0.7.1.elf",
+      "source": "https://github.com/quer3q/ps5-dump-forge/releases",
+      "source_direct": "https://github.com/quer3q/ps5-dump-forge/releases/download/v0.7.1/ps5-dump-forge-0.7.1-ps5.elf",
+      "description": "A toolkit for working with PS5 game dumps",
+      "version": "v0.7.1",
+      "last_update": "2026-12-22",
+      "category": "Games",
+      "checksum": "c9147264f53b60c573c457e646c23573969280680a481a0cb7dfce1ef904a632",
+      "author": "quer3q",
+      "icon_key": "5ab5a0df9580b7ed460face021e302fe2c4496183699aeffc891232046288261"
+    },
+    {
+      "id": "kraken-mount",
+      "name": "kraken-mount",
+      "filename": "kraken-mount_v0.6.1.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/kraken-mount_v0.6.1.elf",
+      "source": "https://github.com/quer3q/kraken-mount/releases",
+      "source_direct": "https://github.com/quer3q/kraken-mount/releases/download/v0.6.1/kraken-mount.elf",
+      "description": "Mounts PS5 game dumps from PKG, folders, and compressed images.",
+      "version": "v0.6.1",
+      "last_update": "2026-12-22",
+      "category": "Games",
+      "checksum": "7fcc34278ff285a813abdcd068cf5b2e15a1fd6a97e9c808561ee6be7d0a640c",
+      "author": "quer3q",
+      "icon_key": "2f3e6724de008b9a5db8d6ec44a976be35a30aa17cad7788a5e8a469f87f6a7e"
+    },
+    {
       "id": "haul",
       "name": "Haul",
       "filename": "haul_v2.4.2.elf",
       "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/haul_v2.4.2.elf",
       "source": "https://github.com/dang3rzone/haul/releases",
       "source_direct": "https://github.com/Dang3rZone/Haul/releases/download/v2.4.2/haul.elf",
-      "description": "PS5 game storage and file manager for jailbroken consoles. See every game on every drive, move them safely between internal storage, M.2 and USB, back them up to your PC, clean up leftovers and remove languages you don't use.",
+      "description": "PS5 game storage and file manager for jailbroken consoles. See every game on every drive, move them safely between internal storage, M.2 and USB, back them up to your PC, clean up leftovers and remove languages you don't use. brewology forum: dang3rzone",
       "version": "v2.4.2",
       "last_update": "2026-12-22",
       "category": "Utilities & Tools",
@@ -185,21 +275,6 @@
       "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
     },
     {
-      "id": "ps5-dump-forge",
-      "name": "ps5-dump-forge",
-      "filename": "ps5-dump-forge_v0.7.0.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-dump-forge_v0.7.0.elf",
-      "source": "https://github.com/quer3q/ps5-dump-forge/releases",
-      "source_direct": "https://github.com/quer3q/ps5-dump-forge/releases/download/v0.7.0/ps5-dump-forge-0.7.0-ps5.elf",
-      "description": "A toolkit for working with PS5 game dumps",
-      "version": "v0.7.0",
-      "last_update": "2026-12-19",
-      "category": "Games",
-      "checksum": "f7d33b34ae368b5b9b5d4ab778d300d9230d6e62fcf9ae53e2c76bac6f547824",
-      "author": "quer3q",
-      "icon_key": "5ab5a0df9580b7ed460face021e302fe2c4496183699aeffc891232046288261"
-    },
-    {
       "id": "ps5-account-tools",
       "name": "ps5-account-tools",
       "filename": "ps5-account-tools_v1.3.elf",
@@ -213,21 +288,6 @@
       "checksum": "1fab0ad19b8cea680935417b35d7263a62979a85dab6b5e8e20fd99ff3d9d91e",
       "author": "mangoscango",
       "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
-    },
-    {
-      "id": "kraken-mount",
-      "name": "kraken-mount",
-      "filename": "kraken-mount_v0.6.0.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/kraken-mount_v0.6.0.elf",
-      "source": "https://github.com/quer3q/kraken-mount/releases",
-      "source_direct": "https://github.com/quer3q/kraken-mount/releases/download/v0.6.0/kraken-mount.elf",
-      "description": "Mounts PS5 game dumps from PKG, folders, and compressed images.",
-      "version": "v0.6.0",
-      "last_update": "2026-12-19",
-      "category": "Games",
-      "checksum": "a537692f940034c70371f72fada42314cddecc1500140fe1cf9df60b4f77bf83",
-      "author": "quer3q",
-      "icon_key": "2f3e6724de008b9a5db8d6ec44a976be35a30aa17cad7788a5e8a469f87f6a7e"
     },
     {
       "id": "garlic-savemgr",
@@ -288,21 +348,6 @@
       "checksum": "f0c523f0dc19882fa5b3d730dd3daeb51d823401621fb9569ccfcfd3b60b70c8",
       "author": "chongchonghaoman",
       "icon_key": "e3cfaeee4e1c196d61fcbe3e4b8a1bb2264e491b6ccc28cd2065347cba31e60a"
-    },
-    {
-      "id": "ps5-web-file-manager",
-      "name": "ps5-web-file-manager",
-      "filename": "ps5-web-file-manager_v1.17.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-web-file-manager_v1.17.elf",
-      "source": "https://github.com/owendswang/ps5-web-file-manager/releases",
-      "source_direct": "https://github.com/owendswang/ps5-web-file-manager/releases/download/v1.17/web-file-mgr-v1.17.elf",
-      "description": "A file manager for PS5 with a web UI",
-      "version": "v1.17",
-      "last_update": "2026-12-16",
-      "category": "Files & Saves",
-      "checksum": "0f15a7c4599b95f9e587ed72453b05dec117187dd6f2724c913d58050f2b0b06",
-      "author": "owendswang",
-      "icon_key": "913addf010d2f20c451b452813163931b4635f45c3a0606120f15f22df6314dd"
     },
     {
       "id": "prefbar",
@@ -575,21 +620,6 @@
       "icon_key": "332eb4f66315c3a1c74c98dac1ee0ca91783d4afb61854f2d0c83f107f2d0f65"
     },
     {
-      "id": "wfm-7-zip-helper",
-      "name": "wfm-7zip-helper",
-      "filename": "wfm-7-zip-helper_v26.06-0.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/wfm-7-zip-helper_v26.06-0.elf",
-      "source": "https://github.com/owendswang/wfm-7zip-helper/releases",
-      "source_direct": "https://github.com/owendswang/wfm-7zip-helper/releases/download/v26.06-0/wfm-7zip-helper-v26.06-0.elf",
-      "description": "A separate extraction helper based on 7zip for PS5 Web File Manager.",
-      "version": "v26.06-0",
-      "last_update": "2026-12-06",
-      "category": "Utilities & Tools",
-      "checksum": "61d75c566a6dfa9e61f1bcbc3992a5ea19d00e52f2477772d46612e85b44573d",
-      "author": "owendswang",
-      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
-    },
-    {
       "id": "pldmgr",
       "name": "pldmgr",
       "filename": "pldmgr_v0.6.6.elf",
@@ -860,21 +890,6 @@
       "icon_key": "4d4df486b46aab47c53d2afe83c17e96d9b6e74edf6cf4d51f9528ae417d1c19"
     },
     {
-      "id": "shadowmountplus",
-      "name": "ShadowMountPlus",
-      "filename": "shadowmountplus_1.7beta12.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/shadowmountplus_1.7beta12.elf",
-      "source": "https://github.com/drakmor/ShadowMountPlus/releases",
-      "source_direct": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.7beta12/ShadowMountPlus_1.7beta12.zip",
-      "description": "A fully automated, background 'Auto-Mounter' payload for Jailbroken PlayStation 5 consoles.",
-      "version": "1.7beta12",
-      "last_update": "2026-11-08",
-      "category": "Games",
-      "checksum": "8755172ec9bef1bff5453ea75606e0caf7c41b5963f94f5a1087e7e8c6d9b1bd",
-      "author": "drakmor",
-      "icon_key": "2d83b692b57d424d0165cad9be37d9e0abe47a17dca0d7c6b9c05c30c4a0ab90"
-    },
-    {
       "id": "zsshd",
       "name": "zsshd",
       "filename": "zsshd_v0.8.1.elf",
@@ -1038,21 +1053,6 @@
       "checksum": "6ba14304946055f556adc1e495ebc3439bab7b9b66376f59b6c2c33618c6ad16",
       "author": "abhi245y",
       "icon_key": "9f9571b38f4c7b45c588af2b8496a74b7d64e99d6bed85fdcf3b2cabdb0ee62a"
-    },
-    {
-      "id": "ps5_appcache_remove",
-      "name": "ps5_appcache_remove",
-      "filename": "ps5_appcache_remove_v1.0.0.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5_appcache_remove_v1.0.0.elf",
-      "source": "https://github.com/techsociology/ps5_appcache_remove/releases",
-      "source_direct": "https://github.com/Techsociology/ps5_appcache_remove/releases/download/v1.0.0/Browser_appCache_remove.elf",
-      "description": "A PS5 payload that wipes WebKit browser cache, cookies, appcache, localstorage, and resource-load-statistics for every user account on the console.",
-      "version": "v1.0.0",
-      "last_update": "2026-10-19",
-      "category": "Utilities & Tools",
-      "checksum": "c2c499d7c20da17043a77a1a74f7c57e551aea3b97189dacc55417af26eee12d",
-      "author": "Techsociology",
-      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
     },
     {
       "id": "ps5-signal",
@@ -1447,15 +1447,15 @@
     {
       "id": "nanodns",
       "name": "nanoDNS",
-      "filename": "nanodns_0.4.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/nanodns_0.4.elf",
+      "filename": "nanodns_0.4_fea649ce.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/nanodns_0.4_fea649ce.elf",
       "source": "https://github.com/drakmor/nanoDNS/releases",
       "source_direct": "https://github.com/drakmor/nanoDNS/releases/download/0.4/nanodns.elf",
       "description": "Local DNS proxy server",
       "version": "0.4",
       "last_update": "2026-08-04",
       "category": "Networking & Servers",
-      "checksum": "fcfb7d47c3b295560ea1603dc015f7c4950353ef0faca16428bd425680ef1fc5",
+      "checksum": "fea649cea7546eab716b571226fb3f7038f60087cf1fca24c33aa843c4761ab1",
       "author": "drakmor",
       "icon_key": "f91480330373f6c7000f747adff3403d77660640911508519852561c3314205a"
     },

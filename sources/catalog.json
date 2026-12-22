@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22T14:25:50+00:00",
+  "generated": "2026-12-22T23:23:04+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -282,7 +282,7 @@
         }
       ],
       "name": "Haul",
-      "description": "PS5 game storage and file manager for jailbroken consoles. See every game on every drive, move them safely between internal storage, M.2 and USB, back them up to your PC, clean up leftovers and remove languages you don't use.",
+      "description": "PS5 game storage and file manager for jailbroken consoles. See every game on every drive, move them safely between internal storage, M.2 and USB, back them up to your PC, clean up leftovers and remove languages you don't use. brewology forum: dang3rzone",
       "category": "Utilities & Tools",
       "author": "dang3rzone",
       "source": "https://github.com/dang3rzone/haul/releases",
@@ -455,8 +455,8 @@
           "version": "1.7beta12"
         },
         {
-          "asset": "ShadowMountPlus_1.7beta12.zip",
-          "version": "1.7beta12"
+          "asset": "ShadowMountPlus_1.7beta13.zip",
+          "version": "1.7beta13"
         },
         {
           "asset": "shadowmountplus.elf",
@@ -1978,12 +1978,12 @@
           "version": "v1.17"
         },
         {
-          "asset": "web-file-mgr-v1.17.elf",
-          "version": "v1.17"
+          "asset": "web-file-mgr-v1.18.elf",
+          "version": "v1.18"
         },
         {
-          "asset": "web-file-mgr-v1.17.elf",
-          "version": "v1.17"
+          "asset": "web-file-mgr-v1.18.elf",
+          "version": "v1.18"
         }
       ],
       "name": "ps5-web-file-manager",
@@ -2004,8 +2004,8 @@
       ],
       "hints": [
         {
-          "asset": "wfm-7zip-helper-v26.06-0.elf",
-          "version": "v26.06-0"
+          "asset": "wfm-7zip-helper-v26.06-1.elf",
+          "version": "v26.06-1"
         }
       ],
       "name": "wfm-7zip-helper",
@@ -2320,11 +2320,11 @@
       "hints": [
         {
           "asset": "kraken-mount.elf",
-          "version": "v0.6.0"
+          "version": "v0.6.1"
         },
         {
           "asset": "kraken-mount.elf",
-          "version": "v0.6.0"
+          "version": "v0.6.1"
         }
       ],
       "name": "kraken-mount",
@@ -2350,12 +2350,12 @@
           "version": "v0.7.0"
         },
         {
-          "asset": "ps5-dump-forge-0.7.0-ps5.elf",
-          "version": "v0.7.0"
+          "asset": "ps5-dump-forge-0.7.1-ps5.elf",
+          "version": "v0.7.1"
         },
         {
-          "asset": "ps5-dump-forge-0.7.0-ps5.elf",
-          "version": "v0.7.0"
+          "asset": "ps5-dump-forge-0.7.1-ps5.elf",
+          "version": "v0.7.1"
         }
       ],
       "name": "ps5-dump-forge",
@@ -2602,7 +2602,7 @@
       "hints": [
         {
           "asset": "Browser_appCache_remove.elf",
-          "version": "v1.0.0"
+          "version": "v1.0.1"
         }
       ],
       "name": "ps5_appcache_remove",

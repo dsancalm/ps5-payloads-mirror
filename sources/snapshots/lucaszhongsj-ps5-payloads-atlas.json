@@ -129,7 +129,7 @@
       "source": "https://github.com/dang3rzone/haul",
       "id": "haul",
       "name": "Haul",
-      "description": "PS5 game storage and file manager for jailbroken consoles. See every game on every drive, move them safely between internal storage, M.2 and USB, back them up to your PC, clean up leftovers and remove languages you don't use.",
+      "description": "PS5 game storage and file manager for jailbroken consoles. See every game on every drive, move them safely between internal storage, M.2 and USB, back them up to your PC, clean up leftovers and remove languages you don't use. brewology forum: dang3rzone",
       "category": "Utilities & Tools",
       "author": "dang3rzone",
       "asset_hint": "haul.elf",
@@ -834,8 +834,8 @@
       "description": "A file manager for PS5 with a web UI.",
       "category": "Utilities & Tools",
       "author": "owendswang",
-      "asset_hint": "web-file-mgr-v1.17.elf",
-      "version_hint": "v1.17",
+      "asset_hint": "web-file-mgr-v1.18.elf",
+      "version_hint": "v1.18",
       "asset_pattern": "^web-file-mgr"
     },
     {
@@ -846,8 +846,8 @@
       "description": "A separate extraction helper based on 7zip for PS5 Web File Manager.",
       "category": "Utilities & Tools",
       "author": "owendswang",
-      "asset_hint": "wfm-7zip-helper-v26.06-0.elf",
-      "version_hint": "v26.06-0"
+      "asset_hint": "wfm-7zip-helper-v26.06-1.elf",
+      "version_hint": "v26.06-1"
     },
     {
       "key": "github.com/phantomptr/ps5upload",
@@ -970,7 +970,7 @@
       "category": "Utilities & Tools",
       "author": "quer3q",
       "asset_hint": "kraken-mount.elf",
-      "version_hint": "v0.6.0"
+      "version_hint": "v0.6.1"
     },
     {
       "key": "github.com/quer3q/ps5-dump-forge",
@@ -980,8 +980,8 @@
       "description": "A toolkit for working with PS5/PS4 game dumps. Cross-platform - including the PS5 itself.",
       "category": "Utilities & Tools",
       "author": "quer3q",
-      "asset_hint": "ps5-dump-forge-0.7.0-ps5.elf",
-      "version_hint": "v0.7.0"
+      "asset_hint": "ps5-dump-forge-0.7.1-ps5.elf",
+      "version_hint": "v0.7.1"
     },
     {
       "key": "github.com/ramalhoboss/browserps5",
@@ -1094,7 +1094,7 @@
       "category": "Utilities & Tools",
       "author": "Techsociology",
       "asset_hint": "Browser_appCache_remove.elf",
-      "version_hint": "v1.0.0"
+      "version_hint": "v1.0.1"
     },
     {
       "key": "github.com/tojala1998/ps5diag",
