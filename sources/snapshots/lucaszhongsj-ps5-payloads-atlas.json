@@ -1,7 +1,7 @@
 {
   "upstream": "lucaszhongsj-ps5-payloads-atlas",
   "catalog": "https://raw.githubusercontent.com/lucaszhongsj/ps5-payloads-atlas/main/payloads.json",
-  "count": 112,
+  "count": 113,
   "entries": [
     {
       "key": "codeberg.org/elmonomalva0/any-pad-ps5",
@@ -133,7 +133,7 @@
       "category": "Utilities & Tools",
       "author": "dang3rzone",
       "asset_hint": "haul.elf",
-      "version_hint": "v2.3.0"
+      "version_hint": "v2.4.2"
     },
     {
       "key": "github.com/darkatek7/prosperosunshine",
@@ -404,6 +404,17 @@
       "author": "HSgod",
       "asset_hint": "ViceTuner_v2.4.1.elf",
       "version_hint": "v2.4.1"
+    },
+    {
+      "key": "github.com/hsgod/welcomehub",
+      "source": "https://github.com/hsgod/welcomehub",
+      "id": "welcomehub",
+      "name": "WelcomeHub",
+      "description": "Enable Welcome Hub [10.00-13.60] on jailbroken PS5 [.elf]",
+      "category": "Utilities & Tools",
+      "author": "hsgod",
+      "asset_hint": "WelcomeHub.elf",
+      "version_hint": "v2.0.3"
     },
     {
       "key": "github.com/igorwojda/ps5-disk-space-analyzer",
@@ -846,8 +857,8 @@
       "description": "Send games, apps and homebrew to a jailbroken PS5, and manage the console from your computer, phone or browser.",
       "category": "Networking & Servers",
       "author": "phantomptr",
-      "asset_hint": "ps5upload-13.1.52.elf",
-      "version_hint": "v13.1.52"
+      "asset_hint": "ps5upload-13.1.55.elf",
+      "version_hint": "v13.1.55"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -1071,7 +1082,8 @@
       "category": "Utilities & Tools",
       "author": "Swordpdf",
       "asset_hint": "ps5-fg-ng-1.0.0.elf",
-      "version_hint": "v1.0.0"
+      "version_hint": "v1.0.0",
+      "asset_pattern": "^ps5-fg-ng-[0-9.]+\\.elf$"
     },
     {
       "key": "github.com/techsociology/ps5_appcache_remove",

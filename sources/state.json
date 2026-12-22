@@ -256,18 +256,18 @@
   },
   "force-120hz": {
     "id": "force-120hz",
-    "version": "v1.6.8",
-    "filename": "force-120hz_v1.6.8.elf",
-    "checksum": "bd5bbcb9d8d1bc0121aaff2e065a1c3bebd110a623a2321ad645071188a9fdec",
-    "size": 2641152,
-    "last_update": "2026-12-15",
+    "version": "v2.0.0",
+    "filename": "force-120hz_v2.0.0.elf",
+    "checksum": "ab65ca2e0316bf8d9efd821b7b52437c1b806a2ff964bc09556d6da2679cab13",
+    "size": 2706688,
+    "last_update": "2026-12-22",
     "source_asset": "120hz-force.elf",
-    "source_direct": "https://github.com/dsancalm/ps5-force-120hz/releases/download/v1.6.8/120hz-force.elf",
+    "source_direct": "https://github.com/dsancalm/ps5-force-120hz/releases/download/v2.0.0/120hz-force.elf",
     "fingerprint": {
-      "asset_id": 886535234,
-      "size": 2641152,
-      "updated_at": "2026-12-15T18:28:50Z",
-      "url": "https://github.com/dsancalm/ps5-force-120hz/releases/download/v1.6.8/120hz-force.elf"
+      "asset_id": 921577222,
+      "size": 2706688,
+      "updated_at": "2026-12-22T12:44:04Z",
+      "url": "https://github.com/dsancalm/ps5-force-120hz/releases/download/v2.0.0/120hz-force.elf"
     },
     "prerelease": false
   },
@@ -409,18 +409,18 @@
   },
   "haul": {
     "id": "haul",
-    "version": "v2.4.0",
-    "filename": "haul_v2.4.0.elf",
-    "checksum": "ab07b58b766e08d22fe6d8c7bf6204e4f7de33207bb80889934643c09013de2d",
+    "version": "v2.4.2",
+    "filename": "haul_v2.4.2.elf",
+    "checksum": "8967258fd0b5dccecc8c16126179a649dfe43e7bca6ebc948f5978b6bc7b7b61",
     "size": 1427040,
     "last_update": "2026-12-22",
     "source_asset": "haul.elf",
-    "source_direct": "https://github.com/Dang3rZone/Haul/releases/download/v2.4.0/haul.elf",
+    "source_direct": "https://github.com/Dang3rZone/Haul/releases/download/v2.4.2/haul.elf",
     "fingerprint": {
-      "asset_id": 920863864,
+      "asset_id": 921583326,
       "size": 1427040,
-      "updated_at": "2026-12-22T10:03:12Z",
-      "url": "https://github.com/Dang3rZone/Haul/releases/download/v2.4.0/haul.elf"
+      "updated_at": "2026-12-22T12:45:18Z",
+      "url": "https://github.com/Dang3rZone/Haul/releases/download/v2.4.2/haul.elf"
     },
     "prerelease": false
   },
@@ -1497,18 +1497,18 @@
   },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v13.1.53",
-    "filename": "ps5upload_v13.1.53.elf",
-    "checksum": "3a8f2df82aaac969b897247846355c56414fd952f1295b057d70edff28409972",
-    "size": 12531840,
+    "version": "v13.1.55",
+    "filename": "ps5upload_v13.1.55.elf",
+    "checksum": "b82f1dd7fdf88e2e8c79b74491d6b28fd95c1a468814cdcf2f31c5aab57f95bc",
+    "size": 12601544,
     "last_update": "2026-12-22",
-    "source_asset": "ps5upload-13.1.53.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.53/ps5upload-13.1.53.elf",
+    "source_asset": "ps5upload-13.1.55.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.55/ps5upload-13.1.55.elf",
     "fingerprint": {
-      "asset_id": 919206083,
-      "size": 12531840,
-      "updated_at": "2026-12-22T02:59:49Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.53/ps5upload-13.1.53.elf"
+      "asset_id": 921306353,
+      "size": 12601544,
+      "updated_at": "2026-12-22T11:43:53Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.55/ps5upload-13.1.55.elf"
     },
     "prerelease": false
   },
@@ -1714,6 +1714,23 @@
       "size": 1597864,
       "updated_at": "2026-08-02T19:52:02Z",
       "url": "https://github.com/ps5-payload-dev/websrv/releases/download/v0.34/websrv-ps5.elf"
+    },
+    "prerelease": false
+  },
+  "welcomehub": {
+    "id": "welcomehub",
+    "version": "v2.0.3",
+    "filename": "welcomehub_v2.0.3.elf",
+    "checksum": "97120eb0268d72562a0ee33b3a59cb4d9b92199b77667223d8111f9f83d30ed6",
+    "size": 2778432,
+    "last_update": "2026-12-15",
+    "source_asset": "WelcomeHub.elf",
+    "source_direct": "https://github.com/HSgod/WelcomeHub/releases/download/v2.0.3/WelcomeHub.elf",
+    "fingerprint": {
+      "asset_id": 886753701,
+      "size": 2778432,
+      "updated_at": "2026-12-15T19:24:39Z",
+      "url": "https://github.com/HSgod/WelcomeHub/releases/download/v2.0.3/WelcomeHub.elf"
     },
     "prerelease": false
   },

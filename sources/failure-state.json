@@ -1,8 +1,8 @@
 {
   "ps5-mvfg": {
-    "failures": 11,
+    "failures": 12,
     "warned": true,
-    "last_failure": "2026-12-22T11:29:46+00:00",
+    "last_failure": "2026-12-22T14:26:01+00:00",
     "last_error": "ningún fichero de la release v1.0.0 encaja (fgng-lsfg4-kit-2.tar.xz, ps5-fg-ng-1.0.0-lsfg4.elf, ps5-fg-ng-1.0.0.elf, SHA256SUMS.txt)"
   }
 }

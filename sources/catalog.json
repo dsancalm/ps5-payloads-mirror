@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22T07:55:14+00:00",
+  "generated": "2026-12-22T14:25:50+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -14,12 +14,12 @@
     {
       "upstream": "lucaszhongsj-ps5-payloads-atlas",
       "status": "ok",
-      "count": 112
+      "count": 113
     }
   ],
   "counts": {
-    "total": 119,
-    "active": 108,
+    "total": 120,
+    "active": 109,
     "excluded": 11
   },
   "sources": [
@@ -278,7 +278,7 @@
       "hints": [
         {
           "asset": "haul.elf",
-          "version": "v2.3.0"
+          "version": "v2.4.2"
         }
       ],
       "name": "Haul",
@@ -1017,6 +1017,26 @@
       "upstream_id": "vicetuner",
       "status": "active",
       "id": "vicetuner"
+    },
+    {
+      "key": "github.com/hsgod/welcomehub",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "WelcomeHub.elf",
+          "version": "v2.0.3"
+        }
+      ],
+      "name": "WelcomeHub",
+      "description": "Enable Welcome Hub [10.00-13.60] on jailbroken PS5 [.elf]",
+      "category": "Utilities & Tools",
+      "author": "hsgod",
+      "source": "https://github.com/hsgod/welcomehub/releases",
+      "upstream_id": "welcomehub",
+      "status": "active",
+      "id": "welcomehub"
     },
     {
       "key": "github.com/igorwojda/ps5-disk-space-analyzer",
@@ -2010,12 +2030,12 @@
           "version": "v13.1.53"
         },
         {
-          "asset": "ps5upload-13.1.53.elf",
-          "version": "v13.1.53"
+          "asset": "ps5upload-13.1.55.elf",
+          "version": "v13.1.55"
         },
         {
-          "asset": "ps5upload-13.1.52.elf",
-          "version": "v13.1.52"
+          "asset": "ps5upload-13.1.55.elf",
+          "version": "v13.1.55"
         }
       ],
       "name": "ps5upload",
@@ -2549,6 +2569,7 @@
       "description": "FGNG (FrameGen NextGeneration): frame generation for PS5 and PS5 Pro. 30 → 60, 40 → 120 and 60 → 120, set from the game's own menu or your phone.",
       "category": "Utilities & Tools",
       "author": "Swordpdf",
+      "asset_pattern": "^ps5-fg-ng-[0-9.]+\\.elf$",
       "source": "https://github.com/swordpdf/ps5-fgng/releases",
       "upstream_id": "ps5-fgng",
       "status": "active",
