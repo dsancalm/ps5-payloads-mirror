@@ -402,8 +402,8 @@
       "description": "Unlock FPS/FrameGen/VRR LFC and explore Vice City in a different way on jailbroken PS5, better than ever before [.elf]",
       "category": "Utilities & Tools",
       "author": "HSgod",
-      "asset_hint": "ViceTuner_v2.4.0.elf",
-      "version_hint": "v2.4.0"
+      "asset_hint": "ViceTuner_v2.4.1.elf",
+      "version_hint": "v2.4.1"
     },
     {
       "key": "github.com/igorwojda/ps5-disk-space-analyzer",
@@ -437,7 +437,7 @@
       "category": "Utilities & Tools",
       "author": "itsblurf",
       "asset_hint": "bfpilot.elf",
-      "version_hint": "v0.5.0"
+      "version_hint": "v0.5.1"
     },
     {
       "key": "github.com/itsblurf/bfplayer",

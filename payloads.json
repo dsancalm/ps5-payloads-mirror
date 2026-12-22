@@ -5,6 +5,21 @@
   "icons_url": "icons.json",
   "payloads": [
     {
+      "id": "vicetuner",
+      "name": "ViceTuner",
+      "filename": "vicetuner_v2.4.1.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/vicetuner_v2.4.1.elf",
+      "source": "https://github.com/hsgod/vicetuner/releases",
+      "source_direct": "https://github.com/HSgod/ViceTuner/releases/download/v2.4.1/ViceTuner_v2.4.1.elf",
+      "description": "Unlock FPS/FrameGen/VRR LFC and explore Vice City in a different way on jailbroken PS5, better than ever before [.elf]",
+      "version": "v2.4.1",
+      "last_update": "2026-12-22",
+      "category": "Utilities & Tools",
+      "checksum": "18abbee9eb4b72bae6858fa64c327fb18b18f4cfc11ab6a722990c23c3c506f6",
+      "author": "HSgod",
+      "icon_key": "15077edac3d26a56e243b0cfd672d3308d3ff2f8e477cc97aa74704c5faf76d4"
+    },
+    {
       "id": "ps5upload",
       "name": "ps5upload",
       "filename": "ps5upload_v13.1.52.elf",
@@ -63,6 +78,21 @@
       "checksum": "5a01532c9174d9350703169eb71bc3ae2cb5898a63b3bc16cd29eb8b897469bb",
       "author": "hadobedo",
       "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+    },
+    {
+      "id": "bfpilot",
+      "name": "BFpilot",
+      "filename": "bfpilot_v0.5.1.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/bfpilot_v0.5.1.elf",
+      "source": "https://github.com/ItsBlurf/BFpilot/releases",
+      "source_direct": "https://github.com/ItsBlurf/BFpilot/releases/download/v0.5.1/bfpilot.elf",
+      "description": "Lightweight PS5 file manager, browser based",
+      "version": "v0.5.1",
+      "last_update": "2026-12-21",
+      "category": "Files & Saves",
+      "checksum": "5056adf7ee1a1d3b8d46aefec8ba660e63616b2ce6d9cae8fb5dceaca40a3b56",
+      "author": "itsblurf",
+      "icon_key": "a70cf8ec24e00969dc832395bd378be25ae43e54e3537450e3b599da68ad74a4"
     },
     {
       "id": "ps5-vicefx",
@@ -200,21 +230,6 @@
       "icon_key": "2cc3ca2be798749bb50ba4dc2afcb00a321542352e95087aa89b0e53c9b3e2ed"
     },
     {
-      "id": "bfpilot",
-      "name": "BFpilot",
-      "filename": "bfpilot_v0.5.0.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/bfpilot_v0.5.0.elf",
-      "source": "https://github.com/ItsBlurf/BFpilot/releases",
-      "source_direct": "https://github.com/ItsBlurf/BFpilot/releases/download/v0.5.0/bfpilot.elf",
-      "description": "Lightweight PS5 file manager, browser based",
-      "version": "v0.5.0",
-      "last_update": "2026-12-19",
-      "category": "Files & Saves",
-      "checksum": "a27b950bc3465f998bc83ab63770be5441327a19f2c4f9b0e93188f3a7920bfd",
-      "author": "itsblurf",
-      "icon_key": "a70cf8ec24e00969dc832395bd378be25ae43e54e3537450e3b599da68ad74a4"
-    },
-    {
       "id": "garlic-worker",
       "name": "garlic-worker",
       "filename": "garlic-worker_v1.7.10.elf",
@@ -243,21 +258,6 @@
       "checksum": "f2d4877d42f0a8ecb5595772eea76ecc415da4a71084e89151d745adf32c5515",
       "author": "aydencharles",
       "icon_key": "9c0353458e7f31df4fe6c588f15dbac7df982893b87cf9f84b472487e61a4576"
-    },
-    {
-      "id": "vicetuner",
-      "name": "ViceTuner",
-      "filename": "vicetuner_v2.4.0.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/vicetuner_v2.4.0.elf",
-      "source": "https://github.com/hsgod/vicetuner/releases",
-      "source_direct": "https://github.com/HSgod/ViceTuner/releases/download/v2.4.0/ViceTuner_v2.4.0.elf",
-      "description": "Unlock FPS/FrameGen/VRR LFC and explore Vice City in a different way on jailbroken PS5, better than ever before [.elf]",
-      "version": "v2.4.0",
-      "last_update": "2026-12-16",
-      "category": "Utilities & Tools",
-      "checksum": "4968bdd65278db03db7699e10f77ea6de38fb7e1fc90ddac34fae17d60ab0a98",
-      "author": "HSgod",
-      "icon_key": "15077edac3d26a56e243b0cfd672d3308d3ff2f8e477cc97aa74704c5faf76d4"
     },
     {
       "id": "psstats",
