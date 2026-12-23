@@ -67,8 +67,22 @@ def source_key(url: str | None) -> str | None:
     return f"{host}/{owner}/{repo}"
 
 
+def manual_key(url: str | None) -> str | None:
+    """Como `source_key`, pero conserva `#variante`: así un repo da más de un payload.
+    Solo para `sources/manual/`; en la URL de un origen, `#readme` no es otra fuente."""
+    key = source_key(url)
+    variant = url.partition("#")[2].strip().lower() if key else ""
+    return f"{key}#{variant}" if variant else key
+
+
+def repo_key(key: str) -> str:
+    """La clave sin `#variante`."""
+    return key.partition("#")[0]
+
+
 def repo_url(key: str, display: str | None = None) -> str:
     """URL de navegador del repo; conserva mayúsculas si las conocemos."""
+    key = repo_key(key)
     if source_key(display) == key:
         host, owner, repo = REPO_URL.match(display.strip()).groups()
         return f"https://{host.lower()}/{owner}/{repo.removesuffix('.git')}"

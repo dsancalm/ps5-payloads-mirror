@@ -24,7 +24,7 @@ def select(sources: list[dict], state: dict) -> Selection:
         by_checksum.setdefault(state[slot["id"]]["checksum"], []).append(slot)
 
     def rank(slot):
-        hosted_here = util.source_key(state[slot["id"]].get("source_direct")) == slot["key"]
+        hosted_here = util.source_key(state[slot["id"]].get("source_direct")) == util.repo_key(slot["key"])
         return (not hosted_here, -len(slot.get("seen_in", [])), slot["key"])
 
     duplicates = {}

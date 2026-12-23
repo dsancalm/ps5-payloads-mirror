@@ -25,7 +25,7 @@ PAGE_SIZE = 30
 def latest_release(http: Http, key: str, include_prereleases: bool) -> dict:
     """La primera de la lista, no el endpoint `latest` (algunos Forgejo no lo tienen; en GitHub puede ser una
     antigua marcada a mano). Se pagina: muchas pre-releases seguidas dejan la última estable más atrás."""
-    host, owner, repo = key.split("/")
+    host, owner, repo = util.repo_key(key).split("/")
     if host == "github.com":
         base = f"https://api.github.com/repos/{owner}/{repo}/releases?per_page={PAGE_SIZE}"
     else:
