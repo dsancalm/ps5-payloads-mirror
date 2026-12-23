@@ -61,7 +61,7 @@ SOFTWARE.
 
 `scripts/commit-generated.sh` está adaptado de
 [lucaszhongsj/ps5-payloads-atlas](https://github.com/lucaszhongsj/ps5-payloads-atlas), con licencia MIT.
-Se adaptó el 10-12-2026. Entonces no se apuntó de qué versión o commit salía:
+Entró en este repo el 10-12-2026, sin apuntar de qué versión o commit salía. Su aviso:
 
 ```
 MIT License
