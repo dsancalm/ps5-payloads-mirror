@@ -475,6 +475,13 @@ class UnitTests(unittest.TestCase):
         out = outputs.replace_block("# T\n", "<!-- A -->", "<!-- B -->", "body")
         self.assertIn("<!-- A -->\nbody\n<!-- B -->", out)
 
+    def test_only_manual_keys_keep_the_variant(self):
+        url = "https://github.com/O/Repo#Debug"
+        self.assertEqual(util.manual_key(url), "github.com/o/repo#debug")
+        self.assertEqual(util.manual_key("https://github.com/O/Repo#"), "github.com/o/repo")
+        self.assertEqual(util.source_key(url), "github.com/o/repo")  # un `#readme` de un origen no es otra fuente
+        self.assertEqual(util.repo_url("github.com/o/repo#debug", url), "https://github.com/O/Repo")
+
     def test_real_overrides_skip_known_duplicates(self):
         overrides = slots.load_overrides(Paths(REPO_ROOT))
         self.assertTrue(overrides["github.com/hsgod/ps5-fpsunlocker-gta6"]["skip"])
@@ -1460,6 +1467,46 @@ class IconPipelineTests(Workspace):
         self.assertEqual(self.opened, ["github.com/f/found"])
         self.assertEqual(self.icon_state("github.com/f/found"), found)
         self.assertIn(found["key"], self.hosted())
+
+
+class VariantTests(Workspace):
+    """Un repo con dos payloads en la misma release (`host/owner/repo#variante`) publica los dos."""
+
+    def test_two_payloads_of_the_same_repo_are_published(self):
+        self.paths.additional.write_text('["https://github.com/A/Tool", "https://github.com/A/Tool#debug"]')
+        self.add_override('["github.com/a/tool"]\nid = "tool"\nname = "Tool"\nasset_pattern = \'^tool\\.elf$\'')
+        self.add_override(
+            '["github.com/a/tool#debug"]\nid = "tool-debug"\nname = "Tool debug"\nasset_pattern = \'^tool-debug\\.elf$\''
+        )
+        self.discover_with(EMPTY)
+        http = FakeHttp()
+        files = [("tool.elf", b"normal"), ("tool-debug.elf", b"debug")]
+        http.add_release(gh_api("a/tool"), "v1", files)
+        run_sync(self.paths, http)
+        opened = []
+
+        def open_repo(key, workdir):
+            opened.append(key)
+            raise RuntimeError("sin red")
+
+        icons.icons(self.paths, http, open_repo=open_repo)
+        payloads = {p["id"]: p for p in outputs.build_outputs(self.paths)["payloads"]}
+        self.assertEqual(
+            {i: (p["checksum"], p["source"]) for i, p in payloads.items()},
+            {
+                "tool": (sha(b"normal"), "https://github.com/A/Tool/releases"),
+                "tool-debug": (sha(b"debug"), "https://github.com/A/Tool/releases"),
+            },
+        )
+        self.assertEqual(opened, ["github.com/a/tool"] * 2)  # el icono se busca en el repo, sin la variante
+
+    def test_a_variant_counts_as_hosted_in_its_repo(self):
+        # Con el mismo binario se queda la del repo que lo aloja, aunque otra la sigan más catálogos.
+        variant = {"id": "debug", "key": "github.com/a/tool#debug", "status": "active", "seen_in": ["manual"]}
+        copy = {"id": "copy", "key": "github.com/z/copy", "status": "active", "seen_in": ["original", "atlas"]}
+        record = {"checksum": "x", "source_direct": "https://github.com/a/tool/releases/download/v1/tool-debug.elf"}
+        selection = published.select([variant, copy], {"debug": record, "copy": record})
+        self.assertEqual(selection.duplicates, {"copy": "debug"})
 
 
 VICE_DL = "https://github.com/HSgod/ViceTuner/releases/download"

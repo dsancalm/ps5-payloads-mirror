@@ -121,7 +121,7 @@ def discover(paths: Paths, http: Http, open_issue: bool = False, issues=None) ->
     for upstream in load_upstreams(paths):
         layers.append((upstream["label"], fetch_upstream(http, upstream, paths, report)))
     additional = util.read_json(paths.additional, [])
-    layers.append(("manual", [{"key": k, "source": u} for u in additional if (k := util.source_key(u))]))
+    layers.append(("manual", [{"key": k, "source": u} for u in additional if (k := util.manual_key(u))]))
     merged = slots.merge(layers, overrides, previous)
     new = [] if previous_doc is None else [s for k, s in merged.items() if k not in previous]
     document = {

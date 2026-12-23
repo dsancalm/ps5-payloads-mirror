@@ -36,7 +36,7 @@ def load_overrides(paths: Paths) -> dict[str, dict]:
     raw = tomllib.loads(paths.overrides.read_bytes().decode())
     out = {}
     for key, value in raw.items():
-        norm = util.source_key(key if "://" in key else "https://" + key)
+        norm = util.manual_key(key if "://" in key else "https://" + key)
         if not norm:
             raise ValueError(f"overrides.toml: clave no válida {key!r}")
         if not isinstance(value, dict):

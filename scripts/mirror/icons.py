@@ -333,7 +333,7 @@ class IconResolver:
                 # El de categoría se rehace siempre: así sigue al dibujo y a la categoría actuales.
                 return self.fallback(slot)
         try:
-            found = self._search_repo(key, old)
+            found = self._search_repo(util.repo_key(key), old)
         finally:
             self.checks[key] = self.today.isoformat()
         return found or self.fallback(slot)
