@@ -40,15 +40,17 @@ jobs:
           if [ -z "$version" ]; then echo "Sin borrador nuevo."; exit 0; fi
           asset="$RUNNER_TEMP/ps5-payloads-mirror.tar.gz"
           git archive --prefix="ps5-payloads-mirror-$version/" -o "$asset" HEAD
-          args=(--target "$GITHUB_SHA" --title "$version" --notes-file "$RUNNER_TEMP/notas.md")
+          args=(--target "$GITHUB_SHA" --title "$version (incompleto, no publicar)" --notes-file "$RUNNER_TEMP/notas.md")
           draft=$(gh release list --limit 100 --json tagName,isDraft \
             --jq 'map(select(.isDraft and (.tagName | startswith("v"))))[0].tagName // empty')
           if [ -n "$draft" ]; then
             gh release edit "$draft" --tag "$version" "${args[@]}"
-            gh release upload "$version" "$asset" --clobber
           else
-            gh release create "$version" "$asset" --draft "${args[@]}"
+            gh release create "$version" --draft "${args[@]}"
           fi
+          gh release upload "$version" "$asset" --clobber
+          # El título bueno, al final: si algo falla antes, se ve que el borrador no está listo.
+          gh release edit "$version" --title "$version"
 
   latest:
     # Al publicar una versión, GitHub la marca como «Latest» y /releases/latest dejaría de llevar a los payloads.

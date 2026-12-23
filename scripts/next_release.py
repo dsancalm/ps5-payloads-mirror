@@ -73,6 +73,8 @@ def next_release(tag: str, titles: list[str]) -> tuple[str, str] | None:
 
 
 def main(notes_path: str) -> None:
+    # En Actions, checkout deja origin/main en el commit de la ejecución: hay que volver a pedirlo.
+    run("git", "fetch", "--quiet", "--tags", "origin", "+main:refs/remotes/origin/main")
     if commits("HEAD..origin/main"):  # se ha relanzado una ejecución vieja
         print("main tiene cambios más nuevos: el borrador lo prepara su ejecución.", file=sys.stderr)
         return

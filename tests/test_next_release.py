@@ -22,7 +22,7 @@ class NextReleaseTests(unittest.TestCase):
         os.chdir(tmp.name)
         self.git("init", "-q", "-b", "main")
         self.commit("chore: inicio")
-        self.git("update-ref", "refs/remotes/origin/main", "main")
+        self.git("remote", "add", "origin", ".")
         patcher = mock.patch("next_release.pr_title", return_value=None)  # commits directos, sin PR
         patcher.start()
         self.addCleanup(patcher.stop)
@@ -89,15 +89,18 @@ class NextReleaseTests(unittest.TestCase):
         self.commit("fix: uno")
         self.git("branch", "viejo")
         self.commit("datos", author="github-actions[bot]")
-        self.git("update-ref", "refs/remotes/origin/main", "main")
-        self.git("checkout", "-q", "viejo")
+        self.checkout_like_actions("viejo")
         self.assertEqual(self.run_script()[0], "v1.0.1")
         self.git("checkout", "-q", "main")
         self.commit("fix: dos")
-        self.git("update-ref", "refs/remotes/origin/main", "main")
-        self.git("checkout", "-q", "viejo")
+        self.checkout_like_actions("viejo")
         with contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(self.run_script()[0], "")
+
+    def checkout_like_actions(self, revision):
+        """actions/checkout deja `origin/main` en el commit de la ejecución, aunque main haya avanzado."""
+        self.git("checkout", "-q", "--detach", revision)
+        self.git("update-ref", "refs/remotes/origin/main", "HEAD")
 
     def test_notes_keep_changes_without_a_type(self):
         # Un commit directo sin «tipo:» no sube la versión, pero tiene que verse en las notas.
