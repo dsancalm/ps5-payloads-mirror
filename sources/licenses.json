@@ -6,19 +6,23 @@
     "license": "GPL-3.0"
   },
   "github.com/armanate/rdr2-60fps-runtime-patcher": {
-    "license": "NOASSERTION"
+    "license": "NOASSERTION",
+    "warned": true
   },
   "github.com/aydencharles/onionhen": {
-    "license": "NONE"
+    "license": "NONE",
+    "warned": true
   },
   "github.com/b4ckd0orl/davinci-core": {
-    "license": "NONE"
+    "license": "NONE",
+    "warned": true
   },
   "github.com/bestpig/backpork": {
     "license": "GPL-3.0"
   },
   "github.com/bizkut/unrar-ps5": {
-    "license": "NONE"
+    "license": "NONE",
+    "warned": true
   },
   "github.com/chongchonghaoman/psstats": {
     "license": "MIT"
@@ -42,7 +46,8 @@
     "license": "GPL-3.0"
   },
   "github.com/drakmor/kstuff-lite": {
-    "license": "NONE"
+    "license": "NONE",
+    "warned": true
   },
   "github.com/drakmor/nanodns": {
     "license": "GPL-3.0"
@@ -60,16 +65,19 @@
     "license": "GPL-3.0"
   },
   "github.com/echostretch/kstuff-lite": {
-    "license": "NONE"
+    "license": "NONE",
+    "warned": true
   },
   "github.com/echostretch/kstuff-ng": {
     "license": "GPL-3.0"
   },
   "github.com/echostretch/ps5-app-dumper": {
-    "license": "NONE"
+    "license": "NONE",
+    "warned": true
   },
   "github.com/eladharels/ps5-60fps": {
-    "license": "NONE"
+    "license": "NONE",
+    "warned": true
   },
   "github.com/elripalda/recompstore": {
     "license": "GPL-3.0"
@@ -87,7 +95,8 @@
     "license": "GPL-3.0"
   },
   "github.com/gcoding97/ps5-game-compressor": {
-    "license": "NONE"
+    "license": "NONE",
+    "warned": true
   },
   "github.com/ghost1372/welcomehubactivator": {
     "license": "MIT"
@@ -135,7 +144,8 @@
     "license": "GPL-3.0"
   },
   "github.com/itsplk/ps5-lapy-jb-daemon": {
-    "license": "NOASSERTION"
+    "license": "NOASSERTION",
+    "warned": true
   },
   "github.com/itsplk/ps5-pkg-manager": {
     "license": "GPL-3.0"
@@ -147,13 +157,16 @@
     "license": "MIT"
   },
   "github.com/juma-sayeh/ps5-file-explorer": {
-    "license": "NONE"
+    "license": "NONE",
+    "warned": true
   },
   "github.com/junleb/ps5console": {
-    "license": "NONE"
+    "license": "NONE",
+    "warned": true
   },
   "github.com/kerrdec97/ps5-date-time-sync": {
-    "license": "NONE"
+    "license": "NONE",
+    "warned": true
   },
   "github.com/knutwurst/ps5-patchdl": {
     "license": "GPL-3.0"
@@ -198,7 +211,8 @@
     "license": "GPL-3.0"
   },
   "github.com/mr-native/pswloader": {
-    "license": "NOASSERTION"
+    "license": "NOASSERTION",
+    "warned": true
   },
   "github.com/muhammad939/shadowripper": {
     "license": "Apache-2.0"
@@ -228,7 +242,8 @@
     "license": "GPL-3.0"
   },
   "github.com/owendswang/wfm-7zip-helper": {
-    "license": "NONE"
+    "license": "NONE",
+    "warned": true
   },
   "github.com/phantomptr/ps5upload": {
     "license": "GPL-3.0"
@@ -285,7 +300,8 @@
     "license": "MIT"
   },
   "github.com/stonedmodder/chronicloader-ps5-payload": {
-    "license": "NONE"
+    "license": "NONE",
+    "warned": true
   },
   "github.com/stupiditytries/kabuki-ps5": {
     "license": "GPL-3.0"
@@ -300,7 +316,8 @@
     "license": "MIT"
   },
   "github.com/tsuramatsu1/apr-emu-updater": {
-    "license": "NONE"
+    "license": "NONE",
+    "warned": true
   },
   "github.com/windystrife/ps5-vicefx": {
     "license": "GPL-3.0"
@@ -312,7 +329,8 @@
     "license": "GPL-3.0"
   },
   "github.com/xvvulcanvx/ps5-tabshifter": {
-    "license": "NONE"
+    "license": "NONE",
+    "warned": true
   },
   "github.com/xxbneutzernamexx/ps5-cleanup": {
     "license": "GPL-3.0"

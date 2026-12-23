@@ -1038,18 +1038,18 @@
   },
   "ps5-cleanup": {
     "id": "ps5-cleanup",
-    "version": "v1.8",
-    "filename": "ps5-cleanup_v1.8.elf",
-    "checksum": "38d0424a4ca88fe922e97a3816e2fd07a57afe7e53b996df1fd88c8f484df0ad",
-    "size": 24821808,
-    "last_update": "2026-12-13",
-    "source_asset": "ps5cleanup_v1.8.elf",
-    "source_direct": "https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/download/v1.8/ps5cleanup_v1.8.elf",
+    "version": "v1.9",
+    "filename": "ps5-cleanup_v1.9.elf",
+    "checksum": "991f4840dd048a7dbca6a0d03dd6c977d67cc7880c34c19f12b89c396fb76367",
+    "size": 24658032,
+    "last_update": "2026-12-23",
+    "source_asset": "ps5cleanup_v1.9.elf",
+    "source_direct": "https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/download/v1.9/ps5cleanup_v1.9.elf",
     "fingerprint": {
-      "asset_id": 875141209,
-      "size": 24821808,
-      "updated_at": "2026-12-13T15:22:18Z",
-      "url": "https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/download/v1.8/ps5cleanup_v1.8.elf"
+      "asset_id": 929396036,
+      "size": 24658032,
+      "updated_at": "2026-12-23T17:23:38Z",
+      "url": "https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/download/v1.9/ps5cleanup_v1.9.elf"
     },
     "prerelease": false
   },

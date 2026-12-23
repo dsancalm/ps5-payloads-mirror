@@ -176,7 +176,7 @@ La columna «Logo» dice de dónde sale cada icono: del repo del payload, del mi
 | [ps5-airplay](https://github.com/rodri0x/ps5-airplay/releases) | `v0.1.2` | rodri0x | GPL-3.0 | de su repo |
 | [ps5-app-dumper](https://github.com/EchoStretch/ps5-app-dumper/releases) | `v2.10` | echostretch | Sin licencia | del mirror original |
 | [ps5-aria2](https://github.com/owendswang/ps5-aria2/releases) | `v1.37.0-3` | owendswang | GPL-2.0 | dibujo propio |
-| [PS5-Cleanup](https://github.com/xxbneutzernamexx/ps5-cleanup/releases) | `v1.8` | xXBneutzerNameXx | GPL-3.0 | de su repo |
+| [PS5-Cleanup](https://github.com/xxbneutzernamexx/ps5-cleanup/releases) | `v1.9` | xXBneutzerNameXx | GPL-3.0 | de su repo |
 | [PS5-Control-Hub](https://github.com/coru182/ps5-control-hub/releases) | `v0.26` | coru182 | GPL-3.0 | de su repo |
 | [ps5-date-time-sync](https://github.com/kerrdec97/ps5-date-time-sync/releases) | `v1.0.0` | kerrdec97 | Sin licencia | del mirror original |
 | [ps5-dump-forge](https://github.com/quer3q/ps5-dump-forge/releases) | `v0.7.2` | quer3q | GPL-3.0 | del mirror original |

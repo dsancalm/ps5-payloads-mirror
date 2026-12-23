@@ -58,8 +58,8 @@
       "category": "Games",
       "extract_file": "shadowmountplus.elf",
       "include_prereleases": true,
-      "asset_hint": "ShadowMountPlus_1.7beta13.zip",
-      "version_hint": "1.7beta13"
+      "asset_hint": "ShadowMountPlus_1.7beta13a.zip",
+      "version_hint": "1.7beta13a"
     },
     {
       "key": "github.com/earthonion/garlic-savemgr",

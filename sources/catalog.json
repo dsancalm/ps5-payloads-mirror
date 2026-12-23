@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23T14:08:26+00:00",
+  "generated": "2026-12-23T17:52:20+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -40,6 +40,10 @@
       "author": "elmonomalva0",
       "source": "https://codeberg.org/elmonomalva0/any-pad-ps5/releases",
       "upstream_id": "anypad-ps5",
+      "overridden": {
+        "license": null
+      },
+      "license": "GPL-3.0-or-later",
       "status": "active",
       "id": "anypad-ps5"
     },
@@ -455,8 +459,8 @@
           "version": "1.7beta12"
         },
         {
-          "asset": "ShadowMountPlus_1.7beta13.zip",
-          "version": "1.7beta13"
+          "asset": "ShadowMountPlus_1.7beta13a.zip",
+          "version": "1.7beta13a"
         },
         {
           "asset": "shadowmountplus.elf",
