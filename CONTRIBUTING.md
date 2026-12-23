@@ -16,7 +16,13 @@ Solo se tocan a mano los ficheros de `sources/manual/`. Lo demás de `sources/`,
 1. Para añadir uno que no está en los repos de origen, pon la URL de su repo en [`additional.json`](sources/manual/additional.json).
 2. Para cambiar su nombre, descripción, categoría, icono o fichero, o para excluirlo, usa [`overrides.toml`](sources/manual/overrides.toml). Los campos están explicados al principio del fichero.
 
-El repo del payload tiene que publicar un `.elf` o un `.bin` en sus releases de GitHub o Gitea, suelto o dentro de un ZIP. Al fusionar el cambio, el mirror se ejecuta solo y lo publica.
+El mirror busca en la última release estable del repo, en GitHub o Gitea, un `.elf` o un `.bin` suelto o un ZIP con un solo `.elf`. En otros casos hace falta un campo en `overrides.toml`:
+
+- Si solo hay pre-releases, `include_prereleases = true`.
+- Si hay varios ficheros y no coge el bueno, `asset_pattern`.
+- Si el ZIP trae varios `.elf` o un `.bin`, `extract_file`.
+
+Al fusionar el cambio, el mirror se ejecuta solo. Mira el resultado en [Actions](https://github.com/dsancalm/ps5-payloads-mirror/actions): el contenido de un ZIP solo se comprueba ahí, no en la simulación de `sync`.
 
 ## Preparar el entorno
 

@@ -7,7 +7,7 @@
 
 [English](README.md) · **Español**
 
-Mirror de payloads para PS5. Junta en un solo catálogo los payloads de tres mirrors de la comunidad, mira cada 6 horas si sus autores han sacado versiones nuevas y guarda una copia verificada de cada binario en la [Release `payloads-mirror`](../../releases/tag/payloads-mirror).
+Mirror de payloads para PS5: junta tres mirrors de la comunidad en un catálogo, busca versiones nuevas cada 6 horas y guarda una copia verificada de cada binario en la [Release `payloads-mirror`](../../releases/tag/payloads-mirror).
 
 <!-- BADGES_START -->
 [![CI](https://img.shields.io/github/actions/workflow/status/dsancalm/ps5-payloads-mirror/verify.yml?branch=main&label=CI)](https://github.com/dsancalm/ps5-payloads-mirror/actions) ![payloads](https://img.shields.io/badge/payloads-110-blue) [![licencia](https://img.shields.io/github/license/dsancalm/ps5-payloads-mirror?label=licencia)](LICENSE)
