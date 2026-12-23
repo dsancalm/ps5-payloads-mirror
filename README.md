@@ -155,7 +155,7 @@ Every entry has its SHA-256, so Payload Manager rejects a tampered download. The
 
 ## How it works
 
-A GitHub Actions workflow ([`mirror.yml`](.github/workflows/mirror.yml)) runs every 6 hours, and also when something changes in `sources/manual/`, `sources/upstreams.toml` or `scripts/`:
+A GitHub Actions workflow ([`mirror.yml`](.github/workflows/mirror.yml)) runs every 6 hours, and also when something changes in `sources/manual/`, `sources/upstreams.toml`, `scripts/`, `requirements.txt`, `payloads.schema.json` or the workflow itself:
 
 1. **discover** reads the source catalogs ([`sources/upstreams.toml`](sources/upstreams.toml)), merges them by repo (`host/owner/repo`) and applies the fixes in [`sources/manual/overrides.toml`](sources/manual/overrides.toml). If a source catalog fails or loses more than 30 % of its entries, its last good copy is used instead.
 2. **icons** builds [`icons.json`](icons.json), the icon catalog Payload Manager reads. For each payload it takes the first one it finds: the `icon` in `overrides.toml`, the icon from the original mirror, or a near-square `icon0.png`, `icon` or `logo` from the payload's own repo (checked once a week). If there's none, it uses a category icon drawn with [Lucide](https://lucide.dev) glyphs (ISC license, see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)).

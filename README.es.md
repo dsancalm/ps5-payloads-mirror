@@ -155,7 +155,7 @@ Cada entrada lleva su SHA-256, así que Payload Manager rechaza una descarga alt
 
 ## Cómo funciona
 
-Un workflow de GitHub Actions ([`mirror.yml`](.github/workflows/mirror.yml)) se ejecuta cada 6 horas y también cuando cambia algo en `sources/manual/`, `sources/upstreams.toml` o `scripts/`:
+Un workflow de GitHub Actions ([`mirror.yml`](.github/workflows/mirror.yml)) se ejecuta cada 6 horas y también cuando cambia algo en `sources/manual/`, `sources/upstreams.toml`, `scripts/`, `requirements.txt`, `payloads.schema.json` o el propio workflow:
 
 1. **discover** lee los catálogos de origen ([`sources/upstreams.toml`](sources/upstreams.toml)), los une por repo (`host/owner/repo`) y aplica las correcciones de [`sources/manual/overrides.toml`](sources/manual/overrides.toml). Si un catálogo de origen falla o pierde más del 30 % de sus entradas, se usa su última copia buena.
 2. **icons** genera [`icons.json`](icons.json), el catálogo de iconos que lee Payload Manager. Para cada payload coge el primero que encuentre: el `icon` de `overrides.toml`, el icono del mirror original o un `icon0.png`, `icon` o `logo` casi cuadrado del repo del payload (se mira una vez por semana). Si no hay ninguno, pone un icono de categoría dibujado con glifos de [Lucide](https://lucide.dev) (licencia ISC, ver [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)).

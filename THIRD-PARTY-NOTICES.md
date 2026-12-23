@@ -85,3 +85,18 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Payloads y logos de cada proyecto
+
+Los binarios de la Release `payloads-mirror` y los logos incrustados en `icons.json` son de sus
+autores y mantienen la licencia de su proyecto. La MIT de este repo no los cubre. El mirror no
+comprueba esas licencias.
+
+- El autor y el repo de origen de cada payload están en `payloads.json` (`author` y `source`), y su
+  versión en `version`.
+- `sources/icon-state.json` dice de dónde sale cada icono: `auto` es el logo del repo del payload,
+  `upstream` es el del mirror original de
+  [itsPLK](https://github.com/itsPLK/ps5-payloads-mirror) y `fallback` es el dibujo propio con
+  glifos de Lucide.
+
+Si eres autor y quieres que se retire algo, abre una issue.
