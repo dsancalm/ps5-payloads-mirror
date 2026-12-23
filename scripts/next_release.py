@@ -21,7 +21,7 @@ FOOTER = (
 
 
 def run(*args: str) -> str:
-    return subprocess.run(args, check=True, capture_output=True, text=True, encoding="utf-8").stdout
+    return subprocess.run(args, check=True, stdout=subprocess.PIPE, text=True, encoding="utf-8").stdout
 
 
 def last_tag() -> str | None:
@@ -76,7 +76,7 @@ def main(notes_path: str) -> None:
     # En Actions, checkout deja origin/main en el commit de la ejecución: hay que volver a pedirlo.
     run("git", "fetch", "--quiet", "--tags", "origin", "+main:refs/remotes/origin/main")
     if commits("HEAD..origin/main"):  # se ha relanzado una ejecución vieja
-        print("main tiene cambios más nuevos: el borrador lo prepara su ejecución.", file=sys.stderr)
+        print("main tiene cambios más nuevos: la versión la publica su ejecución.", file=sys.stderr)
         return
     tag = last_tag()
     release = next_release(tag, titles_since(tag)) if tag else (FIRST, "Primera release con número de versión.")

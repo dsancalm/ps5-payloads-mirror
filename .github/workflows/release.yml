@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 concurrency:
-  # Los borradores, de uno en uno y en orden; lo de una release publicada no espera ni se descarta.
-  group: release-${{ github.event_name == 'release' && github.run_id || 'borrador' }}
+  # Las versiones, de una en una y en orden; lo de una release ya publicada no espera ni se descarta.
+  group: release-${{ github.event_name == 'release' && github.run_id || 'version' }}
   cancel-in-progress: false
 
 jobs:
@@ -19,7 +19,7 @@ jobs:
     if: github.event_name == 'push'
     uses: ./.github/workflows/verify.yml
 
-  borrador:
+  publicar:
     needs: tests
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -33,27 +33,33 @@ jobs:
         with:
           fetch-depth: 0 # hacen falta los tags y los commits desde el último
 
-      - name: Crear o actualizar el borrador
-        # El tag lo crea GitHub al publicar el borrador, en el commit de --target.
+      - name: Publicar la versión como pre-release
+        # Se monta en un borrador y se publica al final, ya completa: ahí crea GitHub el tag, en el commit de --target.
         run: |
           version=$(python3 scripts/next_release.py "$RUNNER_TEMP/notas.md")
-          if [ -z "$version" ]; then echo "Sin borrador nuevo."; exit 0; fi
+          if [ -z "$version" ]; then echo "Sin versión nueva."; exit 0; fi
           asset="$RUNNER_TEMP/ps5-payloads-mirror.tar.gz"
           git archive --prefix="ps5-payloads-mirror-$version/" -o "$asset" HEAD
           args=(--target "$GITHUB_SHA" --title "$version (incompleto, no publicar)" --notes-file "$RUNNER_TEMP/notas.md")
-          draft=$(gh release list --limit 100 --json tagName,isDraft \
-            --jq 'map(select(.isDraft and (.tagName | startswith("v"))))[0].tagName // empty')
+          # Autor y tag de los borradores de versiones. Los del bot son de una ejecución que no terminó: se aprovechan.
+          drafts=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq '.[] | select(.draft and (.tag_name | startswith("v"))) | "\(.author.login) \(.tag_name)"')
+          if grep -vE '^(github-actions\[bot\] .*)?$' <<< "$drafts"; then
+            # gh busca por tag y podría publicar el que no es.
+            echo "::error::Hay un borrador de versión hecho a mano. Bórralo y relanza esta ejecución."
+            exit 1
+          fi
+          draft=$(sed -n '1s/.* //p' <<< "$drafts")
           if [ -n "$draft" ]; then
             gh release edit "$draft" --tag "$version" "${args[@]}"
           else
             gh release create "$version" --draft "${args[@]}"
           fi
           gh release upload "$version" "$asset" --clobber
-          # El título bueno, al final: si algo falla antes, se ve que el borrador no está listo.
-          gh release edit "$version" --title "$version"
+          gh release edit "$version" --title "$version" --draft=false --prerelease
 
   latest:
-    # Al publicar una versión, GitHub la marca como «Latest» y /releases/latest dejaría de llevar a los payloads.
+    # Al pasar una versión a final, GitHub la marca como «Latest» y /releases/latest dejaría de llevar a los payloads.
     if: github.event_name == 'release' && github.event.release.tag_name != 'payloads-mirror'
     runs-on: ubuntu-latest
     timeout-minutes: 5

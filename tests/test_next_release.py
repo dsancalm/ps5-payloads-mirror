@@ -83,8 +83,8 @@ class NextReleaseTests(unittest.TestCase):
         with mock.patch("next_release.pr_title", return_value="fix: algo (#3)"):
             self.assertEqual(self.run_script()[1].count("(#3)"), 1)
 
-    def test_an_old_run_does_not_touch_the_draft(self):
-        # Relanzar la ejecución de un commit viejo devolvería el borrador, o una versión ya publicada, a ese código.
+    def test_an_old_run_does_not_publish(self):
+        # Relanzar la ejecución de un commit viejo publicaría una versión con código atrasado.
         self.git("tag", "v1.0.0")
         self.commit("fix: uno")
         self.git("branch", "viejo")
