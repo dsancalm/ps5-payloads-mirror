@@ -5,6 +5,21 @@
   "icons_url": "icons.json",
   "payloads": [
     {
+      "id": "welcomehubactivator",
+      "name": "WelcomeHubActivator",
+      "filename": "welcomehubactivator_v1.3.0.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/welcomehubactivator_v1.3.0.elf",
+      "source": "https://github.com/ghost1372/WelcomeHubActivator/releases",
+      "source_direct": "https://github.com/ghost1372/WelcomeHubActivator/releases/download/v1.3.0/WelcomeHubActivator-v1.3.0.elf",
+      "description": "A PS5 ELF payload that enables the Welcome Hub.",
+      "version": "v1.3.0",
+      "last_update": "2026-12-23",
+      "category": "Utilities & Tools",
+      "checksum": "fbceae7042add89f3432dccf1a715fd03dd0cda89fd9c7fb838b8cb6b6d62107",
+      "author": "ghost1372",
+      "icon_key": "c056a87a3134ccd14cecb017514c0cfe39d75b66518bd1f22e4309f427ef6d8e"
+    },
+    {
       "id": "recompstore",
       "name": "RecompStore",
       "filename": "recompstore_v4.0.0.elf",
@@ -33,6 +48,21 @@
       "checksum": "5ae0d798f855227233213d6eade4592f2c466d2173e7b0fcc07e877fd88255e7",
       "author": "phantomptr",
       "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0"
+    },
+    {
+      "id": "ps5-vicefx",
+      "name": "ps5-vicefx",
+      "filename": "ps5-vicefx_v1.1.0.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-vicefx_v1.1.0.elf",
+      "source": "https://github.com/windystrife/ps5-vicefx/releases",
+      "source_direct": "https://github.com/windystrife/ps5-vicefx/releases/download/v1.1.0/ps5-vicefx-1.1.0.elf",
+      "description": "ViceFX: FSR4 upscaling and frame generation for GTA VI on PS5 (fork of Swordpdf/ps5-mvfg)",
+      "version": "v1.1.0",
+      "last_update": "2026-12-23",
+      "category": "Utilities & Tools",
+      "checksum": "375bbdec04a0f8e4f695a705dfff9c6d157305de6acba8ab9e8edde3fe9be6e4",
+      "author": "windystrife",
+      "icon_key": "f2a87e982535206d728bebcd35162e4d52fe5827d22382127ab57a7236648dd9"
     },
     {
       "id": "ps5-dump-forge",
@@ -258,21 +288,6 @@
       "checksum": "5056adf7ee1a1d3b8d46aefec8ba660e63616b2ce6d9cae8fb5dceaca40a3b56",
       "author": "itsblurf",
       "icon_key": "a70cf8ec24e00969dc832395bd378be25ae43e54e3537450e3b599da68ad74a4"
-    },
-    {
-      "id": "ps5-vicefx",
-      "name": "ps5-vicefx",
-      "filename": "ps5-vicefx_v1.0.0_a1f9216b.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-vicefx_v1.0.0_a1f9216b.elf",
-      "source": "https://github.com/windystrife/ps5-vicefx/releases",
-      "source_direct": "https://github.com/windystrife/ps5-vicefx/releases/download/v1.0.0/ps5-vicefx-1.0.0.elf",
-      "description": "ViceFX: FSR4 upscaling and frame generation for GTA VI on PS5 (fork of Swordpdf/ps5-mvfg)",
-      "version": "v1.0.0",
-      "last_update": "2026-12-20",
-      "category": "Utilities & Tools",
-      "checksum": "a1f9216ba68a06be6af0c0767852184b9716e31ec3f2fef65e054606dc7a879f",
-      "author": "windystrife",
-      "icon_key": "f2a87e982535206d728bebcd35162e4d52fe5827d22382127ab57a7236648dd9"
     },
     {
       "id": "poords4",
@@ -1008,21 +1023,6 @@
       "checksum": "6223f0582937deab5a06ada24c1e3fb5f8261cdfb89708ddf0c16fb6869da084",
       "author": "tojala1998",
       "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
-    },
-    {
-      "id": "welcomehubactivator",
-      "name": "WelcomeHubActivator",
-      "filename": "welcomehubactivator_v1.2.0.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/welcomehubactivator_v1.2.0.elf",
-      "source": "https://github.com/ghost1372/WelcomeHubActivator/releases",
-      "source_direct": "https://github.com/ghost1372/WelcomeHubActivator/releases/download/v1.2.0/WelcomeHubActivator-v1.2.0.elf",
-      "description": "A PS5 ELF payload that enables the Welcome Hub.",
-      "version": "v1.2.0",
-      "last_update": "2026-10-23",
-      "category": "Utilities & Tools",
-      "checksum": "f989cc412ef782a01f394fe80cf8fc237970884ba90ce4fe4baac165c0b5a2a6",
-      "author": "ghost1372",
-      "icon_key": "c056a87a3134ccd14cecb017514c0cfe39d75b66518bd1f22e4309f427ef6d8e"
     },
     {
       "id": "ps5-homeassistant",

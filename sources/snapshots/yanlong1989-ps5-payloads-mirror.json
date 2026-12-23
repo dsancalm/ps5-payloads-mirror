@@ -135,8 +135,8 @@
       "description": "A PS5 ELF payload that enables the Welcome Hub.",
       "category": "Utilities & Tools",
       "asset_pattern": "^WelcomeHubActivator-v[^/]+\\.elf$",
-      "asset_hint": "WelcomeHubActivator-v1.2.0.elf",
-      "version_hint": "v1.2.0"
+      "asset_hint": "WelcomeHubActivator-v1.3.0.elf",
+      "version_hint": "v1.3.0"
     },
     {
       "key": "github.com/heni0xyz/ps5save",
@@ -369,8 +369,8 @@
       "description": "A toolkit for working with PS5 game dumps",
       "category": "Games",
       "asset_pattern": "^ps5-dump-forge-[^/]+-ps5\\.elf$",
-      "asset_hint": "ps5-dump-forge-0.7.1-ps5.elf",
-      "version_hint": "v0.7.1"
+      "asset_hint": "ps5-dump-forge-0.7.2-ps5.elf",
+      "version_hint": "v0.7.2"
     },
     {
       "key": "github.com/saawant12/orbit-play-ps5",

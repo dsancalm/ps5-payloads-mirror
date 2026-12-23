@@ -1395,18 +1395,18 @@
   },
   "ps5-vicefx": {
     "id": "ps5-vicefx",
-    "version": "v1.0.0",
-    "filename": "ps5-vicefx_v1.0.0_a1f9216b.elf",
-    "checksum": "a1f9216ba68a06be6af0c0767852184b9716e31ec3f2fef65e054606dc7a879f",
-    "size": 36543648,
-    "last_update": "2026-12-20",
-    "source_asset": "ps5-vicefx-1.0.0.elf",
-    "source_direct": "https://github.com/windystrife/ps5-vicefx/releases/download/v1.0.0/ps5-vicefx-1.0.0.elf",
+    "version": "v1.1.0",
+    "filename": "ps5-vicefx_v1.1.0.elf",
+    "checksum": "375bbdec04a0f8e4f695a705dfff9c6d157305de6acba8ab9e8edde3fe9be6e4",
+    "size": 37559584,
+    "last_update": "2026-12-23",
+    "source_asset": "ps5-vicefx-1.1.0.elf",
+    "source_direct": "https://github.com/windystrife/ps5-vicefx/releases/download/v1.1.0/ps5-vicefx-1.1.0.elf",
     "fingerprint": {
-      "asset_id": 915682279,
-      "size": 36543648,
-      "updated_at": "2026-12-21T12:09:19Z",
-      "url": "https://github.com/windystrife/ps5-vicefx/releases/download/v1.0.0/ps5-vicefx-1.0.0.elf"
+      "asset_id": 928350496,
+      "size": 37559584,
+      "updated_at": "2026-12-23T13:59:19Z",
+      "url": "https://github.com/windystrife/ps5-vicefx/releases/download/v1.1.0/ps5-vicefx-1.1.0.elf"
     },
     "prerelease": false
   },
@@ -1753,18 +1753,18 @@
   },
   "welcomehubactivator": {
     "id": "welcomehubactivator",
-    "version": "v1.2.0",
-    "filename": "welcomehubactivator_v1.2.0.elf",
-    "checksum": "f989cc412ef782a01f394fe80cf8fc237970884ba90ce4fe4baac165c0b5a2a6",
-    "size": 1103768,
-    "last_update": "2026-10-23",
-    "source_asset": "WelcomeHubActivator-v1.2.0.elf",
-    "source_direct": "https://github.com/ghost1372/WelcomeHubActivator/releases/download/v1.2.0/WelcomeHubActivator-v1.2.0.elf",
+    "version": "v1.3.0",
+    "filename": "welcomehubactivator_v1.3.0.elf",
+    "checksum": "fbceae7042add89f3432dccf1a715fd03dd0cda89fd9c7fb838b8cb6b6d62107",
+    "size": 1121120,
+    "last_update": "2026-12-23",
+    "source_asset": "WelcomeHubActivator-v1.3.0.elf",
+    "source_direct": "https://github.com/ghost1372/WelcomeHubActivator/releases/download/v1.3.0/WelcomeHubActivator-v1.3.0.elf",
     "fingerprint": {
-      "asset_id": 670262634,
-      "size": 1103768,
-      "updated_at": "2026-10-23T20:08:02Z",
-      "url": "https://github.com/ghost1372/WelcomeHubActivator/releases/download/v1.2.0/WelcomeHubActivator-v1.2.0.elf"
+      "asset_id": 927779899,
+      "size": 1121120,
+      "updated_at": "2026-12-23T12:01:03Z",
+      "url": "https://github.com/ghost1372/WelcomeHubActivator/releases/download/v1.3.0/WelcomeHubActivator-v1.3.0.elf"
     },
     "prerelease": false
   },
