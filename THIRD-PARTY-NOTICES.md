@@ -56,3 +56,48 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## ps5-payloads-atlas
+
+`scripts/commit-generated.sh` está adaptado de
+[lucaszhongsj/ps5-payloads-atlas](https://github.com/lucaszhongsj/ps5-payloads-atlas), con licencia MIT.
+Entró en este repo el 10-12-2026, sin apuntar de qué versión o commit salía. Su aviso:
+
+```
+MIT License
+
+Copyright (c) 2026 lucaszhongsj
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## Payloads y logos de cada proyecto
+
+Los binarios de la Release `payloads-mirror` y los logos incrustados en `icons.json` son de sus
+autores y mantienen la licencia de su proyecto. La MIT de este repo no los cubre. El mirror no
+comprueba esas licencias.
+
+- El autor y el repo de origen de cada payload están en `payloads.json` (`author` y `source`), y su
+  versión en `version`.
+- `sources/icon-state.json` dice de dónde sale cada icono: `auto` es el logo del repo del payload,
+  `upstream` es el del mirror original de
+  [itsPLK](https://github.com/itsPLK/ps5-payloads-mirror), `manual` es el de la URL puesta en
+  `sources/manual/overrides.toml` y `fallback` es el dibujo propio con glifos de Lucide.
+
+Si eres autor y quieres que se retire algo, abre una issue.

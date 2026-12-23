@@ -86,7 +86,7 @@ def build_outputs(paths: Paths) -> dict:
 BADGES = (
     "[![CI](https://img.shields.io/github/actions/workflow/status/{repo}/verify.yml?branch=main&label=CI)](https://github.com/{repo}/actions) "
     "![payloads](https://img.shields.io/badge/payloads-{published}-blue) "
-    "![{license}](https://img.shields.io/badge/{license}-MIT-green)"
+    "[![{license}](https://img.shields.io/github/license/{repo}?label={license})](LICENSE)"
 )
 README_TEXT = {
     "en": {

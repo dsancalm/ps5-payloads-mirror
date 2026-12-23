@@ -7,11 +7,11 @@
 
 [English](README.md) · **Español**
 
-<!-- BADGES_START -->
-[![CI](https://img.shields.io/github/actions/workflow/status/dsancalm/ps5-payloads-mirror/verify.yml?branch=main&label=CI)](https://github.com/dsancalm/ps5-payloads-mirror/actions) ![payloads](https://img.shields.io/badge/payloads-110-blue) ![licencia](https://img.shields.io/badge/licencia-MIT-green)
-<!-- BADGES_END -->
-
 Mirror de payloads para PS5. Junta en un solo catálogo los payloads de tres mirrors de la comunidad, mira cada 6 horas si sus autores han sacado versiones nuevas y guarda una copia verificada de cada binario en la [Release `payloads-mirror`](../../releases/tag/payloads-mirror).
+
+<!-- BADGES_START -->
+[![CI](https://img.shields.io/github/actions/workflow/status/dsancalm/ps5-payloads-mirror/verify.yml?branch=main&label=CI)](https://github.com/dsancalm/ps5-payloads-mirror/actions) ![payloads](https://img.shields.io/badge/payloads-110-blue) [![licencia](https://img.shields.io/github/license/dsancalm/ps5-payloads-mirror?label=licencia)](LICENSE)
+<!-- BADGES_END -->
 
 Repos de origen:
 
@@ -160,10 +160,10 @@ Cada entrada lleva su SHA-256, así que Payload Manager rechaza una descarga alt
 
 ## Cómo funciona
 
-Un workflow de GitHub Actions ([`mirror.yml`](.github/workflows/mirror.yml)) se ejecuta cada 6 horas y también cuando cambia algo en `sources/manual/`, `sources/upstreams.toml` o `scripts/`:
+Un workflow de GitHub Actions ([`mirror.yml`](.github/workflows/mirror.yml)) se ejecuta cada 6 horas y también cuando cambia algo en `sources/manual/`, `sources/upstreams.toml`, `scripts/`, `requirements.txt`, `payloads.schema.json` o el propio workflow:
 
 1. **discover** lee los catálogos de origen ([`sources/upstreams.toml`](sources/upstreams.toml)), los une por repo (`host/owner/repo`) y aplica las correcciones de [`sources/manual/overrides.toml`](sources/manual/overrides.toml). Si un catálogo de origen falla o pierde más del 30 % de sus entradas, se usa su última copia buena.
-2. **icons** genera [`icons.json`](icons.json), el catálogo de iconos que lee Payload Manager. Para cada payload coge el primero que encuentre: el `icon` de `overrides.toml`, el icono del mirror original o un `icon0.png`, `icon` o `logo` casi cuadrado del repo del payload (se mira una vez por semana). Si no hay ninguno, pone un icono de categoría dibujado con glifos de [Lucide](https://lucide.dev) (licencia ISC, ver [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
+2. **icons** genera [`icons.json`](icons.json), el catálogo de iconos que lee Payload Manager. Para cada payload coge el primero que encuentre: el `icon` de `overrides.toml`, el icono del mirror original o un `icon0.png`, `icon` o `logo` casi cuadrado del repo del payload (se mira una vez por semana). Si no hay ninguno, pone un icono de categoría dibujado con glifos de [Lucide](https://lucide.dev) (licencia ISC, ver [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)).
 3. **sync** busca la última release estable de cada autor, elige el fichero del payload, lo descarga, comprueba su SHA-256 con el que publica GitHub, lo sube a la Release y lo vuelve a comprobar. Solo entonces actualiza la entrada en `payloads.json`. Si dos fuentes dan exactamente el mismo binario, se publica una vez.
 4. **prune** borra de la Release los ficheros que el catálogo lleva 24 horas sin usar. No se borran al momento porque el catálogo se sirve con caché y la PS5 guarda el suyo.
 5. **render** rehace la tabla de este README y la del README en inglés. **validate** comprueba `payloads.json` contra [su esquema](payloads.schema.json). Si pasa, todo lo generado va en un solo commit, también `SHA256SUMS`, `mirror-health.json` y el estado de `sources/`. En `sources/` solo se tocan a mano `upstreams.toml` y `manual/`.
@@ -185,7 +185,7 @@ Cada payload es de su autor y mantiene su licencia. El enlace «Fuente» de cada
 
 ## Créditos y licencia
 
-El código de este repo es propio y va con licencia [MIT](LICENSE), salvo `scripts/commit-generated.sh`, que está adaptado de ps5-payloads-atlas y mantiene su aviso MIT. Ideas sacadas de otros proyectos:
+El código de este repo es propio y va con licencia [MIT](LICENSE), salvo `scripts/commit-generated.sh`, que está adaptado de ps5-payloads-atlas y mantiene su aviso MIT en [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Ideas sacadas de otros proyectos:
 
 - El catálogo agregado con correcciones manuales y la protección contra catálogos que encogen: [ps5-payloads-atlas](https://github.com/lucaszhongsj/ps5-payloads-atlas) (MIT).
 - La publicación verificada en dos fases: [yanlong1989/ps5-payloads-mirror](https://github.com/yanlong1989/ps5-payloads-mirror).

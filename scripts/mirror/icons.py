@@ -151,7 +151,7 @@ def image_to_icon(raw: bytes, strict: bool = False) -> str:
 
 
 # Glifos de Lucide (https://lucide.dev, lucide-static 1.93.0, licencia ISC: ver
-# THIRD_PARTY_NOTICES.md), copiados tal cual: rejilla de 24x24 y trazo 2.
+# THIRD-PARTY-NOTICES.md), copiados tal cual: rejilla de 24x24 y trazo 2.
 # Cada categoría: (color de fondo, contenido del <svg>), con el nombre del icono en Lucide al lado.
 _CATEGORY_ART = {
     "Utilities & Tools": (  # wrench
