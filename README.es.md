@@ -1,4 +1,9 @@
-# PS5 Payloads Mirror
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
+  <img src=".github/assets/banner-light.svg" alt="Banner de PS5 Payloads Mirror: una figura de píxeles naranja junto al nombre del proyecto">
+</picture>
+
+# <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-dark.svg"><img src=".github/assets/logo-light.svg" alt="Logo de PS5 Payloads Mirror" height="32"></picture> PS5 Payloads Mirror
 
 [English](README.md) · **Español**
 
