@@ -60,7 +60,8 @@ SOFTWARE.
 ## ps5-payloads-atlas
 
 `scripts/commit-generated.sh` está adaptado de
-[lucaszhongsj/ps5-payloads-atlas](https://github.com/lucaszhongsj/ps5-payloads-atlas), con licencia MIT:
+[lucaszhongsj/ps5-payloads-atlas](https://github.com/lucaszhongsj/ps5-payloads-atlas), con licencia MIT.
+Se adaptó el 10-12-2026. Entonces no se apuntó de qué versión o commit salía:
 
 ```
 MIT License
@@ -96,7 +97,7 @@ comprueba esas licencias.
   versión en `version`.
 - `sources/icon-state.json` dice de dónde sale cada icono: `auto` es el logo del repo del payload,
   `upstream` es el del mirror original de
-  [itsPLK](https://github.com/itsPLK/ps5-payloads-mirror) y `fallback` es el dibujo propio con
-  glifos de Lucide.
+  [itsPLK](https://github.com/itsPLK/ps5-payloads-mirror), `manual` es el de la URL puesta en
+  `sources/manual/overrides.toml` y `fallback` es el dibujo propio con glifos de Lucide.
 
 Si eres autor y quieres que se retire algo, abre una issue.
