@@ -2,6 +2,7 @@ name: Tests
 
 on:
   workflow_dispatch:
+  workflow_call: # lo usa release.yml
   pull_request:
   push:
     branches: [main]

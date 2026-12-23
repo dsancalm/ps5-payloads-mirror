@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ps5-payloads-mirror"
-version = "0.2.0"
+version = "0.0.0"  # la de verdad es el tag de cada release, que pone release.yml
 description = "Community PS5 payload catalog mirror and release synchronizer"
 readme = "README.md"
 requires-python = ">=3.11"
