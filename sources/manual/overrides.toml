@@ -38,9 +38,15 @@ asset_pattern = '^vrr-on\.elf$'  # vrr-probe.elf es un diagnóstico de solo lect
 
 ["github.com/dsancalm/ps5-force-120hz"]
 id = "force-120hz"
-name = "Force 120Hz"
+name = "Force-120Hz"
 description = "Forces 120 Hz video output in PS5 games when the display supports it. Does nothing else; not compatible with ps-patch-system running at the same time."
 asset_pattern = '^120hz-force\.elf$'  # sin la variante -debug
+
+["github.com/dsancalm/ps5-force-120hz"]
+id = "force-120hz-debug"
+name = "(Debug)-Force-120Hz"
+description = "(Debug) Forces 120 Hz video output in PS5 games when the display supports it. Does nothing else; not compatible with ps-patch-system running at the same time."
+asset_pattern = '^120hz-force-debug\.elf$'
 
 # Duplicados y ficheros equivocados.
 ["github.com/itsplk/ps5-payload-manager"]
