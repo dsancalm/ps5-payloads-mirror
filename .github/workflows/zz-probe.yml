@@ -1,0 +1,25 @@
+name: Prueba temporal de licencias
+on:
+  push:
+    branches: [claude/project-thread-8n7lid]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          time python scripts/mirror.py licenses
+          python scripts/mirror.py render
+          echo ==JSON; cat sources/licenses.json; echo ==END
+          python -c "import json;d=json.load(open('.cache/http-cache.json'));print(sum(len(json.dumps(v)) for v in d.values()),len(d))"
+          curl -s https://codeberg.org/api/v1/repos/elmonomalva0/any-pad-ps5 | head -c 6000
+          echo; curl -s https://codeberg.org/api/v1/version
