@@ -35,6 +35,21 @@
       "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0"
     },
     {
+      "id": "kraken-mount",
+      "name": "kraken-mount",
+      "filename": "kraken-mount_v0.6.2.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/kraken-mount_v0.6.2.elf",
+      "source": "https://github.com/quer3q/kraken-mount/releases",
+      "source_direct": "https://github.com/quer3q/kraken-mount/releases/download/v0.6.2/kraken-mount.elf",
+      "description": "Mounts PS5 game dumps from PKG, folders, and compressed images.",
+      "version": "v0.6.2",
+      "last_update": "2026-12-23",
+      "category": "Games",
+      "checksum": "ddad543c9ca071ec084b12cb677dc0f10804bccf965c09330f6bc3b9a203df84",
+      "author": "quer3q",
+      "icon_key": "2f3e6724de008b9a5db8d6ec44a976be35a30aa17cad7788a5e8a469f87f6a7e"
+    },
+    {
       "id": "garlic-worker",
       "name": "garlic-worker",
       "filename": "garlic-worker_v1.7.11.elf",
@@ -140,21 +155,6 @@
       "icon_key": "5ab5a0df9580b7ed460face021e302fe2c4496183699aeffc891232046288261"
     },
     {
-      "id": "kraken-mount",
-      "name": "kraken-mount",
-      "filename": "kraken-mount_v0.6.1.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/kraken-mount_v0.6.1.elf",
-      "source": "https://github.com/quer3q/kraken-mount/releases",
-      "source_direct": "https://github.com/quer3q/kraken-mount/releases/download/v0.6.1/kraken-mount.elf",
-      "description": "Mounts PS5 game dumps from PKG, folders, and compressed images.",
-      "version": "v0.6.1",
-      "last_update": "2026-12-22",
-      "category": "Games",
-      "checksum": "7fcc34278ff285a813abdcd068cf5b2e15a1fd6a97e9c808561ee6be7d0a640c",
-      "author": "quer3q",
-      "icon_key": "2f3e6724de008b9a5db8d6ec44a976be35a30aa17cad7788a5e8a469f87f6a7e"
-    },
-    {
       "id": "haul",
       "name": "Haul",
       "filename": "haul_v2.4.2.elf",
@@ -171,7 +171,7 @@
     },
     {
       "id": "force-120hz",
-      "name": "Force 120Hz",
+      "name": "Force-120Hz",
       "filename": "force-120hz_v2.0.0.elf",
       "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/force-120hz_v2.0.0.elf",
       "source": "https://github.com/dsancalm/ps5-force-120hz/releases",
@@ -181,6 +181,21 @@
       "last_update": "2026-12-22",
       "category": "Utilities & Tools",
       "checksum": "ab65ca2e0316bf8d9efd821b7b52437c1b806a2ff964bc09556d6da2679cab13",
+      "author": "dsancalm",
+      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+    },
+    {
+      "id": "force-120hz-debug",
+      "name": "(Debug)-Force-120Hz",
+      "filename": "force-120hz-debug_v2.0.0.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/force-120hz-debug_v2.0.0.elf",
+      "source": "https://github.com/dsancalm/ps5-force-120hz/releases",
+      "source_direct": "https://github.com/dsancalm/ps5-force-120hz/releases/download/v2.0.0/120hz-force-debug.elf",
+      "description": "(Debug) Forces 120 Hz video output in PS5 games when the display supports it. Does nothing else; not compatible with ps-patch-system running at the same time.",
+      "version": "v2.0.0",
+      "last_update": "2026-12-22",
+      "category": "Utilities & Tools",
+      "checksum": "958ca2a2b633f1573c192c570b7835a2762c9086b55db33a36ff3cdb6a4aad47",
       "author": "dsancalm",
       "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
     },

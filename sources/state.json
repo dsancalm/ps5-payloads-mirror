@@ -271,6 +271,23 @@
     },
     "prerelease": false
   },
+  "force-120hz-debug": {
+    "id": "force-120hz-debug",
+    "version": "v2.0.0",
+    "filename": "force-120hz-debug_v2.0.0.elf",
+    "checksum": "958ca2a2b633f1573c192c570b7835a2762c9086b55db33a36ff3cdb6a4aad47",
+    "size": 3654616,
+    "last_update": "2026-12-22",
+    "source_asset": "120hz-force-debug.elf",
+    "source_direct": "https://github.com/dsancalm/ps5-force-120hz/releases/download/v2.0.0/120hz-force-debug.elf",
+    "fingerprint": {
+      "asset_id": 921577219,
+      "size": 3654616,
+      "updated_at": "2026-12-22T12:44:04Z",
+      "url": "https://github.com/dsancalm/ps5-force-120hz/releases/download/v2.0.0/120hz-force-debug.elf"
+    },
+    "prerelease": false
+  },
   "freesync-vrr-unlock": {
     "id": "freesync-vrr-unlock",
     "version": "v1.3.7",
@@ -511,18 +528,18 @@
   },
   "kraken-mount": {
     "id": "kraken-mount",
-    "version": "v0.6.1",
-    "filename": "kraken-mount_v0.6.1.elf",
-    "checksum": "7fcc34278ff285a813abdcd068cf5b2e15a1fd6a97e9c808561ee6be7d0a640c",
-    "size": 7947952,
-    "last_update": "2026-12-22",
+    "version": "v0.6.2",
+    "filename": "kraken-mount_v0.6.2.elf",
+    "checksum": "ddad543c9ca071ec084b12cb677dc0f10804bccf965c09330f6bc3b9a203df84",
+    "size": 7947888,
+    "last_update": "2026-12-23",
     "source_asset": "kraken-mount.elf",
-    "source_direct": "https://github.com/quer3q/kraken-mount/releases/download/v0.6.1/kraken-mount.elf",
+    "source_direct": "https://github.com/quer3q/kraken-mount/releases/download/v0.6.2/kraken-mount.elf",
     "fingerprint": {
-      "asset_id": 922397821,
-      "size": 7947952,
-      "updated_at": "2026-12-22T15:33:41Z",
-      "url": "https://github.com/quer3q/kraken-mount/releases/download/v0.6.1/kraken-mount.elf"
+      "asset_id": 926954889,
+      "size": 7947888,
+      "updated_at": "2026-12-23T09:09:59Z",
+      "url": "https://github.com/quer3q/kraken-mount/releases/download/v0.6.2/kraken-mount.elf"
     },
     "prerelease": false
   },

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23T06:19:34+00:00",
+  "generated": "2026-12-23T10:22:00+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -18,8 +18,8 @@
     }
   ],
   "counts": {
-    "total": 120,
-    "active": 109,
+    "total": 121,
+    "active": 110,
     "excluded": 11
   },
   "sources": [
@@ -488,9 +488,29 @@
         "description": null,
         "asset_pattern": null
       },
-      "name": "Force 120Hz",
+      "name": "Force-120Hz",
       "description": "Forces 120 Hz video output in PS5 games when the display supports it. Does nothing else; not compatible with ps-patch-system running at the same time.",
       "asset_pattern": "^120hz-force\\.elf$",
+      "status": "active",
+      "category": "Utilities & Tools",
+      "author": "dsancalm"
+    },
+    {
+      "key": "github.com/dsancalm/ps5-force-120hz#debug",
+      "seen_in": [
+        "manual"
+      ],
+      "hints": [],
+      "source": "https://github.com/dsancalm/ps5-force-120hz/releases",
+      "id": "force-120hz-debug",
+      "overridden": {
+        "name": null,
+        "description": null,
+        "asset_pattern": null
+      },
+      "name": "(Debug)-Force-120Hz",
+      "description": "(Debug) Forces 120 Hz video output in PS5 games when the display supports it. Does nothing else; not compatible with ps-patch-system running at the same time.",
+      "asset_pattern": "^120hz-force-debug\\.elf$",
       "status": "active",
       "category": "Utilities & Tools",
       "author": "dsancalm"
@@ -2320,7 +2340,7 @@
       "hints": [
         {
           "asset": "kraken-mount.elf",
-          "version": "v0.6.1"
+          "version": "v0.6.2"
         },
         {
           "asset": "kraken-mount.elf",
