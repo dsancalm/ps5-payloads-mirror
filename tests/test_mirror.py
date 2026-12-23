@@ -364,8 +364,8 @@ class Workspace(unittest.TestCase):
     def setUp(self):
         self.tmp = tmpdir(self)
         (self.tmp / "sources" / "manual").mkdir(parents=True)
-        for readme in ("README.md", "README.es.md"):
-            shutil.copy(REPO_ROOT / readme, self.tmp / readme)
+        for name in ("README.md", "README.es.md", "THIRD-PARTY-NOTICES.md"):
+            shutil.copy(REPO_ROOT / name, self.tmp / name)
         (self.tmp / "sources" / "manual" / "additional.json").write_text("[]")
         self.paths = Paths(self.tmp)
         self.paths.upstreams.write_text(UPSTREAMS)

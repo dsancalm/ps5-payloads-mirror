@@ -77,6 +77,13 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/mirror.py prune --apply
 
+      - name: 3b. licenses (apuntar la licencia de cada repo)
+        # Un fallo aquí no frena el mirror: se conservan las licencias ya apuntadas.
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/mirror.py licenses
+
       - name: 4. render y commit
         # Publica lo que dejó sync aunque fallara (el job sigue en rojo).
         if: always() && steps.sync.outcome != 'skipped'
