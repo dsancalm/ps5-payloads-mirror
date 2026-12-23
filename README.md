@@ -5,7 +5,7 @@
 Mirror of PS5 payloads. It pulls the payloads from three community mirrors into one catalog, checks every 6 hours if their authors put out new versions, and keeps a verified copy of each binary in the [`payloads-mirror` Release](../../releases/tag/payloads-mirror).
 
 <!-- BADGES_START -->
-[![CI](https://img.shields.io/github/actions/workflow/status/dsancalm/ps5-payloads-mirror/verify.yml?branch=main&label=CI)](https://github.com/dsancalm/ps5-payloads-mirror/actions) ![payloads](https://img.shields.io/badge/payloads-110-blue) ![license](https://img.shields.io/badge/license-MIT-green)
+[![CI](https://img.shields.io/github/actions/workflow/status/dsancalm/ps5-payloads-mirror/verify.yml?branch=main&label=CI)](https://github.com/dsancalm/ps5-payloads-mirror/actions) ![payloads](https://img.shields.io/badge/payloads-110-blue) [![license](https://img.shields.io/github/license/dsancalm/ps5-payloads-mirror?label=license)](LICENSE)
 <!-- BADGES_END -->
 
 Source repos:
@@ -180,7 +180,7 @@ Each payload belongs to its author and keeps its own license. The "Source" link 
 
 ## Credits and license
 
-The code in this repo is original and under the [MIT](LICENSE) license, except `scripts/commit-generated.sh`, which is adapted from ps5-payloads-atlas and keeps its MIT notice. Ideas taken from other projects:
+The code in this repo is original and under the [MIT](LICENSE) license, except `scripts/commit-generated.sh`, which is adapted from ps5-payloads-atlas and keeps its MIT notice in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Ideas taken from other projects:
 
 - The aggregated catalog with manual fixes, and the protection against catalogs that shrink: [ps5-payloads-atlas](https://github.com/lucaszhongsj/ps5-payloads-atlas) (MIT).
 - Two-phase verified publishing: [yanlong1989/ps5-payloads-mirror](https://github.com/yanlong1989/ps5-payloads-mirror).

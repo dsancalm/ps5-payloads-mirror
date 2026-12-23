@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Adaptado del paso de commit de lucaszhongsj/ps5-payloads-atlas
 # (https://github.com/lucaszhongsj/ps5-payloads-atlas), MIT License,
-# Copyright (c) 2026 lucaszhongsj. Ver el aviso completo en LICENSE.
+# Copyright (c) 2026 lucaszhongsj. Ver el aviso completo en THIRD-PARTY-NOTICES.md.
 # Publica en main los ficheros generados. Si main avanzó mientras tanto (por
 # ejemplo, una edición manual de sources/manual/), rehace el commit encima del
 # main nuevo copiando los ficheros generados: son instantáneas, no diffs.
