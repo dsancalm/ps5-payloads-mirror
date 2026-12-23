@@ -20,6 +20,21 @@
       "icon_key": "c056a87a3134ccd14cecb017514c0cfe39d75b66518bd1f22e4309f427ef6d8e"
     },
     {
+      "id": "shadowmountplus",
+      "name": "ShadowMountPlus",
+      "filename": "shadowmountplus_1.7beta13a.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/shadowmountplus_1.7beta13a.elf",
+      "source": "https://github.com/drakmor/ShadowMountPlus/releases",
+      "source_direct": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.7beta13a/ShadowMountPlus_1.7beta13a.zip",
+      "description": "A fully automated, background 'Auto-Mounter' payload for Jailbroken PlayStation 5 consoles.",
+      "version": "1.7beta13a",
+      "last_update": "2026-12-23",
+      "category": "Games",
+      "checksum": "e1a3e3ef181c361ad70a137a259103ebf2ac53bc2e2e8350315eebd2cda234af",
+      "author": "drakmor",
+      "icon_key": "2d83b692b57d424d0165cad9be37d9e0abe47a17dca0d7c6b9c05c30c4a0ab90"
+    },
+    {
       "id": "recompstore",
       "name": "RecompStore",
       "filename": "recompstore_v4.0.0.elf",
@@ -52,15 +67,15 @@
     {
       "id": "ps5-vicefx",
       "name": "ps5-vicefx",
-      "filename": "ps5-vicefx_v1.1.0.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-vicefx_v1.1.0.elf",
+      "filename": "ps5-vicefx_v1.1.1.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-vicefx_v1.1.1.elf",
       "source": "https://github.com/windystrife/ps5-vicefx/releases",
-      "source_direct": "https://github.com/windystrife/ps5-vicefx/releases/download/v1.1.0/ps5-vicefx-1.1.0.elf",
+      "source_direct": "https://github.com/windystrife/ps5-vicefx/releases/download/v1.1.1/ps5-vicefx-1.1.1.elf",
       "description": "ViceFX: FSR4 upscaling and frame generation for GTA VI on PS5 (fork of Swordpdf/ps5-mvfg)",
-      "version": "v1.1.0",
+      "version": "v1.1.1",
       "last_update": "2026-12-23",
       "category": "Utilities & Tools",
-      "checksum": "375bbdec04a0f8e4f695a705dfff9c6d157305de6acba8ab9e8edde3fe9be6e4",
+      "checksum": "07734e8a01cb8efa04409abaf1ca3e3e709056989782c87aecd25b3b5dbc5fae",
       "author": "windystrife",
       "icon_key": "f2a87e982535206d728bebcd35162e4d52fe5827d22382127ab57a7236648dd9"
     },
@@ -138,21 +153,6 @@
       "checksum": "18abbee9eb4b72bae6858fa64c327fb18b18f4cfc11ab6a722990c23c3c506f6",
       "author": "HSgod",
       "icon_key": "15077edac3d26a56e243b0cfd672d3308d3ff2f8e477cc97aa74704c5faf76d4"
-    },
-    {
-      "id": "shadowmountplus",
-      "name": "ShadowMountPlus",
-      "filename": "shadowmountplus_1.7beta13.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/shadowmountplus_1.7beta13.elf",
-      "source": "https://github.com/drakmor/ShadowMountPlus/releases",
-      "source_direct": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.7beta13/ShadowMountPlus_1.7beta13.zip",
-      "description": "A fully automated, background 'Auto-Mounter' payload for Jailbroken PlayStation 5 consoles.",
-      "version": "1.7beta13",
-      "last_update": "2026-12-22",
-      "category": "Games",
-      "checksum": "726728b27aa1954e6bc1bf5a7559da0c5c7981abc890cb517c219700ceab37cb",
-      "author": "drakmor",
-      "icon_key": "2d83b692b57d424d0165cad9be37d9e0abe47a17dca0d7c6b9c05c30c4a0ab90"
     },
     {
       "id": "ps5_appcache_remove",
