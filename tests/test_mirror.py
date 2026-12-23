@@ -27,7 +27,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from mirror import discover, github, icons, outputs, published, slots, sync, util
+from mirror import discover, github, icons, licenses, outputs, published, slots, sync, util
 from mirror.__main__ import main as mirror_main
 from mirror.http import Http, HttpError
 from mirror.paths import DEFAULT_CATEGORY, MAX_DOWNLOAD, RELEASE_TAG, REPO, Paths
@@ -364,8 +364,8 @@ class Workspace(unittest.TestCase):
     def setUp(self):
         self.tmp = tmpdir(self)
         (self.tmp / "sources" / "manual").mkdir(parents=True)
-        for readme in ("README.md", "README.es.md"):
-            shutil.copy(REPO_ROOT / readme, self.tmp / readme)
+        for name in ("README.md", "README.es.md", "THIRD-PARTY-NOTICES.md"):
+            shutil.copy(REPO_ROOT / name, self.tmp / name)
         (self.tmp / "sources" / "manual" / "additional.json").write_text("[]")
         self.paths = Paths(self.tmp)
         self.paths.upstreams.write_text(UPSTREAMS)
@@ -491,7 +491,7 @@ class UnitTests(unittest.TestCase):
         with patch("sys.stdout", io.StringIO()) as out:
             self.assertEqual(mirror_main(["generated-files"]), 0)
         listed = out.getvalue().split()
-        for name in ("payloads.json", "icons.json", "README.md", "sources/catalog.json", "sources/retired.json"):
+        for name in ("payloads.json", "icons.json", "README.md", "sources/catalog.json", "sources/licenses.json"):
             self.assertIn(name, listed)
         self.assertNotIn("reports/sync-report.json", listed)
 
@@ -1069,6 +1069,111 @@ class FailureTrackingTests(Workspace):
         self.assertEqual((self.failures(), util.read_json(self.paths.state, {})), ({}, {}))
 
 
+class LicenseTests(Workspace):
+    """Cada repo publicado tiene su licencia apuntada, y uno sin licencia clara avisa sin dejar de publicarse."""
+
+    API = "https://api.github.com/repos/a/"
+
+    def setUp(self):
+        super().setUp()
+        urls = [f"https://github.com/a/{name}" for name in ("mit", "none", "odd")] + ["https://forge.example/a/gitea"]
+        self.orig = {"payloads": [{"name": u.rsplit("/", 1)[1], "source": u} for u in urls]}
+        self.discover_with(self.orig)
+        self.publish_copies(dict.fromkeys(("mit", "none", "odd", "gitea"), "2026-12-01"))
+        self.http = FakeHttp()
+        self.http.json_routes = {
+            self.API + "mit": {"license": {"spdx_id": "MIT"}},
+            self.API + "none": {"license": None},
+            self.API + "odd": {"license": {"spdx_id": "NOASSERTION"}},
+            "https://forge.example/api/v1/repos/a/gitea": {"licenses": ["Apache-2.0", "MIT"]},
+        }
+
+    def run_step(self):
+        licenses.licenses(self.paths, self.http, open_issue=True, issues=self.http.issues)
+        return {k.rsplit("/", 1)[1]: e["license"] for k, e in util.read_json(self.paths.licenses, {}).items()}
+
+    def rows(self):
+        outputs.render(self.paths)
+        lines = self.paths.notices.read_text().split("<!-- LICENSES_START -->")[1].splitlines()
+        return {line.split("]")[0].strip("| ["): line for line in lines if line.startswith("| [")}
+
+    def test_each_license_is_listed_and_the_unclear_ones_open_one_issue(self):
+        self.assertEqual(
+            self.run_step(), {"mit": "MIT", "none": "NONE", "odd": "NOASSERTION", "gitea": "Apache-2.0, MIT"}
+        )
+        self.run_step()
+        [issue] = self.http.issues.opened
+        self.assertIn("| none | https://github.com/a/none | Sin licencia |", issue["body"])
+        self.assertIn("| odd | https://github.com/a/odd | Desconocida |", issue["body"])
+        self.assertNotIn("a/mit", issue["body"])
+        rows = self.rows()
+        self.assertIn("| MIT |", rows["mit"])
+        self.assertIn("| Sin licencia |", rows["none"])
+        self.assertIn("4 payloads, 2 de ellos sin licencia", self.paths.notices.read_text())
+        self.assertEqual(sorted(self.published_ids()), ["gitea", "mit", "none", "odd"])  # avisar no es excluir
+
+    def test_the_issue_is_retried_and_a_new_repo_without_license_opens_another(self):
+        self.http.issues.fail_next = True
+        self.run_step()
+        self.assertEqual(self.http.issues.opened, [])
+        self.run_step()
+        self.http.json_routes[self.API + "mit"] = {"license": None}  # el autor la quita
+        self.run_step()
+        first, second = self.http.issues.opened
+        self.assertIn("(2)", first["title"])
+        self.assertIn("a/mit", second["body"])
+        self.assertNotIn("a/none", second["body"])
+
+    def test_a_repo_that_cannot_be_read_keeps_its_license(self):
+        self.run_step()
+        for status in (404, 503):  # borrado o caído: su copia se sigue publicando con la licencia que tenía
+            self.http.json_routes[self.API + "mit"] = HttpError(status, "x")
+            self.assertEqual(self.run_step()["mit"], "MIT")
+
+    def test_never_read_repo_is_unknown_if_gone_and_pending_if_down(self):
+        self.http.json_routes[self.API + "mit"] = HttpError(404, "x")
+        self.http.json_routes[self.API + "none"] = HttpError(503, "x")
+        found = self.run_step()
+        self.assertEqual((found["mit"], found.get("none")), ("NOASSERTION", None))
+        self.assertNotIn("a/none", self.http.issues.opened[0]["body"])  # aún no se sabe
+        self.assertIn("| Sin comprobar |", self.rows()["none"])
+
+    def test_a_manual_license_wins(self):
+        self.add_override('["github.com/a/none"]\nlicense = "GPL-3.0-or-later"')
+        self.discover_with(self.orig)
+        self.assertEqual(self.run_step()["none"], "GPL-3.0-or-later")
+
+    def test_no_issue_is_opened_unless_asked(self):
+        licenses.licenses(self.paths, self.http, issues=self.http.issues)
+        self.assertEqual(self.http.issues.opened, [])
+        self.run_step()  # y no cuenta como avisado
+        self.assertEqual(len(self.http.issues.opened), 1)
+
+    def test_the_list_says_where_each_logo_comes_from(self):
+        origins = {"mit": "auto", "none": "upstream", "odd": "auto"}
+        icon_state = {f"github.com/a/{name}": {"origin": origin, "key": name} for name, origin in origins.items()}
+        util.write_json(self.paths.icon_state, icon_state)
+        document = util.read_json(self.paths.payloads, {})
+        for item in document["payloads"]:
+            # El de `odd` no es el apuntado: build_outputs le puso el de su categoría. `gitea` va sin icono.
+            item["icon_key"] = {"mit": "mit", "none": "none", "odd": "otro"}.get(item["id"])
+        util.write_json(self.paths.payloads, document)
+        logos = {name: row.rsplit("|", 2)[1].strip() for name, row in self.rows().items()}
+        self.assertEqual(
+            logos, {"mit": "de su repo", "none": "del mirror original", "odd": "dibujo propio", "gitea": "—"}
+        )
+
+    def test_a_forge_that_gives_no_usable_license_is_unknown(self):
+        for body in (
+            {},
+            {"licenses": ["MIT | [x](http://evil)"]},
+            {"licenses": "MIT"},
+            {"licenses": []},
+        ):  # Forgejo no manda el campo
+            self.http.json_routes["https://forge.example/api/v1/repos/a/gitea"] = body
+            self.assertEqual(self.run_step()["gitea"], "NOASSERTION")
+
+
 class ReleaseChoiceTests(unittest.TestCase):
     def test_skips_drafts_and_prereleases_unless_tracked(self):
         url = gh_api("o/r")
@@ -1153,9 +1258,8 @@ class HealthTests(Workspace):
         self.assertEqual([p["id"] for p in self.publish_copies(days)], ["b", "c", "a"])
 
     def test_render_stats_include_icon_coverage(self):
-        item = dict(
-            name="One", version="v1", last_update="2026-12-01", source="s", url="u", icon_key="k", category="Tools"
-        )
+        item = dict(id="one", name="One", author="o", version="v1", last_update="2026-12-01", source="s", url="u")
+        item |= dict(icon_key="k", category="Tools")
         util.write_json(self.paths.payloads, {"payloads": [item]})
         util.write_json(self.paths.catalog, {"counts": {"active": 1, "excluded": 0}})
         outputs.render(self.paths)
@@ -1813,6 +1917,8 @@ class CommitGeneratedTests(unittest.TestCase):
             self.run_in(tmp, "git", "clone", "-q", "origin.git", clone)
         readme = human / "README.md"
         readme.write_text("Prosa nueva.\n" + readme.read_text())
+        notices = human / "THIRD-PARTY-NOTICES.md"
+        notices.write_text("Aviso nuevo.\n" + notices.read_text())
         self.run_in(human, "git", "-c", "user.name=h", "-c", "user.email=h@x", "commit", "-qam", "prosa")
         self.run_in(human, "git", "push", "-q", "origin", "main")
         health = json.loads((runner / "mirror-health.json").read_text())
@@ -1827,6 +1933,9 @@ class CommitGeneratedTests(unittest.TestCase):
         final = (tmp / "final" / "README.md").read_text()
         self.assertTrue(final.startswith("Prosa nueva.\n"))
         self.assertNotIn(gone, final)
+        notices = (tmp / "final" / "THIRD-PARTY-NOTICES.md").read_text()
+        self.assertTrue(notices.startswith("Aviso nuevo.\n"))
+        self.assertNotIn("[" + gone.strip("*") + "](", notices)
         self.assertIn("2099-01-01", (tmp / "final" / "mirror-health.json").read_text())
 
 

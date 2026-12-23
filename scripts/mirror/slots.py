@@ -13,7 +13,7 @@ from .paths import DEFAULT_CATEGORY, Paths
 # nombre que es un número rompería el resto del pipeline.
 STRING_FIELDS = ("name", "description", "category", "icon_key", "author", "asset_pattern", "extract_file")
 BOOL_FIELDS = ("include_prereleases",)
-OVERRIDE_FIELDS = ("id",) + STRING_FIELDS + BOOL_FIELDS
+OVERRIDE_FIELDS = ("id", "license") + STRING_FIELDS + BOOL_FIELDS
 
 
 def valid_field(name: str, value) -> bool:

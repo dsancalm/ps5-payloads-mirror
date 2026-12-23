@@ -1,4 +1,4 @@
-"""Salidas generadas: `payloads.json`, `SHA256SUMS`, README, `prune`, `health` y `validate`."""
+"""Salidas generadas: `payloads.json`, `SHA256SUMS`, README, THIRD-PARTY-NOTICES.md, `prune`, `health` y `validate`."""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ from datetime import datetime
 from . import published, util
 from .github import download_url
 from .icons import IconStore, category_fallback_icon
+from .licenses import LABELS
 from .paths import DEFAULT_CATEGORY, FAILURE_WARN_THRESHOLD, HEALTH_REFRESH_DAYS, PRUNE_GRACE_HOURS, REPO, Paths
 
 ICON_COVERAGE_WARN = 0.95  # por debajo, `validate` avisa (no es un error)
@@ -127,6 +128,39 @@ def replace_block(content: str, start: str, end: str, body: str) -> str:
     return pattern.sub(lambda _: f"{start}\n{body}\n{end}", content, count=1)
 
 
+LOGO_ORIGIN = {
+    "auto": "de su repo",
+    "upstream": "del mirror original",
+    "manual": "de la URL de `overrides.toml`",
+    "fallback": "dibujo propio",
+}
+
+
+def license_table(paths: Paths, items: list[dict]) -> str:
+    state = util.read_json(paths.licenses, {})
+    icon_state = util.read_json(paths.icon_state, {})
+    keys = {s["id"]: s["key"] for s in util.read_json(paths.catalog, {}).get("sources", [])}
+    rows, unclear = [], 0
+    for item in sorted(items, key=lambda i: i["name"].lower()):
+        found = state.get(util.source_key(item["source"]), {}).get("license")
+        unclear += found is None or found in LABELS
+        icon = icon_state.get(keys.get(item["id"]), {})
+        # Si no coincide, build_outputs ha puesto el de su categoría.
+        origin = icon.get("origin") if icon.get("key") == item.get("icon_key") else "fallback"
+        rows.append(
+            f"| [{util.cell(item['name'], 60)}]({item['source']}) | `{util.cell(item['version'], 40)}` | "
+            f"{util.cell(item['author'], 40)} | {LABELS.get(found, found) or 'Sin comprobar'} | "
+            f"{LOGO_ORIGIN[origin] if item.get('icon_key') else '—'} |"
+        )
+    header = [
+        f"{len(items)} payloads, {unclear} de ellos sin licencia, con licencia desconocida o sin comprobar.",
+        "",
+        "| Payload | Versión | Autor | Licencia | Logo |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+    return "\n".join(header + rows)
+
+
 def render(paths: Paths) -> None:
     document = util.read_json(paths.payloads, {"payloads": []})
     items = document["payloads"]
@@ -146,6 +180,9 @@ def render(paths: Paths) -> None:
         content = replace_block(content, "<!-- STATS_START -->", "<!-- STATS_END -->", stats)
         content = replace_block(content, "<!-- PAYLOADS_START -->", "<!-- PAYLOADS_END -->", payload_table(items, lang))
         util.log(f"render: {readme.name} " + ("actualizado" if util.write_text(readme, content) else "sin cambios"))
+    notices = paths.notices.read_text(encoding="utf-8")
+    table = license_table(paths, items)
+    util.write_text(paths.notices, replace_block(notices, "<!-- LICENSES_START -->", "<!-- LICENSES_END -->", table))
 
 
 def prune(paths: Paths, release, apply: bool, grace_hours: float = PRUNE_GRACE_HOURS) -> list[str]:

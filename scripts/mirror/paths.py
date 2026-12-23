@@ -31,11 +31,13 @@ class Paths:
         self.catalog = sources / "catalog.json"
         self.state = sources / "state.json"
         self.icon_state = sources / "icon-state.json"
+        self.licenses = sources / "licenses.json"
         self.retired = sources / "retired.json"
         self.failure_state = sources / "failure-state.json"
         self.payloads = root / "payloads.json"
         self.sums = root / "SHA256SUMS"
         self.readmes = {"en": root / "README.md", "es": root / "README.es.md"}
+        self.notices = root / "THIRD-PARTY-NOTICES.md"
         self.health = root / "mirror-health.json"
         self.icons = root / "icons.json"
         self.sync_report = root / "reports" / "sync-report.json"  # efímero (no se publica): lo lee `health`
@@ -49,6 +51,7 @@ class Paths:
             self.payloads,
             self.icons,
             *self.readmes.values(),
+            self.notices,
             self.sums,
             self.health,
             self.retired,
@@ -56,5 +59,6 @@ class Paths:
             self.catalog,
             self.state,
             self.icon_state,
+            self.licenses,
             self.snapshots,
         ]

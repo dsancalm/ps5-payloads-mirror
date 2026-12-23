@@ -166,7 +166,8 @@ Un workflow de GitHub Actions ([`mirror.yml`](.github/workflows/mirror.yml)) se 
 2. **icons** genera [`icons.json`](icons.json), el catálogo de iconos que lee Payload Manager. Para cada payload coge el primero que encuentre: el `icon` de `overrides.toml`, el icono del mirror original o un `icon0.png`, `icon` o `logo` casi cuadrado del repo del payload (se mira una vez por semana). Si no hay ninguno, pone un icono de categoría dibujado con glifos de [Lucide](https://lucide.dev) (licencia ISC, ver [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)).
 3. **sync** busca la última release estable de cada autor, elige el fichero del payload, lo descarga, comprueba su SHA-256 con el que publica GitHub, lo sube a la Release y lo vuelve a comprobar. Solo entonces actualiza la entrada en `payloads.json`. Si dos fuentes dan exactamente el mismo binario, se publica una vez.
 4. **prune** borra de la Release los ficheros que el catálogo lleva 24 horas sin usar. No se borran al momento porque el catálogo se sirve con caché y la PS5 guarda el suyo.
-5. **render** rehace la tabla de este README y la del README en inglés. **validate** comprueba `payloads.json` contra [su esquema](payloads.schema.json). Si pasa, todo lo generado va en un solo commit, también `SHA256SUMS`, `mirror-health.json` y el estado de `sources/`. En `sources/` solo se tocan a mano `upstreams.toml` y `manual/`.
+5. **licenses** apunta en [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) la licencia del repo de cada payload publicado. Si un repo no tiene licencia o no se reconoce, abre una issue, pero el payload sigue publicado.
+6. **render** rehace la tabla de este README, la del README en inglés y la lista de licencias. **validate** comprueba `payloads.json` contra [su esquema](payloads.schema.json). Si pasa, todo lo generado va en un solo commit, también `SHA256SUMS`, `mirror-health.json` y el estado de `sources/`. En `sources/` solo se tocan a mano `upstreams.toml` y `manual/`.
 
 Para probarlo en local necesitas Python 3.11 o superior y `pip install -r requirements.txt`. El paso `icons` necesita además `git`.
 
@@ -179,9 +180,9 @@ python -m unittest discover -s tests     # tests
 
 ## Qué se publica
 
-Solo payloads `.elf` o `.bin` de código abierto con releases en GitHub o Gitea. Las fuentes excluidas (duplicados o repos que ya no existen) y el motivo de cada una están en [`sources/manual/overrides.toml`](sources/manual/overrides.toml).
+Solo payloads `.elf` o `.bin` con releases en GitHub o Gitea. Las fuentes excluidas (duplicados o repos que ya no existen) y el motivo de cada una están en [`sources/manual/overrides.toml`](sources/manual/overrides.toml).
 
-Cada payload es de su autor y mantiene su licencia. El enlace «Fuente» de cada fila lleva a su código y a la release original. Con los iconos pasa lo mismo: son el logo de cada proyecto, sacado de su repo o del mirror original, y solo están para distinguir los payloads en Payload Manager. Si eres autor y quieres otro icono o ninguno, abre una issue. Lo que instales de terceros corre de tu cuenta.
+Cada payload es de su autor y mantiene su licencia. Están todas en [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md): la mayoría son de código abierto, pero algunos repos no tienen una licencia clara. El enlace «Fuente» de cada fila lleva a su repo y a la release original. Con los iconos pasa lo mismo: son el logo de cada proyecto, sacado de su repo o del mirror original, y solo están para distinguir los payloads en Payload Manager. Si eres autor y quieres otro icono o ninguno, abre una issue. Lo que instales de terceros corre de tu cuenta.
 
 ## Créditos y licencia
 

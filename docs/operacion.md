@@ -18,6 +18,14 @@ Los avisos solo llegan como issues de GitHub, no hay webhook. Por eso el workflo
 
 Si dos fuentes activas dan el mismo binario (mismo SHA-256), se publica solo una. Suele ser un repo renombrado que un origen sigue listando con el nombre viejo. Se queda la del repo que aloja de verdad el fichero y, si eso no decide, la que siguen más catálogos. La otra no se sube ni sale en `payloads.json`. Si el duplicado solo se ve al descargar (una fuente nueva o una versión nueva), se sube una vez y `prune` lo borra pasadas 24 h. El log lo apunta. Si el duplicado no va a cambiar, ponlo en `overrides.toml` con `skip = true`.
 
+## Licencias
+
+En cada ejecución, `licenses` pregunta a la API de GitHub o de Gitea la licencia del repo de cada payload publicado y la guarda en `sources/licenses.json`. La lista sale en [`THIRD-PARTY-NOTICES.md`](../THIRD-PARTY-NOTICES.md).
+
+- Si un repo no tiene licencia o no se reconoce, abre una issue, una vez por repo. El payload sigue publicado.
+- Si el autor la pone en otro sitio, apúntala en `overrides.toml` con `license = "MIT"` (el identificador SPDX que toque). Hace falta con Codeberg, porque su API no la da.
+- Si un repo desaparece o no responde, se queda la última licencia que se vio.
+
 ## Validación antes de publicar
 
 Si `sync` regeneró `payloads.json`, antes del commit `python scripts/mirror.py validate` lo comprueba contra [`payloads.schema.json`](../payloads.schema.json) y mira que cada `icon_key` exista en `icons.json`. Si algo falla no hay commit y `main` se queda con el catálogo anterior (los binarios ya subidos sí se quedan en la Release). Si menos del 95 % de los payloads tiene icono, solo avisa.

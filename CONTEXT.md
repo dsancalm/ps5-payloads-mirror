@@ -14,4 +14,5 @@
 - **Retirado**: un fichero de la Release que el catálogo publicado ya no usa (`sources/retired.json`). `prune` lo borra pasadas 24 h.
 - **Almacén de iconos**: `icons.json`, de clave a data URI. Tras cada publicación solo guarda los iconos publicados.
 - **Origen de un icono**: de dónde sale el icono, guardado en `sources/icon-state.json`. Puede ser `upstream` (el original), `auto` (encontrado en el repo), `manual` (la corrección `icon`) o `fallback` (el dibujo de su categoría).
+- **Licencia**: el identificador SPDX de la licencia del repo de una fuente publicada, guardado en `sources/licenses.json`. `NONE` es que el repo no tiene y `NOASSERTION` que no se sabe cuál es. Solo informa: no decide qué se publica.
 - **Snapshot**: la última copia buena de un origen (`sources/snapshots/`). Se usa si el origen falla o pierde más del 30 % de sus entradas (si tenía al menos 10).
