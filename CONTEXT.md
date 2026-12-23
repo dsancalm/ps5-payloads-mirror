@@ -8,6 +8,7 @@
 - **Huérfana**: una fuente que ningún origen lista ya (`seen_in: []`). Se conserva con su copia, salvo que solo la listara un origen ya quitado, o que estuviera excluida y ya no tenga `skip`.
 - **Copia** (record): lo que está en la Release para una fuente: fichero, versión y SHA-256. Se guarda en `sources/state.json` por id.
 - **Release del mirror**: la Release `payloads-mirror` de este repo, donde se suben los binarios.
+- **Release del código**: una Release con versión (`v1.2.3`) de los scripts y los workflows. No lleva payloads.
 - **Conjunto publicado**: las fuentes que salen en `payloads.json`, es decir, las activas con copia y sin duplicar a otra.
 - **Duplicado**: una fuente activa cuyo binario es idéntico al de otra. Se publica solo una de las dos.
 - **Retirado**: un fichero de la Release que el catálogo publicado ya no usa (`sources/retired.json`). `prune` lo borra pasadas 24 h.
