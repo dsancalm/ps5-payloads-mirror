@@ -35,6 +35,21 @@
       "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0"
     },
     {
+      "id": "ps5-dump-forge",
+      "name": "ps5-dump-forge",
+      "filename": "ps5-dump-forge_v0.7.2.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-dump-forge_v0.7.2.elf",
+      "source": "https://github.com/quer3q/ps5-dump-forge/releases",
+      "source_direct": "https://github.com/quer3q/ps5-dump-forge/releases/download/v0.7.2/ps5-dump-forge-0.7.2-ps5.elf",
+      "description": "A toolkit for working with PS5 game dumps",
+      "version": "v0.7.2",
+      "last_update": "2026-12-23",
+      "category": "Games",
+      "checksum": "43a309b0bd4494b31333f827d0f9442b49ad756e2beb5dede4d25400394bff14",
+      "author": "quer3q",
+      "icon_key": "5ab5a0df9580b7ed460face021e302fe2c4496183699aeffc891232046288261"
+    },
+    {
       "id": "kraken-mount",
       "name": "kraken-mount",
       "filename": "kraken-mount_v0.6.2.elf",
@@ -138,21 +153,6 @@
       "checksum": "256cea35bffa7e3135561af3dab61e6aa258e91ecd6b6b41348e9a5f382cd9f8",
       "author": "owendswang",
       "icon_key": "913addf010d2f20c451b452813163931b4635f45c3a0606120f15f22df6314dd"
-    },
-    {
-      "id": "ps5-dump-forge",
-      "name": "ps5-dump-forge",
-      "filename": "ps5-dump-forge_v0.7.1.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-dump-forge_v0.7.1.elf",
-      "source": "https://github.com/quer3q/ps5-dump-forge/releases",
-      "source_direct": "https://github.com/quer3q/ps5-dump-forge/releases/download/v0.7.1/ps5-dump-forge-0.7.1-ps5.elf",
-      "description": "A toolkit for working with PS5 game dumps",
-      "version": "v0.7.1",
-      "last_update": "2026-12-22",
-      "category": "Games",
-      "checksum": "c9147264f53b60c573c457e646c23573969280680a481a0cb7dfce1ef904a632",
-      "author": "quer3q",
-      "icon_key": "5ab5a0df9580b7ed460face021e302fe2c4496183699aeffc891232046288261"
     },
     {
       "id": "haul",
@@ -303,6 +303,21 @@
       "checksum": "dabe95f9c0fa91871bfbbafadc018eb7ce9ec049d612f4e9cb697c4fd2d122bb",
       "author": "GronedWaffel",
       "icon_key": "e8f5cb64f98694da10193ccd60af6ba81f036c16d7609b0804a471ee05415fb6"
+    },
+    {
+      "id": "ps5-fgng-lsfg4",
+      "name": "ps5-fgng (LSFG 4.0)",
+      "filename": "ps5-fgng-lsfg4_v1.0.0.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-fgng-lsfg4_v1.0.0.elf",
+      "source": "https://github.com/swordpdf/ps5-fgng/releases",
+      "source_direct": "https://github.com/Swordpdf/ps5-fgng/releases/download/v1.0.0/ps5-fg-ng-1.0.0-lsfg4.elf",
+      "description": "FGNG with Lossless Scaling 4.0 frame generation. Needs a pack you build on your PC with the release's fgng-lsfg4 kit.",
+      "version": "v1.0.0",
+      "last_update": "2026-12-19",
+      "category": "Utilities & Tools",
+      "checksum": "14d3dd14358d66d9eb28c3e7163890781738f6af61247ebde5f914cb271929a0",
+      "author": "swordpdf",
+      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
     },
     {
       "id": "ps5-fgng",
@@ -663,21 +678,6 @@
       "checksum": "43817f3d8bc7ab7fde0d38b042b16bd5593999ffca00cbcceef0d9efde087e43",
       "author": "itsplk",
       "icon_key": "450a56e0558f8df054e4b51487e370a87e88e139b354d435c64bb4eeaf593346"
-    },
-    {
-      "id": "ps5-mvfg",
-      "name": "ps5-mvfg",
-      "filename": "ps5-mvfg_v0.9.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-mvfg_v0.9.elf",
-      "source": "https://github.com/swordpdf/ps5-mvfg/releases",
-      "source_direct": "https://github.com/Swordpdf/ps5-mvfg/releases/download/v0.9/auto-mvfg120.elf",
-      "description": "Frame generation for PS5 games on a jailbroken PS5 or PS5 Pro: 30 → 60 and 40 → 120 fps, with an in-game menu",
-      "version": "v0.9",
-      "last_update": "2026-12-04",
-      "category": "Utilities & Tools",
-      "checksum": "b951778e8807ce9f00bb077ce418446aa9c10b4f4e3f8f6ddc8b99704ecd514e",
-      "author": "Swordpdf",
-      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
     },
     {
       "id": "ps5-disk-space-analyzer",

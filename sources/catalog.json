@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23T10:22:00+00:00",
+  "generated": "2026-12-23T10:39:25+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -18,9 +18,9 @@
     }
   ],
   "counts": {
-    "total": 121,
+    "total": 122,
     "active": 110,
-    "excluded": 11
+    "excluded": 12
   },
   "sources": [
     {
@@ -2596,6 +2596,26 @@
       "id": "ps5-fgng"
     },
     {
+      "key": "github.com/swordpdf/ps5-fgng#lsfg4",
+      "seen_in": [
+        "manual"
+      ],
+      "hints": [],
+      "source": "https://github.com/swordpdf/ps5-fgng/releases",
+      "id": "ps5-fgng-lsfg4",
+      "overridden": {
+        "name": null,
+        "description": null,
+        "asset_pattern": null
+      },
+      "name": "ps5-fgng (LSFG 4.0)",
+      "description": "FGNG with Lossless Scaling 4.0 frame generation. Needs a pack you build on your PC with the release's fgng-lsfg4 kit.",
+      "asset_pattern": "^ps5-fg-ng-[0-9.]+-lsfg4\\.elf$",
+      "status": "active",
+      "category": "Utilities & Tools",
+      "author": "swordpdf"
+    },
+    {
       "key": "github.com/swordpdf/ps5-mvfg",
       "seen_in": [],
       "hints": [
@@ -2612,7 +2632,8 @@
       "source": "https://github.com/swordpdf/ps5-mvfg/releases",
       "upstream_id": "ps5-mvfg",
       "id": "ps5-mvfg",
-      "status": "active"
+      "status": "excluded",
+      "reason": "renombrado a swordpdf/ps5-fgng, que ya se publica (issue #4)"
     },
     {
       "key": "github.com/techsociology/ps5_appcache_remove",

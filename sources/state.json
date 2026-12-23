@@ -1123,18 +1123,18 @@
   },
   "ps5-dump-forge": {
     "id": "ps5-dump-forge",
-    "version": "v0.7.1",
-    "filename": "ps5-dump-forge_v0.7.1.elf",
-    "checksum": "c9147264f53b60c573c457e646c23573969280680a481a0cb7dfce1ef904a632",
-    "size": 21630144,
-    "last_update": "2026-12-22",
-    "source_asset": "ps5-dump-forge-0.7.1-ps5.elf",
-    "source_direct": "https://github.com/quer3q/ps5-dump-forge/releases/download/v0.7.1/ps5-dump-forge-0.7.1-ps5.elf",
+    "version": "v0.7.2",
+    "filename": "ps5-dump-forge_v0.7.2.elf",
+    "checksum": "43a309b0bd4494b31333f827d0f9442b49ad756e2beb5dede4d25400394bff14",
+    "size": 21647144,
+    "last_update": "2026-12-23",
+    "source_asset": "ps5-dump-forge-0.7.2-ps5.elf",
+    "source_direct": "https://github.com/quer3q/ps5-dump-forge/releases/download/v0.7.2/ps5-dump-forge-0.7.2-ps5.elf",
     "fingerprint": {
-      "asset_id": 922282611,
-      "size": 21630144,
-      "updated_at": "2026-12-22T15:10:23Z",
-      "url": "https://github.com/quer3q/ps5-dump-forge/releases/download/v0.7.1/ps5-dump-forge-0.7.1-ps5.elf"
+      "asset_id": 927206634,
+      "size": 21647144,
+      "updated_at": "2026-12-23T10:02:48Z",
+      "url": "https://github.com/quer3q/ps5-dump-forge/releases/download/v0.7.2/ps5-dump-forge-0.7.2-ps5.elf"
     },
     "prerelease": false
   },
@@ -1186,6 +1186,23 @@
       "size": 1518800,
       "updated_at": "2026-12-19T19:50:28Z",
       "url": "https://github.com/Swordpdf/ps5-fgng/releases/download/v1.0.0/ps5-fg-ng-1.0.0.elf"
+    },
+    "prerelease": false
+  },
+  "ps5-fgng-lsfg4": {
+    "id": "ps5-fgng-lsfg4",
+    "version": "v1.0.0",
+    "filename": "ps5-fgng-lsfg4_v1.0.0.elf",
+    "checksum": "14d3dd14358d66d9eb28c3e7163890781738f6af61247ebde5f914cb271929a0",
+    "size": 1535352,
+    "last_update": "2026-12-19",
+    "source_asset": "ps5-fg-ng-1.0.0-lsfg4.elf",
+    "source_direct": "https://github.com/Swordpdf/ps5-fgng/releases/download/v1.0.0/ps5-fg-ng-1.0.0-lsfg4.elf",
+    "fingerprint": {
+      "asset_id": 907467063,
+      "size": 1535352,
+      "updated_at": "2026-12-19T19:50:28Z",
+      "url": "https://github.com/Swordpdf/ps5-fgng/releases/download/v1.0.0/ps5-fg-ng-1.0.0-lsfg4.elf"
     },
     "prerelease": false
   },
@@ -1254,23 +1271,6 @@
       "size": 180528,
       "updated_at": "2026-09-05T10:38:58Z",
       "url": "https://github.com/ps5-linux/ps5-linux-loader/releases/download/v2.5/ps5-linux-loader.elf"
-    },
-    "prerelease": false
-  },
-  "ps5-mvfg": {
-    "id": "ps5-mvfg",
-    "version": "v0.9",
-    "filename": "ps5-mvfg_v0.9.elf",
-    "checksum": "b951778e8807ce9f00bb077ce418446aa9c10b4f4e3f8f6ddc8b99704ecd514e",
-    "size": 23009112,
-    "last_update": "2026-12-04",
-    "source_asset": "auto-mvfg120.elf",
-    "source_direct": "https://github.com/Swordpdf/ps5-mvfg/releases/download/v0.9/auto-mvfg120.elf",
-    "fingerprint": {
-      "asset_id": 834277663,
-      "size": 23009112,
-      "updated_at": "2026-12-04T22:43:09Z",
-      "url": "https://github.com/Swordpdf/ps5-mvfg/releases/download/v0.9/auto-mvfg120.elf"
     },
     "prerelease": false
   },
