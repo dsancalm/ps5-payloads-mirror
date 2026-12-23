@@ -3,7 +3,7 @@
   <img src=".github/assets/banner-light.svg" alt="PS5 Payloads Mirror banner: an orange pixel figure next to the project name">
 </picture>
 
-# <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-dark.svg"><img src=".github/assets/logo-light.svg" alt="PS5 Payloads Mirror logo" height="32"></picture> PS5 Payloads Mirror
+# PS5 Payloads Mirror
 
 **English** · [Español](README.es.md)
 
