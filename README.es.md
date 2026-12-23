@@ -13,14 +13,6 @@ Mirror de payloads para PS5. Junta en un solo catálogo los payloads de tres mir
 [![CI](https://img.shields.io/github/actions/workflow/status/dsancalm/ps5-payloads-mirror/verify.yml?branch=main&label=CI)](https://github.com/dsancalm/ps5-payloads-mirror/actions) ![payloads](https://img.shields.io/badge/payloads-110-blue) [![licencia](https://img.shields.io/github/license/dsancalm/ps5-payloads-mirror?label=licencia)](LICENSE)
 <!-- BADGES_END -->
 
-Repos de origen:
-
-- [itsPLK/ps5-payloads-mirror](https://github.com/itsPLK/ps5-payloads-mirror) (el original)
-- [yanlong1989/ps5-payloads-mirror](https://github.com/yanlong1989/ps5-payloads-mirror)
-- [lucaszhongsj/ps5-payloads-atlas](https://github.com/lucaszhongsj/ps5-payloads-atlas)
-
-Si alguno añade un payload que aquí no está, entra en la siguiente ejecución y se abre una issue para revisarlo.
-
 ## Usarlo en Payload Manager
 
 En [Payload Manager](https://github.com/itsPLK/ps5-payload-manager) ve a **Settings → Manage Sources → Add Source** y pega:
@@ -160,6 +152,14 @@ Cada entrada lleva su SHA-256, así que Payload Manager rechaza una descarga alt
 
 ## Cómo funciona
 
+Los payloads salen de estos repos:
+
+- [itsPLK/ps5-payloads-mirror](https://github.com/itsPLK/ps5-payloads-mirror) (el original)
+- [yanlong1989/ps5-payloads-mirror](https://github.com/yanlong1989/ps5-payloads-mirror)
+- [lucaszhongsj/ps5-payloads-atlas](https://github.com/lucaszhongsj/ps5-payloads-atlas)
+
+Si alguno añade un payload que aquí no está, entra en la siguiente ejecución y se abre una issue para revisarlo.
+
 Un workflow de GitHub Actions ([`mirror.yml`](.github/workflows/mirror.yml)) se ejecuta cada 6 horas y también cuando cambia algo en `sources/manual/`, `sources/upstreams.toml`, `scripts/`, `requirements.txt`, `payloads.schema.json` o el propio workflow:
 
 1. **discover** lee los catálogos de origen ([`sources/upstreams.toml`](sources/upstreams.toml)), los une por repo (`host/owner/repo`) y aplica las correcciones de [`sources/manual/overrides.toml`](sources/manual/overrides.toml). Si un catálogo de origen falla o pierde más del 30 % de sus entradas, se usa su última copia buena.
@@ -169,20 +169,20 @@ Un workflow de GitHub Actions ([`mirror.yml`](.github/workflows/mirror.yml)) se 
 5. **licenses** apunta en [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) la licencia del repo de cada payload publicado. Si un repo no tiene licencia o no se reconoce, abre una issue, pero el payload sigue publicado.
 6. **render** rehace la tabla de este README, la del README en inglés y la lista de licencias. **validate** comprueba `payloads.json` contra [su esquema](payloads.schema.json). Si pasa, todo lo generado va en un solo commit, también `SHA256SUMS`, `mirror-health.json` y el estado de `sources/`. En `sources/` solo se tocan a mano `upstreams.toml` y `manual/`.
 
-Para probarlo en local necesitas Python 3.11 o superior y `pip install -r requirements.txt`. El paso `icons` necesita además `git`.
-
-```bash
-python scripts/mirror.py discover        # une los catálogos de origen
-python scripts/mirror.py icons           # copia y busca los iconos
-python scripts/mirror.py sync            # simulación: qué se actualizaría
-python -m unittest discover -s tests     # tests
-```
+Qué pasa cuando un payload falla, está duplicado o no tiene licencia está en [docs/operacion.md](docs/operacion.md). Los términos que usa el proyecto están en [CONTEXT.md](CONTEXT.md).
 
 ## Qué se publica
 
-Solo payloads `.elf` o `.bin` con releases en GitHub o Gitea. Las fuentes excluidas (duplicados o repos que ya no existen) y el motivo de cada una están en [`sources/manual/overrides.toml`](sources/manual/overrides.toml).
+Solo payloads `.elf` o `.bin` con releases en GitHub o Gitea. Las fuentes excluidas (duplicados, repos que ya no existen, releases sin payload y servidores que no dejan descargar desde GitHub Actions) y el motivo de cada una están en [`sources/manual/overrides.toml`](sources/manual/overrides.toml).
 
 Cada payload es de su autor y mantiene su licencia. Están todas en [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md): la mayoría son de código abierto, pero algunos repos no tienen una licencia clara. El enlace «Fuente» de cada fila lleva a su repo y a la release original. Con los iconos pasa lo mismo: son el logo de cada proyecto, sacado de su repo o del mirror original, y solo están para distinguir los payloads en Payload Manager. Si eres autor y quieres otro icono o ninguno, abre una issue. Lo que instales de terceros corre de tu cuenta.
+
+## Ayuda y contribuir
+
+- Dudas, fallos o payloads que faltan: abre una [issue](https://github.com/dsancalm/ps5-payloads-mirror/issues).
+- Para añadir un payload o cambiar el código: [CONTRIBUTING.md](CONTRIBUTING.md).
+- Fallos de seguridad: en privado, como dice [SECURITY.md](SECURITY.md).
+- Cambios de cada versión del código: en [Releases](https://github.com/dsancalm/ps5-payloads-mirror/releases).
 
 ## Créditos y licencia
 

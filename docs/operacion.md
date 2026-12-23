@@ -1,4 +1,6 @@
-# Fallos, avisos e iconos
+# Operación del mirror
+
+Qué hace el mirror cuando algo falla y cómo se publica. El flujo normal está en el [README](../README.es.md#cómo-funciona), los términos en [CONTEXT.md](../CONTEXT.md) y cómo preparar el entorno en [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## Payloads que fallan
 
@@ -26,17 +28,13 @@ En cada ejecución, `licenses` pregunta a la API de GitHub o de Gitea la licenci
 - Si el autor la pone en otro sitio, apúntala en `overrides.toml` con `license = "MIT"` (el identificador SPDX que toque). Hace falta con Codeberg, porque su API no la da.
 - Si un repo desaparece o no responde, se queda la última licencia que se vio.
 
-## Validación antes de publicar
-
-Si `sync` regeneró `payloads.json`, antes del commit `python scripts/mirror.py validate` lo comprueba contra [`payloads.schema.json`](../payloads.schema.json) y mira que cada `icon_key` exista en `icons.json`. Si algo falla no hay commit y `main` se queda con el catálogo anterior (los binarios ya subidos sí se quedan en la Release). Si menos del 95 % de los payloads tiene icono, solo avisa.
-
 ## Iconos
 
 Si no tiene un logo válido, el payload lleva el icono de su categoría. En `overrides.toml`, `icon = "<url>"` pone otro e `icon = false` lo quita.
 
-## Desarrollo
+## Validación antes de publicar
 
-`pip install -e '.[dev]'` y `pre-commit install`. Los términos están en [`CONTEXT.md`](../CONTEXT.md).
+Si `sync` regeneró `payloads.json`, antes del commit `python scripts/mirror.py validate` lo comprueba contra [`payloads.schema.json`](../payloads.schema.json) y mira que cada `icon_key` exista en `icons.json`. Si algo falla no hay commit y `main` se queda con el catálogo anterior (los binarios ya subidos sí se quedan en la Release). Si menos del 95 % de los payloads tiene icono, solo avisa.
 
 ## Releases del código
 
