@@ -5,6 +5,51 @@
   "icons_url": "icons.json",
   "payloads": [
     {
+      "id": "recompstore",
+      "name": "RecompStore",
+      "filename": "recompstore_v4.0.0.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/recompstore_v4.0.0.elf",
+      "source": "https://github.com/elripalda/recompstore/releases",
+      "source_direct": "https://github.com/elripalda/RecompStore/releases/download/v4.0.0/RecompStore-Installer.elf",
+      "description": "RecompStore: the free homebrew app store for jailbroken PS5. Installs and updates recompiled game ports, emulators, apps and tools from the console. Bring your own disc.",
+      "version": "v4.0.0",
+      "last_update": "2026-12-23",
+      "category": "Utilities & Tools",
+      "checksum": "303147da8ba5483538c870b206cfe0bf4cb0c82974a5afc88e630f614cd42745",
+      "author": "elripalda",
+      "icon_key": "e4cf0aa66cff2a01f3d156bed92b3df3822c6a578d3b3fdd1241bf55600c359d"
+    },
+    {
+      "id": "ps5upload",
+      "name": "ps5upload",
+      "filename": "ps5upload_v13.1.56.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5upload_v13.1.56.elf",
+      "source": "https://github.com/phantomptr/ps5upload/releases",
+      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.56/ps5upload-13.1.56.elf",
+      "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
+      "version": "v13.1.56",
+      "last_update": "2026-12-23",
+      "category": "Networking & Servers",
+      "checksum": "5ae0d798f855227233213d6eade4592f2c466d2173e7b0fcc07e877fd88255e7",
+      "author": "phantomptr",
+      "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0"
+    },
+    {
+      "id": "garlic-worker",
+      "name": "garlic-worker",
+      "filename": "garlic-worker_v1.7.11.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/garlic-worker_v1.7.11.elf",
+      "source": "https://github.com/earthonion/garlic-worker/releases",
+      "source_direct": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.11/garlic-worker-ps5.elf",
+      "description": "Help decrypt, encrypt, and resign PS4/PS5 saves",
+      "version": "v1.7.11",
+      "last_update": "2026-12-23",
+      "category": "Utilities & Tools",
+      "checksum": "b9bb5c393af4af7575a6291e9bf34745f04e83fc2c0c8fc9717beff8005d868f",
+      "author": "earthonion",
+      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+    },
+    {
       "id": "wfm-7-zip-helper",
       "name": "wfm-7zip-helper",
       "filename": "wfm-7-zip-helper_v26.06-1.elf",
@@ -48,21 +93,6 @@
       "checksum": "726728b27aa1954e6bc1bf5a7559da0c5c7981abc890cb517c219700ceab37cb",
       "author": "drakmor",
       "icon_key": "2d83b692b57d424d0165cad9be37d9e0abe47a17dca0d7c6b9c05c30c4a0ab90"
-    },
-    {
-      "id": "ps5upload",
-      "name": "ps5upload",
-      "filename": "ps5upload_v13.1.55.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5upload_v13.1.55.elf",
-      "source": "https://github.com/phantomptr/ps5upload/releases",
-      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.55/ps5upload-13.1.55.elf",
-      "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
-      "version": "v13.1.55",
-      "last_update": "2026-12-22",
-      "category": "Networking & Servers",
-      "checksum": "b82f1dd7fdf88e2e8c79b74491d6b28fd95c1a468814cdcf2f31c5aab57f95bc",
-      "author": "phantomptr",
-      "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0"
     },
     {
       "id": "ps5_appcache_remove",
@@ -303,21 +333,6 @@
       "checksum": "136da378b5660e8c5a5a6702e45234adb386a88827a6911c43d77bdc5e981ded",
       "author": "earthonion",
       "icon_key": "2cc3ca2be798749bb50ba4dc2afcb00a321542352e95087aa89b0e53c9b3e2ed"
-    },
-    {
-      "id": "garlic-worker",
-      "name": "garlic-worker",
-      "filename": "garlic-worker_v1.7.10.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/garlic-worker_v1.7.10.elf",
-      "source": "https://github.com/earthonion/garlic-worker/releases",
-      "source_direct": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.10/garlic-worker-ps5.elf",
-      "description": "Help decrypt, encrypt, and resign PS4/PS5 saves",
-      "version": "v1.7.10",
-      "last_update": "2026-12-18",
-      "category": "Utilities & Tools",
-      "checksum": "53fcd1aa5ae7bb259ef6966fed5a33a9ededed0545471451c772d61ecb387b19",
-      "author": "earthonion",
-      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
     },
     {
       "id": "onionhen",
@@ -678,21 +693,6 @@
       "checksum": "00bfee616f4969ed8dbbb456c43111a3ceac4929148da42130498dbe3de1f66a",
       "author": "holdmysocks",
       "icon_key": "64596aaf75271263b835e633fc3c73636b908e61804069adbb22a458eca69edf"
-    },
-    {
-      "id": "recompstore",
-      "name": "RecompStore",
-      "filename": "recompstore_v3.0.0.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/recompstore_v3.0.0.elf",
-      "source": "https://github.com/elripalda/recompstore/releases",
-      "source_direct": "https://github.com/elripalda/RecompStore/releases/download/v3.0.0/RecompStore-Installer.elf",
-      "description": "RecompStore: the free homebrew app store for jailbroken PS5. Installs and updates recompiled game ports, emulators, apps and tools from the console. Bring your own disc.",
-      "version": "v3.0.0",
-      "last_update": "2026-11-30",
-      "category": "Utilities & Tools",
-      "checksum": "daa791f5cec0db4f259f30f5d8f951619deaf029acf5a656c1786d8427b35345",
-      "author": "elripalda",
-      "icon_key": "e4cf0aa66cff2a01f3d156bed92b3df3822c6a578d3b3fdd1241bf55600c359d"
     },
     {
       "id": "ps5save",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22T23:23:04+00:00",
+  "generated": "2026-12-23T06:19:34+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -535,7 +535,7 @@
       "hints": [
         {
           "asset": "garlic-worker-ps5.elf",
-          "version": "v1.7.10"
+          "version": "v1.7.11"
         }
       ],
       "name": "garlic-worker",
@@ -693,7 +693,7 @@
       "hints": [
         {
           "asset": "RecompStore-Installer.elf",
-          "version": "v3.0.0"
+          "version": "v4.0.0"
         }
       ],
       "name": "RecompStore",
@@ -1974,8 +1974,8 @@
       ],
       "hints": [
         {
-          "asset": "web-file-mgr-v1.17.elf",
-          "version": "v1.17"
+          "asset": "web-file-mgr-v1.18.elf",
+          "version": "v1.18"
         },
         {
           "asset": "web-file-mgr-v1.18.elf",
@@ -2026,16 +2026,16 @@
       ],
       "hints": [
         {
-          "asset": "ps5upload-13.1.53.elf",
-          "version": "v13.1.53"
+          "asset": "ps5upload-13.1.56.elf",
+          "version": "v13.1.56"
         },
         {
-          "asset": "ps5upload-13.1.55.elf",
-          "version": "v13.1.55"
+          "asset": "ps5upload-13.1.56.elf",
+          "version": "v13.1.56"
         },
         {
-          "asset": "ps5upload-13.1.55.elf",
-          "version": "v13.1.55"
+          "asset": "ps5upload-13.1.56.elf",
+          "version": "v13.1.56"
         }
       ],
       "name": "ps5upload",
@@ -2346,8 +2346,8 @@
       ],
       "hints": [
         {
-          "asset": "ps5-dump-forge-0.7.0-ps5.elf",
-          "version": "v0.7.0"
+          "asset": "ps5-dump-forge-0.7.1-ps5.elf",
+          "version": "v0.7.1"
         },
         {
           "asset": "ps5-dump-forge-0.7.1-ps5.elf",

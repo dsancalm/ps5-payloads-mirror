@@ -358,18 +358,18 @@
   },
   "garlic-worker": {
     "id": "garlic-worker",
-    "version": "v1.7.10",
-    "filename": "garlic-worker_v1.7.10.elf",
-    "checksum": "53fcd1aa5ae7bb259ef6966fed5a33a9ededed0545471451c772d61ecb387b19",
+    "version": "v1.7.11",
+    "filename": "garlic-worker_v1.7.11.elf",
+    "checksum": "b9bb5c393af4af7575a6291e9bf34745f04e83fc2c0c8fc9717beff8005d868f",
     "size": 264128,
-    "last_update": "2026-12-18",
+    "last_update": "2026-12-23",
     "source_asset": "garlic-worker-ps5.elf",
-    "source_direct": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.10/garlic-worker-ps5.elf",
+    "source_direct": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.11/garlic-worker-ps5.elf",
     "fingerprint": {
-      "asset_id": 903395309,
+      "asset_id": 924966603,
       "size": 264128,
-      "updated_at": "2026-12-18T22:51:39Z",
-      "url": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.10/garlic-worker-ps5.elf"
+      "updated_at": "2026-12-23T01:13:27Z",
+      "url": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.11/garlic-worker-ps5.elf"
     },
     "prerelease": false
   },
@@ -1497,18 +1497,18 @@
   },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v13.1.55",
-    "filename": "ps5upload_v13.1.55.elf",
-    "checksum": "b82f1dd7fdf88e2e8c79b74491d6b28fd95c1a468814cdcf2f31c5aab57f95bc",
-    "size": 12601544,
-    "last_update": "2026-12-22",
-    "source_asset": "ps5upload-13.1.55.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.55/ps5upload-13.1.55.elf",
+    "version": "v13.1.56",
+    "filename": "ps5upload_v13.1.56.elf",
+    "checksum": "5ae0d798f855227233213d6eade4592f2c466d2173e7b0fcc07e877fd88255e7",
+    "size": 12617944,
+    "last_update": "2026-12-23",
+    "source_asset": "ps5upload-13.1.56.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.56/ps5upload-13.1.56.elf",
     "fingerprint": {
-      "asset_id": 921306353,
-      "size": 12601544,
-      "updated_at": "2026-12-22T11:43:53Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.55/ps5upload-13.1.55.elf"
+      "asset_id": 925238812,
+      "size": 12617944,
+      "updated_at": "2026-12-23T02:21:50Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.56/ps5upload-13.1.56.elf"
     },
     "prerelease": false
   },
@@ -1565,18 +1565,18 @@
   },
   "recompstore": {
     "id": "recompstore",
-    "version": "v3.0.0",
-    "filename": "recompstore_v3.0.0.elf",
-    "checksum": "daa791f5cec0db4f259f30f5d8f951619deaf029acf5a656c1786d8427b35345",
-    "size": 26827528,
-    "last_update": "2026-11-30",
+    "version": "v4.0.0",
+    "filename": "recompstore_v4.0.0.elf",
+    "checksum": "303147da8ba5483538c870b206cfe0bf4cb0c82974a5afc88e630f614cd42745",
+    "size": 26303360,
+    "last_update": "2026-12-23",
     "source_asset": "RecompStore-Installer.elf",
-    "source_direct": "https://github.com/elripalda/RecompStore/releases/download/v3.0.0/RecompStore-Installer.elf",
+    "source_direct": "https://github.com/elripalda/RecompStore/releases/download/v4.0.0/RecompStore-Installer.elf",
     "fingerprint": {
-      "asset_id": 813460640,
-      "size": 26827528,
-      "updated_at": "2026-11-30T16:20:39Z",
-      "url": "https://github.com/elripalda/RecompStore/releases/download/v3.0.0/RecompStore-Installer.elf"
+      "asset_id": 926007877,
+      "size": 26303360,
+      "updated_at": "2026-12-23T05:32:26Z",
+      "url": "https://github.com/elripalda/RecompStore/releases/download/v4.0.0/RecompStore-Installer.elf"
     },
     "prerelease": false
   },

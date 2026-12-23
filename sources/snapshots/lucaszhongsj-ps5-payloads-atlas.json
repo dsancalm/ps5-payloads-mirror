@@ -231,7 +231,7 @@
       "category": "Utilities & Tools",
       "author": "earthonion",
       "asset_hint": "garlic-worker-ps5.elf",
-      "version_hint": "v1.7.10"
+      "version_hint": "v1.7.11"
     },
     {
       "key": "github.com/earthonion/remoteplay_unlock",
@@ -293,7 +293,7 @@
       "category": "Utilities & Tools",
       "author": "elripalda",
       "asset_hint": "RecompStore-Installer.elf",
-      "version_hint": "v3.0.0"
+      "version_hint": "v4.0.0"
     },
     {
       "key": "github.com/epinorr/y2jb-update-blocker",
@@ -857,8 +857,8 @@
       "description": "Send games, apps and homebrew to a jailbroken PS5, and manage the console from your computer, phone or browser.",
       "category": "Networking & Servers",
       "author": "phantomptr",
-      "asset_hint": "ps5upload-13.1.55.elf",
-      "version_hint": "v13.1.55"
+      "asset_hint": "ps5upload-13.1.56.elf",
+      "version_hint": "v13.1.56"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
