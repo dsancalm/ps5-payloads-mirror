@@ -1,6 +1,7 @@
 # Correcciones por fuente. La clave es host/owner/repo en minúsculas.
 # Si un repo da más de un payload, cada uno de los demás lleva host/owner/repo#variante
 # (la misma #variante que en additional.json) y su propio asset_pattern.
+# Para dejar de publicar una variante, ponle skip = true: no basta con borrarla.
 # Campos admitidos:
 #   skip = true            no se publica; `reason` explica por qué
 #   asset_pattern          regex (sin distinguir mayúsculas) para elegir el fichero de la release

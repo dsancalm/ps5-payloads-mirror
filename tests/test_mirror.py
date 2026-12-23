@@ -1500,6 +1500,14 @@ class VariantTests(Workspace):
         )
         self.assertEqual(opened, ["github.com/a/tool"] * 2)  # el icono se busca en el repo, sin la variante
 
+    def test_a_variant_counts_as_hosted_in_its_repo(self):
+        # Con el mismo binario se queda la del repo que lo aloja, aunque otra la sigan más catálogos.
+        variant = {"id": "debug", "key": "github.com/a/tool#debug", "status": "active", "seen_in": ["manual"]}
+        copy = {"id": "copy", "key": "github.com/z/copy", "status": "active", "seen_in": ["original", "atlas"]}
+        record = {"checksum": "x", "source_direct": "https://github.com/a/tool/releases/download/v1/tool-debug.elf"}
+        selection = published.select([variant, copy], {"debug": record, "copy": record})
+        self.assertEqual(selection.duplicates, {"copy": "debug"})
+
 
 VICE_DL = "https://github.com/HSgod/ViceTuner/releases/download"
 OLD_VICE = f"{VICE_DL}/v2.3.0/ViceTuner_v2.3.0.elf"
