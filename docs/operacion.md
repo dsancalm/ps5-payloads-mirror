@@ -42,7 +42,7 @@ Si no tiene un logo válido, el payload lleva el icono de su categoría. En `ove
 
 Los payloads se publican solos en la Release `payloads-mirror`. Las versiones `v1.2.3` son del código y van aparte, en [`release.yml`](../.github/workflows/release.yml):
 
-- Con cada cambio en `main`, si pasan los tests y toca versión nueva, publica una pre-release con el tag, las notas y el código en un `.tar.gz`. Las notas dicen qué cambia desde la versión anterior, sea pre-release o final.
+- Con cada cambio en `main`, si pasan los tests y toca versión nueva, publica una pre-release con el tag, las notas y el código en un `.tar.gz`. Las notas dicen qué cambia desde la versión anterior, sea pre-release o final. Si hay un borrador `v…` hecho a mano, se para con un error para no publicarlo por equivocación.
 - La versión sale de los títulos de los PR desde la última: `feat:` sube la segunda cifra, `fix:` la tercera y un `!` (`feat!:`) la primera. Con otros tipos no hay release nueva. Lo que solo toca `sources/` no cuenta.
 - Para pasar una a final, edítala en [Releases](../../../releases), desmarca la opción de pre-release y guarda.
 - «Latest» se queda en `payloads-mirror`, para que `/releases/latest` siga llevando a los payloads. GitHub se lo pone a la versión al pasarla a final y el workflow se lo devuelve enseguida.

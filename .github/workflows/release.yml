@@ -40,17 +40,23 @@ jobs:
           if [ -z "$version" ]; then echo "Sin versión nueva."; exit 0; fi
           asset="$RUNNER_TEMP/ps5-payloads-mirror.tar.gz"
           git archive --prefix="ps5-payloads-mirror-$version/" -o "$asset" HEAD
-          args=(--target "$GITHUB_SHA" --title "$version" --notes-file "$RUNNER_TEMP/notas.md")
-          # Un borrador del bot es de una ejecución que no terminó: se aprovecha. Los hechos a mano no se tocan.
-          draft=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
-            --jq 'map(select(.draft and .author.login == "github-actions[bot]" and (.tag_name | startswith("v"))))[0].tag_name // empty')
+          args=(--target "$GITHUB_SHA" --title "$version (incompleto, no publicar)" --notes-file "$RUNNER_TEMP/notas.md")
+          # Autor y tag de los borradores de versiones. Los del bot son de una ejecución que no terminó: se aprovechan.
+          drafts=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq '.[] | select(.draft and (.tag_name | startswith("v"))) | "\(.author.login) \(.tag_name)"')
+          if grep -vE '^(github-actions\[bot\] .*)?$' <<< "$drafts"; then
+            # gh busca por tag y podría publicar el que no es.
+            echo "::error::Hay un borrador de versión hecho a mano. Bórralo y relanza esta ejecución."
+            exit 1
+          fi
+          draft=$(sed -n '1s/.* //p' <<< "$drafts")
           if [ -n "$draft" ]; then
             gh release edit "$draft" --tag "$version" "${args[@]}"
           else
             gh release create "$version" --draft "${args[@]}"
           fi
           gh release upload "$version" "$asset" --clobber
-          gh release edit "$version" --draft=false --prerelease
+          gh release edit "$version" --title "$version" --draft=false --prerelease
 
   latest:
     # Al pasar una versión a final, GitHub la marca como «Latest» y /releases/latest dejaría de llevar a los payloads.
