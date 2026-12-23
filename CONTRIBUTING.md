@@ -8,7 +8,6 @@ Abre una [issue](https://github.com/dsancalm/ps5-payloads-mirror/issues).
 
 - Si algo no funciona, di qué payload es, su versión, tu firmware y tu versión de Payload Manager.
 - Si el payload se descarga bien pero falla en la consola, avisa a su autor: el enlace «Fuente» de la tabla del [README](README.es.md#payloads) lleva a su repo. Aquí solo se copia el binario.
-- Si es un fallo de seguridad, no abras una issue: mira [SECURITY.md](SECURITY.md).
 
 ## Añadir o corregir un payload
 

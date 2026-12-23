@@ -181,7 +181,6 @@ Cada payload es de su autor y mantiene su licencia. Están todas en [THIRD-PARTY
 
 - Dudas, fallos o payloads que faltan: abre una [issue](https://github.com/dsancalm/ps5-payloads-mirror/issues).
 - Para añadir un payload o cambiar el código: [CONTRIBUTING.md](CONTRIBUTING.md).
-- Fallos de seguridad: en privado, como dice [SECURITY.md](SECURITY.md).
 - Cambios de cada versión del código: en [Releases](https://github.com/dsancalm/ps5-payloads-mirror/releases).
 
 ## Créditos y licencia

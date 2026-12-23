@@ -181,7 +181,6 @@ Each payload belongs to its author and keeps its own license. They're listed in 
 
 - Questions, problems or missing payloads: open an [issue](https://github.com/dsancalm/ps5-payloads-mirror/issues).
 - To add a payload or change the code: [CONTRIBUTING.md](CONTRIBUTING.md) (in Spanish).
-- Security problems: privately, as explained in [SECURITY.md](SECURITY.md).
 - Changes in each version of the code: in [Releases](https://github.com/dsancalm/ps5-payloads-mirror/releases).
 
 ## Credits and license
