@@ -1144,7 +1144,7 @@ class LicenseTests(Workspace):
         self.assertEqual(self.run_step()["none"], "GPL-3.0-or-later")
 
     def test_a_forge_that_gives_no_usable_license_is_unknown(self):
-        for body in ({}, {"licenses": ["MIT | [x](http://evil)"]}):  # Forgejo no manda el campo
+        for body in ({}, {"licenses": ["MIT | [x](http://evil)"]}, {"licenses": "MIT"}):  # Forgejo no manda el campo
             self.http.json_routes["https://forge.example/api/v1/repos/a/gitea"] = body
             self.assertEqual(self.run_step()["gitea"], "NOASSERTION")
 
@@ -1910,7 +1910,7 @@ class CommitGeneratedTests(unittest.TestCase):
         self.assertNotIn(gone, final)
         notices = (tmp / "final" / "THIRD-PARTY-NOTICES.md").read_text()
         self.assertTrue(notices.startswith("Aviso nuevo.\n"))
-        self.assertNotIn(gone.strip("*") + "]", notices)
+        self.assertNotIn("[" + gone.strip("*") + "](", notices)
         self.assertIn("2099-01-01", (tmp / "final" / "mirror-health.json").read_text())
 
 

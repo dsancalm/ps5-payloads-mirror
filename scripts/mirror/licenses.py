@@ -25,7 +25,7 @@ def repo_license(http: Http, key: str) -> str:
         if "licenses" not in document:  # solo lo manda Gitea desde la 1.23
             return UNKNOWN
         ids = document["licenses"] or []
-    if not all(isinstance(i, str) and SPDX_ID.fullmatch(i) for i in ids):
+    if not isinstance(ids, list) or not all(isinstance(i, str) and SPDX_ID.fullmatch(i) for i in ids):
         return UNKNOWN
     return ", ".join(ids) or NONE
 

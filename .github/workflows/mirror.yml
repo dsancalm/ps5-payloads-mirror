@@ -80,6 +80,7 @@ jobs:
       - name: 3b. licenses (apuntar la licencia de cada repo)
         # Un fallo aquí no frena el mirror: se conservan las licencias ya apuntadas.
         continue-on-error: true
+        timeout-minutes: 5
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/mirror.py licenses
