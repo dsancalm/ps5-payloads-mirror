@@ -51,6 +51,12 @@ name = "(Debug)-Force-120Hz"
 description = "(Debug) Forces 120 Hz video output in PS5 games when the display supports it. Does nothing else; not compatible with ps-patch-system running at the same time."
 asset_pattern = '^120hz-force-debug\.elf$'
 
+["github.com/swordpdf/ps5-fgng#lsfg4"]
+id = "ps5-fgng-lsfg4"
+name = "ps5-fgng (LSFG 4.0)"
+description = "FGNG with Lossless Scaling 4.0 frame generation. Needs a pack you build on your PC with the release's fgng-lsfg4 kit."
+asset_pattern = '^ps5-fg-ng-[0-9.]+-lsfg4\.elf$'
+
 # Duplicados y ficheros equivocados.
 ["github.com/itsplk/ps5-payload-manager"]
 skip = true
@@ -63,6 +69,10 @@ reason = "duplicado de HSgod/ViceTuner (es el mismo repo renombrado y el mismo b
 ["github.com/windystrife/ps5-mvfg-fsr4"]
 skip = true
 reason = "duplicado de windystrife/ps5-vicefx (es el mismo repo renombrado y el mismo binario)"
+
+["github.com/swordpdf/ps5-mvfg"]
+skip = true
+reason = "renombrado a swordpdf/ps5-fgng, que ya se publica (issue #4)"
 
 
 # Todo lo alojado en theghostonline.dev: su Forgejo devuelve HTTP 500 al
