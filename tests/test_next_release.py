@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import next_release  # noqa: E402
@@ -21,6 +22,10 @@ class NextReleaseTests(unittest.TestCase):
         os.chdir(tmp.name)
         self.git("init", "-q", "-b", "main")
         self.commit("chore: inicio")
+        self.git("update-ref", "refs/remotes/origin/main", "main")
+        patcher = mock.patch("next_release.pr_title", return_value=None)  # commits directos, sin PR
+        patcher.start()
+        self.addCleanup(patcher.stop)
 
     def git(self, *args, author="Dioni"):
         config = ("-c", f"user.name={author}", "-c", "user.email=x@example.com", "-c", "commit.gpgsign=false")
@@ -62,16 +67,37 @@ class NextReleaseTests(unittest.TestCase):
         self.commit("fix: datos", path="payloads.json", author="github-actions[bot]")
         self.assertEqual(self.run_script()[0], "")
 
-    def test_merge_commit_counts_as_its_pr_title(self):
+    def test_the_pr_title_wins_over_the_commit_title(self):
+        # Con squash de un solo commit, GitHub deja en main el título del commit y no el del PR.
         self.git("tag", "v1.0.0")
-        self.git("checkout", "-q", "-b", "rama")
-        self.commit("wip")
-        self.git("checkout", "-q", "main")
-        self.git("merge", "-q", "--no-ff", "rama", "-m", "Merge pull request #7 from x/rama", "-m", "feat: reintenta")
-        version, notes = self.run_script()
+        self.commit("Reintenta las descargas (#12)")
+        with mock.patch("next_release.pr_title", return_value="feat: reintenta las descargas (#12)"):
+            version, notes = self.run_script()
         self.assertEqual(version, "v1.1.0")
-        self.assertIn("## Novedades\n\n- reintenta (#7)\n", notes)
-        self.assertNotIn("wip", notes)
+        self.assertIn("## Novedades\n\n- reintenta las descargas (#12)\n", notes)
+
+    def test_a_rebased_pr_is_listed_once(self):
+        self.git("tag", "v1.0.0")
+        self.commit("uno")
+        self.commit("dos")
+        with mock.patch("next_release.pr_title", return_value="fix: algo (#3)"):
+            self.assertEqual(self.run_script()[1].count("(#3)"), 1)
+
+    def test_an_old_run_does_not_touch_the_draft(self):
+        # Relanzar la ejecución de un commit viejo devolvería el borrador, o una versión ya publicada, a ese código.
+        self.git("tag", "v1.0.0")
+        self.commit("fix: uno")
+        self.git("branch", "viejo")
+        self.commit("datos", author="github-actions[bot]")
+        self.git("update-ref", "refs/remotes/origin/main", "main")
+        self.git("checkout", "-q", "viejo")
+        self.assertEqual(self.run_script()[0], "v1.0.1")
+        self.git("checkout", "-q", "main")
+        self.commit("fix: dos")
+        self.git("update-ref", "refs/remotes/origin/main", "main")
+        self.git("checkout", "-q", "viejo")
+        with contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(self.run_script()[0], "")
 
     def test_notes_keep_changes_without_a_type(self):
         # Un commit directo sin «tipo:» no sube la versión, pero tiene que verse en las notas.

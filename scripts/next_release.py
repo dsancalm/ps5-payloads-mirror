@@ -13,7 +13,6 @@ from mirror.paths import RELEASE_TAG, REPO
 FIRST = "v0.2.0"  # la versión que llevaba pyproject.toml antes de tener releases
 BOT = "github-actions[bot]"  # los commits de datos del mirror
 TITLE = re.compile(r"(?P<type>\w+)(?:\([^)]*\))?(?P<breaking>!)?: (?P<text>.+)")
-MERGE = re.compile(r"Merge pull request (#\d+) from ")
 SECTIONS = ("Cambios incompatibles", "Novedades", "Arreglos", "Otros cambios")
 FOOTER = (
     "Esta release es del código del mirror. Los payloads están en la Release "
@@ -21,29 +20,33 @@ FOOTER = (
 )
 
 
-def git(*args: str) -> str:
-    return subprocess.run(["git", *args], check=True, capture_output=True, text=True, encoding="utf-8").stdout
+def run(*args: str) -> str:
+    return subprocess.run(args, check=True, capture_output=True, text=True, encoding="utf-8").stdout
 
 
 def last_tag() -> str | None:
-    tags = git("tag", "--merged", "HEAD", "--sort=-v:refname", "--list", "v*").split()
+    tags = run("git", "tag", "--sort=-v:refname", "--list", "v*").split()
     return next((tag for tag in tags if re.fullmatch(r"v\d+\.\d+\.\d+", tag)), None)
+
+
+def commits(revisions: str, *paths: str) -> list[tuple[str, str]]:
+    """SHA y título de los commits de `main` que no son del bot."""
+    log = run("git", "log", "--first-parent", "--format=%H%x1f%an%x1f%s", revisions, "--", *paths)
+    rows = [line.split("\x1f") for line in log.splitlines()]
+    return [(sha, title) for sha, author, title in rows if author != BOT]
+
+
+def pr_title(sha: str) -> str | None:
+    """El título del PR que trajo el commit. No vale el del commit: con squash de un solo commit, GitHub no usa el del PR."""
+    query = 'map(select(.merged_at and .base.ref == "main"))[0] | select(.) | "\\(.title) (#\\(.number))"'
+    return run("gh", "api", f"repos/{REPO}/commits/{sha}/pulls", "--jq", query).strip() or None
 
 
 def titles_since(tag: str) -> list[str]:
     """Un título por cambio de `main`: el del PR, o el del commit si se subió directo. Lo que solo toca `sources/`
     (altas y correcciones de payloads) no cuenta: lo publica el mirror sin esperar a una release."""
-    log = git("log", "--first-parent", "--format=%an%x1f%s%x1f%b%x1e", f"{tag}..HEAD", "--", ".", ":!sources")
-    titles = []
-    for entry in log.split("\x1e")[:-1]:
-        author, title, body = entry.strip("\n").split("\x1f")
-        if author == BOT:
-            continue
-        merge = MERGE.match(title)
-        if merge and body.strip():  # GitHub deja el título del PR en el cuerpo del merge
-            title = f"{body.strip().splitlines()[0]} ({merge[1]})"
-        titles.append(title)
-    return titles
+    titles = [pr_title(sha) or title for sha, title in commits(f"{tag}..HEAD", ".", ":!sources")]
+    return list(dict.fromkeys(titles))  # con rebase, un PR deja varios commits
 
 
 def next_release(tag: str, titles: list[str]) -> tuple[str, str] | None:
@@ -70,6 +73,9 @@ def next_release(tag: str, titles: list[str]) -> tuple[str, str] | None:
 
 
 def main(notes_path: str) -> None:
+    if commits("HEAD..origin/main"):  # se ha relanzado una ejecución vieja
+        print("main tiene cambios más nuevos: el borrador lo prepara su ejecución.", file=sys.stderr)
+        return
     tag = last_tag()
     release = next_release(tag, titles_since(tag)) if tag else (FIRST, "Primera release con número de versión.")
     if release:

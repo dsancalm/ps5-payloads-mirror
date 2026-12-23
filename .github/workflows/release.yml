@@ -25,6 +25,7 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: write
+      pull-requests: read # los títulos de los PR
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
@@ -36,7 +37,7 @@ jobs:
         # El tag lo crea GitHub al publicar el borrador, en el commit de --target.
         run: |
           version=$(python3 scripts/next_release.py "$RUNNER_TEMP/notas.md")
-          if [ -z "$version" ]; then echo "Nada que publicar desde la última versión."; exit 0; fi
+          if [ -z "$version" ]; then echo "Sin borrador nuevo."; exit 0; fi
           asset="$RUNNER_TEMP/ps5-payloads-mirror.tar.gz"
           git archive --prefix="ps5-payloads-mirror-$version/" -o "$asset" HEAD
           args=(--target "$GITHUB_SHA" --title "$version" --notes-file "$RUNNER_TEMP/notas.md")
@@ -44,10 +45,10 @@ jobs:
             --jq 'map(select(.isDraft and (.tagName | startswith("v"))))[0].tagName // empty')
           if [ -n "$draft" ]; then
             gh release edit "$draft" --tag "$version" "${args[@]}"
+            gh release upload "$version" "$asset" --clobber
           else
-            gh release create "$version" --draft "${args[@]}"
+            gh release create "$version" "$asset" --draft "${args[@]}"
           fi
-          gh release upload "$version" "$asset" --clobber
 
   latest:
     # Al publicar una versión, GitHub la marca como «Latest» y /releases/latest dejaría de llevar a los payloads.
