@@ -209,7 +209,7 @@
       "category": "Utilities & Tools",
       "author": "drakmor",
       "asset_hint": "shadowmountplus.elf",
-      "version_hint": "1.7beta12"
+      "version_hint": "1.17beta13b"
     },
     {
       "key": "github.com/earthonion/garlic-savemgr",
@@ -734,7 +734,7 @@
       "category": "Loaders",
       "author": "mr-native",
       "asset_hint": "PSWloader.elf",
-      "version_hint": "v1.3.31"
+      "version_hint": "v1.4"
     },
     {
       "key": "github.com/muhammad939/shadowripper",
@@ -857,8 +857,8 @@
       "description": "Send games, apps and homebrew to a jailbroken PS5, and manage the console from your computer, phone or browser.",
       "category": "Networking & Servers",
       "author": "phantomptr",
-      "asset_hint": "ps5upload-13.1.56.elf",
-      "version_hint": "v13.1.56"
+      "asset_hint": "ps5upload-13.1.57.elf",
+      "version_hint": "v13.1.57"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -1126,8 +1126,8 @@
       "description": "ViceFX: FSR4 upscaling and frame generation for GTA VI on PS5 (fork of Swordpdf/ps5-mvfg)",
       "category": "Utilities & Tools",
       "author": "windystrife",
-      "asset_hint": "ps5-vicefx-1.0.0.elf",
-      "version_hint": "v1.0.0"
+      "asset_hint": "ps5-vicefx-1.1.1.elf",
+      "version_hint": "v1.1.1"
     },
     {
       "key": "github.com/x-f1reball-x/hearbridge-ps5",
@@ -1170,8 +1170,8 @@
       "description": "Clean up a jailbroken PS5 like new, no reinstall.",
       "category": "Utilities & Tools",
       "author": "xXBneutzerNameXx",
-      "asset_hint": "ps5cleanup_v1.8.elf",
-      "version_hint": "v1.8",
+      "asset_hint": "ps5cleanup_v1.9.elf",
+      "version_hint": "v1.9",
       "asset_pattern": "^ps5cleanup_v[0-9.]+\\.elf$"
     },
     {

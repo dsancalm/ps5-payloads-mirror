@@ -1514,18 +1514,18 @@
   },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v13.1.56",
-    "filename": "ps5upload_v13.1.56.elf",
-    "checksum": "5ae0d798f855227233213d6eade4592f2c466d2173e7b0fcc07e877fd88255e7",
-    "size": 12617944,
+    "version": "v13.1.57",
+    "filename": "ps5upload_v13.1.57.elf",
+    "checksum": "3ff70cc14447542f430a250957e1c77ab31db2363c101b401a54271ad8801784",
+    "size": 12671384,
     "last_update": "2026-12-23",
-    "source_asset": "ps5upload-13.1.56.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.56/ps5upload-13.1.56.elf",
+    "source_asset": "ps5upload-13.1.57.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.57/ps5upload-13.1.57.elf",
     "fingerprint": {
-      "asset_id": 925238812,
-      "size": 12617944,
-      "updated_at": "2026-12-23T02:21:50Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.56/ps5upload-13.1.56.elf"
+      "asset_id": 929985101,
+      "size": 12671384,
+      "updated_at": "2026-12-23T19:25:55Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.57/ps5upload-13.1.57.elf"
     },
     "prerelease": false
   },
@@ -1548,18 +1548,18 @@
   },
   "pswloader": {
     "id": "pswloader",
-    "version": "v1.3.31",
-    "filename": "pswloader_v1.3.31.elf",
-    "checksum": "60490f9822c626b1446deb38777fa032e4654d30b7043c27a87bdf2bc5b3636f",
-    "size": 9010104,
-    "last_update": "2026-12-07",
+    "version": "v1.4",
+    "filename": "pswloader_v1.4.elf",
+    "checksum": "e3e1b4ac7df8cb3f662b3b00bc4c05bd7e56d86e61be6cbaf0ce3514210ebd44",
+    "size": 9051920,
+    "last_update": "2026-12-23",
     "source_asset": "PSWloader.elf",
-    "source_direct": "https://github.com/mr-Native/PSWloader/releases/download/v1.3.31/PSWloader.elf",
+    "source_direct": "https://github.com/mr-Native/PSWloader/releases/download/v1.4/PSWloader.elf",
     "fingerprint": {
-      "asset_id": 843692372,
-      "size": 9010104,
-      "updated_at": "2026-12-07T03:28:26Z",
-      "url": "https://github.com/mr-Native/PSWloader/releases/download/v1.3.31/PSWloader.elf"
+      "asset_id": 930034194,
+      "size": 9051920,
+      "updated_at": "2026-12-23T19:35:50Z",
+      "url": "https://github.com/mr-Native/PSWloader/releases/download/v1.4/PSWloader.elf"
     },
     "prerelease": false
   },
@@ -1599,18 +1599,18 @@
   },
   "shadowmountplus": {
     "id": "shadowmountplus",
-    "version": "1.7beta13a",
-    "filename": "shadowmountplus_1.7beta13a.elf",
-    "checksum": "e1a3e3ef181c361ad70a137a259103ebf2ac53bc2e2e8350315eebd2cda234af",
+    "version": "1.17beta13b",
+    "filename": "shadowmountplus_1.17beta13b.elf",
+    "checksum": "ae28a25402ffa3d11edf0de835aab052d2514ac7b1a4b0a50c38ddb853b5986e",
     "size": 3643120,
     "last_update": "2026-12-23",
-    "source_asset": "ShadowMountPlus_1.7beta13a.zip",
-    "source_direct": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.7beta13a/ShadowMountPlus_1.7beta13a.zip",
+    "source_asset": "ShadowMountPlus_1.17beta13b.zip",
+    "source_direct": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.17beta13b/ShadowMountPlus_1.17beta13b.zip",
     "fingerprint": {
-      "asset_id": 929322474,
-      "size": 1909005,
-      "updated_at": "2026-12-23T17:08:58Z",
-      "url": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.7beta13a/ShadowMountPlus_1.7beta13a.zip"
+      "asset_id": 929445837,
+      "size": 1908961,
+      "updated_at": "2026-12-23T17:33:32Z",
+      "url": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.17beta13b/ShadowMountPlus_1.17beta13b.zip"
     },
     "prerelease": false,
     "extract_file": "shadowmountplus.elf"

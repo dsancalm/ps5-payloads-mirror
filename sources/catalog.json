@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23T18:19:24+00:00",
+  "generated": "2026-12-23T23:19:17+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -459,12 +459,12 @@
           "version": "1.7beta12"
         },
         {
-          "asset": "ShadowMountPlus_1.17beta13b.zip",
-          "version": "1.17beta13b"
+          "asset": "ShadowMountPlus_1.7beta14a.zip",
+          "version": "1.7beta14a"
         },
         {
           "asset": "shadowmountplus.elf",
-          "version": "1.7beta12"
+          "version": "1.17beta13b"
         }
       ],
       "name": "ShadowMountPlus",
@@ -1792,7 +1792,7 @@
         },
         {
           "asset": "PSWloader.elf",
-          "version": "v1.3.31"
+          "version": "v1.4"
         }
       ],
       "name": "PSWloader",
@@ -2054,12 +2054,12 @@
           "version": "v13.1.56"
         },
         {
-          "asset": "ps5upload-13.1.56.elf",
-          "version": "v13.1.56"
+          "asset": "ps5upload-13.1.57.elf",
+          "version": "v13.1.57"
         },
         {
-          "asset": "ps5upload-13.1.56.elf",
-          "version": "v13.1.56"
+          "asset": "ps5upload-13.1.57.elf",
+          "version": "v13.1.57"
         }
       ],
       "name": "ps5upload",
@@ -2725,8 +2725,8 @@
       ],
       "hints": [
         {
-          "asset": "ps5-vicefx-1.0.0.elf",
-          "version": "v1.0.0"
+          "asset": "ps5-vicefx-1.1.1.elf",
+          "version": "v1.1.1"
         }
       ],
       "name": "ps5-vicefx",
@@ -2817,8 +2817,8 @@
       ],
       "hints": [
         {
-          "asset": "ps5cleanup_v1.8.elf",
-          "version": "v1.8"
+          "asset": "ps5cleanup_v1.9.elf",
+          "version": "v1.9"
         }
       ],
       "name": "PS5-Cleanup",

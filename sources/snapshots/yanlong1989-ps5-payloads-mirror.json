@@ -58,8 +58,8 @@
       "category": "Games",
       "extract_file": "shadowmountplus.elf",
       "include_prereleases": true,
-      "asset_hint": "ShadowMountPlus_1.17beta13b.zip",
-      "version_hint": "1.17beta13b"
+      "asset_hint": "ShadowMountPlus_1.7beta14a.zip",
+      "version_hint": "1.7beta14a"
     },
     {
       "key": "github.com/earthonion/garlic-savemgr",
@@ -286,8 +286,8 @@
       "name": "ps5upload",
       "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
       "category": "Networking & Servers",
-      "asset_hint": "ps5upload-13.1.56.elf",
-      "version_hint": "v13.1.56"
+      "asset_hint": "ps5upload-13.1.57.elf",
+      "version_hint": "v13.1.57"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
