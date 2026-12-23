@@ -1,0 +1,326 @@
+{
+  "codeberg.org/elmonomalva0/any-pad-ps5": {
+    "license": "GPL-3.0-or-later"
+  },
+  "github.com/abhi245y/spotless": {
+    "license": "GPL-3.0"
+  },
+  "github.com/armanate/rdr2-60fps-runtime-patcher": {
+    "license": "NOASSERTION"
+  },
+  "github.com/aydencharles/onionhen": {
+    "license": "NONE"
+  },
+  "github.com/b4ckd0orl/davinci-core": {
+    "license": "NONE"
+  },
+  "github.com/bestpig/backpork": {
+    "license": "GPL-3.0"
+  },
+  "github.com/bizkut/unrar-ps5": {
+    "license": "NONE"
+  },
+  "github.com/chongchonghaoman/psstats": {
+    "license": "MIT"
+  },
+  "github.com/coru182/ps5-control-hub": {
+    "license": "GPL-3.0"
+  },
+  "github.com/dang3rzone/haul": {
+    "license": "GPL-3.0"
+  },
+  "github.com/darkatek7/prosperosunshine": {
+    "license": "GPL-3.0"
+  },
+  "github.com/diegobarbosaa/omnipad-ps5": {
+    "license": "GPL-3.0"
+  },
+  "github.com/disco-trooper/hush": {
+    "license": "GPL-3.0"
+  },
+  "github.com/drakmor/ftpsrv": {
+    "license": "GPL-3.0"
+  },
+  "github.com/drakmor/kstuff-lite": {
+    "license": "NONE"
+  },
+  "github.com/drakmor/nanodns": {
+    "license": "GPL-3.0"
+  },
+  "github.com/drakmor/shadowmountplus": {
+    "license": "GPL-3.0"
+  },
+  "github.com/dsancalm/ps5-force-120hz": {
+    "license": "Apache-2.0"
+  },
+  "github.com/earthonion/garlic-savemgr": {
+    "license": "GPL-3.0"
+  },
+  "github.com/earthonion/garlic-worker": {
+    "license": "GPL-3.0"
+  },
+  "github.com/echostretch/kstuff-lite": {
+    "license": "NONE"
+  },
+  "github.com/echostretch/kstuff-ng": {
+    "license": "GPL-3.0"
+  },
+  "github.com/echostretch/ps5-app-dumper": {
+    "license": "NONE"
+  },
+  "github.com/eladharels/ps5-60fps": {
+    "license": "NONE"
+  },
+  "github.com/elripalda/recompstore": {
+    "license": "GPL-3.0"
+  },
+  "github.com/epinorr/y2jb-update-blocker": {
+    "license": "GPL-3.0"
+  },
+  "github.com/etahen/etahen": {
+    "license": "GPL-3.0"
+  },
+  "github.com/gasb07/neoenabler": {
+    "license": "GPL-3.0"
+  },
+  "github.com/gasb07/ps4mount": {
+    "license": "GPL-3.0"
+  },
+  "github.com/gcoding97/ps5-game-compressor": {
+    "license": "NONE"
+  },
+  "github.com/ghost1372/welcomehubactivator": {
+    "license": "MIT"
+  },
+  "github.com/grimmtroll2285-dot/callione": {
+    "license": "GPL-3.0"
+  },
+  "github.com/gronedwaffel/etahen-11.00-13.60": {
+    "license": "GPL-3.0"
+  },
+  "github.com/hadobedo/ps5-freesync-vrr-unlock": {
+    "license": "GPL-3.0"
+  },
+  "github.com/heni0xyz/ps5save": {
+    "license": "GPL-3.0"
+  },
+  "github.com/holdmysocks/ps5-tailscale": {
+    "license": "GPL-3.0"
+  },
+  "github.com/hsgod/vicetuner": {
+    "license": "GPL-3.0"
+  },
+  "github.com/hsgod/welcomehub": {
+    "license": "GPL-3.0"
+  },
+  "github.com/igorwojda/ps5-disk-space-analyzer": {
+    "license": "GPL-3.0"
+  },
+  "github.com/illusionyy/ps-patch-system": {
+    "license": "Apache-2.0"
+  },
+  "github.com/itsblurf/bfpilot": {
+    "license": "MIT"
+  },
+  "github.com/itsblurf/bfplayer": {
+    "license": "GPL-3.0"
+  },
+  "github.com/itsblurf/poords4": {
+    "license": "GPL-3.0"
+  },
+  "github.com/itsjokerzz/nexhen": {
+    "license": "GPL-3.0"
+  },
+  "github.com/itsplk/pldmgr": {
+    "license": "GPL-3.0"
+  },
+  "github.com/itsplk/ps5-lapy-jb-daemon": {
+    "license": "NOASSERTION"
+  },
+  "github.com/itsplk/ps5-pkg-manager": {
+    "license": "GPL-3.0"
+  },
+  "github.com/itsplk/ps5-webkit-autoloader": {
+    "license": "GPL-3.0"
+  },
+  "github.com/jinxcase000/zsshd": {
+    "license": "MIT"
+  },
+  "github.com/juma-sayeh/ps5-file-explorer": {
+    "license": "NONE"
+  },
+  "github.com/junleb/ps5console": {
+    "license": "NONE"
+  },
+  "github.com/kerrdec97/ps5-date-time-sync": {
+    "license": "NONE"
+  },
+  "github.com/knutwurst/ps5-patchdl": {
+    "license": "GPL-3.0"
+  },
+  "github.com/lilpez/lpz-framegen": {
+    "license": "GPL-3.0"
+  },
+  "github.com/mangoscango/ps5-account-tools": {
+    "license": "GPL-3.0"
+  },
+  "github.com/marice/ps5-exporter": {
+    "license": "GPL-3.0"
+  },
+  "github.com/marice/ps5-homeassistant": {
+    "license": "GPL-3.0"
+  },
+  "github.com/marice/ps5-signal": {
+    "license": "GPL-3.0"
+  },
+  "github.com/marice/ps5-smbd": {
+    "license": "GPL-3.0"
+  },
+  "github.com/mastershivnath007/ytps5-sponsorblock": {
+    "license": "GPL-3.0"
+  },
+  "github.com/megacadedev/yetanothercontrollerenabler": {
+    "license": "GPL-3.0"
+  },
+  "github.com/michele-m-media/pizza-hen": {
+    "license": "GPL-3.0"
+  },
+  "github.com/miladrtx/breeze": {
+    "license": "GPL-3.0"
+  },
+  "github.com/mixiaodiao/gta6-voice-loader": {
+    "license": "GPL-3.0"
+  },
+  "github.com/mortyzip/keepawake": {
+    "license": "MIT"
+  },
+  "github.com/mounirhero/ps-play": {
+    "license": "GPL-3.0"
+  },
+  "github.com/mr-native/pswloader": {
+    "license": "NOASSERTION"
+  },
+  "github.com/muhammad939/shadowripper": {
+    "license": "Apache-2.0"
+  },
+  "github.com/neokuze/ps5-tailscale": {
+    "license": "GPL-3.0"
+  },
+  "github.com/notmaj0r/cheatrunner": {
+    "license": "GPL-3.0"
+  },
+  "github.com/notmaj0r/prosperomgr": {
+    "license": "GPL-3.0"
+  },
+  "github.com/owendswang/ps5-aria2": {
+    "license": "GPL-2.0"
+  },
+  "github.com/owendswang/ps5-fan-control": {
+    "license": "GPL-3.0"
+  },
+  "github.com/owendswang/ps5-syslang": {
+    "license": "GPL-3.0"
+  },
+  "github.com/owendswang/ps5-web-browser-fullscreen": {
+    "license": "GPL-3.0"
+  },
+  "github.com/owendswang/ps5-web-file-manager": {
+    "license": "GPL-3.0"
+  },
+  "github.com/owendswang/wfm-7zip-helper": {
+    "license": "NONE"
+  },
+  "github.com/phantomptr/ps5upload": {
+    "license": "GPL-3.0"
+  },
+  "github.com/pharaoh2k/ps5debug-ng": {
+    "license": "GPL-3.0"
+  },
+  "github.com/plabs5/plinux5-ng": {
+    "license": "AGPL-3.0"
+  },
+  "github.com/ps5-linux/ps5-linux-loader": {
+    "license": "GPL-3.0"
+  },
+  "github.com/ps5-payload-dev/elfldr": {
+    "license": "GPL-3.0"
+  },
+  "github.com/ps5-payload-dev/ftpsrv": {
+    "license": "GPL-3.0"
+  },
+  "github.com/ps5-payload-dev/gdbsrv": {
+    "license": "GPL-3.0"
+  },
+  "github.com/ps5-payload-dev/klogsrv": {
+    "license": "GPL-3.0"
+  },
+  "github.com/ps5-payload-dev/shsrv": {
+    "license": "GPL-3.0"
+  },
+  "github.com/ps5-payload-dev/websrv": {
+    "license": "GPL-3.0"
+  },
+  "github.com/quer3q/kraken-mount": {
+    "license": "GPL-3.0"
+  },
+  "github.com/quer3q/ps5-dump-forge": {
+    "license": "GPL-3.0"
+  },
+  "github.com/ramalhoboss/browserps5": {
+    "license": "GPL-3.0"
+  },
+  "github.com/rodri0x/ps5-airplay": {
+    "license": "GPL-3.0"
+  },
+  "github.com/ruinelson/ftpsrv-streamextract": {
+    "license": "GPL-3.0"
+  },
+  "github.com/saawant12/orbit-play-ps5": {
+    "license": "AGPL-3.0"
+  },
+  "github.com/seregonwar/memdbg": {
+    "license": "GPL-3.0"
+  },
+  "github.com/seregonwar/zftpd": {
+    "license": "MIT"
+  },
+  "github.com/stonedmodder/chronicloader-ps5-payload": {
+    "license": "NONE"
+  },
+  "github.com/stupiditytries/kabuki-ps5": {
+    "license": "GPL-3.0"
+  },
+  "github.com/swordpdf/ps5-fgng": {
+    "license": "GPL-3.0"
+  },
+  "github.com/techsociology/ps5_appcache_remove": {
+    "license": "GPL-3.0"
+  },
+  "github.com/tojala1998/ps5diag": {
+    "license": "MIT"
+  },
+  "github.com/tsuramatsu1/apr-emu-updater": {
+    "license": "NONE"
+  },
+  "github.com/windystrife/ps5-vicefx": {
+    "license": "GPL-3.0"
+  },
+  "github.com/x-f1reball-x/hearbridge-ps5": {
+    "license": "GPL-3.0"
+  },
+  "github.com/x1nons/prefbar": {
+    "license": "GPL-3.0"
+  },
+  "github.com/xvvulcanvx/ps5-tabshifter": {
+    "license": "NONE"
+  },
+  "github.com/xxbneutzernamexx/ps5-cleanup": {
+    "license": "GPL-3.0"
+  },
+  "github.com/xxd3v3l0p3rxx/blackwiresmb": {
+    "license": "GPL-3.0"
+  },
+  "github.com/zizc3/liveshell": {
+    "license": "GPL-3.0"
+  }
+}
