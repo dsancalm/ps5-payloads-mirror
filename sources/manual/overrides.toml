@@ -17,7 +17,8 @@
 #                          gana al icono del original y al que se encuentre en el repo.
 #                          `icon = false` deja el payload sin icono.
 #   license                identificador SPDX, si GitHub o Gitea no dan con la licencia del repo
-#                          pero su autor la dice en otro sitio; gana a la que detecten
+#                          pero su autor la dice en otro sitio; gana a la que detecten y vale
+#                          para todas las variantes del repo
 
 
 # Excepciones a «solo releases estables»: el autor solo publica pre-releases y

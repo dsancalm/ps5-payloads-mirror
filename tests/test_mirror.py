@@ -1089,7 +1089,7 @@ class LicenseTests(Workspace):
         }
 
     def run_step(self):
-        licenses.licenses(self.paths, self.http, self.http.issues)
+        licenses.licenses(self.paths, self.http, open_issue=True, issues=self.http.issues)
         return {k.rsplit("/", 1)[1]: e["license"] for k, e in util.read_json(self.paths.licenses, {}).items()}
 
     def rows(self):
@@ -1143,8 +1143,33 @@ class LicenseTests(Workspace):
         self.discover_with(self.orig)
         self.assertEqual(self.run_step()["none"], "GPL-3.0-or-later")
 
+    def test_no_issue_is_opened_unless_asked(self):
+        licenses.licenses(self.paths, self.http, issues=self.http.issues)
+        self.assertEqual(self.http.issues.opened, [])
+        self.run_step()  # y no cuenta como avisado
+        self.assertEqual(len(self.http.issues.opened), 1)
+
+    def test_the_list_says_where_each_logo_comes_from(self):
+        origins = {"mit": "auto", "none": "upstream", "odd": "auto"}
+        icon_state = {f"github.com/a/{name}": {"origin": origin, "key": name} for name, origin in origins.items()}
+        util.write_json(self.paths.icon_state, icon_state)
+        document = util.read_json(self.paths.payloads, {})
+        for item in document["payloads"]:
+            # El de `odd` no es el apuntado: build_outputs le puso el de su categoría. `gitea` va sin icono.
+            item["icon_key"] = {"mit": "mit", "none": "none", "odd": "otro"}.get(item["id"])
+        util.write_json(self.paths.payloads, document)
+        logos = {name: row.rsplit("|", 2)[1].strip() for name, row in self.rows().items()}
+        self.assertEqual(
+            logos, {"mit": "de su repo", "none": "del mirror original", "odd": "dibujo propio", "gitea": "—"}
+        )
+
     def test_a_forge_that_gives_no_usable_license_is_unknown(self):
-        for body in ({}, {"licenses": ["MIT | [x](http://evil)"]}, {"licenses": "MIT"}):  # Forgejo no manda el campo
+        for body in (
+            {},
+            {"licenses": ["MIT | [x](http://evil)"]},
+            {"licenses": "MIT"},
+            {"licenses": []},
+        ):  # Forgejo no manda el campo
             self.http.json_routes["https://forge.example/api/v1/repos/a/gitea"] = body
             self.assertEqual(self.run_step()["gitea"], "NOASSERTION")
 

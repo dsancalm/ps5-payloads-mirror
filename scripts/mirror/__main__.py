@@ -24,7 +24,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--publish", action="store_true", help="sube a la Release y actualiza payloads.json")
     p.add_argument("--only", help="un solo payload (id, nombre o host/owner/repo)")
     sub.add_parser("icons", help="actualiza icons.json con los iconos de cada payload")
-    sub.add_parser("licenses", help="apunta la licencia del repo de cada payload publicado y avisa si falta")
+    p = sub.add_parser("licenses", help="apunta la licencia del repo de cada payload publicado")
+    p.add_argument("--issues", action="store_true", help="abre una issue con los repos sin licencia clara")
     sub.add_parser("render", help="regenera las tablas de los README y de THIRD-PARTY-NOTICES.md")
     p = sub.add_parser("prune", help="borra de la Release lo que el catálogo ya no usa")
     p.add_argument("--apply", action="store_true", help="borra de verdad (por defecto solo lista)")
@@ -52,7 +53,7 @@ def main(argv: list[str] | None = None) -> int:
         icons_mod.icons(paths, http)
         http.save_cache()
     elif args.command == "licenses":
-        licenses_mod.licenses(paths, http)
+        licenses_mod.licenses(paths, http, open_issue=args.issues)
         http.save_cache()
     elif args.command == "render":
         outputs_mod.render(paths)

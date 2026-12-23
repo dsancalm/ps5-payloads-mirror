@@ -83,7 +83,7 @@ jobs:
         timeout-minutes: 5
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/mirror.py licenses
+        run: python scripts/mirror.py licenses --issues
 
       - name: 4. render y commit
         # Publica lo que dejó sync aunque fallara (el job sigue en rojo).

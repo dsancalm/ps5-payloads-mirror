@@ -19,18 +19,18 @@ def repo_license(http: Http, key: str) -> str:
     host, owner, repo = key.split("/")
     if host == "github.com":
         found = http.get_json(f"https://api.github.com/repos/{owner}/{repo}").get("license")
-        ids = [found.get("spdx_id")] if found else []
+        if not found:
+            return NONE
+        ids = [found.get("spdx_id")]
     else:
-        document = http.get_json(f"https://{host}/api/v1/repos/{owner}/{repo}")
-        if "licenses" not in document:  # solo lo manda Gitea desde la 1.23
-            return UNKNOWN
-        ids = document["licenses"] or []
+        # Solo lo manda Gitea desde la 1.23, y vacío tanto si no hay licencia como si no la reconoce.
+        ids = http.get_json(f"https://{host}/api/v1/repos/{owner}/{repo}").get("licenses")
     if not isinstance(ids, list) or not all(isinstance(i, str) and SPDX_ID.fullmatch(i) for i in ids):
         return UNKNOWN
-    return ", ".join(ids) or NONE
+    return ", ".join(ids) or UNKNOWN
 
 
-def licenses(paths: Paths, http: Http, issues=None) -> dict:
+def licenses(paths: Paths, http: Http, open_issue: bool = False, issues=None) -> dict:
     previous = util.read_json(paths.licenses, {})
     manual = {
         util.repo_key(s["key"]): s["license"]
@@ -58,7 +58,7 @@ def licenses(paths: Paths, http: Http, issues=None) -> dict:
             state[key]["warned"] = True
     unlicensed = {k: e for k, e in state.items() if e["license"] in LABELS}
     new = [k for k, e in unlicensed.items() if not e.get("warned")]
-    if new and open_issue(issues or github.Issues(http), new, names, state):
+    if new and open_issue and create_unclear_issue(issues or github.Issues(http), new, names, state):
         for key in new:
             state[key]["warned"] = True
     util.write_json(paths.licenses, state)
@@ -67,7 +67,7 @@ def licenses(paths: Paths, http: Http, issues=None) -> dict:
     return state
 
 
-def open_issue(issues, keys: list[str], names: dict[str, list[str]], state: dict) -> bool:
+def create_unclear_issue(issues, keys: list[str], names: dict[str, list[str]], state: dict) -> bool:
     lines = [
         "Estos repos tienen payloads publicados y no se encuentra su licencia, o no se reconoce. "
         "Siguen publicados: el mirror solo avisa.",

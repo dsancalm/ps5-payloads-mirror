@@ -98,8 +98,8 @@ también para su logo:
 
 - «Sin licencia»: no hay fichero de licencia en el repo. Puede que el autor la ponga en otro sitio,
   por ejemplo en su README.
-- «Desconocida»: hay licencia pero no se reconoce, ese servidor no la da por su API o el repo ya no
-  existe.
+- «Desconocida»: hay licencia pero no se reconoce, la API de ese servidor no aclara cuál es o el repo
+  ya no existe.
 - «Sin comprobar»: todavía no se ha podido mirar.
 
 Que un payload no tenga licencia clara no lo saca del mirror: se avisa con una issue y se decide a
