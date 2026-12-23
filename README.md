@@ -2,11 +2,11 @@
 
 **English** · [Español](README.es.md)
 
+Mirror of PS5 payloads. It pulls the payloads from three community mirrors into one catalog, checks every 6 hours if their authors put out new versions, and keeps a verified copy of each binary in the [`payloads-mirror` Release](../../releases/tag/payloads-mirror).
+
 <!-- BADGES_START -->
 [![CI](https://img.shields.io/github/actions/workflow/status/dsancalm/ps5-payloads-mirror/verify.yml?branch=main&label=CI)](https://github.com/dsancalm/ps5-payloads-mirror/actions) ![payloads](https://img.shields.io/badge/payloads-110-blue) ![license](https://img.shields.io/badge/license-MIT-green)
 <!-- BADGES_END -->
-
-Mirror of PS5 payloads. It pulls the payloads from three community mirrors into one catalog, checks every 6 hours if their authors put out new versions, and keeps a verified copy of each binary in the [`payloads-mirror` Release](../../releases/tag/payloads-mirror).
 
 Source repos:
 
@@ -158,7 +158,7 @@ Every entry has its SHA-256, so Payload Manager rejects a tampered download. The
 A GitHub Actions workflow ([`mirror.yml`](.github/workflows/mirror.yml)) runs every 6 hours, and also when something changes in `sources/manual/`, `sources/upstreams.toml` or `scripts/`:
 
 1. **discover** reads the source catalogs ([`sources/upstreams.toml`](sources/upstreams.toml)), merges them by repo (`host/owner/repo`) and applies the fixes in [`sources/manual/overrides.toml`](sources/manual/overrides.toml). If a source catalog fails or loses more than 30 % of its entries, its last good copy is used instead.
-2. **icons** builds [`icons.json`](icons.json), the icon catalog Payload Manager reads. For each payload it takes the first one it finds: the `icon` in `overrides.toml`, the icon from the original mirror, or a near-square `icon0.png`, `icon` or `logo` from the payload's own repo (checked once a week). If there's none, it uses a category icon drawn with [Lucide](https://lucide.dev) glyphs (ISC license, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
+2. **icons** builds [`icons.json`](icons.json), the icon catalog Payload Manager reads. For each payload it takes the first one it finds: the `icon` in `overrides.toml`, the icon from the original mirror, or a near-square `icon0.png`, `icon` or `logo` from the payload's own repo (checked once a week). If there's none, it uses a category icon drawn with [Lucide](https://lucide.dev) glyphs (ISC license, see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)).
 3. **sync** gets each author's latest stable release, picks the payload file, downloads it, checks its SHA-256 against the one GitHub publishes, uploads it to the Release and checks it again. Only then does it update the entry in `payloads.json`. If two sources ship the exact same binary, it's published once.
 4. **prune** deletes from the Release the files the catalog hasn't used for 24 hours. They aren't deleted right away because the catalog is cached and the PS5 keeps its own copy.
 5. **render** rebuilds the table in this README and in the Spanish one. **validate** checks `payloads.json` against [its schema](payloads.schema.json). If it passes, everything generated goes in one commit, including `SHA256SUMS`, `mirror-health.json` and the state in `sources/`. In `sources/`, only `upstreams.toml` and `manual/` are edited by hand.

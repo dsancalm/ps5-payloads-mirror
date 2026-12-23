@@ -1,4 +1,5 @@
 .cache/
+.codebase-memory/
 reports/
 __pycache__/
 *.egg-info/
