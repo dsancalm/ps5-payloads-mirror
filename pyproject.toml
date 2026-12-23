@@ -14,7 +14,7 @@ dynamic = ["dependencies"]
 [project.optional-dependencies]
 dev = [
   "pre-commit>=4.4,<5",
-  "ruff==0.17.7",
+  "ruff==0.17.8",
 ]
 
 [tool.setuptools]
