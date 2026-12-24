@@ -56,8 +56,8 @@
       "category": "Games",
       "icon_key": "2d83b692b57d424d0165cad9be37d9e0abe47a17dca0d7c6b9c05c30c4a0ab90",
       "extract_file": "shadowmountplus.elf",
-      "asset_hint": "ShadowMountPlus_1.7beta12.zip",
-      "version_hint": "1.7beta12"
+      "asset_hint": "ShadowMountPlus_1.17beta13b.zip",
+      "version_hint": "1.17beta13b"
     },
     {
       "key": "github.com/earthonion/garlic-savemgr",
@@ -144,8 +144,8 @@
       "description": "A PS5 ELF payload that enables the Welcome Hub.",
       "category": "Utilities & Tools",
       "icon_key": "c056a87a3134ccd14cecb017514c0cfe39d75b66518bd1f22e4309f427ef6d8e",
-      "asset_hint": "WelcomeHubActivator-v1.2.0.elf",
-      "version_hint": "v1.2.0"
+      "asset_hint": "WelcomeHubActivator-v1.3.0.elf",
+      "version_hint": "v1.3.0"
     },
     {
       "key": "github.com/heni0xyz/ps5save",
@@ -287,7 +287,7 @@
       "category": "Loaders",
       "icon_key": "332eb4f66315c3a1c74c98dac1ee0ca91783d4afb61854f2d0c83f107f2d0f65",
       "asset_hint": "PSWloader.elf",
-      "version_hint": "v1.3.31"
+      "version_hint": "v1.4.1"
     },
     {
       "key": "github.com/notmaj0r/cheatrunner",
@@ -331,8 +331,8 @@
       "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
       "category": "Networking & Servers",
       "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0",
-      "asset_hint": "ps5upload-13.1.56.elf",
-      "version_hint": "v13.1.56"
+      "asset_hint": "ps5upload-13.1.57.elf",
+      "version_hint": "v13.1.57"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -419,8 +419,8 @@
       "description": "A toolkit for working with PS5 game dumps",
       "category": "Games",
       "icon_key": "5ab5a0df9580b7ed460face021e302fe2c4496183699aeffc891232046288261",
-      "asset_hint": "ps5-dump-forge-0.7.1-ps5.elf",
-      "version_hint": "v0.7.1"
+      "asset_hint": "ps5-dump-forge-0.7.2-ps5.elf",
+      "version_hint": "v0.7.2"
     },
     {
       "key": "github.com/saawant12/orbit-play-ps5",

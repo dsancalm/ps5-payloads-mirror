@@ -402,8 +402,8 @@
       "description": "Unlock FPS/FrameGen/VRR LFC and explore Vice City in a different way on jailbroken PS5, better than ever before [.elf]",
       "category": "Utilities & Tools",
       "author": "HSgod",
-      "asset_hint": "ViceTuner_v2.4.1.elf",
-      "version_hint": "v2.4.1"
+      "asset_hint": "ViceTuner_v2.4.2.elf",
+      "version_hint": "v2.4.2"
     },
     {
       "key": "github.com/hsgod/welcomehub",
@@ -734,7 +734,7 @@
       "category": "Loaders",
       "author": "mr-native",
       "asset_hint": "PSWloader.elf",
-      "version_hint": "v1.4"
+      "version_hint": "v1.4.1"
     },
     {
       "key": "github.com/muhammad939/shadowripper",
@@ -857,8 +857,8 @@
       "description": "Send games, apps and homebrew to a jailbroken PS5, and manage the console from your computer, phone or browser.",
       "category": "Networking & Servers",
       "author": "phantomptr",
-      "asset_hint": "ps5upload-13.1.57.elf",
-      "version_hint": "v13.1.57"
+      "asset_hint": "ps5upload-14.0.0.elf",
+      "version_hint": "v14.0.0"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -1126,8 +1126,8 @@
       "description": "ViceFX: FSR4 upscaling and frame generation for GTA VI on PS5 (fork of Swordpdf/ps5-mvfg)",
       "category": "Utilities & Tools",
       "author": "windystrife",
-      "asset_hint": "ps5-vicefx-1.1.1.elf",
-      "version_hint": "v1.1.1"
+      "asset_hint": "ps5-vicefx-1.1.2.elf",
+      "version_hint": "v1.1.2"
     },
     {
       "key": "github.com/x-f1reball-x/hearbridge-ps5",

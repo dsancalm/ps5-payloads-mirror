@@ -1395,18 +1395,18 @@
   },
   "ps5-vicefx": {
     "id": "ps5-vicefx",
-    "version": "v1.1.1",
-    "filename": "ps5-vicefx_v1.1.1.elf",
-    "checksum": "07734e8a01cb8efa04409abaf1ca3e3e709056989782c87aecd25b3b5dbc5fae",
-    "size": 37559584,
-    "last_update": "2026-12-23",
-    "source_asset": "ps5-vicefx-1.1.1.elf",
-    "source_direct": "https://github.com/windystrife/ps5-vicefx/releases/download/v1.1.1/ps5-vicefx-1.1.1.elf",
+    "version": "v1.1.2",
+    "filename": "ps5-vicefx_v1.1.2.elf",
+    "checksum": "cf5eff9bae0304ed0cdcc5754f220e74360007a3027e7c26048a41e4bbafe461",
+    "size": 37575968,
+    "last_update": "2026-12-24",
+    "source_asset": "ps5-vicefx-1.1.2.elf",
+    "source_direct": "https://github.com/windystrife/ps5-vicefx/releases/download/v1.1.2/ps5-vicefx-1.1.2.elf",
     "fingerprint": {
-      "asset_id": 929161684,
-      "size": 37559584,
-      "updated_at": "2026-12-23T16:38:11Z",
-      "url": "https://github.com/windystrife/ps5-vicefx/releases/download/v1.1.1/ps5-vicefx-1.1.1.elf"
+      "asset_id": 932597662,
+      "size": 37575968,
+      "updated_at": "2026-12-24T05:40:40Z",
+      "url": "https://github.com/windystrife/ps5-vicefx/releases/download/v1.1.2/ps5-vicefx-1.1.2.elf"
     },
     "prerelease": false
   },
@@ -1514,18 +1514,18 @@
   },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v13.1.57",
-    "filename": "ps5upload_v13.1.57.elf",
-    "checksum": "3ff70cc14447542f430a250957e1c77ab31db2363c101b401a54271ad8801784",
-    "size": 12671384,
-    "last_update": "2026-12-23",
-    "source_asset": "ps5upload-13.1.57.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.57/ps5upload-13.1.57.elf",
+    "version": "v14.0.0",
+    "filename": "ps5upload_v14.0.0.elf",
+    "checksum": "7e4d2c5f35ce043d664580af557448ed857df629391e475b083be454f498d0e0",
+    "size": 12671840,
+    "last_update": "2026-12-24",
+    "source_asset": "ps5upload-14.0.0.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.0/ps5upload-14.0.0.elf",
     "fingerprint": {
-      "asset_id": 929985101,
-      "size": 12671384,
-      "updated_at": "2026-12-23T19:25:55Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.57/ps5upload-13.1.57.elf"
+      "asset_id": 932650056,
+      "size": 12671840,
+      "updated_at": "2026-12-24T05:54:39Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.0/ps5upload-14.0.0.elf"
     },
     "prerelease": false
   },
@@ -1548,18 +1548,18 @@
   },
   "pswloader": {
     "id": "pswloader",
-    "version": "v1.4",
-    "filename": "pswloader_v1.4.elf",
-    "checksum": "e3e1b4ac7df8cb3f662b3b00bc4c05bd7e56d86e61be6cbaf0ce3514210ebd44",
+    "version": "v1.4.1",
+    "filename": "pswloader_v1.4.1.elf",
+    "checksum": "96e3887d7201667f8348b8c3c8bb2c593a7ea3f444fb8c4804b32997cf257cca",
     "size": 9051920,
-    "last_update": "2026-12-23",
+    "last_update": "2026-12-24",
     "source_asset": "PSWloader.elf",
-    "source_direct": "https://github.com/mr-Native/PSWloader/releases/download/v1.4/PSWloader.elf",
+    "source_direct": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.1/PSWloader.elf",
     "fingerprint": {
-      "asset_id": 930034194,
+      "asset_id": 931518569,
       "size": 9051920,
-      "updated_at": "2026-12-23T19:35:50Z",
-      "url": "https://github.com/mr-Native/PSWloader/releases/download/v1.4/PSWloader.elf"
+      "updated_at": "2026-12-24T01:09:44Z",
+      "url": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.1/PSWloader.elf"
     },
     "prerelease": false
   },
@@ -1685,18 +1685,18 @@
   },
   "vicetuner": {
     "id": "vicetuner",
-    "version": "v2.4.1",
-    "filename": "vicetuner_v2.4.1.elf",
-    "checksum": "18abbee9eb4b72bae6858fa64c327fb18b18f4cfc11ab6a722990c23c3c506f6",
-    "size": 525792,
-    "last_update": "2026-12-22",
-    "source_asset": "ViceTuner_v2.4.1.elf",
-    "source_direct": "https://github.com/HSgod/ViceTuner/releases/download/v2.4.1/ViceTuner_v2.4.1.elf",
+    "version": "v2.4.2",
+    "filename": "vicetuner_v2.4.2.elf",
+    "checksum": "c5eec71d9b933a2b2374a1bb9a2dcc8d4213f8b62d2d050908d1b45f6d56cbc7",
+    "size": 526096,
+    "last_update": "2026-12-23",
+    "source_asset": "ViceTuner_v2.4.2.elf",
+    "source_direct": "https://github.com/HSgod/ViceTuner/releases/download/v2.4.2/ViceTuner_v2.4.2.elf",
     "fingerprint": {
-      "asset_id": 918570775,
-      "size": 525792,
-      "updated_at": "2026-12-22T00:04:40Z",
-      "url": "https://github.com/HSgod/ViceTuner/releases/download/v2.4.1/ViceTuner_v2.4.1.elf"
+      "asset_id": 931135197,
+      "size": 526096,
+      "updated_at": "2026-12-23T23:38:06Z",
+      "url": "https://github.com/HSgod/ViceTuner/releases/download/v2.4.2/ViceTuner_v2.4.2.elf"
     },
     "prerelease": false
   },

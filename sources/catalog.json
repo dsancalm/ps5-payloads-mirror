@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23T23:19:17+00:00",
+  "generated": "2026-12-24T06:27:49+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -455,8 +455,8 @@
       ],
       "hints": [
         {
-          "asset": "ShadowMountPlus_1.7beta12.zip",
-          "version": "1.7beta12"
+          "asset": "ShadowMountPlus_1.17beta13b.zip",
+          "version": "1.17beta13b"
         },
         {
           "asset": "ShadowMountPlus_1.7beta14a.zip",
@@ -868,8 +868,8 @@
       ],
       "hints": [
         {
-          "asset": "WelcomeHubActivator-v1.2.0.elf",
-          "version": "v1.2.0"
+          "asset": "WelcomeHubActivator-v1.3.0.elf",
+          "version": "v1.3.0"
         },
         {
           "asset": "WelcomeHubActivator-v1.3.0.elf",
@@ -1029,8 +1029,8 @@
       ],
       "hints": [
         {
-          "asset": "ViceTuner_v2.4.1.elf",
-          "version": "v2.4.1"
+          "asset": "ViceTuner_v2.4.2.elf",
+          "version": "v2.4.2"
         }
       ],
       "name": "ViceTuner",
@@ -1788,11 +1788,11 @@
       "hints": [
         {
           "asset": "PSWloader.elf",
-          "version": "v1.3.31"
+          "version": "v1.4.1"
         },
         {
           "asset": "PSWloader.elf",
-          "version": "v1.4"
+          "version": "v1.4.1"
         }
       ],
       "name": "PSWloader",
@@ -2050,16 +2050,16 @@
       ],
       "hints": [
         {
-          "asset": "ps5upload-13.1.56.elf",
-          "version": "v13.1.56"
-        },
-        {
           "asset": "ps5upload-13.1.57.elf",
           "version": "v13.1.57"
         },
         {
-          "asset": "ps5upload-13.1.57.elf",
-          "version": "v13.1.57"
+          "asset": "ps5upload-14.0.0.elf",
+          "version": "v14.0.0"
+        },
+        {
+          "asset": "ps5upload-14.0.0.elf",
+          "version": "v14.0.0"
         }
       ],
       "name": "ps5upload",
@@ -2370,8 +2370,8 @@
       ],
       "hints": [
         {
-          "asset": "ps5-dump-forge-0.7.1-ps5.elf",
-          "version": "v0.7.1"
+          "asset": "ps5-dump-forge-0.7.2-ps5.elf",
+          "version": "v0.7.2"
         },
         {
           "asset": "ps5-dump-forge-0.7.2-ps5.elf",
@@ -2725,8 +2725,8 @@
       ],
       "hints": [
         {
-          "asset": "ps5-vicefx-1.1.1.elf",
-          "version": "v1.1.1"
+          "asset": "ps5-vicefx-1.1.2.elf",
+          "version": "v1.1.2"
         }
       ],
       "name": "ps5-vicefx",
