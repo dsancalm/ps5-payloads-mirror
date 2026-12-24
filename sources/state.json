@@ -443,18 +443,18 @@
   },
   "hearbridge-ps5": {
     "id": "hearbridge-ps5",
-    "version": "v1.5.1",
-    "filename": "hearbridge-ps5_v1.5.1.elf",
-    "checksum": "ca6255a7c1efbc36faa25841959ed057fa87307df8528357a2862e894b7bdb3d",
-    "size": 1235016,
-    "last_update": "2026-12-21",
-    "source_asset": "HearBridge-1.5.1.elf",
-    "source_direct": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.5.1/HearBridge-1.5.1.elf",
+    "version": "v1.5.2",
+    "filename": "hearbridge-ps5_v1.5.2.elf",
+    "checksum": "bd7f28fd5338e79529e4af6367b894a827794ea8005a8cd2be9876f518dcd340",
+    "size": 1408408,
+    "last_update": "2026-12-24",
+    "source_asset": "HearBridge-1.5.2.elf",
+    "source_direct": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.5.2/HearBridge-1.5.2.elf",
     "fingerprint": {
-      "asset_id": 916333273,
-      "size": 1235016,
-      "updated_at": "2026-12-21T14:48:10Z",
-      "url": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.5.1/HearBridge-1.5.1.elf"
+      "asset_id": 935223904,
+      "size": 1408408,
+      "updated_at": "2026-12-24T15:21:50Z",
+      "url": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.5.2/HearBridge-1.5.2.elf"
     },
     "prerelease": false
   },
@@ -1495,6 +1495,23 @@
     },
     "prerelease": false
   },
+  "ps5homescreenmanager": {
+    "id": "ps5homescreenmanager",
+    "version": "v2.5",
+    "filename": "ps5homescreenmanager_v2.5.elf",
+    "checksum": "d181ee545d858c277e49df56b4fc52fd3e9b7b2f9efafc034c6453292b10fc54",
+    "size": 3000912,
+    "last_update": "2026-12-24",
+    "source_asset": "HomeScreenManager.elf",
+    "source_direct": "https://github.com/lazyboy6791/PS5HomeScreenManager/releases/download/v2.5/HomeScreenManager.elf",
+    "fingerprint": {
+      "asset_id": 932174277,
+      "size": 3000912,
+      "updated_at": "2026-12-24T03:50:48Z",
+      "url": "https://github.com/lazyboy6791/PS5HomeScreenManager/releases/download/v2.5/HomeScreenManager.elf"
+    },
+    "prerelease": false
+  },
   "ps5save": {
     "id": "ps5save",
     "version": "v4",
@@ -1514,18 +1531,18 @@
   },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v14.0.0",
-    "filename": "ps5upload_v14.0.0.elf",
-    "checksum": "7e4d2c5f35ce043d664580af557448ed857df629391e475b083be454f498d0e0",
-    "size": 12671840,
+    "version": "v14.0.1",
+    "filename": "ps5upload_v14.0.1.elf",
+    "checksum": "25f2c252198eebcd713c2d23c0a9b4ae771e9567c79091ff0fa9872d0fdb5a28",
+    "size": 12656384,
     "last_update": "2026-12-24",
-    "source_asset": "ps5upload-14.0.0.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.0/ps5upload-14.0.0.elf",
+    "source_asset": "ps5upload-14.0.1.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.1/ps5upload-14.0.1.elf",
     "fingerprint": {
-      "asset_id": 932650056,
-      "size": 12671840,
-      "updated_at": "2026-12-24T05:54:39Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.0/ps5upload-14.0.0.elf"
+      "asset_id": 934675079,
+      "size": 12656384,
+      "updated_at": "2026-12-24T13:26:55Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.1/ps5upload-14.0.1.elf"
     },
     "prerelease": false
   },
@@ -1548,18 +1565,18 @@
   },
   "pswloader": {
     "id": "pswloader",
-    "version": "v1.4.1",
-    "filename": "pswloader_v1.4.1.elf",
-    "checksum": "96e3887d7201667f8348b8c3c8bb2c593a7ea3f444fb8c4804b32997cf257cca",
+    "version": "v1.4.11",
+    "filename": "pswloader_v1.4.11.elf",
+    "checksum": "dff41a6b5b1873e7ca89ae40be20ca084e3d6114f05398aa8ea9d6e8cd5c02d1",
     "size": 9051920,
     "last_update": "2026-12-24",
     "source_asset": "PSWloader.elf",
-    "source_direct": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.1/PSWloader.elf",
+    "source_direct": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.11/PSWloader.elf",
     "fingerprint": {
-      "asset_id": 931518569,
+      "asset_id": 934754320,
       "size": 9051920,
-      "updated_at": "2026-12-24T01:09:44Z",
-      "url": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.1/PSWloader.elf"
+      "updated_at": "2026-12-24T13:44:17Z",
+      "url": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.11/PSWloader.elf"
     },
     "prerelease": false
   },
@@ -1680,6 +1697,23 @@
       "size": 1537256,
       "updated_at": "2026-06-18T14:25:45Z",
       "url": "https://github.com/bizkut/unrar-ps5/releases/download/v1.4.0/unrar_ps5.elf"
+    },
+    "prerelease": false
+  },
+  "vicehud-native": {
+    "id": "vicehud-native",
+    "version": "v1.1.42",
+    "filename": "vicehud-native_v1.1.42.elf",
+    "checksum": "a53c6b90c7ec7ec57cb2dafa00437aa0f0c63331fb95424591534f9506b948bf",
+    "size": 1806064,
+    "last_update": "2026-12-24",
+    "source_asset": "ViceHUD-Native_v1.1.42.elf",
+    "source_direct": "https://github.com/a872617/ViceHUD-Native/releases/download/v1.1.42/ViceHUD-Native_v1.1.42.elf",
+    "fingerprint": {
+      "asset_id": 932454431,
+      "size": 1806064,
+      "updated_at": "2026-12-24T05:03:37Z",
+      "url": "https://github.com/a872617/ViceHUD-Native/releases/download/v1.1.42/ViceHUD-Native_v1.1.42.elf"
     },
     "prerelease": false
   },

@@ -110,7 +110,7 @@ La columna «Logo» dice de dónde sale cada icono: del repo del payload, del mi
 `sources/manual/overrides.toml`. «Dibujo propio» es el de su categoría, con glifos de Lucide.
 
 <!-- LICENSES_START -->
-110 payloads, 18 de ellos sin licencia, con licencia desconocida o sin comprobar.
+112 payloads, 18 de ellos sin licencia, con licencia desconocida o sin comprobar.
 
 | Payload | Versión | Autor | Licencia | Logo |
 | --- | --- | --- | --- | --- |
@@ -141,7 +141,7 @@ La columna «Logo» dice de dónde sale cada icono: del repo del payload, del mi
 | [gdbsrv](https://github.com/ps5-payload-dev/gdbsrv/releases) | `v0.9` | ps5-payload-dev | GPL-3.0 | dibujo propio |
 | [gta6-voice-loader](https://github.com/mixiaodiao/gta6-voice-loader/releases) | `v0.9.26.1214.2` | mixiaodiao | GPL-3.0 | dibujo propio |
 | [Haul](https://github.com/dang3rzone/haul/releases) | `v2.4.2` | dang3rzone | GPL-3.0 | de su repo |
-| [HearBridge-PS5](https://github.com/x-f1reball-x/hearbridge-ps5/releases) | `v1.5.1` | x-f1reball-x | GPL-3.0 | de su repo |
+| [HearBridge-PS5](https://github.com/x-f1reball-x/hearbridge-ps5/releases) | `v1.5.2` | x-f1reball-x | GPL-3.0 | de su repo |
 | [hush](https://github.com/disco-trooper/hush/releases) | `v1.1.1` | disco-trooper | GPL-3.0 | de su repo |
 | [kabuki-ps5](https://github.com/stupiditytries/kabuki-ps5/releases) | `v0.2.0-rc.1` | stupiditytries | GPL-3.0 | dibujo propio |
 | [KeepAwake](https://github.com/mortyzip/keepawake/releases) | `v1.5.0` | mortyzip | MIT | dibujo propio |
@@ -202,10 +202,11 @@ La columna «Logo» dice de dónde sale cada icono: del repo del payload, del mi
 | [PS5Console](https://github.com/junleb/ps5console/releases) | `6.5.1` | junleb | Sin licencia | dibujo propio |
 | [ps5debug-NG](https://github.com/Pharaoh2k/ps5debug-NG/releases) | `1.3.3` | pharaoh2k | GPL-3.0 | del mirror original |
 | [PS5Diag](https://github.com/tojala1998/ps5diag/releases) | `v1.0.1` | tojala1998 | MIT | dibujo propio |
+| [PS5HomeScreenManager](https://github.com/lazyboy6791/ps5homescreenmanager/releases) | `v2.5` | lazyboy6791 | GPL-3.0 | de su repo |
 | [PS5Save](https://github.com/heni0xyz/PS5Save/releases) | `v4` | heni0xyz | GPL-3.0 | del mirror original |
-| [ps5upload](https://github.com/phantomptr/ps5upload/releases) | `v14.0.0` | phantomptr | GPL-3.0 | del mirror original |
+| [ps5upload](https://github.com/phantomptr/ps5upload/releases) | `v14.0.1` | phantomptr | GPL-3.0 | del mirror original |
 | [psstats](https://github.com/chongchonghaoman/psstats/releases) | `v0.3.1-rc8` | chongchonghaoman | MIT | de su repo |
-| [PSWloader](https://github.com/mr-Native/PSWloader/releases) | `v1.4.1` | mr-native | Desconocida | del mirror original |
+| [PSWloader](https://github.com/mr-Native/PSWloader/releases) | `v1.4.11` | mr-native | Desconocida | del mirror original |
 | [rdr2-60fps-runtime-patcher](https://github.com/armanate/rdr2-60fps-runtime-patcher/releases) | `v2.0` | armanate | Desconocida | dibujo propio |
 | [RecompStore](https://github.com/elripalda/recompstore/releases) | `v4.0.0` | elripalda | GPL-3.0 | de su repo |
 | [ShadowMountPlus](https://github.com/drakmor/ShadowMountPlus/releases) | `1.17beta13b` | drakmor | GPL-3.0 | del mirror original |
@@ -213,6 +214,7 @@ La columna «Logo» dice de dónde sale cada icono: del repo del payload, del mi
 | [shsrv](https://github.com/ps5-payload-dev/shsrv/releases) | `v0.20` | ps5-payload-dev | GPL-3.0 | del mirror original |
 | [spotless](https://github.com/abhi245y/spotless/releases) | `v0.2.0-beta` | abhi245y | GPL-3.0 | de su repo |
 | [unrar-ps5](https://github.com/bizkut/unrar-ps5/releases) | `v1.4.0` | bizkut | Sin licencia | dibujo propio |
+| [ViceHUD-Native](https://github.com/a872617/vicehud-native/releases) | `v1.1.42` | a872617 | MIT | dibujo propio |
 | [ViceTuner](https://github.com/hsgod/vicetuner/releases) | `v2.4.2` | HSgod | GPL-3.0 | de su repo |
 | [WebKit-Autoloader-Installer](https://github.com/itsPLK/ps5-webkit-autoloader/releases) | `v0.9.0` | itsplk | GPL-3.0 | del mirror original |
 | [websrv](https://github.com/ps5-payload-dev/websrv/releases) | `v0.34` | ps5-payload-dev | GPL-3.0 | del mirror original |

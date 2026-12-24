@@ -5,6 +5,11 @@
     "blob": "38d7f853d7bce199f6060e278d51e0e99425fcc2",
     "key": "88384a9d46f5bd1341422be65c339647de824c9c55873fe09bef30d22f5e189a"
   },
+  "github.com/a872617/vicehud-native": {
+    "origin": "fallback",
+    "category": "Utilities & Tools",
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+  },
   "github.com/abhi245y/spotless": {
     "origin": "auto",
     "path": "assets/spotless-icon.png",
@@ -265,6 +270,12 @@
     "path": "assets/icon0.png",
     "blob": "4f2f066bcefc0051f10ed8c3b54e38b9230fc6b2",
     "key": "1c4ac040504d89e16705bff96a0f10eeba0c8d074fc5c2053b1747bcce210dc6"
+  },
+  "github.com/lazyboy6791/ps5homescreenmanager": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "1e6ce2ad1e4ce9755e62cba361895638c580a072",
+    "key": "690d305f31a8797597df5086a70f04f436ef56350bf5ea3a16381359ab8ec609"
   },
   "github.com/lilpez/lpz-framegen": {
     "origin": "fallback",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24T06:27:49+00:00",
+  "generated": "2026-12-24T19:00:19+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -14,12 +14,12 @@
     {
       "upstream": "lucaszhongsj-ps5-payloads-atlas",
       "status": "ok",
-      "count": 113
+      "count": 115
     }
   ],
   "counts": {
-    "total": 122,
-    "active": 110,
+    "total": 124,
+    "active": 112,
     "excluded": 12
   },
   "sources": [
@@ -66,6 +66,26 @@
       "status": "excluded",
       "reason": "git.etawen.dev devuelve HTTP 403 al descargar el binario desde GitHub Actions",
       "id": "np-fake-signin"
+    },
+    {
+      "key": "github.com/a872617/vicehud-native",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ViceHUD-Native_v1.1.42.elf",
+          "version": "v1.1.42"
+        }
+      ],
+      "name": "ViceHUD-Native",
+      "description": "PS5 GTA VI 字幕与 HUD 增强插件（业务本体 vyouweiyou，优化修改 鱼加面）",
+      "category": "Utilities & Tools",
+      "author": "a872617",
+      "source": "https://github.com/a872617/vicehud-native/releases",
+      "upstream_id": "vicehud-native",
+      "status": "active",
+      "id": "vicehud-native"
     },
     {
       "key": "github.com/abhi245y/spotless",
@@ -1475,6 +1495,26 @@
       "id": "ps5-patchdl"
     },
     {
+      "key": "github.com/lazyboy6791/ps5homescreenmanager",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "HomeScreenManager.elf",
+          "version": "v2.5"
+        }
+      ],
+      "name": "PS5HomeScreenManager",
+      "description": "It only does everything on your PS5 home screen. Create Folders; Custom Fonts, Themes, Music, Avatars, Tile Icons, Still & Live Wallpapers; Rearrange, Rename & Hide any Tile and much more...",
+      "category": "Utilities & Tools",
+      "author": "lazyboy6791",
+      "source": "https://github.com/lazyboy6791/ps5homescreenmanager/releases",
+      "upstream_id": "ps5homescreenmanager",
+      "status": "active",
+      "id": "ps5homescreenmanager"
+    },
+    {
       "key": "github.com/lilpez/lpz-framegen",
       "seen_in": [
         "atlas"
@@ -1792,7 +1832,7 @@
         },
         {
           "asset": "PSWloader.elf",
-          "version": "v1.4.1"
+          "version": "v1.4.11"
         }
       ],
       "name": "PSWloader",
@@ -2054,12 +2094,12 @@
           "version": "v13.1.57"
         },
         {
-          "asset": "ps5upload-14.0.0.elf",
-          "version": "v14.0.0"
+          "asset": "ps5upload-14.0.1.elf",
+          "version": "v14.0.1"
         },
         {
-          "asset": "ps5upload-14.0.0.elf",
-          "version": "v14.0.0"
+          "asset": "ps5upload-14.0.1.elf",
+          "version": "v14.0.1"
         }
       ],
       "name": "ps5upload",
@@ -2745,8 +2785,8 @@
       ],
       "hints": [
         {
-          "asset": "HearBridge-1.5.1.elf",
-          "version": "v1.5.1"
+          "asset": "HearBridge-1.5.2.elf",
+          "version": "v1.5.2"
         }
       ],
       "name": "HearBridge-PS5",

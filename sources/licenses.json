@@ -2,6 +2,9 @@
   "codeberg.org/elmonomalva0/any-pad-ps5": {
     "license": "GPL-3.0-or-later"
   },
+  "github.com/a872617/vicehud-native": {
+    "license": "MIT"
+  },
   "github.com/abhi245y/spotless": {
     "license": "GPL-3.0"
   },
@@ -169,6 +172,9 @@
     "warned": true
   },
   "github.com/knutwurst/ps5-patchdl": {
+    "license": "GPL-3.0"
+  },
+  "github.com/lazyboy6791/ps5homescreenmanager": {
     "license": "GPL-3.0"
   },
   "github.com/lilpez/lpz-framegen": {

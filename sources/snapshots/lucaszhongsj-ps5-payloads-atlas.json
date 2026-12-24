@@ -1,7 +1,7 @@
 {
   "upstream": "lucaszhongsj-ps5-payloads-atlas",
   "catalog": "https://raw.githubusercontent.com/lucaszhongsj/ps5-payloads-atlas/main/payloads.json",
-  "count": 113,
+  "count": 115,
   "entries": [
     {
       "key": "codeberg.org/elmonomalva0/any-pad-ps5",
@@ -23,6 +23,17 @@
       "author": "earthonion",
       "asset_hint": "np-fake-signin-ps5.elf",
       "version_hint": "v1.4"
+    },
+    {
+      "key": "github.com/a872617/vicehud-native",
+      "source": "https://github.com/a872617/vicehud-native",
+      "id": "vicehud-native",
+      "name": "ViceHUD-Native",
+      "description": "PS5 GTA VI 字幕与 HUD 增强插件（业务本体 vyouweiyou，优化修改 鱼加面）",
+      "category": "Utilities & Tools",
+      "author": "a872617",
+      "asset_hint": "ViceHUD-Native_v1.1.42.elf",
+      "version_hint": "v1.1.42"
     },
     {
       "key": "github.com/abhi245y/spotless",
@@ -586,6 +597,17 @@
       "version_hint": "v0.3.18"
     },
     {
+      "key": "github.com/lazyboy6791/ps5homescreenmanager",
+      "source": "https://github.com/lazyboy6791/ps5homescreenmanager",
+      "id": "ps5homescreenmanager",
+      "name": "PS5HomeScreenManager",
+      "description": "It only does everything on your PS5 home screen. Create Folders; Custom Fonts, Themes, Music, Avatars, Tile Icons, Still & Live Wallpapers; Rearrange, Rename & Hide any Tile and much more...",
+      "category": "Utilities & Tools",
+      "author": "lazyboy6791",
+      "asset_hint": "HomeScreenManager.elf",
+      "version_hint": "v2.5"
+    },
+    {
       "key": "github.com/lilpez/lpz-framegen",
       "source": "https://github.com/lilpez/lpz-framegen",
       "id": "lpz-framegen",
@@ -734,7 +756,7 @@
       "category": "Loaders",
       "author": "mr-native",
       "asset_hint": "PSWloader.elf",
-      "version_hint": "v1.4.1"
+      "version_hint": "v1.4.11"
     },
     {
       "key": "github.com/muhammad939/shadowripper",
@@ -857,8 +879,8 @@
       "description": "Send games, apps and homebrew to a jailbroken PS5, and manage the console from your computer, phone or browser.",
       "category": "Networking & Servers",
       "author": "phantomptr",
-      "asset_hint": "ps5upload-14.0.0.elf",
-      "version_hint": "v14.0.0"
+      "asset_hint": "ps5upload-14.0.1.elf",
+      "version_hint": "v14.0.1"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -1137,8 +1159,8 @@
       "description": "Play PS5 game audio on any Bluetooth headphones or earbuds. Payload for jailbroken PS5",
       "category": "Utilities & Tools",
       "author": "x-f1reball-x",
-      "asset_hint": "HearBridge-1.5.1.elf",
-      "version_hint": "v1.5.1"
+      "asset_hint": "HearBridge-1.5.2.elf",
+      "version_hint": "v1.5.2"
     },
     {
       "key": "github.com/x1nons/prefbar",
