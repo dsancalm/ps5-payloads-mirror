@@ -256,35 +256,35 @@
   },
   "force-120hz": {
     "id": "force-120hz",
-    "version": "v2.0.0",
-    "filename": "force-120hz_v2.0.0.elf",
-    "checksum": "ab65ca2e0316bf8d9efd821b7b52437c1b806a2ff964bc09556d6da2679cab13",
+    "version": "v2.1.0",
+    "filename": "force-120hz_v2.1.0.elf",
+    "checksum": "5363b2aee09bd5ab98329bff606533605e56df67c6450e5912bf1630360e955c",
     "size": 2706688,
-    "last_update": "2026-12-22",
+    "last_update": "2026-12-25",
     "source_asset": "120hz-force.elf",
-    "source_direct": "https://github.com/dsancalm/ps5-force-120hz/releases/download/v2.0.0/120hz-force.elf",
+    "source_direct": "https://github.com/dsancalm/ps5-force-120hz/releases/download/v2.1.0/120hz-force.elf",
     "fingerprint": {
-      "asset_id": 921577222,
+      "asset_id": 940059712,
       "size": 2706688,
-      "updated_at": "2026-12-22T12:44:04Z",
-      "url": "https://github.com/dsancalm/ps5-force-120hz/releases/download/v2.0.0/120hz-force.elf"
+      "updated_at": "2026-12-25T10:43:03Z",
+      "url": "https://github.com/dsancalm/ps5-force-120hz/releases/download/v2.1.0/120hz-force.elf"
     },
     "prerelease": false
   },
   "force-120hz-debug": {
     "id": "force-120hz-debug",
-    "version": "v2.0.0",
-    "filename": "force-120hz-debug_v2.0.0.elf",
-    "checksum": "958ca2a2b633f1573c192c570b7835a2762c9086b55db33a36ff3cdb6a4aad47",
-    "size": 3654616,
-    "last_update": "2026-12-22",
+    "version": "v2.1.0",
+    "filename": "force-120hz-debug_v2.1.0.elf",
+    "checksum": "b07957e1906d6da81e5c33b18d45e5c345f0bb424ff1a2cf908b557ca9cb4e27",
+    "size": 3638232,
+    "last_update": "2026-12-25",
     "source_asset": "120hz-force-debug.elf",
-    "source_direct": "https://github.com/dsancalm/ps5-force-120hz/releases/download/v2.0.0/120hz-force-debug.elf",
+    "source_direct": "https://github.com/dsancalm/ps5-force-120hz/releases/download/v2.1.0/120hz-force-debug.elf",
     "fingerprint": {
-      "asset_id": 921577219,
-      "size": 3654616,
-      "updated_at": "2026-12-22T12:44:04Z",
-      "url": "https://github.com/dsancalm/ps5-force-120hz/releases/download/v2.0.0/120hz-force-debug.elf"
+      "asset_id": 940059715,
+      "size": 3638232,
+      "updated_at": "2026-12-25T10:43:02Z",
+      "url": "https://github.com/dsancalm/ps5-force-120hz/releases/download/v2.1.0/120hz-force-debug.elf"
     },
     "prerelease": false
   },
@@ -443,18 +443,18 @@
   },
   "hearbridge-ps5": {
     "id": "hearbridge-ps5",
-    "version": "v1.5.2",
-    "filename": "hearbridge-ps5_v1.5.2.elf",
-    "checksum": "bd7f28fd5338e79529e4af6367b894a827794ea8005a8cd2be9876f518dcd340",
-    "size": 1408408,
-    "last_update": "2026-12-24",
-    "source_asset": "HearBridge-1.5.2.elf",
-    "source_direct": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.5.2/HearBridge-1.5.2.elf",
+    "version": "v1.5.3",
+    "filename": "hearbridge-ps5_v1.5.3.elf",
+    "checksum": "a78bb8f5b4d761309f01bafff4c3a65382fa79f99984306bcd143f2a492cff0d",
+    "size": 1408216,
+    "last_update": "2026-12-25",
+    "source_asset": "HearBridge-1.5.3.elf",
+    "source_direct": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.5.3/HearBridge-1.5.3.elf",
     "fingerprint": {
-      "asset_id": 935223904,
-      "size": 1408408,
-      "updated_at": "2026-12-24T15:21:50Z",
-      "url": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.5.2/HearBridge-1.5.2.elf"
+      "asset_id": 939735077,
+      "size": 1408216,
+      "updated_at": "2026-12-25T09:28:31Z",
+      "url": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.5.3/HearBridge-1.5.3.elf"
     },
     "prerelease": false
   },
@@ -1531,18 +1531,18 @@
   },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v14.0.2",
-    "filename": "ps5upload_v14.0.2.elf",
-    "checksum": "4af4aea29b8d954b2c0244ba437ecb967dddf89c42184b4bae6b94ebe74a6ef2",
-    "size": 12656672,
-    "last_update": "2026-12-24",
-    "source_asset": "ps5upload-14.0.2.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.2/ps5upload-14.0.2.elf",
+    "version": "v14.0.3",
+    "filename": "ps5upload_v14.0.3.elf",
+    "checksum": "1f6d1dfd397e630b9cd92cd0bccad23bac290b509482651b93f513bf435871ee",
+    "size": 12691768,
+    "last_update": "2026-12-25",
+    "source_asset": "ps5upload-14.0.3.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.3/ps5upload-14.0.3.elf",
     "fingerprint": {
-      "asset_id": 936448337,
-      "size": 12656672,
-      "updated_at": "2026-12-24T19:48:54Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.2/ps5upload-14.0.2.elf"
+      "asset_id": 939978282,
+      "size": 12691768,
+      "updated_at": "2026-12-25T10:24:21Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.3/ps5upload-14.0.3.elf"
     },
     "prerelease": false
   },
@@ -1565,18 +1565,18 @@
   },
   "pswloader": {
     "id": "pswloader",
-    "version": "v1.4.12",
-    "filename": "pswloader_v1.4.12.elf",
-    "checksum": "23633381f01b6bcca6b9493757f0948291e87db83e9fd3dadf516d655d86b927",
+    "version": "v1.4.13",
+    "filename": "pswloader_v1.4.13.elf",
+    "checksum": "6e3d384c953fafff71cdf75c38e0a8e88e4abebbef40a6a26ec493be83abdc3e",
     "size": 9051920,
-    "last_update": "2026-12-24",
+    "last_update": "2026-12-25",
     "source_asset": "PSWloader.elf",
-    "source_direct": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.12/PSWloader.elf",
+    "source_direct": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.13/PSWloader.elf",
     "fingerprint": {
-      "asset_id": 937145699,
+      "asset_id": 940127092,
       "size": 9051920,
-      "updated_at": "2026-12-24T22:43:53Z",
-      "url": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.12/PSWloader.elf"
+      "updated_at": "2026-12-25T10:58:44Z",
+      "url": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.13/PSWloader.elf"
     },
     "prerelease": false
   },
@@ -1719,18 +1719,18 @@
   },
   "vicetuner": {
     "id": "vicetuner",
-    "version": "v2.4.2",
-    "filename": "vicetuner_v2.4.2.elf",
-    "checksum": "c5eec71d9b933a2b2374a1bb9a2dcc8d4213f8b62d2d050908d1b45f6d56cbc7",
-    "size": 526096,
-    "last_update": "2026-12-23",
-    "source_asset": "ViceTuner_v2.4.2.elf",
-    "source_direct": "https://github.com/HSgod/ViceTuner/releases/download/v2.4.2/ViceTuner_v2.4.2.elf",
+    "version": "v2.4.3",
+    "filename": "vicetuner_v2.4.3.elf",
+    "checksum": "e7cfd703ef79a46252d6184a931cb7ea09fa65ca4f03d6ea2d1c8a5301a9057c",
+    "size": 544008,
+    "last_update": "2026-12-25",
+    "source_asset": "ViceTuner_v2.4.3.elf",
+    "source_direct": "https://github.com/HSgod/ViceTuner/releases/download/v2.4.3/ViceTuner_v2.4.3.elf",
     "fingerprint": {
-      "asset_id": 931135197,
-      "size": 526096,
-      "updated_at": "2026-12-23T23:38:06Z",
-      "url": "https://github.com/HSgod/ViceTuner/releases/download/v2.4.2/ViceTuner_v2.4.2.elf"
+      "asset_id": 939992459,
+      "size": 544008,
+      "updated_at": "2026-12-25T10:27:42Z",
+      "url": "https://github.com/HSgod/ViceTuner/releases/download/v2.4.3/ViceTuner_v2.4.3.elf"
     },
     "prerelease": false
   },

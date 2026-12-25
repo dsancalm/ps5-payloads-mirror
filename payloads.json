@@ -5,6 +5,51 @@
   "icons_url": "icons.json",
   "payloads": [
     {
+      "id": "vicetuner",
+      "name": "ViceTuner",
+      "filename": "vicetuner_v2.4.3.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/vicetuner_v2.4.3.elf",
+      "source": "https://github.com/hsgod/vicetuner/releases",
+      "source_direct": "https://github.com/HSgod/ViceTuner/releases/download/v2.4.3/ViceTuner_v2.4.3.elf",
+      "description": "Unlock FPS/FrameGen/VRR LFC and explore Vice City in a different way on jailbroken PS5, better than ever before [.elf]",
+      "version": "v2.4.3",
+      "last_update": "2026-12-25",
+      "category": "Utilities & Tools",
+      "checksum": "e7cfd703ef79a46252d6184a931cb7ea09fa65ca4f03d6ea2d1c8a5301a9057c",
+      "author": "HSgod",
+      "icon_key": "15077edac3d26a56e243b0cfd672d3308d3ff2f8e477cc97aa74704c5faf76d4"
+    },
+    {
+      "id": "pswloader",
+      "name": "PSWloader",
+      "filename": "pswloader_v1.4.13.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/pswloader_v1.4.13.elf",
+      "source": "https://github.com/mr-Native/PSWloader/releases",
+      "source_direct": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.13/PSWloader.elf",
+      "description": "Boots a custom UEFI to run Windows 11 natively on PS5",
+      "version": "v1.4.13",
+      "last_update": "2026-12-25",
+      "category": "Loaders",
+      "checksum": "6e3d384c953fafff71cdf75c38e0a8e88e4abebbef40a6a26ec493be83abdc3e",
+      "author": "mr-native",
+      "icon_key": "332eb4f66315c3a1c74c98dac1ee0ca91783d4afb61854f2d0c83f107f2d0f65"
+    },
+    {
+      "id": "ps5upload",
+      "name": "ps5upload",
+      "filename": "ps5upload_v14.0.3.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5upload_v14.0.3.elf",
+      "source": "https://github.com/phantomptr/ps5upload/releases",
+      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.3/ps5upload-14.0.3.elf",
+      "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
+      "version": "v14.0.3",
+      "last_update": "2026-12-25",
+      "category": "Networking & Servers",
+      "checksum": "1f6d1dfd397e630b9cd92cd0bccad23bac290b509482651b93f513bf435871ee",
+      "author": "phantomptr",
+      "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0"
+    },
+    {
       "id": "nexhen",
       "name": "nexHEN",
       "filename": "nexhen_v1.50.elf",
@@ -18,6 +63,21 @@
       "checksum": "90696a2dbda2ba57f0bdc970d88da053cec2b0da5e3f30972ebf9c6ad87caf04",
       "author": "ItsJokerZz",
       "icon_key": "0167b190bdd837e5493ca1808870a5de2b16e50eedece55f25db37e3621aa3fe"
+    },
+    {
+      "id": "hearbridge-ps5",
+      "name": "HearBridge-PS5",
+      "filename": "hearbridge-ps5_v1.5.3.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/hearbridge-ps5_v1.5.3.elf",
+      "source": "https://github.com/x-f1reball-x/hearbridge-ps5/releases",
+      "source_direct": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.5.3/HearBridge-1.5.3.elf",
+      "description": "Play PS5 game audio on any Bluetooth headphones or earbuds. Payload for jailbroken PS5",
+      "version": "v1.5.3",
+      "last_update": "2026-12-25",
+      "category": "Utilities & Tools",
+      "checksum": "a78bb8f5b4d761309f01bafff4c3a65382fa79f99984306bcd143f2a492cff0d",
+      "author": "x-f1reball-x",
+      "icon_key": "cc34cc096ba6e53246b559a489ce9b8f6cf4c07d182e6ed152beefab9128f0b8"
     },
     {
       "id": "garlic-worker",
@@ -50,6 +110,36 @@
       "icon_key": "2cc3ca2be798749bb50ba4dc2afcb00a321542352e95087aa89b0e53c9b3e2ed"
     },
     {
+      "id": "force-120hz",
+      "name": "Force-120Hz",
+      "filename": "force-120hz_v2.1.0.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/force-120hz_v2.1.0.elf",
+      "source": "https://github.com/dsancalm/ps5-force-120hz/releases",
+      "source_direct": "https://github.com/dsancalm/ps5-force-120hz/releases/download/v2.1.0/120hz-force.elf",
+      "description": "Forces 120 Hz video output in PS5 games when the display supports it. Does nothing else; not compatible with ps-patch-system running at the same time.",
+      "version": "v2.1.0",
+      "last_update": "2026-12-25",
+      "category": "Utilities & Tools",
+      "checksum": "5363b2aee09bd5ab98329bff606533605e56df67c6450e5912bf1630360e955c",
+      "author": "dsancalm",
+      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+    },
+    {
+      "id": "force-120hz-debug",
+      "name": "(Debug)-Force-120Hz",
+      "filename": "force-120hz-debug_v2.1.0.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/force-120hz-debug_v2.1.0.elf",
+      "source": "https://github.com/dsancalm/ps5-force-120hz/releases",
+      "source_direct": "https://github.com/dsancalm/ps5-force-120hz/releases/download/v2.1.0/120hz-force-debug.elf",
+      "description": "(Debug) Forces 120 Hz video output in PS5 games when the display supports it. Does nothing else; not compatible with ps-patch-system running at the same time.",
+      "version": "v2.1.0",
+      "last_update": "2026-12-25",
+      "category": "Utilities & Tools",
+      "checksum": "b07957e1906d6da81e5c33b18d45e5c345f0bb424ff1a2cf908b557ca9cb4e27",
+      "author": "dsancalm",
+      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+    },
+    {
       "id": "zftpd",
       "name": "zftpd",
       "filename": "zftpd_1.7.2.elf",
@@ -78,36 +168,6 @@
       "checksum": "a53c6b90c7ec7ec57cb2dafa00437aa0f0c63331fb95424591534f9506b948bf",
       "author": "a872617",
       "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
-    },
-    {
-      "id": "pswloader",
-      "name": "PSWloader",
-      "filename": "pswloader_v1.4.12.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/pswloader_v1.4.12.elf",
-      "source": "https://github.com/mr-Native/PSWloader/releases",
-      "source_direct": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.12/PSWloader.elf",
-      "description": "Boots a custom UEFI to run Windows 11 natively on PS5",
-      "version": "v1.4.12",
-      "last_update": "2026-12-24",
-      "category": "Loaders",
-      "checksum": "23633381f01b6bcca6b9493757f0948291e87db83e9fd3dadf516d655d86b927",
-      "author": "mr-native",
-      "icon_key": "332eb4f66315c3a1c74c98dac1ee0ca91783d4afb61854f2d0c83f107f2d0f65"
-    },
-    {
-      "id": "ps5upload",
-      "name": "ps5upload",
-      "filename": "ps5upload_v14.0.2.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5upload_v14.0.2.elf",
-      "source": "https://github.com/phantomptr/ps5upload/releases",
-      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.2/ps5upload-14.0.2.elf",
-      "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
-      "version": "v14.0.2",
-      "last_update": "2026-12-24",
-      "category": "Networking & Servers",
-      "checksum": "4af4aea29b8d954b2c0244ba437ecb967dddf89c42184b4bae6b94ebe74a6ef2",
-      "author": "phantomptr",
-      "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0"
     },
     {
       "id": "ps5homescreenmanager",
@@ -170,21 +230,6 @@
       "icon_key": "f91480330373f6c7000f747adff3403d77660640911508519852561c3314205a"
     },
     {
-      "id": "hearbridge-ps5",
-      "name": "HearBridge-PS5",
-      "filename": "hearbridge-ps5_v1.5.2.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/hearbridge-ps5_v1.5.2.elf",
-      "source": "https://github.com/x-f1reball-x/hearbridge-ps5/releases",
-      "source_direct": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.5.2/HearBridge-1.5.2.elf",
-      "description": "Play PS5 game audio on any Bluetooth headphones or earbuds. Payload for jailbroken PS5",
-      "version": "v1.5.2",
-      "last_update": "2026-12-24",
-      "category": "Utilities & Tools",
-      "checksum": "bd7f28fd5338e79529e4af6367b894a827794ea8005a8cd2be9876f518dcd340",
-      "author": "x-f1reball-x",
-      "icon_key": "cc34cc096ba6e53246b559a489ce9b8f6cf4c07d182e6ed152beefab9128f0b8"
-    },
-    {
       "id": "welcomehubactivator",
       "name": "WelcomeHubActivator",
       "filename": "welcomehubactivator_v1.3.0.elf",
@@ -198,21 +243,6 @@
       "checksum": "fbceae7042add89f3432dccf1a715fd03dd0cda89fd9c7fb838b8cb6b6d62107",
       "author": "ghost1372",
       "icon_key": "c056a87a3134ccd14cecb017514c0cfe39d75b66518bd1f22e4309f427ef6d8e"
-    },
-    {
-      "id": "vicetuner",
-      "name": "ViceTuner",
-      "filename": "vicetuner_v2.4.2.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/vicetuner_v2.4.2.elf",
-      "source": "https://github.com/hsgod/vicetuner/releases",
-      "source_direct": "https://github.com/HSgod/ViceTuner/releases/download/v2.4.2/ViceTuner_v2.4.2.elf",
-      "description": "Unlock FPS/FrameGen/VRR LFC and explore Vice City in a different way on jailbroken PS5, better than ever before [.elf]",
-      "version": "v2.4.2",
-      "last_update": "2026-12-23",
-      "category": "Utilities & Tools",
-      "checksum": "c5eec71d9b933a2b2374a1bb9a2dcc8d4213f8b62d2d050908d1b45f6d56cbc7",
-      "author": "HSgod",
-      "icon_key": "15077edac3d26a56e243b0cfd672d3308d3ff2f8e477cc97aa74704c5faf76d4"
     },
     {
       "id": "shadowmountplus",
@@ -363,36 +393,6 @@
       "checksum": "e3763a66c5a91bb90a7a90d00bed7e701aa94828fb42451eb1beb8c0dc4ee0f4",
       "author": "drakmor",
       "icon_key": "f91480330373f6c7000f747adff3403d77660640911508519852561c3314205a"
-    },
-    {
-      "id": "force-120hz",
-      "name": "Force-120Hz",
-      "filename": "force-120hz_v2.0.0.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/force-120hz_v2.0.0.elf",
-      "source": "https://github.com/dsancalm/ps5-force-120hz/releases",
-      "source_direct": "https://github.com/dsancalm/ps5-force-120hz/releases/download/v2.0.0/120hz-force.elf",
-      "description": "Forces 120 Hz video output in PS5 games when the display supports it. Does nothing else; not compatible with ps-patch-system running at the same time.",
-      "version": "v2.0.0",
-      "last_update": "2026-12-22",
-      "category": "Utilities & Tools",
-      "checksum": "ab65ca2e0316bf8d9efd821b7b52437c1b806a2ff964bc09556d6da2679cab13",
-      "author": "dsancalm",
-      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
-    },
-    {
-      "id": "force-120hz-debug",
-      "name": "(Debug)-Force-120Hz",
-      "filename": "force-120hz-debug_v2.0.0.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/force-120hz-debug_v2.0.0.elf",
-      "source": "https://github.com/dsancalm/ps5-force-120hz/releases",
-      "source_direct": "https://github.com/dsancalm/ps5-force-120hz/releases/download/v2.0.0/120hz-force-debug.elf",
-      "description": "(Debug) Forces 120 Hz video output in PS5 games when the display supports it. Does nothing else; not compatible with ps-patch-system running at the same time.",
-      "version": "v2.0.0",
-      "last_update": "2026-12-22",
-      "category": "Utilities & Tools",
-      "checksum": "958ca2a2b633f1573c192c570b7835a2762c9086b55db33a36ff3cdb6a4aad47",
-      "author": "dsancalm",
-      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
     },
     {
       "id": "ps5-patchdl",
