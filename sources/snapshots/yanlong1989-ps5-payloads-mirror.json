@@ -28,7 +28,7 @@
       "description": "drakmor's fork of ftpsrv",
       "category": "Networking & Servers",
       "asset_hint": "ftpsrv-ps5.elf",
-      "version_hint": "1.16-ng-stable"
+      "version_hint": "1.16.1-ng"
     },
     {
       "key": "github.com/drakmor/kstuff-lite",
@@ -48,7 +48,7 @@
       "description": "Local DNS proxy server",
       "category": "Networking & Servers",
       "asset_hint": "nanodns.elf",
-      "version_hint": "0.4"
+      "version_hint": "0.4a"
     },
     {
       "key": "github.com/drakmor/shadowmountplus",
@@ -69,7 +69,7 @@
       "category": "Files & Saves",
       "asset_pattern": "^garlic-savemgr\\.elf$",
       "asset_hint": "garlic-savemgr.elf",
-      "version_hint": "v2.0.8"
+      "version_hint": "v2.0.8-sdk-src"
     },
     {
       "key": "github.com/echostretch/kstuff-lite",
@@ -286,8 +286,8 @@
       "name": "ps5upload",
       "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
       "category": "Networking & Servers",
-      "asset_hint": "ps5upload-14.0.1.elf",
-      "version_hint": "v14.0.1"
+      "asset_hint": "ps5upload-14.0.2.elf",
+      "version_hint": "v14.0.2"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -389,8 +389,8 @@
       "description": "Zero-copy FTP/HTTP Server",
       "category": "Networking & Servers",
       "asset_pattern": "zhttp",
-      "asset_hint": "zftpd-ps5-zhttp-v1.7.1.elf",
-      "version_hint": "v1.7.1"
+      "asset_hint": "zftpd-ps5-zhttp-v1.7.2.elf",
+      "version_hint": "1.7.2"
     },
     {
       "key": "github.com/x1nons/prefbar",
@@ -399,8 +399,8 @@
       "description": "On-screen performance overlay: FPS, CPU/GPU, temperatures, fan, memory",
       "category": "Monitoring & Debugging",
       "asset_pattern": "^prefbar[^/]*\\.elf$",
-      "asset_hint": "Prefbar_V0.4.0.elf",
-      "version_hint": "v0.4.0"
+      "asset_hint": "Prefbar_V0.4.1.elf",
+      "version_hint": "v0.4.1"
     },
     {
       "key": "github.com/zizc3/liveshell",

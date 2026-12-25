@@ -188,7 +188,7 @@
       "category": "Networking & Servers",
       "author": "drakmor",
       "asset_hint": "ftpsrv-ps5.elf",
-      "version_hint": "1.16-ng-stable"
+      "version_hint": "1.16.1-ng"
     },
     {
       "key": "github.com/drakmor/kstuff-lite",
@@ -209,7 +209,7 @@
       "category": "Networking & Servers",
       "author": "drakmor",
       "asset_hint": "nanodns.elf",
-      "version_hint": "0.4"
+      "version_hint": "0.4a"
     },
     {
       "key": "github.com/drakmor/shadowmountplus",
@@ -231,7 +231,7 @@
       "category": "Utilities & Tools",
       "author": "earthonion",
       "asset_hint": "garlic-savemgr.elf",
-      "version_hint": "v2.0.8"
+      "version_hint": "v2.0.8-sdk-src"
     },
     {
       "key": "github.com/earthonion/garlic-worker",
@@ -242,7 +242,7 @@
       "category": "Utilities & Tools",
       "author": "earthonion",
       "asset_hint": "garlic-worker-ps5.elf",
-      "version_hint": "v1.7.11"
+      "version_hint": "v1.7.13"
     },
     {
       "key": "github.com/earthonion/remoteplay_unlock",
@@ -494,7 +494,7 @@
       "category": "Utilities & Tools",
       "author": "ItsJokerZz",
       "asset_hint": "nexHEN-PS5.elf",
-      "version_hint": "v1.10"
+      "version_hint": "v1.50"
     },
     {
       "key": "github.com/itsplk/ps5-lapy-jb-daemon",
@@ -756,7 +756,7 @@
       "category": "Loaders",
       "author": "mr-native",
       "asset_hint": "PSWloader.elf",
-      "version_hint": "v1.4.11"
+      "version_hint": "v1.4.12"
     },
     {
       "key": "github.com/muhammad939/shadowripper",
@@ -879,8 +879,8 @@
       "description": "Send games, apps and homebrew to a jailbroken PS5, and manage the console from your computer, phone or browser.",
       "category": "Networking & Servers",
       "author": "phantomptr",
-      "asset_hint": "ps5upload-14.0.1.elf",
-      "version_hint": "v14.0.1"
+      "asset_hint": "ps5upload-14.0.2.elf",
+      "version_hint": "v14.0.2"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -1069,8 +1069,8 @@
       "description": "Zero-copy FTP/HTTP Daemon compatible with all POSIX systems",
       "category": "Networking & Servers",
       "author": "seregonwar",
-      "asset_hint": "zftpd-ps5-zhttp-v1.7.1.elf",
-      "version_hint": "v1.7.1",
+      "asset_hint": "zftpd-ps5-zhttp-v1.7.2.elf",
+      "version_hint": "1.7.2",
       "asset_pattern": "^zftpd-ps5-zhttp"
     },
     {
@@ -1170,8 +1170,8 @@
       "description": "Standalone PS5 Performance Overlay",
       "category": "Utilities & Tools",
       "author": "x1nons",
-      "asset_hint": "Prefbar_V0.4.0.elf",
-      "version_hint": "v0.4.0"
+      "asset_hint": "Prefbar_V0.4.1.elf",
+      "version_hint": "v0.4.1"
     },
     {
       "key": "github.com/xvvulcanvx/ps5-tabshifter",

@@ -134,10 +134,10 @@ La columna «Logo» dice de dónde sale cada icono: del repo del payload, del mi
 | [Force-120Hz](https://github.com/dsancalm/ps5-force-120hz/releases) | `v2.0.0` | dsancalm | Apache-2.0 | dibujo propio |
 | [FreeSync VRR Unlock](https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases) | `v1.3.7` | hadobedo | GPL-3.0 | dibujo propio |
 | [ftpsrv](https://github.com/ps5-payload-dev/ftpsrv/releases) | `v0.23` | ps5-payload-dev | GPL-3.0 | del mirror original |
-| [ftpsrv-drakmor](https://github.com/drakmor/ftpsrv/releases) | `1.16-ng-stable` | drakmor | GPL-3.0 | del mirror original |
+| [ftpsrv-drakmor](https://github.com/drakmor/ftpsrv/releases) | `1.16.1-ng` | drakmor | GPL-3.0 | del mirror original |
 | [ftpsrv-streamextract](https://github.com/ruinelson/ftpsrv-streamextract/releases) | `1.0.1` | RuiNelson | GPL-3.0 | dibujo propio |
-| [garlic-savemgr](https://github.com/earthonion/garlic-savemgr/releases) | `v2.0.8` | earthonion | GPL-3.0 | del mirror original |
-| [garlic-worker](https://github.com/earthonion/garlic-worker/releases) | `v1.7.11` | earthonion | GPL-3.0 | dibujo propio |
+| [garlic-savemgr](https://github.com/earthonion/garlic-savemgr/releases) | `v2.0.8-sdk-src` | earthonion | GPL-3.0 | del mirror original |
+| [garlic-worker](https://github.com/earthonion/garlic-worker/releases) | `v1.7.13` | earthonion | GPL-3.0 | dibujo propio |
 | [gdbsrv](https://github.com/ps5-payload-dev/gdbsrv/releases) | `v0.9` | ps5-payload-dev | GPL-3.0 | dibujo propio |
 | [gta6-voice-loader](https://github.com/mixiaodiao/gta6-voice-loader/releases) | `v0.9.26.1214.2` | mixiaodiao | GPL-3.0 | dibujo propio |
 | [Haul](https://github.com/dang3rzone/haul/releases) | `v2.4.2` | dang3rzone | GPL-3.0 | de su repo |
@@ -154,9 +154,9 @@ La columna «Logo» dice de dónde sale cada icono: del repo del payload, del mi
 | [LiveShell](https://github.com/ZiZc3/LiveShell/releases) | `v1.7.0` | zizc3 | GPL-3.0 | del mirror original |
 | [LPZ-Framegen](https://github.com/lilpez/lpz-framegen/releases) | `v2.0` | Lilpez | GPL-3.0 | dibujo propio |
 | [MemDBG](https://github.com/seregonwar/memdbg/releases) | `nightly-20261112-g6e31144` | seregonwar | GPL-3.0 | de su repo |
-| [nanoDNS](https://github.com/drakmor/nanoDNS/releases) | `0.4` | drakmor | GPL-3.0 | del mirror original |
+| [nanoDNS](https://github.com/drakmor/nanoDNS/releases) | `0.4a` | drakmor | GPL-3.0 | del mirror original |
 | [NeoEnabler](https://github.com/gasb07/NeoEnabler/releases) | `v0.8.0` | gasb07 | GPL-3.0 | del mirror original |
-| [nexHEN](https://github.com/itsjokerzz/nexhen/releases) | `v1.10` | ItsJokerZz | GPL-3.0 | de su repo |
+| [nexHEN](https://github.com/itsjokerzz/nexhen/releases) | `v1.50` | ItsJokerZz | GPL-3.0 | de su repo |
 | [OmniPad-PS5](https://github.com/diegobarbosaa/omnipad-ps5/releases) | `v1.0.4-hotfix1` | diegobarbosaa | GPL-3.0 | dibujo propio |
 | [onionHEN](https://github.com/aydencharles/onionHEN/releases) | `v1.0.0-beta9` | aydencharles | Sin licencia | del mirror original |
 | [orbit-play-ps5](https://github.com/saawant12/orbit-play-ps5/releases) | `v0.8.1` | saawant12 | AGPL-3.0 | del mirror original |
@@ -165,7 +165,7 @@ La columna «Logo» dice de dónde sale cada icono: del repo del payload, del mi
 | [pldmgr](https://github.com/itsPLK/pldmgr/releases) | `v0.6.6` | itsplk | GPL-3.0 | del mirror original |
 | [pLinux5-NG](https://github.com/plabs5/plinux5-ng/releases) | `v0.1.0` | pLabs5 | AGPL-3.0 | dibujo propio |
 | [PoorDS4](https://github.com/itsblurf/poords4/releases) | `v0.3.0` | itsblurf | GPL-3.0 | dibujo propio |
-| [PrefBar](https://github.com/X1NONs/PrefBar/releases) | `v0.4.0` | x1nons | GPL-3.0 | del mirror original |
+| [PrefBar](https://github.com/X1NONs/PrefBar/releases) | `v0.4.1` | x1nons | GPL-3.0 | del mirror original |
 | [ProsperoMgr](https://github.com/notmaj0r/prosperomgr/releases) | `v1.2.1` | notmaj0r | GPL-3.0 | de su repo |
 | [ProsperoSunshine](https://github.com/darkatek7/prosperosunshine/releases) | `v0.9.4` | Darkatek7 | GPL-3.0 | de su repo |
 | [ps-patch-system](https://github.com/illusionyy/ps-patch-system/releases) | `2026.12.08` | illusionyy | Apache-2.0 | del mirror original |
@@ -204,9 +204,9 @@ La columna «Logo» dice de dónde sale cada icono: del repo del payload, del mi
 | [PS5Diag](https://github.com/tojala1998/ps5diag/releases) | `v1.0.1` | tojala1998 | MIT | dibujo propio |
 | [PS5HomeScreenManager](https://github.com/lazyboy6791/ps5homescreenmanager/releases) | `v2.5` | lazyboy6791 | GPL-3.0 | de su repo |
 | [PS5Save](https://github.com/heni0xyz/PS5Save/releases) | `v4` | heni0xyz | GPL-3.0 | del mirror original |
-| [ps5upload](https://github.com/phantomptr/ps5upload/releases) | `v14.0.1` | phantomptr | GPL-3.0 | del mirror original |
+| [ps5upload](https://github.com/phantomptr/ps5upload/releases) | `v14.0.2` | phantomptr | GPL-3.0 | del mirror original |
 | [psstats](https://github.com/chongchonghaoman/psstats/releases) | `v0.3.1-rc8` | chongchonghaoman | MIT | de su repo |
-| [PSWloader](https://github.com/mr-Native/PSWloader/releases) | `v1.4.11` | mr-native | Desconocida | del mirror original |
+| [PSWloader](https://github.com/mr-Native/PSWloader/releases) | `v1.4.12` | mr-native | Desconocida | del mirror original |
 | [rdr2-60fps-runtime-patcher](https://github.com/armanate/rdr2-60fps-runtime-patcher/releases) | `v2.0` | armanate | Desconocida | dibujo propio |
 | [RecompStore](https://github.com/elripalda/recompstore/releases) | `v4.0.0` | elripalda | GPL-3.0 | de su repo |
 | [ShadowMountPlus](https://github.com/drakmor/ShadowMountPlus/releases) | `1.17beta13b` | drakmor | GPL-3.0 | del mirror original |
@@ -224,7 +224,7 @@ La columna «Logo» dice de dónde sale cada icono: del repo del payload, del mi
 | [y2jb-update-blocker](https://github.com/epinorr/y2jb-update-blocker/releases) | `v1.0.2` | epinorr | GPL-3.0 | dibujo propio |
 | [YetAnotherControllerEnabler](https://github.com/megacadedev/yetanothercontrollerenabler/releases) | `v0.0.1` | megacadedev | GPL-3.0 | dibujo propio |
 | [ytps5-sponsorblock](https://github.com/mastershivnath007/ytps5-sponsorblock/releases) | `v1.4.0` | MasterShivnath007 | GPL-3.0 | de su repo |
-| [zftpd](https://github.com/seregonwar/zftpd/releases) | `v1.7.1` | seregonwar | MIT | del mirror original |
+| [zftpd](https://github.com/seregonwar/zftpd/releases) | `1.7.2` | seregonwar | MIT | del mirror original |
 | [zsshd](https://github.com/jinxcase000/zsshd/releases) | `v0.8.1` | jinxcase000 | MIT | dibujo propio |
 <!-- LICENSES_END -->
 

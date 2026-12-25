@@ -324,18 +324,18 @@
   },
   "ftpsrv-drakmor": {
     "id": "ftpsrv-drakmor",
-    "version": "1.16-ng-stable",
-    "filename": "ftpsrv-drakmor_1.16-ng-stable.elf",
-    "checksum": "f19ae469b25453a7a4af4529527521d31f143100f18a2c6839666e7121c8bd32",
+    "version": "1.16.1-ng",
+    "filename": "ftpsrv-drakmor_1.16.1-ng.elf",
+    "checksum": "e3763a66c5a91bb90a7a90d00bed7e701aa94828fb42451eb1beb8c0dc4ee0f4",
     "size": 230640,
-    "last_update": "2026-09-20",
+    "last_update": "2026-12-22",
     "source_asset": "ftpsrv-ps5.elf",
-    "source_direct": "https://github.com/drakmor/ftpsrv/releases/download/1.16-ng-stable/ftpsrv-ps5.elf",
+    "source_direct": "https://github.com/drakmor/ftpsrv/releases/download/1.16.1-ng/ftpsrv-ps5.elf",
     "fingerprint": {
-      "asset_id": 577536549,
+      "asset_id": 936373727,
       "size": 230640,
-      "updated_at": "2026-09-20T20:49:26Z",
-      "url": "https://github.com/drakmor/ftpsrv/releases/download/1.16-ng-stable/ftpsrv-ps5.elf"
+      "updated_at": "2026-12-24T19:30:50Z",
+      "url": "https://github.com/drakmor/ftpsrv/releases/download/1.16.1-ng/ftpsrv-ps5.elf"
     },
     "prerelease": false
   },
@@ -358,35 +358,35 @@
   },
   "garlic-savemgr": {
     "id": "garlic-savemgr",
-    "version": "v2.0.8",
-    "filename": "garlic-savemgr_v2.0.8.elf",
-    "checksum": "136da378b5660e8c5a5a6702e45234adb386a88827a6911c43d77bdc5e981ded",
+    "version": "v2.0.8-sdk-src",
+    "filename": "garlic-savemgr_v2.0.8-sdk-src.elf",
+    "checksum": "40fc6f798d6d0bd40901ddf65e000d697b3955082b5b9258abf38fc5b93e65f2",
     "size": 1885080,
-    "last_update": "2026-12-19",
+    "last_update": "2026-12-25",
     "source_asset": "garlic-savemgr.elf",
-    "source_direct": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.8/garlic-savemgr.elf",
+    "source_direct": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.8-sdk-src/garlic-savemgr.elf",
     "fingerprint": {
-      "asset_id": 905922281,
+      "asset_id": 938054249,
       "size": 1885080,
-      "updated_at": "2026-12-19T12:37:35Z",
-      "url": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.8/garlic-savemgr.elf"
+      "updated_at": "2026-12-25T02:31:58Z",
+      "url": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.8-sdk-src/garlic-savemgr.elf"
     },
     "prerelease": false
   },
   "garlic-worker": {
     "id": "garlic-worker",
-    "version": "v1.7.11",
-    "filename": "garlic-worker_v1.7.11.elf",
-    "checksum": "b9bb5c393af4af7575a6291e9bf34745f04e83fc2c0c8fc9717beff8005d868f",
-    "size": 264128,
-    "last_update": "2026-12-23",
+    "version": "v1.7.13",
+    "filename": "garlic-worker_v1.7.13.elf",
+    "checksum": "c3f4c3f4a29ddfa9dbb93cd6e925becfa2ee9d69ab606f790e673e7424c928a1",
+    "size": 263936,
+    "last_update": "2026-12-25",
     "source_asset": "garlic-worker-ps5.elf",
-    "source_direct": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.11/garlic-worker-ps5.elf",
+    "source_direct": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.13/garlic-worker-ps5.elf",
     "fingerprint": {
-      "asset_id": 924966603,
-      "size": 264128,
-      "updated_at": "2026-12-23T01:13:27Z",
-      "url": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.11/garlic-worker-ps5.elf"
+      "asset_id": 938051966,
+      "size": 263936,
+      "updated_at": "2026-12-25T02:31:18Z",
+      "url": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.13/garlic-worker-ps5.elf"
     },
     "prerelease": false
   },
@@ -664,18 +664,18 @@
   },
   "nanodns": {
     "id": "nanodns",
-    "version": "0.4",
-    "filename": "nanodns_0.4_fea649ce.elf",
-    "checksum": "fea649cea7546eab716b571226fb3f7038f60087cf1fca24c33aa843c4761ab1",
-    "size": 132352,
-    "last_update": "2026-08-04",
+    "version": "0.4a",
+    "filename": "nanodns_0.4a.elf",
+    "checksum": "9accb9763d126fd012eb75d870791d6ed104036424d63cefd7bbc37713b1f464",
+    "size": 132360,
+    "last_update": "2026-12-24",
     "source_asset": "nanodns.elf",
-    "source_direct": "https://github.com/drakmor/nanoDNS/releases/download/0.4/nanodns.elf",
+    "source_direct": "https://github.com/drakmor/nanoDNS/releases/download/0.4a/nanodns.elf",
     "fingerprint": {
-      "asset_id": 922756866,
-      "size": 132352,
-      "updated_at": "2026-12-22T16:48:26Z",
-      "url": "https://github.com/drakmor/nanoDNS/releases/download/0.4/nanodns.elf"
+      "asset_id": 936361782,
+      "size": 132360,
+      "updated_at": "2026-12-24T19:27:56Z",
+      "url": "https://github.com/drakmor/nanoDNS/releases/download/0.4a/nanodns.elf"
     },
     "prerelease": false
   },
@@ -698,18 +698,18 @@
   },
   "nexhen": {
     "id": "nexhen",
-    "version": "v1.10",
-    "filename": "nexhen_v1.10.elf",
-    "checksum": "7ca88ac3bb30e45476188df820c33b652bb245baf06f8c910ea5a714c26e131b",
-    "size": 2108872,
-    "last_update": "2026-12-13",
+    "version": "v1.50",
+    "filename": "nexhen_v1.50.elf",
+    "checksum": "90696a2dbda2ba57f0bdc970d88da053cec2b0da5e3f30972ebf9c6ad87caf04",
+    "size": 2338304,
+    "last_update": "2026-12-25",
     "source_asset": "nexHEN-PS5.elf",
-    "source_direct": "https://github.com/ItsJokerZz/nexHEN/releases/download/v1.10/nexHEN-PS5.elf",
+    "source_direct": "https://github.com/ItsJokerZz/nexHEN/releases/download/v1.50/nexHEN-PS5.elf",
     "fingerprint": {
-      "asset_id": 874292373,
-      "size": 2108872,
-      "updated_at": "2026-12-13T11:18:47Z",
-      "url": "https://github.com/ItsJokerZz/nexHEN/releases/download/v1.10/nexHEN-PS5.elf"
+      "asset_id": 937570081,
+      "size": 2338304,
+      "updated_at": "2026-12-25T00:31:07Z",
+      "url": "https://github.com/ItsJokerZz/nexHEN/releases/download/v1.50/nexHEN-PS5.elf"
     },
     "prerelease": false
   },
@@ -851,18 +851,18 @@
   },
   "prefbar": {
     "id": "prefbar",
-    "version": "v0.4.0",
-    "filename": "prefbar_v0.4.0.elf",
-    "checksum": "908113b94f2411b258e691b66094ab8e5678021f998f459a5f24498285a4efd4",
+    "version": "v0.4.1",
+    "filename": "prefbar_v0.4.1.elf",
+    "checksum": "a6e53f7d6143bb22941ef72d3e808058bf42e5e9f10b48f4f6d78526f9fa4fcf",
     "size": 1201200,
-    "last_update": "2026-12-16",
-    "source_asset": "Prefbar_V0.4.0.elf",
-    "source_direct": "https://github.com/X1NONs/PrefBar/releases/download/v0.4.0/Prefbar_V0.4.0.elf",
+    "last_update": "2026-12-24",
+    "source_asset": "Prefbar_V0.4.1.elf",
+    "source_direct": "https://github.com/X1NONs/PrefBar/releases/download/v0.4.1/Prefbar_V0.4.1.elf",
     "fingerprint": {
-      "asset_id": 889627034,
+      "asset_id": 936916484,
       "size": 1201200,
-      "updated_at": "2026-12-16T09:14:14Z",
-      "url": "https://github.com/X1NONs/PrefBar/releases/download/v0.4.0/Prefbar_V0.4.0.elf"
+      "updated_at": "2026-12-24T21:45:49Z",
+      "url": "https://github.com/X1NONs/PrefBar/releases/download/v0.4.1/Prefbar_V0.4.1.elf"
     },
     "prerelease": false
   },
@@ -1531,18 +1531,18 @@
   },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v14.0.1",
-    "filename": "ps5upload_v14.0.1.elf",
-    "checksum": "25f2c252198eebcd713c2d23c0a9b4ae771e9567c79091ff0fa9872d0fdb5a28",
-    "size": 12656384,
+    "version": "v14.0.2",
+    "filename": "ps5upload_v14.0.2.elf",
+    "checksum": "4af4aea29b8d954b2c0244ba437ecb967dddf89c42184b4bae6b94ebe74a6ef2",
+    "size": 12656672,
     "last_update": "2026-12-24",
-    "source_asset": "ps5upload-14.0.1.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.1/ps5upload-14.0.1.elf",
+    "source_asset": "ps5upload-14.0.2.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.2/ps5upload-14.0.2.elf",
     "fingerprint": {
-      "asset_id": 934675079,
-      "size": 12656384,
-      "updated_at": "2026-12-24T13:26:55Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.1/ps5upload-14.0.1.elf"
+      "asset_id": 936448337,
+      "size": 12656672,
+      "updated_at": "2026-12-24T19:48:54Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.2/ps5upload-14.0.2.elf"
     },
     "prerelease": false
   },
@@ -1565,18 +1565,18 @@
   },
   "pswloader": {
     "id": "pswloader",
-    "version": "v1.4.11",
-    "filename": "pswloader_v1.4.11.elf",
-    "checksum": "dff41a6b5b1873e7ca89ae40be20ca084e3d6114f05398aa8ea9d6e8cd5c02d1",
+    "version": "v1.4.12",
+    "filename": "pswloader_v1.4.12.elf",
+    "checksum": "23633381f01b6bcca6b9493757f0948291e87db83e9fd3dadf516d655d86b927",
     "size": 9051920,
     "last_update": "2026-12-24",
     "source_asset": "PSWloader.elf",
-    "source_direct": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.11/PSWloader.elf",
+    "source_direct": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.12/PSWloader.elf",
     "fingerprint": {
-      "asset_id": 934754320,
+      "asset_id": 937145699,
       "size": 9051920,
-      "updated_at": "2026-12-24T13:44:17Z",
-      "url": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.11/PSWloader.elf"
+      "updated_at": "2026-12-24T22:43:53Z",
+      "url": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.12/PSWloader.elf"
     },
     "prerelease": false
   },
@@ -1872,18 +1872,18 @@
   },
   "zftpd": {
     "id": "zftpd",
-    "version": "v1.7.1",
-    "filename": "zftpd_v1.7.1.elf",
-    "checksum": "833adfc1f2274c63a0a1f60a274427ef6f1bc97d2077d13cbc8b91e62f0da6bf",
-    "size": 19293272,
-    "last_update": "2026-11-27",
-    "source_asset": "zftpd-ps5-zhttp-v1.7.1.elf",
-    "source_direct": "https://github.com/seregonwar/zftpd/releases/download/v1.7.1/zftpd-ps5-zhttp-v1.7.1.elf",
+    "version": "1.7.2",
+    "filename": "zftpd_1.7.2.elf",
+    "checksum": "caf533bcb114d9ac6f9f8e80704d1574fc47b1860ba4c9be2febce7b13531bfb",
+    "size": 19293544,
+    "last_update": "2026-12-24",
+    "source_asset": "zftpd-ps5-zhttp-v1.7.2.elf",
+    "source_direct": "https://github.com/seregonwar/zftpd/releases/download/1.7.2/zftpd-ps5-zhttp-v1.7.2.elf",
     "fingerprint": {
-      "asset_id": 800366650,
-      "size": 19293272,
-      "updated_at": "2026-11-27T12:15:24Z",
-      "url": "https://github.com/seregonwar/zftpd/releases/download/v1.7.1/zftpd-ps5-zhttp-v1.7.1.elf"
+      "asset_id": 936760444,
+      "size": 19293544,
+      "updated_at": "2026-12-24T21:05:45Z",
+      "url": "https://github.com/seregonwar/zftpd/releases/download/1.7.2/zftpd-ps5-zhttp-v1.7.2.elf"
     },
     "prerelease": false
   },

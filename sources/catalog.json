@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24T19:00:19+00:00",
+  "generated": "2026-12-25T06:35:01+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -387,15 +387,15 @@
       "hints": [
         {
           "asset": "ftpsrv-ps5.elf",
-          "version": "1.16-ng-stable"
+          "version": "1.16.1-ng"
         },
         {
           "asset": "ftpsrv-ps5.elf",
-          "version": "1.16-ng-stable"
+          "version": "1.16.1-ng"
         },
         {
           "asset": "ftpsrv-ps5.elf",
-          "version": "1.16-ng-stable"
+          "version": "1.16.1-ng"
         }
       ],
       "name": "ftpsrv-drakmor",
@@ -445,15 +445,15 @@
       "hints": [
         {
           "asset": "nanodns.elf",
-          "version": "0.4"
+          "version": "0.4a"
         },
         {
           "asset": "nanodns.elf",
-          "version": "0.4"
+          "version": "0.4a"
         },
         {
           "asset": "nanodns.elf",
-          "version": "0.4"
+          "version": "0.4a"
         }
       ],
       "name": "nanoDNS",
@@ -549,15 +549,15 @@
       "hints": [
         {
           "asset": "garlic-savemgr.elf",
-          "version": "v2.0.8"
+          "version": "v2.0.8-sdk-src"
         },
         {
           "asset": "garlic-savemgr.elf",
-          "version": "v2.0.8"
+          "version": "v2.0.8-sdk-src"
         },
         {
           "asset": "garlic-savemgr.elf",
-          "version": "v2.0.8"
+          "version": "v2.0.8-sdk-src"
         }
       ],
       "name": "garlic-savemgr",
@@ -579,7 +579,7 @@
       "hints": [
         {
           "asset": "garlic-worker-ps5.elf",
-          "version": "v1.7.11"
+          "version": "v1.7.13"
         }
       ],
       "name": "garlic-worker",
@@ -1227,7 +1227,7 @@
       "hints": [
         {
           "asset": "nexHEN-PS5.elf",
-          "version": "v1.10"
+          "version": "v1.50"
         }
       ],
       "name": "nexHEN",
@@ -1828,11 +1828,11 @@
       "hints": [
         {
           "asset": "PSWloader.elf",
-          "version": "v1.4.1"
+          "version": "v1.4.12"
         },
         {
           "asset": "PSWloader.elf",
-          "version": "v1.4.11"
+          "version": "v1.4.12"
         }
       ],
       "name": "PSWloader",
@@ -2090,16 +2090,16 @@
       ],
       "hints": [
         {
-          "asset": "ps5upload-13.1.57.elf",
-          "version": "v13.1.57"
+          "asset": "ps5upload-14.0.2.elf",
+          "version": "v14.0.2"
         },
         {
-          "asset": "ps5upload-14.0.1.elf",
-          "version": "v14.0.1"
+          "asset": "ps5upload-14.0.2.elf",
+          "version": "v14.0.2"
         },
         {
-          "asset": "ps5upload-14.0.1.elf",
-          "version": "v14.0.1"
+          "asset": "ps5upload-14.0.2.elf",
+          "version": "v14.0.2"
         }
       ],
       "name": "ps5upload",
@@ -2555,16 +2555,16 @@
       ],
       "hints": [
         {
-          "asset": "zftpd-ps5-zhttp-v1.7.1.elf",
-          "version": "v1.7.1"
+          "asset": "zftpd-ps5-zhttp-v1.7.2.elf",
+          "version": "1.7.2"
         },
         {
-          "asset": "zftpd-ps5-zhttp-v1.7.1.elf",
-          "version": "v1.7.1"
+          "asset": "zftpd-ps5-zhttp-v1.7.2.elf",
+          "version": "1.7.2"
         },
         {
-          "asset": "zftpd-ps5-zhttp-v1.7.1.elf",
-          "version": "v1.7.1"
+          "asset": "zftpd-ps5-zhttp-v1.7.2.elf",
+          "version": "1.7.2"
         }
       ],
       "name": "zftpd",
@@ -2807,16 +2807,16 @@
       ],
       "hints": [
         {
-          "asset": "Prefbar_V0.4.0.elf",
-          "version": "v0.4.0"
+          "asset": "Prefbar_V0.4.1.elf",
+          "version": "v0.4.1"
         },
         {
-          "asset": "Prefbar_V0.4.0.elf",
-          "version": "v0.4.0"
+          "asset": "Prefbar_V0.4.1.elf",
+          "version": "v0.4.1"
         },
         {
-          "asset": "Prefbar_V0.4.0.elf",
-          "version": "v0.4.0"
+          "asset": "Prefbar_V0.4.1.elf",
+          "version": "v0.4.1"
         }
       ],
       "name": "PrefBar",
