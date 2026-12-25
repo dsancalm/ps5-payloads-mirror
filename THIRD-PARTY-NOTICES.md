@@ -121,7 +121,7 @@ La columna «Logo» dice de dónde sale cada icono: del repo del payload, del mi
 | [BFpilot](https://github.com/ItsBlurf/BFpilot/releases) | `v0.5.1` | itsblurf | MIT | del mirror original |
 | [BFplayer](https://github.com/itsblurf/bfplayer/releases) | `v0.1.0-alpha.44` | itsblurf | GPL-3.0 | de su repo |
 | [BlackwireSMB](https://github.com/xxd3v3l0p3rxx/blackwiresmb/releases) | `v0.3.0-beta.3` | XXD3V3L0P3RXX | GPL-3.0 | de su repo |
-| [Breeze](https://github.com/miladrtx/breeze/releases) | `v1.9.1` | MiladRTX | GPL-3.0 | de su repo |
+| [Breeze](https://github.com/miladrtx/breeze/releases) | `v1.9.2` | MiladRTX | GPL-3.0 | de su repo |
 | [BrowserPS5](https://github.com/ramalhoboss/browserps5/releases) | `v1.0.0-rc17` | ramalhoboss | GPL-3.0 | de su repo |
 | [CALLiONE](https://github.com/grimmtroll2285-dot/callione/releases) | `v2.0.5` | grimmtroll2285-dot | GPL-3.0 | dibujo propio |
 | [CheatRunner](https://github.com/notmaj0r/CheatRunner/releases) | `v0.18.1` | notmaj0r | GPL-3.0 | del mirror original |
@@ -132,7 +132,7 @@ La columna «Logo» dice de dónde sale cada icono: del repo del payload, del mi
 | [etaHEN](https://github.com/etaHEN/etaHEN/releases) | `2.5B` | etahen | GPL-3.0 | del mirror original |
 | [etahen-11.00-13.60](https://github.com/gronedwaffel/etahen-11.00-13.60/releases) | `v2.5B-14x-experimental.1` | GronedWaffel | GPL-3.0 | de su repo |
 | [Force-120Hz](https://github.com/dsancalm/ps5-force-120hz/releases) | `v2.1.0` | dsancalm | Apache-2.0 | dibujo propio |
-| [FreeSync VRR Unlock](https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases) | `v1.3.7` | hadobedo | GPL-3.0 | dibujo propio |
+| [FreeSync VRR Unlock](https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases) | `v1.3.8` | hadobedo | GPL-3.0 | dibujo propio |
 | [ftpsrv](https://github.com/ps5-payload-dev/ftpsrv/releases) | `v0.23` | ps5-payload-dev | GPL-3.0 | del mirror original |
 | [ftpsrv-drakmor](https://github.com/drakmor/ftpsrv/releases) | `1.16.1-ng` | drakmor | GPL-3.0 | del mirror original |
 | [ftpsrv-streamextract](https://github.com/ruinelson/ftpsrv-streamextract/releases) | `1.0.1` | RuiNelson | GPL-3.0 | dibujo propio |
@@ -146,7 +146,7 @@ La columna «Logo» dice de dónde sale cada icono: del repo del payload, del mi
 | [kabuki-ps5](https://github.com/stupiditytries/kabuki-ps5/releases) | `v0.2.0-rc.1` | stupiditytries | GPL-3.0 | dibujo propio |
 | [KeepAwake](https://github.com/mortyzip/keepawake/releases) | `v1.5.0` | mortyzip | MIT | dibujo propio |
 | [klogsrv](https://github.com/ps5-payload-dev/klogsrv/releases) | `v0.9` | ps5-payload-dev | GPL-3.0 | del mirror original |
-| [kraken-mount](https://github.com/quer3q/kraken-mount/releases) | `v0.6.2` | quer3q | GPL-3.0 | de su repo |
+| [kraken-mount](https://github.com/quer3q/kraken-mount/releases) | `v0.6.3` | quer3q | GPL-3.0 | de su repo |
 | [kstuff-lite](https://github.com/EchoStretch/kstuff-lite/releases) | `v1.11` | echostretch | Sin licencia | del mirror original |
 | [kstuff-lite-drakmor](https://github.com/drakmor/kstuff-lite/releases) | `1.2-dr-test2` | drakmor | Sin licencia | dibujo propio |
 | [kstuff-ng](https://github.com/EchoStretch/kstuff-ng/releases) | `v1.05` | echostretch | GPL-3.0 | del mirror original |
@@ -200,13 +200,13 @@ La columna «Logo» dice de dónde sale cada icono: del repo del payload, del mi
 | [ps5-web-file-manager](https://github.com/owendswang/ps5-web-file-manager/releases) | `v1.18` | owendswang | GPL-3.0 | del mirror original |
 | [ps5_appcache_remove](https://github.com/techsociology/ps5_appcache_remove/releases) | `v1.0.1` | Techsociology | GPL-3.0 | dibujo propio |
 | [PS5Console](https://github.com/junleb/ps5console/releases) | `6.5.1` | junleb | Sin licencia | dibujo propio |
-| [ps5debug-NG](https://github.com/Pharaoh2k/ps5debug-NG/releases) | `1.3.3` | pharaoh2k | GPL-3.0 | del mirror original |
+| [ps5debug-NG](https://github.com/Pharaoh2k/ps5debug-NG/releases) | `1.3.4` | pharaoh2k | GPL-3.0 | del mirror original |
 | [PS5Diag](https://github.com/tojala1998/ps5diag/releases) | `v1.0.1` | tojala1998 | MIT | dibujo propio |
 | [PS5HomeScreenManager](https://github.com/lazyboy6791/ps5homescreenmanager/releases) | `v2.5` | lazyboy6791 | GPL-3.0 | de su repo |
 | [PS5Save](https://github.com/heni0xyz/PS5Save/releases) | `v4` | heni0xyz | GPL-3.0 | del mirror original |
 | [ps5upload](https://github.com/phantomptr/ps5upload/releases) | `v14.0.3` | phantomptr | GPL-3.0 | del mirror original |
 | [psstats](https://github.com/chongchonghaoman/psstats/releases) | `v0.3.1-rc8` | chongchonghaoman | MIT | de su repo |
-| [PSWloader](https://github.com/mr-Native/PSWloader/releases) | `v1.4.13` | mr-native | Desconocida | del mirror original |
+| [PSWloader](https://github.com/mr-Native/PSWloader/releases) | `v1.4.15` | mr-native | Desconocida | del mirror original |
 | [rdr2-60fps-runtime-patcher](https://github.com/armanate/rdr2-60fps-runtime-patcher/releases) | `v2.0` | armanate | Desconocida | dibujo propio |
 | [RecompStore](https://github.com/elripalda/recompstore/releases) | `v4.0.0` | elripalda | GPL-3.0 | de su repo |
 | [ShadowMountPlus](https://github.com/drakmor/ShadowMountPlus/releases) | `1.17beta13b` | drakmor | GPL-3.0 | del mirror original |
@@ -215,7 +215,7 @@ La columna «Logo» dice de dónde sale cada icono: del repo del payload, del mi
 | [spotless](https://github.com/abhi245y/spotless/releases) | `v0.2.0-beta` | abhi245y | GPL-3.0 | de su repo |
 | [unrar-ps5](https://github.com/bizkut/unrar-ps5/releases) | `v1.4.0` | bizkut | Sin licencia | dibujo propio |
 | [ViceHUD-Native](https://github.com/a872617/vicehud-native/releases) | `v1.1.42` | a872617 | MIT | dibujo propio |
-| [ViceTuner](https://github.com/hsgod/vicetuner/releases) | `v2.4.3` | HSgod | GPL-3.0 | de su repo |
+| [ViceTuner](https://github.com/hsgod/vicetuner/releases) | `v2.4.3b` | HSgod | GPL-3.0 | de su repo |
 | [WebKit-Autoloader-Installer](https://github.com/itsPLK/ps5-webkit-autoloader/releases) | `v0.9.0` | itsplk | GPL-3.0 | del mirror original |
 | [websrv](https://github.com/ps5-payload-dev/websrv/releases) | `v0.34` | ps5-payload-dev | GPL-3.0 | del mirror original |
 | [WelcomeHub](https://github.com/hsgod/welcomehub/releases) | `v2.0.3` | hsgod | GPL-3.0 | dibujo propio |

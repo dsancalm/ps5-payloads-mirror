@@ -413,8 +413,8 @@
       "description": "Unlock FPS/FrameGen/VRR LFC and explore Vice City in a different way on jailbroken PS5, better than ever before [.elf]",
       "category": "Utilities & Tools",
       "author": "HSgod",
-      "asset_hint": "ViceTuner_v2.4.2.elf",
-      "version_hint": "v2.4.2"
+      "asset_hint": "ViceTuner_v2.4.3.elf",
+      "version_hint": "v2.4.3"
     },
     {
       "key": "github.com/hsgod/welcomehub",
@@ -714,7 +714,7 @@
       "category": "Utilities & Tools",
       "author": "MiladRTX",
       "asset_hint": "breeze.elf",
-      "version_hint": "v1.9.1"
+      "version_hint": "v1.9.2"
     },
     {
       "key": "github.com/mixiaodiao/gta6-voice-loader",
@@ -756,7 +756,7 @@
       "category": "Loaders",
       "author": "mr-native",
       "asset_hint": "PSWloader.elf",
-      "version_hint": "v1.4.12"
+      "version_hint": "v1.4.13"
     },
     {
       "key": "github.com/muhammad939/shadowripper",
@@ -879,8 +879,8 @@
       "description": "Send games, apps and homebrew to a jailbroken PS5, and manage the console from your computer, phone or browser.",
       "category": "Networking & Servers",
       "author": "phantomptr",
-      "asset_hint": "ps5upload-14.0.2.elf",
-      "version_hint": "v14.0.2"
+      "asset_hint": "ps5upload-14.0.3.elf",
+      "version_hint": "v14.0.3"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -992,7 +992,7 @@
       "category": "Utilities & Tools",
       "author": "quer3q",
       "asset_hint": "kraken-mount.elf",
-      "version_hint": "v0.6.2"
+      "version_hint": "v0.6.3"
     },
     {
       "key": "github.com/quer3q/ps5-dump-forge",
@@ -1159,8 +1159,8 @@
       "description": "Play PS5 game audio on any Bluetooth headphones or earbuds. Payload for jailbroken PS5",
       "category": "Utilities & Tools",
       "author": "x-f1reball-x",
-      "asset_hint": "HearBridge-1.5.2.elf",
-      "version_hint": "v1.5.2"
+      "asset_hint": "HearBridge-1.5.3.elf",
+      "version_hint": "v1.5.3"
     },
     {
       "key": "github.com/x1nons/prefbar",

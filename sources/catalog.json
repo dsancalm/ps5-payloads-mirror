@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25T06:35:01+00:00",
+  "generated": "2026-12-25T18:52:48+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -1049,8 +1049,8 @@
       ],
       "hints": [
         {
-          "asset": "ViceTuner_v2.4.2.elf",
-          "version": "v2.4.2"
+          "asset": "ViceTuner_v2.4.3.elf",
+          "version": "v2.4.3"
         }
       ],
       "name": "ViceTuner",
@@ -1741,7 +1741,7 @@
       "hints": [
         {
           "asset": "breeze.elf",
-          "version": "v1.9.1"
+          "version": "v1.9.2"
         }
       ],
       "name": "Breeze",
@@ -1832,7 +1832,7 @@
         },
         {
           "asset": "PSWloader.elf",
-          "version": "v1.4.12"
+          "version": "v1.4.13"
         }
       ],
       "name": "PSWloader",
@@ -2094,12 +2094,12 @@
           "version": "v14.0.2"
         },
         {
-          "asset": "ps5upload-14.0.2.elf",
-          "version": "v14.0.2"
+          "asset": "ps5upload-14.0.3.elf",
+          "version": "v14.0.3"
         },
         {
-          "asset": "ps5upload-14.0.2.elf",
-          "version": "v14.0.2"
+          "asset": "ps5upload-14.0.3.elf",
+          "version": "v14.0.3"
         }
       ],
       "name": "ps5upload",
@@ -2125,8 +2125,8 @@
           "version": "1.3.3"
         },
         {
-          "asset": "ps5debug-NG_v1.3.3.elf",
-          "version": "1.3.3"
+          "asset": "ps5debug-NG_v1.3.4.elf",
+          "version": "1.3.4"
         },
         {
           "asset": "ps5debug-NG_v1.3.3.elf",
@@ -2384,11 +2384,11 @@
       "hints": [
         {
           "asset": "kraken-mount.elf",
-          "version": "v0.6.2"
+          "version": "v0.6.3"
         },
         {
           "asset": "kraken-mount.elf",
-          "version": "v0.6.2"
+          "version": "v0.6.3"
         }
       ],
       "name": "kraken-mount",
@@ -2785,8 +2785,8 @@
       ],
       "hints": [
         {
-          "asset": "HearBridge-1.5.2.elf",
-          "version": "v1.5.2"
+          "asset": "HearBridge-1.5.3.elf",
+          "version": "v1.5.3"
         }
       ],
       "name": "HearBridge-PS5",

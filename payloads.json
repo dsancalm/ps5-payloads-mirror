@@ -7,30 +7,30 @@
     {
       "id": "vicetuner",
       "name": "ViceTuner",
-      "filename": "vicetuner_v2.4.3.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/vicetuner_v2.4.3.elf",
+      "filename": "vicetuner_v2.4.3b.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/vicetuner_v2.4.3b.elf",
       "source": "https://github.com/hsgod/vicetuner/releases",
-      "source_direct": "https://github.com/HSgod/ViceTuner/releases/download/v2.4.3/ViceTuner_v2.4.3.elf",
+      "source_direct": "https://github.com/HSgod/ViceTuner/releases/download/v2.4.3b/ViceTuner_v2.4.3b.elf",
       "description": "Unlock FPS/FrameGen/VRR LFC and explore Vice City in a different way on jailbroken PS5, better than ever before [.elf]",
-      "version": "v2.4.3",
+      "version": "v2.4.3b",
       "last_update": "2026-12-25",
       "category": "Utilities & Tools",
-      "checksum": "e7cfd703ef79a46252d6184a931cb7ea09fa65ca4f03d6ea2d1c8a5301a9057c",
+      "checksum": "43dc89cad9bed2ff37c02ca76dd924e907d68ba37cc96a91944883f1437354f8",
       "author": "HSgod",
       "icon_key": "15077edac3d26a56e243b0cfd672d3308d3ff2f8e477cc97aa74704c5faf76d4"
     },
     {
       "id": "pswloader",
       "name": "PSWloader",
-      "filename": "pswloader_v1.4.13.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/pswloader_v1.4.13.elf",
+      "filename": "pswloader_v1.4.15.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/pswloader_v1.4.15.elf",
       "source": "https://github.com/mr-Native/PSWloader/releases",
-      "source_direct": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.13/PSWloader.elf",
+      "source_direct": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.15/PSWloader.elf",
       "description": "Boots a custom UEFI to run Windows 11 natively on PS5",
-      "version": "v1.4.13",
+      "version": "v1.4.15",
       "last_update": "2026-12-25",
       "category": "Loaders",
-      "checksum": "6e3d384c953fafff71cdf75c38e0a8e88e4abebbef40a6a26ec493be83abdc3e",
+      "checksum": "68b81c7c3dbf4a71c230c5e6c270533e037fec9b459d3aa99e9926c43ab8f5f6",
       "author": "mr-native",
       "icon_key": "332eb4f66315c3a1c74c98dac1ee0ca91783d4afb61854f2d0c83f107f2d0f65"
     },
@@ -50,6 +50,21 @@
       "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0"
     },
     {
+      "id": "ps5debug-ng",
+      "name": "ps5debug-NG",
+      "filename": "ps5debug-ng_1.3.4.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5debug-ng_1.3.4.elf",
+      "source": "https://github.com/Pharaoh2k/ps5debug-NG/releases",
+      "source_direct": "https://github.com/Pharaoh2k/ps5debug-NG/releases/download/1.3.4/ps5debug-NG_v1.3.4.elf",
+      "description": "PS5 debugger payload - userland TCP wire-protocol server hosted inside SceShellCore.",
+      "version": "1.3.4",
+      "last_update": "2026-12-25",
+      "category": "Monitoring & Debugging",
+      "checksum": "befc55b6209ebb3b51b820fe251a6ac6f7fb60f93ec20b3bda9c63a2b37cdc9d",
+      "author": "pharaoh2k",
+      "icon_key": "3b36ccc3ede9cf0aed3baea3cddc67d1df892ce9ef5a14104e275ef920270dd1"
+    },
+    {
       "id": "nexhen",
       "name": "nexHEN",
       "filename": "nexhen_v1.50.elf",
@@ -63,6 +78,21 @@
       "checksum": "90696a2dbda2ba57f0bdc970d88da053cec2b0da5e3f30972ebf9c6ad87caf04",
       "author": "ItsJokerZz",
       "icon_key": "0167b190bdd837e5493ca1808870a5de2b16e50eedece55f25db37e3621aa3fe"
+    },
+    {
+      "id": "kraken-mount",
+      "name": "kraken-mount",
+      "filename": "kraken-mount_v0.6.3.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/kraken-mount_v0.6.3.elf",
+      "source": "https://github.com/quer3q/kraken-mount/releases",
+      "source_direct": "https://github.com/quer3q/kraken-mount/releases/download/v0.6.3/kraken-mount.elf",
+      "description": "Mounts PS5 game dumps from PKG, folders, and compressed images.",
+      "version": "v0.6.3",
+      "last_update": "2026-12-25",
+      "category": "Games",
+      "checksum": "8c2eb7eeb850a2893e7966996d696d2f6ed1e931a59f4bcee4d769a1efba6778",
+      "author": "quer3q",
+      "icon_key": "2f3e6724de008b9a5db8d6ec44a976be35a30aa17cad7788a5e8a469f87f6a7e"
     },
     {
       "id": "hearbridge-ps5",
@@ -110,6 +140,21 @@
       "icon_key": "2cc3ca2be798749bb50ba4dc2afcb00a321542352e95087aa89b0e53c9b3e2ed"
     },
     {
+      "id": "freesync-vrr-unlock",
+      "name": "FreeSync VRR Unlock",
+      "filename": "freesync-vrr-unlock_v1.3.8.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/freesync-vrr-unlock_v1.3.8.elf",
+      "source": "https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases",
+      "source_direct": "https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases/download/v1.3.8/vrr-on.elf",
+      "description": "Turns on VRR for FreeSync monitors over HDMI 2.0, also on firmware 5.00 and older, with built-in LFC. Memory only: a reboot undoes it.",
+      "version": "v1.3.8",
+      "last_update": "2026-12-25",
+      "category": "Utilities & Tools",
+      "checksum": "ca04ec1e3340cde52dbd09bd633b1a26257f7c1164719d76264a8b212ade064c",
+      "author": "hadobedo",
+      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+    },
+    {
       "id": "force-120hz",
       "name": "Force-120Hz",
       "filename": "force-120hz_v2.1.0.elf",
@@ -123,6 +168,21 @@
       "checksum": "5363b2aee09bd5ab98329bff606533605e56df67c6450e5912bf1630360e955c",
       "author": "dsancalm",
       "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+    },
+    {
+      "id": "breeze",
+      "name": "Breeze",
+      "filename": "breeze_v1.9.2.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/breeze_v1.9.2.elf",
+      "source": "https://github.com/miladrtx/breeze/releases",
+      "source_direct": "https://github.com/MiladRTX/Breeze/releases/download/v1.9.2/breeze.elf",
+      "description": "Custom fan curve for the PS5: a payload with a web panel and a home screen app. Live CPU and GPU temps, 24-hour history and presets.",
+      "version": "v1.9.2",
+      "last_update": "2026-12-25",
+      "category": "Utilities & Tools",
+      "checksum": "8c8c79a4776d136809e133a426c132d65451c56e1f5d8ca9802f881fca4eb50c",
+      "author": "MiladRTX",
+      "icon_key": "fb98fa1e4836b05400a0069ebc63084c7fd0ba2dc299368b48bd9acfaf9548b8"
     },
     {
       "id": "force-120hz-debug",
@@ -305,21 +365,6 @@
       "icon_key": "50722831eb952aad6c4b291ffdc17d442240936f494f7c79a93692cbad2f540c"
     },
     {
-      "id": "kraken-mount",
-      "name": "kraken-mount",
-      "filename": "kraken-mount_v0.6.2.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/kraken-mount_v0.6.2.elf",
-      "source": "https://github.com/quer3q/kraken-mount/releases",
-      "source_direct": "https://github.com/quer3q/kraken-mount/releases/download/v0.6.2/kraken-mount.elf",
-      "description": "Mounts PS5 game dumps from PKG, folders, and compressed images.",
-      "version": "v0.6.2",
-      "last_update": "2026-12-23",
-      "category": "Games",
-      "checksum": "ddad543c9ca071ec084b12cb677dc0f10804bccf965c09330f6bc3b9a203df84",
-      "author": "quer3q",
-      "icon_key": "2f3e6724de008b9a5db8d6ec44a976be35a30aa17cad7788a5e8a469f87f6a7e"
-    },
-    {
       "id": "wfm-7-zip-helper",
       "name": "wfm-7zip-helper",
       "filename": "wfm-7-zip-helper_v26.06-1.elf",
@@ -408,21 +453,6 @@
       "checksum": "e991d715f24ea23949d9684c8de7f08157b9addfe65fdf2725341f41f69eb560",
       "author": "knutwurst",
       "icon_key": "1c4ac040504d89e16705bff96a0f10eeba0c8d074fc5c2053b1747bcce210dc6"
-    },
-    {
-      "id": "freesync-vrr-unlock",
-      "name": "FreeSync VRR Unlock",
-      "filename": "freesync-vrr-unlock_v1.3.7.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/freesync-vrr-unlock_v1.3.7.elf",
-      "source": "https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases",
-      "source_direct": "https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases/download/v1.3.7/vrr-on.elf",
-      "description": "Turns on VRR for FreeSync monitors over HDMI 2.0, also on firmware 5.00 and older, with built-in LFC. Memory only: a reboot undoes it.",
-      "version": "v1.3.7",
-      "last_update": "2026-12-21",
-      "category": "Utilities & Tools",
-      "checksum": "5a01532c9174d9350703169eb71bc3ae2cb5898a63b3bc16cd29eb8b897469bb",
-      "author": "hadobedo",
-      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
     },
     {
       "id": "bfpilot",
@@ -815,21 +845,6 @@
       "icon_key": "6b0563518b0f643c3123c8cd93b4fb329217b2433c92f75e58b71cf7e90a52e5"
     },
     {
-      "id": "ps5debug-ng",
-      "name": "ps5debug-NG",
-      "filename": "ps5debug-ng_1.3.3.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5debug-ng_1.3.3.elf",
-      "source": "https://github.com/Pharaoh2k/ps5debug-NG/releases",
-      "source_direct": "https://github.com/Pharaoh2k/ps5debug-NG/releases/download/1.3.3/ps5debug-NG_v1.3.3.elf",
-      "description": "PS5 debugger payload - userland TCP wire-protocol server hosted inside SceShellCore.",
-      "version": "1.3.3",
-      "last_update": "2026-11-29",
-      "category": "Monitoring & Debugging",
-      "checksum": "f1e78d611ac432a495815a7ef7cd88f5dd9bcb60e229974acbf1d6eb4531fb4c",
-      "author": "pharaoh2k",
-      "icon_key": "3b36ccc3ede9cf0aed3baea3cddc67d1df892ce9ef5a14104e275ef920270dd1"
-    },
-    {
       "id": "davinci-core",
       "name": "davinci-core",
       "filename": "davinci-core_v1.0.1.elf",
@@ -1053,21 +1068,6 @@
       "checksum": "8cebe80fa2510b581df5fa2602ce42bacdccc61cae82a21b3e699954248352a7",
       "author": "XXD3V3L0P3RXX",
       "icon_key": "70787706a432cf3fd3809ed541fe27c47ce8c2e2b095d6158aa9507a06411f89"
-    },
-    {
-      "id": "breeze",
-      "name": "Breeze",
-      "filename": "breeze_v1.9.1.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/breeze_v1.9.1.elf",
-      "source": "https://github.com/miladrtx/breeze/releases",
-      "source_direct": "https://github.com/MiladRTX/Breeze/releases/download/v1.9.1/breeze.elf",
-      "description": "Custom fan curve for the PS5: a payload with a web panel and a home screen app. Live CPU and GPU temps, 24-hour history and presets.",
-      "version": "v1.9.1",
-      "last_update": "2026-10-26",
-      "category": "Utilities & Tools",
-      "checksum": "7f6720795036c51025ddaef5692f62cda3988c67c7c338e3b617b9c98d36cff3",
-      "author": "MiladRTX",
-      "icon_key": "fb98fa1e4836b05400a0069ebc63084c7fd0ba2dc299368b48bd9acfaf9548b8"
     },
     {
       "id": "ps5diag",
