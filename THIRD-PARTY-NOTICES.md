@@ -132,7 +132,7 @@ La columna «Logo» dice de dónde sale cada icono: del repo del payload, del mi
 | [etaHEN](https://github.com/etaHEN/etaHEN/releases) | `2.5B` | etahen | GPL-3.0 | del mirror original |
 | [etahen-11.00-13.60](https://github.com/gronedwaffel/etahen-11.00-13.60/releases) | `v2.5B-14x-experimental.1` | GronedWaffel | GPL-3.0 | de su repo |
 | [Force-120Hz](https://github.com/dsancalm/ps5-force-120hz/releases) | `v2.1.0` | dsancalm | Apache-2.0 | dibujo propio |
-| [FreeSync VRR Unlock](https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases) | `v1.3.8` | hadobedo | GPL-3.0 | dibujo propio |
+| [FreeSync VRR Unlock](https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases) | `v1.3.9` | hadobedo | GPL-3.0 | dibujo propio |
 | [ftpsrv](https://github.com/ps5-payload-dev/ftpsrv/releases) | `v0.23` | ps5-payload-dev | GPL-3.0 | del mirror original |
 | [ftpsrv-drakmor](https://github.com/drakmor/ftpsrv/releases) | `1.16.1-ng` | drakmor | GPL-3.0 | del mirror original |
 | [ftpsrv-streamextract](https://github.com/ruinelson/ftpsrv-streamextract/releases) | `1.0.1` | RuiNelson | GPL-3.0 | dibujo propio |
@@ -204,7 +204,7 @@ La columna «Logo» dice de dónde sale cada icono: del repo del payload, del mi
 | [PS5Diag](https://github.com/tojala1998/ps5diag/releases) | `v1.0.1` | tojala1998 | MIT | dibujo propio |
 | [PS5HomeScreenManager](https://github.com/lazyboy6791/ps5homescreenmanager/releases) | `v2.5` | lazyboy6791 | GPL-3.0 | de su repo |
 | [PS5Save](https://github.com/heni0xyz/PS5Save/releases) | `v4` | heni0xyz | GPL-3.0 | del mirror original |
-| [ps5upload](https://github.com/phantomptr/ps5upload/releases) | `v14.0.3` | phantomptr | GPL-3.0 | del mirror original |
+| [ps5upload](https://github.com/phantomptr/ps5upload/releases) | `v14.0.4` | phantomptr | GPL-3.0 | del mirror original |
 | [psstats](https://github.com/chongchonghaoman/psstats/releases) | `v0.3.1-rc8` | chongchonghaoman | MIT | de su repo |
 | [PSWloader](https://github.com/mr-Native/PSWloader/releases) | `v1.4.15` | mr-native | Desconocida | del mirror original |
 | [rdr2-60fps-runtime-patcher](https://github.com/armanate/rdr2-60fps-runtime-patcher/releases) | `v2.0` | armanate | Desconocida | dibujo propio |
