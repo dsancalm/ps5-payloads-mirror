@@ -1,7 +1,7 @@
 {
   "upstream": "lucaszhongsj-ps5-payloads-atlas",
   "catalog": "https://raw.githubusercontent.com/lucaszhongsj/ps5-payloads-atlas/main/payloads.json",
-  "count": 116,
+  "count": 117,
   "entries": [
     {
       "key": "codeberg.org/elmonomalva0/any-pad-ps5",
@@ -23,17 +23,6 @@
       "author": "earthonion",
       "asset_hint": "np-fake-signin-ps5.elf",
       "version_hint": "v1.4"
-    },
-    {
-      "key": "github.com/a872617/vicehud-native",
-      "source": "https://github.com/a872617/vicehud-native",
-      "id": "vicehud-native",
-      "name": "ViceHUD-Native",
-      "description": "PS5 GTA VI 字幕与 HUD 增强插件（业务本体 vyouweiyou，优化修改 鱼加面）",
-      "category": "Utilities & Tools",
-      "author": "a872617",
-      "asset_hint": "ViceHUD-Native_v1.1.42.elf",
-      "version_hint": "v1.1.42"
     },
     {
       "key": "github.com/abhi245y/spotless",
@@ -245,6 +234,17 @@
       "version_hint": "v1.7.13"
     },
     {
+      "key": "github.com/earthonion/np-fake-signin",
+      "source": "https://github.com/earthonion/np-fake-signin",
+      "id": "np-fake-signin-2",
+      "name": "np-fake-signin",
+      "description": "Sets PSN state to \"signed in\" on PS4/PS5",
+      "category": "Utilities & Tools",
+      "author": "earthonion",
+      "asset_hint": "np-fake-signin-ps5.elf",
+      "version_hint": "v1.5"
+    },
+    {
       "key": "github.com/earthonion/remoteplay_unlock",
       "source": "https://github.com/earthonion/remoteplay_unlock",
       "id": "remoteplay_unlock",
@@ -315,7 +315,7 @@
       "category": "Utilities & Tools",
       "author": "elripalda",
       "asset_hint": "RecompStore-Installer.elf",
-      "version_hint": "v4.0.0"
+      "version_hint": "v4.0.1"
     },
     {
       "key": "github.com/epinorr/y2jb-update-blocker",
@@ -369,8 +369,8 @@
       "description": "A PS5 ELF payload that enables the Welcome Hub.",
       "category": "Utilities & Tools",
       "author": "ghost1372",
-      "asset_hint": "WelcomeHubActivator-v1.3.0.elf",
-      "version_hint": "v1.3.0"
+      "asset_hint": "WelcomeHubActivator-v1.4.0.elf",
+      "version_hint": "v1.4.0"
     },
     {
       "key": "github.com/grimmtroll2285-dot/callione",
@@ -604,8 +604,8 @@
       "description": "Official updates for your PS5 and PS4 games, from any browser. PatchDL runs on the PS5, finds the newest update for every installed game, downloads it with parallel connections and resume, and installs it on the console. Web UI for phone, laptop and TV, plus a home-screen tile. Runs on firmware 1.00 to 13.60.",
       "category": "Utilities & Tools",
       "author": "knutwurst",
-      "asset_hint": "patchdl_0.3.18.elf",
-      "version_hint": "v0.3.18"
+      "asset_hint": "patchdl_0.3.19.elf",
+      "version_hint": "v0.3.19"
     },
     {
       "key": "github.com/lazyboy6791/ps5homescreenmanager",
@@ -890,8 +890,8 @@
       "description": "Send games, apps and homebrew to a jailbroken PS5, and manage the console from your computer, phone or browser.",
       "category": "Networking & Servers",
       "author": "phantomptr",
-      "asset_hint": "ps5upload-14.0.6.elf",
-      "version_hint": "v14.0.6"
+      "asset_hint": "ps5upload-14.0.8.elf",
+      "version_hint": "v14.0.8"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -1080,8 +1080,8 @@
       "description": "Zero-copy FTP/HTTP Daemon compatible with all POSIX systems",
       "category": "Networking & Servers",
       "author": "seregonwar",
-      "asset_hint": "zftpd-ps5-zhttp-v1.8.0.elf",
-      "version_hint": "v1.8.0",
+      "asset_hint": "zftpd-ps5-zhttp-v1.8.1.elf",
+      "version_hint": "v1.8.1",
       "asset_pattern": "^zftpd-ps5-zhttp"
     },
     {
@@ -1152,6 +1152,16 @@
       "version_hint": "v2.0.6"
     },
     {
+      "key": "github.com/vyouweiyou/vicehud-native",
+      "source": "https://github.com/vyouweiyou/vicehud-native",
+      "id": "vicehud-native",
+      "name": "ViceHUD-Native",
+      "category": "Utilities & Tools",
+      "author": "vyouweiyou",
+      "asset_hint": "ViceHUD-Native.elf",
+      "version_hint": "v0.10.1"
+    },
+    {
       "key": "github.com/windystrife/ps5-vicefx",
       "source": "https://github.com/windystrife/ps5-vicefx",
       "id": "ps5-vicefx",
@@ -1181,8 +1191,8 @@
       "description": "Standalone PS5 Performance Overlay",
       "category": "Utilities & Tools",
       "author": "x1nons",
-      "asset_hint": "Prefbar_V0.4.1.elf",
-      "version_hint": "v0.4.1"
+      "asset_hint": "Prefbar_V0.4.2.elf",
+      "version_hint": "v0.4.2"
     },
     {
       "key": "github.com/xvvulcanvx/ps5-tabshifter",

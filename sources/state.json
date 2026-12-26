@@ -713,6 +713,23 @@
     },
     "prerelease": false
   },
+  "np-fake-signin-2": {
+    "id": "np-fake-signin-2",
+    "version": "v1.5",
+    "filename": "np-fake-signin-2_v1.5.elf",
+    "checksum": "6033b233b5b8441f4a4271b20333e58251f8c58d8dc4fd4ec557cfc9ce0ba15b",
+    "size": 121784,
+    "last_update": "2026-12-25",
+    "source_asset": "np-fake-signin-ps5.elf",
+    "source_direct": "https://github.com/earthonion/np-fake-signin/releases/download/v1.5/np-fake-signin-ps5.elf",
+    "fingerprint": {
+      "asset_id": 938092482,
+      "size": 121784,
+      "updated_at": "2026-12-25T02:41:54Z",
+      "url": "https://github.com/earthonion/np-fake-signin/releases/download/v1.5/np-fake-signin-ps5.elf"
+    },
+    "prerelease": false
+  },
   "omnipad-ps5": {
     "id": "omnipad-ps5",
     "version": "v1.0.4-hotfix1",
@@ -851,18 +868,18 @@
   },
   "prefbar": {
     "id": "prefbar",
-    "version": "v0.4.1",
-    "filename": "prefbar_v0.4.1.elf",
-    "checksum": "a6e53f7d6143bb22941ef72d3e808058bf42e5e9f10b48f4f6d78526f9fa4fcf",
+    "version": "v0.4.2",
+    "filename": "prefbar_v0.4.2.elf",
+    "checksum": "14e47720dd657506027e1fc629c6e49107d18dfb5f28d94ee1238106ae6e8b53",
     "size": 1201200,
-    "last_update": "2026-12-24",
-    "source_asset": "Prefbar_V0.4.1.elf",
-    "source_direct": "https://github.com/X1NONs/PrefBar/releases/download/v0.4.1/Prefbar_V0.4.1.elf",
+    "last_update": "2026-12-26",
+    "source_asset": "Prefbar_V0.4.2.elf",
+    "source_direct": "https://github.com/X1NONs/PrefBar/releases/download/v0.4.2/Prefbar_V0.4.2.elf",
     "fingerprint": {
-      "asset_id": 936916484,
+      "asset_id": 946025921,
       "size": 1201200,
-      "updated_at": "2026-12-24T21:45:49Z",
-      "url": "https://github.com/X1NONs/PrefBar/releases/download/v0.4.1/Prefbar_V0.4.1.elf"
+      "updated_at": "2026-12-26T11:16:51Z",
+      "url": "https://github.com/X1NONs/PrefBar/releases/download/v0.4.2/Prefbar_V0.4.2.elf"
     },
     "prerelease": false
   },
@@ -1293,18 +1310,18 @@
   },
   "ps5-patchdl": {
     "id": "ps5-patchdl",
-    "version": "v0.3.18",
-    "filename": "ps5-patchdl_v0.3.18.elf",
-    "checksum": "e991d715f24ea23949d9684c8de7f08157b9addfe65fdf2725341f41f69eb560",
+    "version": "v0.3.19",
+    "filename": "ps5-patchdl_v0.3.19.elf",
+    "checksum": "66b894fadfc2a9c29827b03a1121c2c552c60827f9dd2eaa6ede8a1af27d8c17",
     "size": 10483128,
-    "last_update": "2026-12-21",
-    "source_asset": "patchdl_0.3.18.elf",
-    "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.18/patchdl_0.3.18.elf",
+    "last_update": "2026-12-26",
+    "source_asset": "patchdl_0.3.19.elf",
+    "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.19/patchdl_0.3.19.elf",
     "fingerprint": {
-      "asset_id": 914894796,
+      "asset_id": 945342412,
       "size": 10483128,
-      "updated_at": "2026-12-21T08:52:09Z",
-      "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.18/patchdl_0.3.18.elf"
+      "updated_at": "2026-12-26T08:32:29Z",
+      "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.19/patchdl_0.3.19.elf"
     },
     "prerelease": false
   },
@@ -1548,18 +1565,18 @@
   },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v14.0.7",
-    "filename": "ps5upload_v14.0.7.elf",
-    "checksum": "183ecf3fb89481e7515df7091484167c2154007043b1bac59e4f1faae41f2038",
-    "size": 12692184,
+    "version": "v14.0.8",
+    "filename": "ps5upload_v14.0.8.elf",
+    "checksum": "352eb6e6d003a365ccead2773c7a8f71da9d47f72b91ff3a8ccbe300a7ca6a4d",
+    "size": 12708568,
     "last_update": "2026-12-26",
-    "source_asset": "ps5upload-14.0.7.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.7/ps5upload-14.0.7.elf",
+    "source_asset": "ps5upload-14.0.8.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.8/ps5upload-14.0.8.elf",
     "fingerprint": {
-      "asset_id": 944778932,
-      "size": 12692184,
-      "updated_at": "2026-12-26T06:00:58Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.7/ps5upload-14.0.7.elf"
+      "asset_id": 945609102,
+      "size": 12708568,
+      "updated_at": "2026-12-26T09:37:31Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.8/ps5upload-14.0.8.elf"
     },
     "prerelease": false
   },
@@ -1616,18 +1633,18 @@
   },
   "recompstore": {
     "id": "recompstore",
-    "version": "v4.0.0",
-    "filename": "recompstore_v4.0.0.elf",
-    "checksum": "303147da8ba5483538c870b206cfe0bf4cb0c82974a5afc88e630f614cd42745",
-    "size": 26303360,
-    "last_update": "2026-12-23",
+    "version": "v4.0.1",
+    "filename": "recompstore_v4.0.1.elf",
+    "checksum": "d08a3375eff2996525dc0ab89a21bee605d479c640d9a3780998a91d995c9a09",
+    "size": 26304152,
+    "last_update": "2026-12-26",
     "source_asset": "RecompStore-Installer.elf",
-    "source_direct": "https://github.com/elripalda/RecompStore/releases/download/v4.0.0/RecompStore-Installer.elf",
+    "source_direct": "https://github.com/elripalda/RecompStore/releases/download/v4.0.1/RecompStore-Installer.elf",
     "fingerprint": {
-      "asset_id": 926007877,
-      "size": 26303360,
-      "updated_at": "2026-12-23T05:32:26Z",
-      "url": "https://github.com/elripalda/RecompStore/releases/download/v4.0.0/RecompStore-Installer.elf"
+      "asset_id": 945835183,
+      "size": 26304152,
+      "updated_at": "2026-12-26T10:30:59Z",
+      "url": "https://github.com/elripalda/RecompStore/releases/download/v4.0.1/RecompStore-Installer.elf"
     },
     "prerelease": false
   },
@@ -1734,6 +1751,23 @@
     },
     "prerelease": false
   },
+  "vicehud-native-vyouweiyou": {
+    "id": "vicehud-native-vyouweiyou",
+    "version": "v0.10.2",
+    "filename": "vicehud-native-vyouweiyou_v0.10.2.elf",
+    "checksum": "ca346b84bd9d5f490cb7e515d4b31972a08e6f2b0173ce22e5185c6ff378cd6f",
+    "size": 1713240,
+    "last_update": "2026-12-26",
+    "source_asset": "ViceHUD-Native.elf",
+    "source_direct": "https://github.com/vyouweiyou/ViceHUD-Native/releases/download/v0.10.2/ViceHUD-Native.elf",
+    "fingerprint": {
+      "asset_id": 946591161,
+      "size": 1713240,
+      "updated_at": "2026-12-26T13:24:45Z",
+      "url": "https://github.com/vyouweiyou/ViceHUD-Native/releases/download/v0.10.2/ViceHUD-Native.elf"
+    },
+    "prerelease": false
+  },
   "vicetuner": {
     "id": "vicetuner",
     "version": "v2.4.3b",
@@ -1804,18 +1838,18 @@
   },
   "welcomehubactivator": {
     "id": "welcomehubactivator",
-    "version": "v1.3.0",
-    "filename": "welcomehubactivator_v1.3.0.elf",
-    "checksum": "fbceae7042add89f3432dccf1a715fd03dd0cda89fd9c7fb838b8cb6b6d62107",
+    "version": "v1.4.0",
+    "filename": "welcomehubactivator_v1.4.0.elf",
+    "checksum": "27424ca517d3fa3de37cb54a38e1df406198b0b2b39b5d4be4c23860cc7f6720",
     "size": 1121120,
-    "last_update": "2026-12-23",
-    "source_asset": "WelcomeHubActivator-v1.3.0.elf",
-    "source_direct": "https://github.com/ghost1372/WelcomeHubActivator/releases/download/v1.3.0/WelcomeHubActivator-v1.3.0.elf",
+    "last_update": "2026-12-26",
+    "source_asset": "WelcomeHubActivator-v1.4.0.elf",
+    "source_direct": "https://github.com/ghost1372/WelcomeHubActivator/releases/download/v1.4.0/WelcomeHubActivator-v1.4.0.elf",
     "fingerprint": {
-      "asset_id": 927779899,
+      "asset_id": 945161121,
       "size": 1121120,
-      "updated_at": "2026-12-23T12:01:03Z",
-      "url": "https://github.com/ghost1372/WelcomeHubActivator/releases/download/v1.3.0/WelcomeHubActivator-v1.3.0.elf"
+      "updated_at": "2026-12-26T07:43:58Z",
+      "url": "https://github.com/ghost1372/WelcomeHubActivator/releases/download/v1.4.0/WelcomeHubActivator-v1.4.0.elf"
     },
     "prerelease": false
   },
@@ -1889,18 +1923,18 @@
   },
   "zftpd": {
     "id": "zftpd",
-    "version": "v1.8.0",
-    "filename": "zftpd_v1.8.0.elf",
-    "checksum": "591838df244f3797540897f342cce932667cbfa76407d2cd35be5918320de1a3",
+    "version": "v1.8.1",
+    "filename": "zftpd_v1.8.1.elf",
+    "checksum": "8e3dcf4aa3b18325d5f6ced2eaa2ae90f3d076406d56f201c31479648338a269",
     "size": 19295856,
     "last_update": "2026-12-26",
-    "source_asset": "zftpd-ps5-zhttp-v1.8.0.elf",
-    "source_direct": "https://github.com/seregonwar/zftpd/releases/download/v1.8.0/zftpd-ps5-zhttp-v1.8.0.elf",
+    "source_asset": "zftpd-ps5-zhttp-v1.8.1.elf",
+    "source_direct": "https://github.com/seregonwar/zftpd/releases/download/v1.8.1/zftpd-ps5-zhttp-v1.8.1.elf",
     "fingerprint": {
-      "asset_id": 943446421,
+      "asset_id": 946051990,
       "size": 19295856,
-      "updated_at": "2026-12-26T00:02:52Z",
-      "url": "https://github.com/seregonwar/zftpd/releases/download/v1.8.0/zftpd-ps5-zhttp-v1.8.0.elf"
+      "updated_at": "2026-12-26T11:22:26Z",
+      "url": "https://github.com/seregonwar/zftpd/releases/download/v1.8.1/zftpd-ps5-zhttp-v1.8.1.elf"
     },
     "prerelease": false
   },

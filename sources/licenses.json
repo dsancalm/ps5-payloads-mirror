@@ -67,6 +67,10 @@
   "github.com/earthonion/garlic-worker": {
     "license": "GPL-3.0"
   },
+  "github.com/earthonion/np-fake-signin": {
+    "license": "NONE",
+    "warned": true
+  },
   "github.com/echostretch/kstuff-lite": {
     "license": "NONE",
     "warned": true
@@ -327,6 +331,9 @@
   "github.com/tsuramatsu1/apr-emu-updater": {
     "license": "NONE",
     "warned": true
+  },
+  "github.com/vyouweiyou/vicehud-native": {
+    "license": "MIT"
   },
   "github.com/windystrife/ps5-vicefx": {
     "license": "GPL-3.0"
