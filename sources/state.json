@@ -52,18 +52,18 @@
   },
   "bfpilot": {
     "id": "bfpilot",
-    "version": "v0.5.1",
-    "filename": "bfpilot_v0.5.1.elf",
-    "checksum": "5056adf7ee1a1d3b8d46aefec8ba660e63616b2ce6d9cae8fb5dceaca40a3b56",
+    "version": "v0.5.2",
+    "filename": "bfpilot_v0.5.2.elf",
+    "checksum": "de742a41ce2ead97e3648345e77fcffe9860aeb9b28e6cd1102eabd5513058cf",
     "size": 4536472,
-    "last_update": "2026-12-21",
+    "last_update": "2026-12-26",
     "source_asset": "bfpilot.elf",
-    "source_direct": "https://github.com/ItsBlurf/BFpilot/releases/download/v0.5.1/bfpilot.elf",
+    "source_direct": "https://github.com/ItsBlurf/BFpilot/releases/download/v0.5.2/bfpilot.elf",
     "fingerprint": {
-      "asset_id": 917857610,
+      "asset_id": 947454885,
       "size": 4536472,
-      "updated_at": "2026-12-21T20:58:39Z",
-      "url": "https://github.com/ItsBlurf/BFpilot/releases/download/v0.5.1/bfpilot.elf"
+      "updated_at": "2026-12-26T16:33:50Z",
+      "url": "https://github.com/ItsBlurf/BFpilot/releases/download/v0.5.2/bfpilot.elf"
     },
     "prerelease": false
   },
@@ -426,18 +426,18 @@
   },
   "haul": {
     "id": "haul",
-    "version": "v2.4.2",
-    "filename": "haul_v2.4.2.elf",
-    "checksum": "8967258fd0b5dccecc8c16126179a649dfe43e7bca6ebc948f5978b6bc7b7b61",
+    "version": "v2.4.3",
+    "filename": "haul_v2.4.3.elf",
+    "checksum": "d3664dd79c0c3e074773dc01134643a77c9242068b7a01e8d1cd4b0813125bea",
     "size": 1427040,
-    "last_update": "2026-12-22",
+    "last_update": "2026-12-26",
     "source_asset": "haul.elf",
-    "source_direct": "https://github.com/Dang3rZone/Haul/releases/download/v2.4.2/haul.elf",
+    "source_direct": "https://github.com/Dang3rZone/Haul/releases/download/v2.4.3/haul.elf",
     "fingerprint": {
-      "asset_id": 921583326,
+      "asset_id": 948142200,
       "size": 1427040,
-      "updated_at": "2026-12-22T12:45:18Z",
-      "url": "https://github.com/Dang3rZone/Haul/releases/download/v2.4.2/haul.elf"
+      "updated_at": "2026-12-26T19:08:37Z",
+      "url": "https://github.com/Dang3rZone/Haul/releases/download/v2.4.3/haul.elf"
     },
     "prerelease": false
   },
@@ -1138,6 +1138,23 @@
     },
     "prerelease": false
   },
+  "ps5-dualsense-overlay": {
+    "id": "ps5-dualsense-overlay",
+    "version": "v1.0.1",
+    "filename": "ps5-dualsense-overlay_v1.0.1.elf",
+    "checksum": "3790c590088b275a8d803c7c46394af6c7e0d8ede2546c0507a05a246fbf9747",
+    "size": 1127736,
+    "last_update": "2026-10-04",
+    "source_asset": "ps5-dualsense-overlay-v1.0.1.elf",
+    "source_direct": "https://github.com/erickdavestech/ps5-dualsense-overlay/releases/download/v1.0.1/ps5-dualsense-overlay-v1.0.1.elf",
+    "fingerprint": {
+      "asset_id": 610027020,
+      "size": 1127736,
+      "updated_at": "2026-10-04T14:53:01Z",
+      "url": "https://github.com/erickdavestech/ps5-dualsense-overlay/releases/download/v1.0.1/ps5-dualsense-overlay-v1.0.1.elf"
+    },
+    "prerelease": false
+  },
   "ps5-dump-forge": {
     "id": "ps5-dump-forge",
     "version": "v0.7.2",
@@ -1565,18 +1582,18 @@
   },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v14.0.8",
-    "filename": "ps5upload_v14.0.8.elf",
-    "checksum": "352eb6e6d003a365ccead2773c7a8f71da9d47f72b91ff3a8ccbe300a7ca6a4d",
-    "size": 12708568,
+    "version": "v14.0.10",
+    "filename": "ps5upload_v14.0.10.elf",
+    "checksum": "9d3048c8c164bdda3e18fc3e1d776f8ed5da17512f422fa9e91d1ab6f71ec08b",
+    "size": 12708576,
     "last_update": "2026-12-26",
-    "source_asset": "ps5upload-14.0.8.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.8/ps5upload-14.0.8.elf",
+    "source_asset": "ps5upload-14.0.10.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.10/ps5upload-14.0.10.elf",
     "fingerprint": {
-      "asset_id": 945609102,
-      "size": 12708568,
-      "updated_at": "2026-12-26T09:37:31Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.8/ps5upload-14.0.8.elf"
+      "asset_id": 947442356,
+      "size": 12708576,
+      "updated_at": "2026-12-26T16:31:08Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.10/ps5upload-14.0.10.elf"
     },
     "prerelease": false
   },
@@ -1599,18 +1616,18 @@
   },
   "pswloader": {
     "id": "pswloader",
-    "version": "v1.4.2",
-    "filename": "pswloader_v1.4.2.elf",
-    "checksum": "2769ffdbc174538449909019febe6882cabbcd72880028e797659a0ada123ae6",
+    "version": "v1.4.22",
+    "filename": "pswloader_v1.4.22.elf",
+    "checksum": "c42aed850f0d9af3c0dfb6fd0c4dd814d8f2018b55a68548a18f6df4301e334f",
     "size": 9051920,
     "last_update": "2026-12-26",
     "source_asset": "PSWloader.elf",
-    "source_direct": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.2/PSWloader.elf",
+    "source_direct": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.22/PSWloader.elf",
     "fingerprint": {
-      "asset_id": 943786377,
+      "asset_id": 948333832,
       "size": 9051920,
-      "updated_at": "2026-12-26T01:30:33Z",
-      "url": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.2/PSWloader.elf"
+      "updated_at": "2026-12-26T19:55:14Z",
+      "url": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.22/PSWloader.elf"
     },
     "prerelease": false
   },
@@ -1633,18 +1650,18 @@
   },
   "recompstore": {
     "id": "recompstore",
-    "version": "v4.0.1",
-    "filename": "recompstore_v4.0.1.elf",
-    "checksum": "d08a3375eff2996525dc0ab89a21bee605d479c640d9a3780998a91d995c9a09",
+    "version": "v4.0.2",
+    "filename": "recompstore_v4.0.2.elf",
+    "checksum": "51e4b18cd0f1de0cb9466484c1254b73b4070dca1866a7e36338632ddf006756",
     "size": 26304152,
     "last_update": "2026-12-26",
     "source_asset": "RecompStore-Installer.elf",
-    "source_direct": "https://github.com/elripalda/RecompStore/releases/download/v4.0.1/RecompStore-Installer.elf",
+    "source_direct": "https://github.com/elripalda/RecompStore/releases/download/v4.0.2/RecompStore-Installer.elf",
     "fingerprint": {
-      "asset_id": 945835183,
+      "asset_id": 948093433,
       "size": 26304152,
-      "updated_at": "2026-12-26T10:30:59Z",
-      "url": "https://github.com/elripalda/RecompStore/releases/download/v4.0.1/RecompStore-Installer.elf"
+      "updated_at": "2026-12-26T18:57:00Z",
+      "url": "https://github.com/elripalda/RecompStore/releases/download/v4.0.2/RecompStore-Installer.elf"
     },
     "prerelease": false
   },
@@ -1923,18 +1940,18 @@
   },
   "zftpd": {
     "id": "zftpd",
-    "version": "v1.8.1",
-    "filename": "zftpd_v1.8.1.elf",
-    "checksum": "8e3dcf4aa3b18325d5f6ced2eaa2ae90f3d076406d56f201c31479648338a269",
-    "size": 19295856,
+    "version": "v1.9.0-beta",
+    "filename": "zftpd_v1.9.0-beta.elf",
+    "checksum": "902f46a9593dcd3ed3b2531ef192dc03b1d2aef8d810b68f424ba43104742382",
+    "size": 19296032,
     "last_update": "2026-12-26",
-    "source_asset": "zftpd-ps5-zhttp-v1.8.1.elf",
-    "source_direct": "https://github.com/seregonwar/zftpd/releases/download/v1.8.1/zftpd-ps5-zhttp-v1.8.1.elf",
+    "source_asset": "zftpd-ps5-zhttp-v1.9.0-beta.elf",
+    "source_direct": "https://github.com/seregonwar/zftpd/releases/download/v1.9.0-beta/zftpd-ps5-zhttp-v1.9.0-beta.elf",
     "fingerprint": {
-      "asset_id": 946051990,
-      "size": 19295856,
-      "updated_at": "2026-12-26T11:22:26Z",
-      "url": "https://github.com/seregonwar/zftpd/releases/download/v1.8.1/zftpd-ps5-zhttp-v1.8.1.elf"
+      "asset_id": 946291408,
+      "size": 19296032,
+      "updated_at": "2026-12-26T12:17:35Z",
+      "url": "https://github.com/seregonwar/zftpd/releases/download/v1.9.0-beta/zftpd-ps5-zhttp-v1.9.0-beta.elf"
     },
     "prerelease": false
   },

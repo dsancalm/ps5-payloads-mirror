@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T13:31:47+00:00",
+  "generated": "2026-12-26T22:09:31+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -14,12 +14,12 @@
     {
       "upstream": "lucaszhongsj-ps5-payloads-atlas",
       "status": "ok",
-      "count": 117
+      "count": 118
     }
   ],
   "counts": {
-    "total": 127,
-    "active": 115,
+    "total": 128,
+    "active": 116,
     "excluded": 12
   },
   "sources": [
@@ -300,7 +300,7 @@
       "hints": [
         {
           "asset": "haul.elf",
-          "version": "v2.4.2"
+          "version": "v2.4.3"
         }
       ],
       "name": "Haul",
@@ -775,7 +775,7 @@
       "hints": [
         {
           "asset": "RecompStore-Installer.elf",
-          "version": "v4.0.1"
+          "version": "v4.0.2"
         }
       ],
       "name": "RecompStore",
@@ -806,6 +806,26 @@
       "upstream_id": "y2jb-update-blocker",
       "status": "active",
       "id": "y2jb-update-blocker"
+    },
+    {
+      "key": "github.com/erickdavestech/ps5-dualsense-overlay",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5-dualsense-overlay-v1.0.1.elf",
+          "version": "v1.0.1"
+        }
+      ],
+      "name": "ps5-dualsense-overlay",
+      "description": "On-screen DualSense controller overlay for a PS5 running homebrew. GPL-3.0 derivative of Common FPS for PS5.",
+      "category": "Utilities & Tools",
+      "author": "erickdavestech",
+      "source": "https://github.com/erickdavestech/ps5-dualsense-overlay/releases",
+      "upstream_id": "ps5-dualsense-overlay",
+      "status": "active",
+      "id": "ps5-dualsense-overlay"
     },
     {
       "key": "github.com/etahen/etahen",
@@ -1198,11 +1218,11 @@
         },
         {
           "asset": "bfpilot.elf",
-          "version": "v0.5.1"
+          "version": "v0.5.2"
         },
         {
           "asset": "bfpilot.elf",
-          "version": "v0.5.1"
+          "version": "v0.5.2"
         }
       ],
       "name": "BFpilot",
@@ -1871,11 +1891,11 @@
         },
         {
           "asset": "PSWloader.elf",
-          "version": "v1.4.2"
+          "version": "v1.4.22"
         },
         {
           "asset": "PSWloader.elf",
-          "version": "v1.4.2"
+          "version": "v1.4.22"
         }
       ],
       "name": "PSWloader",
@@ -2138,12 +2158,12 @@
           "version": "v14.0.6"
         },
         {
-          "asset": "ps5upload-14.0.8.elf",
-          "version": "v14.0.8"
+          "asset": "ps5upload-14.0.10.elf",
+          "version": "v14.0.10"
         },
         {
-          "asset": "ps5upload-14.0.8.elf",
-          "version": "v14.0.8"
+          "asset": "ps5upload-14.0.10.elf",
+          "version": "v14.0.10"
         }
       ],
       "name": "ps5upload",
@@ -2603,12 +2623,12 @@
           "version": "v1.8.0"
         },
         {
-          "asset": "zftpd-ps5-zhttp-v1.8.1.elf",
-          "version": "v1.8.1"
+          "asset": "zftpd-ps5-zhttp-v1.9.0-beta.elf",
+          "version": "v1.9.0-beta"
         },
         {
-          "asset": "zftpd-ps5-zhttp-v1.8.1.elf",
-          "version": "v1.8.1"
+          "asset": "zftpd-ps5-zhttp-v1.9.0-beta.elf",
+          "version": "v1.9.0-beta"
         }
       ],
       "name": "zftpd",
@@ -2791,10 +2811,10 @@
       "hints": [
         {
           "asset": "ViceHUD-Native.elf",
-          "version": "v0.10.1"
+          "version": "v0.10.2"
         }
       ],
-      "name": "ViceHUD-Native (vyouweiyou)",
+      "name": "ViceHUD-Native",
       "category": "Utilities & Tools",
       "author": "vyouweiyou",
       "source": "https://github.com/vyouweiyou/vicehud-native/releases",

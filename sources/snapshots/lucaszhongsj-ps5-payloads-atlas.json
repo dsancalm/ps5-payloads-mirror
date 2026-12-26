@@ -1,7 +1,7 @@
 {
   "upstream": "lucaszhongsj-ps5-payloads-atlas",
   "catalog": "https://raw.githubusercontent.com/lucaszhongsj/ps5-payloads-atlas/main/payloads.json",
-  "count": 117,
+  "count": 118,
   "entries": [
     {
       "key": "codeberg.org/elmonomalva0/any-pad-ps5",
@@ -133,7 +133,7 @@
       "category": "Utilities & Tools",
       "author": "dang3rzone",
       "asset_hint": "haul.elf",
-      "version_hint": "v2.4.2"
+      "version_hint": "v2.4.3"
     },
     {
       "key": "github.com/darkatek7/prosperosunshine",
@@ -315,7 +315,7 @@
       "category": "Utilities & Tools",
       "author": "elripalda",
       "asset_hint": "RecompStore-Installer.elf",
-      "version_hint": "v4.0.1"
+      "version_hint": "v4.0.2"
     },
     {
       "key": "github.com/epinorr/y2jb-update-blocker",
@@ -327,6 +327,17 @@
       "author": "epinorr",
       "asset_hint": "YT-Blocker_v1.0.2.elf",
       "version_hint": "v1.0.2"
+    },
+    {
+      "key": "github.com/erickdavestech/ps5-dualsense-overlay",
+      "source": "https://github.com/erickdavestech/ps5-dualsense-overlay",
+      "id": "ps5-dualsense-overlay",
+      "name": "ps5-dualsense-overlay",
+      "description": "On-screen DualSense controller overlay for a PS5 running homebrew. GPL-3.0 derivative of Common FPS for PS5.",
+      "category": "Utilities & Tools",
+      "author": "erickdavestech",
+      "asset_hint": "ps5-dualsense-overlay-v1.0.1.elf",
+      "version_hint": "v1.0.1"
     },
     {
       "key": "github.com/gasb07/neoenabler",
@@ -470,7 +481,7 @@
       "category": "Utilities & Tools",
       "author": "itsblurf",
       "asset_hint": "bfpilot.elf",
-      "version_hint": "v0.5.1"
+      "version_hint": "v0.5.2"
     },
     {
       "key": "github.com/itsblurf/bfplayer",
@@ -767,7 +778,7 @@
       "category": "Loaders",
       "author": "mr-native",
       "asset_hint": "PSWloader.elf",
-      "version_hint": "v1.4.2"
+      "version_hint": "v1.4.22"
     },
     {
       "key": "github.com/muhammad939/shadowripper",
@@ -890,8 +901,8 @@
       "description": "Send games, apps and homebrew to a jailbroken PS5, and manage the console from your computer, phone or browser.",
       "category": "Networking & Servers",
       "author": "phantomptr",
-      "asset_hint": "ps5upload-14.0.8.elf",
-      "version_hint": "v14.0.8"
+      "asset_hint": "ps5upload-14.0.10.elf",
+      "version_hint": "v14.0.10"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -1080,8 +1091,8 @@
       "description": "Zero-copy FTP/HTTP Daemon compatible with all POSIX systems",
       "category": "Networking & Servers",
       "author": "seregonwar",
-      "asset_hint": "zftpd-ps5-zhttp-v1.8.1.elf",
-      "version_hint": "v1.8.1",
+      "asset_hint": "zftpd-ps5-zhttp-v1.9.0-beta.elf",
+      "version_hint": "v1.9.0-beta",
       "asset_pattern": "^zftpd-ps5-zhttp"
     },
     {
@@ -1159,7 +1170,7 @@
       "category": "Utilities & Tools",
       "author": "vyouweiyou",
       "asset_hint": "ViceHUD-Native.elf",
-      "version_hint": "v0.10.1"
+      "version_hint": "v0.10.2"
     },
     {
       "key": "github.com/windystrife/ps5-vicefx",
