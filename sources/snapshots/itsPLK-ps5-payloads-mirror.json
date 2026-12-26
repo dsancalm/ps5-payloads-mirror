@@ -287,7 +287,7 @@
       "category": "Loaders",
       "icon_key": "332eb4f66315c3a1c74c98dac1ee0ca91783d4afb61854f2d0c83f107f2d0f65",
       "asset_hint": "PSWloader.elf",
-      "version_hint": "v1.4.12"
+      "version_hint": "v1.4.2"
     },
     {
       "key": "github.com/notmaj0r/cheatrunner",
@@ -331,8 +331,8 @@
       "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
       "category": "Networking & Servers",
       "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0",
-      "asset_hint": "ps5upload-14.0.2.elf",
-      "version_hint": "v14.0.2"
+      "asset_hint": "ps5upload-14.0.6.elf",
+      "version_hint": "v14.0.6"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -342,8 +342,8 @@
       "description": "PS5 debugger payload - userland TCP wire-protocol server hosted inside SceShellCore.",
       "category": "Monitoring & Debugging",
       "icon_key": "3b36ccc3ede9cf0aed3baea3cddc67d1df892ce9ef5a14104e275ef920270dd1",
-      "asset_hint": "ps5debug-NG_v1.3.3.elf",
-      "version_hint": "1.3.3"
+      "asset_hint": "ps5debug-NG_v1.3.4.elf",
+      "version_hint": "1.3.4"
     },
     {
       "key": "github.com/ps5-linux/ps5-linux-loader",
@@ -442,8 +442,8 @@
       "category": "Networking & Servers",
       "icon_key": "bd943d614d5d000c34a8bd4e1c00df0bbb9881907accaabe58aab384711abb6c",
       "asset_pattern": "zhttp",
-      "asset_hint": "zftpd-ps5-zhttp-v1.7.2.elf",
-      "version_hint": "1.7.2"
+      "asset_hint": "zftpd-ps5-zhttp-v1.8.0.elf",
+      "version_hint": "v1.8.0"
     },
     {
       "key": "github.com/x1nons/prefbar",

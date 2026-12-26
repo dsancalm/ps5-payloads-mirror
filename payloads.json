@@ -5,6 +5,51 @@
   "icons_url": "icons.json",
   "payloads": [
     {
+      "id": "zftpd",
+      "name": "zftpd",
+      "filename": "zftpd_v1.8.0.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/zftpd_v1.8.0.elf",
+      "source": "https://github.com/seregonwar/zftpd/releases",
+      "source_direct": "https://github.com/seregonwar/zftpd/releases/download/v1.8.0/zftpd-ps5-zhttp-v1.8.0.elf",
+      "description": "Zero-copy FTP/HTTP Server",
+      "version": "v1.8.0",
+      "last_update": "2026-12-26",
+      "category": "Networking & Servers",
+      "checksum": "591838df244f3797540897f342cce932667cbfa76407d2cd35be5918320de1a3",
+      "author": "seregonwar",
+      "icon_key": "bd943d614d5d000c34a8bd4e1c00df0bbb9881907accaabe58aab384711abb6c"
+    },
+    {
+      "id": "pswloader",
+      "name": "PSWloader",
+      "filename": "pswloader_v1.4.2.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/pswloader_v1.4.2.elf",
+      "source": "https://github.com/mr-Native/PSWloader/releases",
+      "source_direct": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.2/PSWloader.elf",
+      "description": "Boots a custom UEFI to run Windows 11 natively on PS5",
+      "version": "v1.4.2",
+      "last_update": "2026-12-26",
+      "category": "Loaders",
+      "checksum": "2769ffdbc174538449909019febe6882cabbcd72880028e797659a0ada123ae6",
+      "author": "mr-native",
+      "icon_key": "332eb4f66315c3a1c74c98dac1ee0ca91783d4afb61854f2d0c83f107f2d0f65"
+    },
+    {
+      "id": "ps5upload",
+      "name": "ps5upload",
+      "filename": "ps5upload_v14.0.7.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5upload_v14.0.7.elf",
+      "source": "https://github.com/phantomptr/ps5upload/releases",
+      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.7/ps5upload-14.0.7.elf",
+      "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
+      "version": "v14.0.7",
+      "last_update": "2026-12-26",
+      "category": "Networking & Servers",
+      "checksum": "183ecf3fb89481e7515df7091484167c2154007043b1bac59e4f1faae41f2038",
+      "author": "phantomptr",
+      "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0"
+    },
+    {
       "id": "vicetuner",
       "name": "ViceTuner",
       "filename": "vicetuner_v2.4.3b.elf",
@@ -18,36 +63,6 @@
       "checksum": "43dc89cad9bed2ff37c02ca76dd924e907d68ba37cc96a91944883f1437354f8",
       "author": "HSgod",
       "icon_key": "15077edac3d26a56e243b0cfd672d3308d3ff2f8e477cc97aa74704c5faf76d4"
-    },
-    {
-      "id": "pswloader",
-      "name": "PSWloader",
-      "filename": "pswloader_v1.4.15.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/pswloader_v1.4.15.elf",
-      "source": "https://github.com/mr-Native/PSWloader/releases",
-      "source_direct": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.15/PSWloader.elf",
-      "description": "Boots a custom UEFI to run Windows 11 natively on PS5",
-      "version": "v1.4.15",
-      "last_update": "2026-12-25",
-      "category": "Loaders",
-      "checksum": "68b81c7c3dbf4a71c230c5e6c270533e037fec9b459d3aa99e9926c43ab8f5f6",
-      "author": "mr-native",
-      "icon_key": "332eb4f66315c3a1c74c98dac1ee0ca91783d4afb61854f2d0c83f107f2d0f65"
-    },
-    {
-      "id": "ps5upload",
-      "name": "ps5upload",
-      "filename": "ps5upload_v14.0.4.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5upload_v14.0.4.elf",
-      "source": "https://github.com/phantomptr/ps5upload/releases",
-      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.4/ps5upload-14.0.4.elf",
-      "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
-      "version": "v14.0.4",
-      "last_update": "2026-12-25",
-      "category": "Networking & Servers",
-      "checksum": "33ee581e70d5c66420b87cdd4cd9a20df0e2a7106e25e5201e390e0bd0047c27",
-      "author": "phantomptr",
-      "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0"
     },
     {
       "id": "ps5debug-ng",
@@ -198,21 +213,6 @@
       "checksum": "b07957e1906d6da81e5c33b18d45e5c345f0bb424ff1a2cf908b557ca9cb4e27",
       "author": "dsancalm",
       "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
-    },
-    {
-      "id": "zftpd",
-      "name": "zftpd",
-      "filename": "zftpd_1.7.2.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/zftpd_1.7.2.elf",
-      "source": "https://github.com/seregonwar/zftpd/releases",
-      "source_direct": "https://github.com/seregonwar/zftpd/releases/download/1.7.2/zftpd-ps5-zhttp-v1.7.2.elf",
-      "description": "Zero-copy FTP/HTTP Server",
-      "version": "1.7.2",
-      "last_update": "2026-12-24",
-      "category": "Networking & Servers",
-      "checksum": "caf533bcb114d9ac6f9f8e80704d1574fc47b1860ba4c9be2febce7b13531bfb",
-      "author": "seregonwar",
-      "icon_key": "bd943d614d5d000c34a8bd4e1c00df0bbb9881907accaabe58aab384711abb6c"
     },
     {
       "id": "vicehud-native",
@@ -708,6 +708,21 @@
       "checksum": "03e2de13b59fb7f845e3344e90757a96df6dc851b7261eb952dfcb0166807bfa",
       "author": "Darkatek7",
       "icon_key": "5302a9fc91515f58d78f74f695f4c93bb2724cb5139299cecef919e99d5d0bf2"
+    },
+    {
+      "id": "ps5-litejb",
+      "name": "PS5-LiteJB",
+      "filename": "ps5-litejb_v1.0.3.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-litejb_v1.0.3.elf",
+      "source": "https://github.com/edigax/ps5-litejb/releases",
+      "source_direct": "https://github.com/Edigax/PS5-LiteJB/releases/download/v1.0.3/PS5_LiteJB_v1.0.3.elf",
+      "description": "100% Offline PS5 homescreen WebKit autoloader (3.00–13.60) with Wobkot Relapse, Poops fallback & Payload Manager",
+      "version": "v1.0.3",
+      "last_update": "2026-12-10",
+      "category": "Utilities & Tools",
+      "checksum": "b58684ee7e72b81f8da25c0c2ed80276c3f07bfab84722df306085463e48b302",
+      "author": "edigax",
+      "icon_key": "0d3df454bc963777aa32452d219168965291065a20b73db4ccdeaad4bd2d16a9"
     },
     {
       "id": "ps5-exporter",

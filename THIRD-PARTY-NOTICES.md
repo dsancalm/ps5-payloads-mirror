@@ -110,7 +110,7 @@ La columna «Logo» dice de dónde sale cada icono: del repo del payload, del mi
 `sources/manual/overrides.toml`. «Dibujo propio» es el de su categoría, con glifos de Lucide.
 
 <!-- LICENSES_START -->
-112 payloads, 18 de ellos sin licencia, con licencia desconocida o sin comprobar.
+113 payloads, 18 de ellos sin licencia, con licencia desconocida o sin comprobar.
 
 | Payload | Versión | Autor | Licencia | Logo |
 | --- | --- | --- | --- | --- |
@@ -188,6 +188,7 @@ La columna «Logo» dice de dónde sale cada icono: del repo del payload, del mi
 | [PS5-Game-Compressor](https://github.com/gcoding97/ps5-game-compressor/releases) | `v1.1.1` | gcoding97 | Sin licencia | de su repo |
 | [ps5-homeassistant](https://github.com/Marice/ps5-homeassistant/releases) | `v0.3.0` | marice | GPL-3.0 | del mirror original |
 | [ps5-linux-loader](https://github.com/ps5-linux/ps5-linux-loader/releases) | `v2.5` | ps5-linux | GPL-3.0 | del mirror original |
+| [PS5-LiteJB](https://github.com/edigax/ps5-litejb/releases) | `v1.0.3` | edigax | GPL-3.0 | de su repo |
 | [ps5-patchdl](https://github.com/knutwurst/ps5-patchdl/releases) | `v0.3.18` | knutwurst | GPL-3.0 | de su repo |
 | [ps5-signal](https://github.com/marice/ps5-signal/releases) | `v0.2.1` | Marice | GPL-3.0 | dibujo propio |
 | [ps5-smbd](https://github.com/Marice/ps5-smbd/releases) | `v0.3.0` | marice | GPL-3.0 | del mirror original |
@@ -204,9 +205,9 @@ La columna «Logo» dice de dónde sale cada icono: del repo del payload, del mi
 | [PS5Diag](https://github.com/tojala1998/ps5diag/releases) | `v1.0.1` | tojala1998 | MIT | dibujo propio |
 | [PS5HomeScreenManager](https://github.com/lazyboy6791/ps5homescreenmanager/releases) | `v2.5` | lazyboy6791 | GPL-3.0 | de su repo |
 | [PS5Save](https://github.com/heni0xyz/PS5Save/releases) | `v4` | heni0xyz | GPL-3.0 | del mirror original |
-| [ps5upload](https://github.com/phantomptr/ps5upload/releases) | `v14.0.4` | phantomptr | GPL-3.0 | del mirror original |
+| [ps5upload](https://github.com/phantomptr/ps5upload/releases) | `v14.0.7` | phantomptr | GPL-3.0 | del mirror original |
 | [psstats](https://github.com/chongchonghaoman/psstats/releases) | `v0.3.1-rc8` | chongchonghaoman | MIT | de su repo |
-| [PSWloader](https://github.com/mr-Native/PSWloader/releases) | `v1.4.15` | mr-native | Desconocida | del mirror original |
+| [PSWloader](https://github.com/mr-Native/PSWloader/releases) | `v1.4.2` | mr-native | Desconocida | del mirror original |
 | [rdr2-60fps-runtime-patcher](https://github.com/armanate/rdr2-60fps-runtime-patcher/releases) | `v2.0` | armanate | Desconocida | dibujo propio |
 | [RecompStore](https://github.com/elripalda/recompstore/releases) | `v4.0.0` | elripalda | GPL-3.0 | de su repo |
 | [ShadowMountPlus](https://github.com/drakmor/ShadowMountPlus/releases) | `1.17beta13b` | drakmor | GPL-3.0 | del mirror original |
@@ -224,7 +225,7 @@ La columna «Logo» dice de dónde sale cada icono: del repo del payload, del mi
 | [y2jb-update-blocker](https://github.com/epinorr/y2jb-update-blocker/releases) | `v1.0.2` | epinorr | GPL-3.0 | dibujo propio |
 | [YetAnotherControllerEnabler](https://github.com/megacadedev/yetanothercontrollerenabler/releases) | `v0.0.1` | megacadedev | GPL-3.0 | dibujo propio |
 | [ytps5-sponsorblock](https://github.com/mastershivnath007/ytps5-sponsorblock/releases) | `v1.4.0` | MasterShivnath007 | GPL-3.0 | de su repo |
-| [zftpd](https://github.com/seregonwar/zftpd/releases) | `1.7.2` | seregonwar | MIT | del mirror original |
+| [zftpd](https://github.com/seregonwar/zftpd/releases) | `v1.8.0` | seregonwar | MIT | del mirror original |
 | [zsshd](https://github.com/jinxcase000/zsshd/releases) | `v0.8.1` | jinxcase000 | MIT | dibujo propio |
 <!-- LICENSES_END -->
 

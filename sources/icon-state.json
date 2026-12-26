@@ -123,6 +123,12 @@
     "origin": "upstream",
     "key": "bfb17e40ad9e638c1eaae93bc8d9a336dab35fd51eaeb7251f122e0b1fd53f8b"
   },
+  "github.com/edigax/ps5-litejb": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "e0404b51b83d18b76c7f1ee4baf80853ea34aaf0",
+    "key": "0d3df454bc963777aa32452d219168965291065a20b73db4ccdeaad4bd2d16a9"
+  },
   "github.com/eladharels/ps5-60fps": {
     "origin": "auto",
     "path": "fps60/assets/icon0.png",

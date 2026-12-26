@@ -78,6 +78,9 @@
     "license": "NONE",
     "warned": true
   },
+  "github.com/edigax/ps5-litejb": {
+    "license": "GPL-3.0"
+  },
   "github.com/eladharels/ps5-60fps": {
     "license": "NONE",
     "warned": true

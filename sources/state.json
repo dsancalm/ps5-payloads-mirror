@@ -1274,6 +1274,23 @@
     },
     "prerelease": false
   },
+  "ps5-litejb": {
+    "id": "ps5-litejb",
+    "version": "v1.0.3",
+    "filename": "ps5-litejb_v1.0.3.elf",
+    "checksum": "b58684ee7e72b81f8da25c0c2ed80276c3f07bfab84722df306085463e48b302",
+    "size": 1836288,
+    "last_update": "2026-12-10",
+    "source_asset": "PS5_LiteJB_v1.0.3.elf",
+    "source_direct": "https://github.com/Edigax/PS5-LiteJB/releases/download/v1.0.3/PS5_LiteJB_v1.0.3.elf",
+    "fingerprint": {
+      "asset_id": 860777921,
+      "size": 1836288,
+      "updated_at": "2026-12-10T14:34:17Z",
+      "url": "https://github.com/Edigax/PS5-LiteJB/releases/download/v1.0.3/PS5_LiteJB_v1.0.3.elf"
+    },
+    "prerelease": false
+  },
   "ps5-patchdl": {
     "id": "ps5-patchdl",
     "version": "v0.3.18",
@@ -1531,18 +1548,18 @@
   },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v14.0.4",
-    "filename": "ps5upload_v14.0.4.elf",
-    "checksum": "33ee581e70d5c66420b87cdd4cd9a20df0e2a7106e25e5201e390e0bd0047c27",
-    "size": 12692008,
-    "last_update": "2026-12-25",
-    "source_asset": "ps5upload-14.0.4.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.4/ps5upload-14.0.4.elf",
+    "version": "v14.0.7",
+    "filename": "ps5upload_v14.0.7.elf",
+    "checksum": "183ecf3fb89481e7515df7091484167c2154007043b1bac59e4f1faae41f2038",
+    "size": 12692184,
+    "last_update": "2026-12-26",
+    "source_asset": "ps5upload-14.0.7.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.7/ps5upload-14.0.7.elf",
     "fingerprint": {
-      "asset_id": 942294904,
-      "size": 12692008,
-      "updated_at": "2026-12-25T19:11:31Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.4/ps5upload-14.0.4.elf"
+      "asset_id": 944778932,
+      "size": 12692184,
+      "updated_at": "2026-12-26T06:00:58Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.7/ps5upload-14.0.7.elf"
     },
     "prerelease": false
   },
@@ -1565,18 +1582,18 @@
   },
   "pswloader": {
     "id": "pswloader",
-    "version": "v1.4.15",
-    "filename": "pswloader_v1.4.15.elf",
-    "checksum": "68b81c7c3dbf4a71c230c5e6c270533e037fec9b459d3aa99e9926c43ab8f5f6",
+    "version": "v1.4.2",
+    "filename": "pswloader_v1.4.2.elf",
+    "checksum": "2769ffdbc174538449909019febe6882cabbcd72880028e797659a0ada123ae6",
     "size": 9051920,
-    "last_update": "2026-12-25",
+    "last_update": "2026-12-26",
     "source_asset": "PSWloader.elf",
-    "source_direct": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.15/PSWloader.elf",
+    "source_direct": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.2/PSWloader.elf",
     "fingerprint": {
-      "asset_id": 941676575,
+      "asset_id": 943786377,
       "size": 9051920,
-      "updated_at": "2026-12-25T16:50:46Z",
-      "url": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.15/PSWloader.elf"
+      "updated_at": "2026-12-26T01:30:33Z",
+      "url": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.2/PSWloader.elf"
     },
     "prerelease": false
   },
@@ -1872,18 +1889,18 @@
   },
   "zftpd": {
     "id": "zftpd",
-    "version": "1.7.2",
-    "filename": "zftpd_1.7.2.elf",
-    "checksum": "caf533bcb114d9ac6f9f8e80704d1574fc47b1860ba4c9be2febce7b13531bfb",
-    "size": 19293544,
-    "last_update": "2026-12-24",
-    "source_asset": "zftpd-ps5-zhttp-v1.7.2.elf",
-    "source_direct": "https://github.com/seregonwar/zftpd/releases/download/1.7.2/zftpd-ps5-zhttp-v1.7.2.elf",
+    "version": "v1.8.0",
+    "filename": "zftpd_v1.8.0.elf",
+    "checksum": "591838df244f3797540897f342cce932667cbfa76407d2cd35be5918320de1a3",
+    "size": 19295856,
+    "last_update": "2026-12-26",
+    "source_asset": "zftpd-ps5-zhttp-v1.8.0.elf",
+    "source_direct": "https://github.com/seregonwar/zftpd/releases/download/v1.8.0/zftpd-ps5-zhttp-v1.8.0.elf",
     "fingerprint": {
-      "asset_id": 936760444,
-      "size": 19293544,
-      "updated_at": "2026-12-24T21:05:45Z",
-      "url": "https://github.com/seregonwar/zftpd/releases/download/1.7.2/zftpd-ps5-zhttp-v1.7.2.elf"
+      "asset_id": 943446421,
+      "size": 19295856,
+      "updated_at": "2026-12-26T00:02:52Z",
+      "url": "https://github.com/seregonwar/zftpd/releases/download/v1.8.0/zftpd-ps5-zhttp-v1.8.0.elf"
     },
     "prerelease": false
   },

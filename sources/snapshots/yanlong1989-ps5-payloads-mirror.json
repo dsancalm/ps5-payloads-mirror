@@ -1,7 +1,7 @@
 {
   "upstream": "yanlong1989-ps5-payloads-mirror",
   "catalog": "https://raw.githubusercontent.com/yanlong1989/ps5-payloads-mirror/main/payloads.json",
-  "count": 43,
+  "count": 44,
   "entries": [
     {
       "key": "github.com/aydencharles/onionhen",
@@ -253,6 +253,16 @@
       "version_hint": "v0.3.0"
     },
     {
+      "key": "github.com/mr-native/pswloader",
+      "source": "https://github.com/mr-Native/PSWloader/releases",
+      "name": "PSWloader",
+      "description": "Boots a custom UEFI to run Windows 11 natively on PS5",
+      "category": "Loaders",
+      "asset_pattern": "^PSWloader\\.elf$",
+      "asset_hint": "PSWloader.elf",
+      "version_hint": "v1.4.2"
+    },
+    {
       "key": "github.com/notmaj0r/cheatrunner",
       "source": "https://github.com/notmaj0r/CheatRunner/releases",
       "name": "CheatRunner",
@@ -286,8 +296,8 @@
       "name": "ps5upload",
       "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
       "category": "Networking & Servers",
-      "asset_hint": "ps5upload-14.0.4.elf",
-      "version_hint": "v14.0.4"
+      "asset_hint": "ps5upload-14.0.7.elf",
+      "version_hint": "v14.0.7"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -389,8 +399,8 @@
       "description": "Zero-copy FTP/HTTP Server",
       "category": "Networking & Servers",
       "asset_pattern": "zhttp",
-      "asset_hint": "zftpd-ps5-zhttp-v1.7.2.elf",
-      "version_hint": "1.7.2"
+      "asset_hint": "zftpd-ps5-zhttp-v1.8.0.elf",
+      "version_hint": "v1.8.0"
     },
     {
       "key": "github.com/x1nons/prefbar",

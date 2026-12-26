@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25T21:42:03+00:00",
+  "generated": "2026-12-26T06:19:43+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -9,17 +9,17 @@
     {
       "upstream": "yanlong1989-ps5-payloads-mirror",
       "status": "ok",
-      "count": 43
+      "count": 44
     },
     {
       "upstream": "lucaszhongsj-ps5-payloads-atlas",
       "status": "ok",
-      "count": 115
+      "count": 116
     }
   ],
   "counts": {
-    "total": 124,
-    "active": 112,
+    "total": 125,
+    "active": 113,
     "excluded": 12
   },
   "sources": [
@@ -707,6 +707,26 @@
       "id": "ps5-app-dumper"
     },
     {
+      "key": "github.com/edigax/ps5-litejb",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "PS5_LiteJB_v1.0.3.elf",
+          "version": "v1.0.3"
+        }
+      ],
+      "name": "PS5-LiteJB",
+      "description": "100% Offline PS5 homescreen WebKit autoloader (3.00–13.60) with Wobkot Relapse, Poops fallback & Payload Manager",
+      "category": "Utilities & Tools",
+      "author": "edigax",
+      "source": "https://github.com/edigax/ps5-litejb/releases",
+      "upstream_id": "ps5-litejb",
+      "status": "active",
+      "id": "ps5-litejb"
+    },
+    {
       "key": "github.com/eladharels/ps5-60fps",
       "seen_in": [
         "atlas"
@@ -1049,8 +1069,8 @@
       ],
       "hints": [
         {
-          "asset": "ViceTuner_v2.4.3.elf",
-          "version": "v2.4.3"
+          "asset": "ViceTuner_v2.4.3b.elf",
+          "version": "v2.4.3b"
         }
       ],
       "name": "ViceTuner",
@@ -1823,16 +1843,21 @@
       "key": "github.com/mr-native/pswloader",
       "seen_in": [
         "original",
+        "yanlong",
         "atlas"
       ],
       "hints": [
         {
           "asset": "PSWloader.elf",
-          "version": "v1.4.12"
+          "version": "v1.4.2"
         },
         {
           "asset": "PSWloader.elf",
-          "version": "v1.4.13"
+          "version": "v1.4.2"
+        },
+        {
+          "asset": "PSWloader.elf",
+          "version": "v1.4.2"
         }
       ],
       "name": "PSWloader",
@@ -1841,6 +1866,7 @@
       "icon_key": "332eb4f66315c3a1c74c98dac1ee0ca91783d4afb61854f2d0c83f107f2d0f65",
       "source": "https://github.com/mr-Native/PSWloader/releases",
       "upstream_id": "pswloader",
+      "asset_pattern": "^PSWloader\\.elf$",
       "author": "mr-native",
       "status": "active",
       "id": "pswloader"
@@ -2090,16 +2116,16 @@
       ],
       "hints": [
         {
-          "asset": "ps5upload-14.0.2.elf",
-          "version": "v14.0.2"
+          "asset": "ps5upload-14.0.6.elf",
+          "version": "v14.0.6"
         },
         {
-          "asset": "ps5upload-14.0.4.elf",
-          "version": "v14.0.4"
+          "asset": "ps5upload-14.0.7.elf",
+          "version": "v14.0.7"
         },
         {
-          "asset": "ps5upload-14.0.3.elf",
-          "version": "v14.0.3"
+          "asset": "ps5upload-14.0.6.elf",
+          "version": "v14.0.6"
         }
       ],
       "name": "ps5upload",
@@ -2121,16 +2147,16 @@
       ],
       "hints": [
         {
-          "asset": "ps5debug-NG_v1.3.3.elf",
-          "version": "1.3.3"
+          "asset": "ps5debug-NG_v1.3.4.elf",
+          "version": "1.3.4"
         },
         {
           "asset": "ps5debug-NG_v1.3.4.elf",
           "version": "1.3.4"
         },
         {
-          "asset": "ps5debug-NG_v1.3.3.elf",
-          "version": "1.3.3"
+          "asset": "ps5debug-NG_v1.3.4.elf",
+          "version": "1.3.4"
         }
       ],
       "name": "ps5debug-NG",
@@ -2555,16 +2581,16 @@
       ],
       "hints": [
         {
-          "asset": "zftpd-ps5-zhttp-v1.7.2.elf",
-          "version": "1.7.2"
+          "asset": "zftpd-ps5-zhttp-v1.8.0.elf",
+          "version": "v1.8.0"
         },
         {
-          "asset": "zftpd-ps5-zhttp-v1.7.2.elf",
-          "version": "1.7.2"
+          "asset": "zftpd-ps5-zhttp-v1.8.0.elf",
+          "version": "v1.8.0"
         },
         {
-          "asset": "zftpd-ps5-zhttp-v1.7.2.elf",
-          "version": "1.7.2"
+          "asset": "zftpd-ps5-zhttp-v1.8.0.elf",
+          "version": "v1.8.0"
         }
       ],
       "name": "zftpd",

@@ -1,7 +1,7 @@
 {
   "upstream": "lucaszhongsj-ps5-payloads-atlas",
   "catalog": "https://raw.githubusercontent.com/lucaszhongsj/ps5-payloads-atlas/main/payloads.json",
-  "count": 115,
+  "count": 116,
   "entries": [
     {
       "key": "codeberg.org/elmonomalva0/any-pad-ps5",
@@ -286,6 +286,17 @@
       "version_hint": "v2.10"
     },
     {
+      "key": "github.com/edigax/ps5-litejb",
+      "source": "https://github.com/edigax/ps5-litejb",
+      "id": "ps5-litejb",
+      "name": "PS5-LiteJB",
+      "description": "100% Offline PS5 homescreen WebKit autoloader (3.00–13.60) with Wobkot Relapse, Poops fallback & Payload Manager",
+      "category": "Utilities & Tools",
+      "author": "edigax",
+      "asset_hint": "PS5_LiteJB_v1.0.3.elf",
+      "version_hint": "v1.0.3"
+    },
+    {
       "key": "github.com/eladharels/ps5-60fps",
       "source": "https://github.com/eladharels/ps5-60fps",
       "id": "ps5-60fps",
@@ -413,8 +424,8 @@
       "description": "Unlock FPS/FrameGen/VRR LFC and explore Vice City in a different way on jailbroken PS5, better than ever before [.elf]",
       "category": "Utilities & Tools",
       "author": "HSgod",
-      "asset_hint": "ViceTuner_v2.4.3.elf",
-      "version_hint": "v2.4.3"
+      "asset_hint": "ViceTuner_v2.4.3b.elf",
+      "version_hint": "v2.4.3b"
     },
     {
       "key": "github.com/hsgod/welcomehub",
@@ -756,7 +767,7 @@
       "category": "Loaders",
       "author": "mr-native",
       "asset_hint": "PSWloader.elf",
-      "version_hint": "v1.4.13"
+      "version_hint": "v1.4.2"
     },
     {
       "key": "github.com/muhammad939/shadowripper",
@@ -879,8 +890,8 @@
       "description": "Send games, apps and homebrew to a jailbroken PS5, and manage the console from your computer, phone or browser.",
       "category": "Networking & Servers",
       "author": "phantomptr",
-      "asset_hint": "ps5upload-14.0.3.elf",
-      "version_hint": "v14.0.3"
+      "asset_hint": "ps5upload-14.0.6.elf",
+      "version_hint": "v14.0.6"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -890,8 +901,8 @@
       "description": "PS5 debugger payload - userland TCP wire-protocol server hosted inside SceShellCore. GPL-3.",
       "category": "Utilities & Tools",
       "author": "pharaoh2k",
-      "asset_hint": "ps5debug-NG_v1.3.3.elf",
-      "version_hint": "1.3.3"
+      "asset_hint": "ps5debug-NG_v1.3.4.elf",
+      "version_hint": "1.3.4"
     },
     {
       "key": "github.com/plabs5/plinux5-ng",
@@ -1069,8 +1080,8 @@
       "description": "Zero-copy FTP/HTTP Daemon compatible with all POSIX systems",
       "category": "Networking & Servers",
       "author": "seregonwar",
-      "asset_hint": "zftpd-ps5-zhttp-v1.7.2.elf",
-      "version_hint": "1.7.2",
+      "asset_hint": "zftpd-ps5-zhttp-v1.8.0.elf",
+      "version_hint": "v1.8.0",
       "asset_pattern": "^zftpd-ps5-zhttp"
     },
     {
