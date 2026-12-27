@@ -201,7 +201,7 @@ Cada payload es de su autor y mantiene su licencia. Están todas en [THIRD-PARTY
 
 ## Documentación
 
-- [Operación del mirror](docs/operacion.md): fallos, avisos, licencias, publicación en `main` y releases del código.
+- [Operación del mirror](docs/operacion.md): fallos, avisos, licencias, iconos y releases del código.
 - [Glosario](CONTEXT.md): términos utilizados en el código y en la documentación.
 - [`payloads.schema.json`](payloads.schema.json): formato de `payloads.json` (`version: 1`). Payload Manager ignora los campos adicionales de la raíz.
 

@@ -47,8 +47,7 @@ for attempt in 1 2 3; do
     echo "Sin cambios respecto al main actual"
     exit 0
   fi
-  # Un push con clave de despliegue sí lanza los workflows (con GITHUB_TOKEN, no): [skip ci] evita una release y unos tests cada 6 horas.
-  git commit -m "$message" -m "[skip ci]"
+  git commit -m "$message"
   if git push origin HEAD:main; then
     echo "Publicado $(git rev-parse --short HEAD)"
     exit 0

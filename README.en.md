@@ -201,7 +201,7 @@ Each payload belongs to its author and keeps its own license. They're listed in 
 
 ## Documentation
 
-- [Running the mirror](docs/operacion.md) (in Spanish): failures, notices, licenses, publishing to `main` and code releases.
+- [Running the mirror](docs/operacion.md) (in Spanish): failures, notices, licenses, icons and code releases.
 - [Glossary](CONTEXT.md) (in Spanish): terms used in the code and the docs.
 - [`payloads.schema.json`](payloads.schema.json): format of `payloads.json` (`version: 1`). Payload Manager ignores the extra top-level fields.
 

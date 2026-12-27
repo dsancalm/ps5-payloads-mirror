@@ -27,7 +27,6 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-import next_release
 from mirror import discover, github, icons, licenses, outputs, published, slots, sync, util
 from mirror.__main__ import main as mirror_main
 from mirror.http import Http, HttpError
@@ -1938,10 +1937,6 @@ class CommitGeneratedTests(unittest.TestCase):
         self.assertTrue(notices.startswith("Aviso nuevo.\n"))
         self.assertNotIn("[" + gone.strip("*") + "](", notices)
         self.assertIn("2099-01-01", (tmp / "final" / "mirror-health.json").read_text())
-        log = ["git", "log", "-1", "--format=%an%n%B"]
-        author, *body = subprocess.check_output(log, cwd=tmp / "final", env=self.env, text=True).split("\n")
-        self.assertEqual(author, next_release.BOT)  # si no, sus commits contarían para la versión
-        self.assertIn("[skip ci]", body)  # si no, cada publicación lanzaría release.yml
 
         # Si main renombra un README mientras corre, no se publica: la copia vieja desharía el cambio.
         self.run_in(human, "git", "pull", "-q", "origin", "main")
