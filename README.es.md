@@ -190,7 +190,7 @@ python -m unittest discover -s tests     # tests
 
 ## Qué se publica
 
-Se publican únicamente payloads `.elf` o `.bin` con releases en GitHub o Gitea. Las fuentes excluidas (duplicados o repos que ya no existen) y el motivo de cada una están en [`sources/manual/overrides.toml`](sources/manual/overrides.toml).
+Se publican únicamente payloads `.elf` o `.bin` con releases en GitHub o Gitea. Las fuentes excluidas (duplicados, repos que ya no existen, descargas que fallan o releases sin un payload válido) y el motivo de cada una están en [`sources/manual/overrides.toml`](sources/manual/overrides.toml).
 
 Cada payload pertenece a su autor y mantiene su licencia. Todas se recogen en [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md): la mayoría son de código abierto, pero algunos repos no tienen una licencia clara. El enlace «Fuente» de cada fila lleva a su repo y a la release original. Lo mismo se aplica a los iconos: son el logo de cada proyecto, obtenido de su repo o del mirror original, y se incluyen solo para distinguir los payloads en Payload Manager. Los autores que prefieran otro icono, o ninguno, pueden solicitarlo mediante una issue. La instalación de payloads de terceros es responsabilidad de cada usuario.
 
