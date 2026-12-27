@@ -1,7 +1,7 @@
 {
   "upstream": "lucaszhongsj-ps5-payloads-atlas",
   "catalog": "https://raw.githubusercontent.com/lucaszhongsj/ps5-payloads-atlas/main/payloads.json",
-  "count": 121,
+  "count": 122,
   "entries": [
     {
       "key": "codeberg.org/elmonomalva0/any-pad-ps5",
@@ -608,6 +608,17 @@
       "version_hint": "6.5.1"
     },
     {
+      "key": "github.com/kacperfr/kacpers-ps5-account-activator",
+      "source": "https://github.com/kacperfr/kacpers-ps5-account-activator",
+      "id": "kacpers-ps5-account-activator",
+      "name": "Kacpers-PS5-Account-Activator",
+      "description": "All-in-one offline PS5 Account Activator & NP Fake Sign-in payload for firmware 14.00-14.42 (14.23 tested)",
+      "category": "Utilities & Tools",
+      "author": "kacperfr",
+      "asset_hint": "AIO-Activator.elf",
+      "version_hint": "v2.1.2-14.23"
+    },
+    {
       "key": "github.com/kerrdec97/ps5-date-time-sync",
       "source": "https://github.com/kerrdec97/ps5-date-time-sync",
       "id": "ps5-date-time-sync",
@@ -923,8 +934,8 @@
       "description": "Send games, apps and homebrew to a jailbroken PS5, and manage the console from your computer, phone or browser.",
       "category": "Networking & Servers",
       "author": "phantomptr",
-      "asset_hint": "ps5upload-14.0.10.elf",
-      "version_hint": "v14.0.10"
+      "asset_hint": "ps5upload-14.0.11.elf",
+      "version_hint": "v14.0.11"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -1182,7 +1193,7 @@
       "category": "Utilities & Tools",
       "author": "tonitsu-oss",
       "asset_hint": "ytune-app.elf",
-      "version_hint": "v0.2.0"
+      "version_hint": "v0.3.2"
     },
     {
       "key": "github.com/tsuramatsu1/apr-emu-updater",
@@ -1203,7 +1214,7 @@
       "category": "Utilities & Tools",
       "author": "vyouweiyou",
       "asset_hint": "ViceHUD-Native.elf",
-      "version_hint": "v0.10.2"
+      "version_hint": "v0.11.0"
     },
     {
       "key": "github.com/windystrife/ps5-vicefx",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T06:07:41+00:00",
+  "generated": "2026-12-27T13:43:16+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -14,12 +14,12 @@
     {
       "upstream": "lucaszhongsj-ps5-payloads-atlas",
       "status": "ok",
-      "count": 121
+      "count": 122
     }
   ],
   "counts": {
-    "total": 131,
-    "active": 119,
+    "total": 132,
+    "active": 120,
     "excluded": 12
   },
   "sources": [
@@ -1518,6 +1518,26 @@
       "id": "ps5-console"
     },
     {
+      "key": "github.com/kacperfr/kacpers-ps5-account-activator",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "AIO-Activator.elf",
+          "version": "v2.1.2-14.23"
+        }
+      ],
+      "name": "Kacpers-PS5-Account-Activator",
+      "description": "All-in-one offline PS5 Account Activator & NP Fake Sign-in payload for firmware 14.00-14.42 (14.23 tested)",
+      "category": "Utilities & Tools",
+      "author": "kacperfr",
+      "source": "https://github.com/kacperfr/kacpers-ps5-account-activator/releases",
+      "upstream_id": "kacpers-ps5-account-activator",
+      "status": "active",
+      "id": "kacpers-ps5-account-activator"
+    },
+    {
       "key": "github.com/kerrdec97/ps5-date-time-sync",
       "seen_in": [
         "original",
@@ -2198,12 +2218,12 @@
           "version": "v14.0.10"
         },
         {
-          "asset": "ps5upload-14.0.10.elf",
-          "version": "v14.0.10"
+          "asset": "ps5upload-14.0.11.elf",
+          "version": "v14.0.11"
         },
         {
-          "asset": "ps5upload-14.0.10.elf",
-          "version": "v14.0.10"
+          "asset": "ps5upload-14.0.11.elf",
+          "version": "v14.0.11"
         }
       ],
       "name": "ps5upload",
@@ -2831,7 +2851,7 @@
       "hints": [
         {
           "asset": "ytune-app.elf",
-          "version": "v0.2.0"
+          "version": "v0.3.2"
         }
       ],
       "name": "YTune",
@@ -2871,7 +2891,7 @@
       "hints": [
         {
           "asset": "ViceHUD-Native.elf",
-          "version": "v0.10.2"
+          "version": "v0.11.0"
         }
       ],
       "name": "ViceHUD-Native",
