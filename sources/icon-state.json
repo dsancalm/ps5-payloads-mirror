@@ -282,6 +282,11 @@
     "category": "Networking & Servers",
     "key": "6f3a8ec989697fa2586217de04c8090780059d0d233575527841f08c5cf522e6"
   },
+  "github.com/kacperfr/kacpers-ps5-account-activator": {
+    "origin": "fallback",
+    "category": "Utilities & Tools",
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+  },
   "github.com/kerrdec97/ps5-date-time-sync": {
     "origin": "upstream",
     "key": "0dd16a96b5d67ffa328df5e08c4ca2ce78c5d5e634975930980193fb7c6174aa"

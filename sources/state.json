@@ -492,6 +492,23 @@
     },
     "prerelease": false
   },
+  "kacpers-ps5-account-activator": {
+    "id": "kacpers-ps5-account-activator",
+    "version": "v2.1.2-14.23",
+    "filename": "kacpers-ps5-account-activator_v2.1.2-14.23.elf",
+    "checksum": "f0a87e40486e33ef23d738438dc7771081821278bab6807c142d036d42d4dee7",
+    "size": 108960,
+    "last_update": "2026-12-24",
+    "source_asset": "AIO-Activator.elf",
+    "source_direct": "https://github.com/KacperFR/Kacpers-PS5-Account-Activator/releases/download/v2.1.2-14.23/AIO-Activator.elf",
+    "fingerprint": {
+      "asset_id": 934825874,
+      "size": 108960,
+      "updated_at": "2026-12-24T13:59:17Z",
+      "url": "https://github.com/KacperFR/Kacpers-PS5-Account-Activator/releases/download/v2.1.2-14.23/AIO-Activator.elf"
+    },
+    "prerelease": false
+  },
   "keepawake": {
     "id": "keepawake",
     "version": "v1.5.0",
@@ -528,18 +545,18 @@
   },
   "kraken-mount": {
     "id": "kraken-mount",
-    "version": "v0.6.3",
-    "filename": "kraken-mount_v0.6.3.elf",
-    "checksum": "8c2eb7eeb850a2893e7966996d696d2f6ed1e931a59f4bcee4d769a1efba6778",
-    "size": 7947888,
-    "last_update": "2026-12-25",
+    "version": "v0.6.4",
+    "filename": "kraken-mount_v0.6.4.elf",
+    "checksum": "8b9fa93dc980b2db3f26bb2b8c39aff7e817b48885d3c1ca77e4677ea793a7bc",
+    "size": 8242880,
+    "last_update": "2026-12-27",
     "source_asset": "kraken-mount.elf",
-    "source_direct": "https://github.com/quer3q/kraken-mount/releases/download/v0.6.3/kraken-mount.elf",
+    "source_direct": "https://github.com/quer3q/kraken-mount/releases/download/v0.6.4/kraken-mount.elf",
     "fingerprint": {
-      "asset_id": 940423366,
-      "size": 7947888,
-      "updated_at": "2026-12-25T12:07:33Z",
-      "url": "https://github.com/quer3q/kraken-mount/releases/download/v0.6.3/kraken-mount.elf"
+      "asset_id": 952422460,
+      "size": 8242880,
+      "updated_at": "2026-12-27T13:34:00Z",
+      "url": "https://github.com/quer3q/kraken-mount/releases/download/v0.6.4/kraken-mount.elf"
     },
     "prerelease": false
   },
@@ -1616,18 +1633,18 @@
   },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v14.0.10",
-    "filename": "ps5upload_v14.0.10.elf",
-    "checksum": "9d3048c8c164bdda3e18fc3e1d776f8ed5da17512f422fa9e91d1ab6f71ec08b",
-    "size": 12708576,
-    "last_update": "2026-12-26",
-    "source_asset": "ps5upload-14.0.10.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.10/ps5upload-14.0.10.elf",
+    "version": "v14.0.11",
+    "filename": "ps5upload_v14.0.11.elf",
+    "checksum": "f063c1cc27828f96709243bce369d3c1544353b52f1ad978627dd5fe48f42faa",
+    "size": 12708880,
+    "last_update": "2026-12-27",
+    "source_asset": "ps5upload-14.0.11.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.11/ps5upload-14.0.11.elf",
     "fingerprint": {
-      "asset_id": 947442356,
-      "size": 12708576,
-      "updated_at": "2026-12-26T16:31:08Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.10/ps5upload-14.0.10.elf"
+      "asset_id": 952255401,
+      "size": 12708880,
+      "updated_at": "2026-12-27T12:56:07Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.11/ps5upload-14.0.11.elf"
     },
     "prerelease": false
   },
@@ -1804,18 +1821,18 @@
   },
   "vicehud-native-vyouweiyou": {
     "id": "vicehud-native-vyouweiyou",
-    "version": "v0.10.2",
-    "filename": "vicehud-native-vyouweiyou_v0.10.2.elf",
-    "checksum": "ca346b84bd9d5f490cb7e515d4b31972a08e6f2b0173ce22e5185c6ff378cd6f",
-    "size": 1713240,
-    "last_update": "2026-12-26",
+    "version": "v0.11.0",
+    "filename": "vicehud-native-vyouweiyou_v0.11.0.elf",
+    "checksum": "cee540a3340dfa8939417c774c70e7ebd11ac52e719839575e2a2dea6a736c70",
+    "size": 1845920,
+    "last_update": "2026-12-27",
     "source_asset": "ViceHUD-Native.elf",
-    "source_direct": "https://github.com/vyouweiyou/ViceHUD-Native/releases/download/v0.10.2/ViceHUD-Native.elf",
+    "source_direct": "https://github.com/vyouweiyou/ViceHUD-Native/releases/download/v0.11.0/ViceHUD-Native.elf",
     "fingerprint": {
-      "asset_id": 946591161,
-      "size": 1713240,
-      "updated_at": "2026-12-26T13:24:45Z",
-      "url": "https://github.com/vyouweiyou/ViceHUD-Native/releases/download/v0.10.2/ViceHUD-Native.elf"
+      "asset_id": 950957948,
+      "size": 1845920,
+      "updated_at": "2026-12-27T07:34:45Z",
+      "url": "https://github.com/vyouweiyou/ViceHUD-Native/releases/download/v0.11.0/ViceHUD-Native.elf"
     },
     "prerelease": false
   },
@@ -1974,18 +1991,18 @@
   },
   "ytune": {
     "id": "ytune",
-    "version": "v0.2.0",
-    "filename": "ytune_v0.2.0.elf",
-    "checksum": "9e895679b2d53d9f42d0d7d7cc449d2ed745bf6732964e17a442bdaf9a4ef958",
-    "size": 111496,
-    "last_update": "2026-12-26",
+    "version": "v0.3.2",
+    "filename": "ytune_v0.3.2.elf",
+    "checksum": "c901c58d0c9e8e3e403ce3439af546969589b1afb9e26a7dd0f351ec6a026064",
+    "size": 111344,
+    "last_update": "2026-12-27",
     "source_asset": "ytune-app.elf",
-    "source_direct": "https://github.com/Tonitsu-oss/YTune/releases/download/v0.2.0/ytune-app.elf",
+    "source_direct": "https://github.com/Tonitsu-oss/YTune/releases/download/v0.3.2/ytune-app.elf",
     "fingerprint": {
-      "asset_id": 947002781,
-      "size": 111496,
-      "updated_at": "2026-12-26T14:54:34Z",
-      "url": "https://github.com/Tonitsu-oss/YTune/releases/download/v0.2.0/ytune-app.elf"
+      "asset_id": 952173847,
+      "size": 111344,
+      "updated_at": "2026-12-27T12:37:15Z",
+      "url": "https://github.com/Tonitsu-oss/YTune/releases/download/v0.3.2/ytune-app.elf"
     },
     "prerelease": false
   },

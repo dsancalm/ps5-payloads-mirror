@@ -5,6 +5,51 @@
   "icons_url": "icons.json",
   "payloads": [
     {
+      "id": "ytune",
+      "name": "YTune",
+      "filename": "ytune_v0.3.2.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ytune_v0.3.2.elf",
+      "source": "https://github.com/tonitsu-oss/ytune/releases",
+      "source_direct": "https://github.com/Tonitsu-oss/YTune/releases/download/v0.3.2/ytune-app.elf",
+      "description": "Best way to use youtube music almost natively on your Ps5",
+      "version": "v0.3.2",
+      "last_update": "2026-12-27",
+      "category": "Utilities & Tools",
+      "checksum": "c901c58d0c9e8e3e403ce3439af546969589b1afb9e26a7dd0f351ec6a026064",
+      "author": "tonitsu-oss",
+      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+    },
+    {
+      "id": "vicehud-native-vyouweiyou",
+      "name": "ViceHUD-Native",
+      "filename": "vicehud-native-vyouweiyou_v0.11.0.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/vicehud-native-vyouweiyou_v0.11.0.elf",
+      "source": "https://github.com/vyouweiyou/vicehud-native/releases",
+      "source_direct": "https://github.com/vyouweiyou/ViceHUD-Native/releases/download/v0.11.0/ViceHUD-Native.elf",
+      "description": "Community PS5 payload from vyouweiyou.",
+      "version": "v0.11.0",
+      "last_update": "2026-12-27",
+      "category": "Utilities & Tools",
+      "checksum": "cee540a3340dfa8939417c774c70e7ebd11ac52e719839575e2a2dea6a736c70",
+      "author": "vyouweiyou",
+      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+    },
+    {
+      "id": "ps5upload",
+      "name": "ps5upload",
+      "filename": "ps5upload_v14.0.11.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5upload_v14.0.11.elf",
+      "source": "https://github.com/phantomptr/ps5upload/releases",
+      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.11/ps5upload-14.0.11.elf",
+      "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
+      "version": "v14.0.11",
+      "last_update": "2026-12-27",
+      "category": "Networking & Servers",
+      "checksum": "f063c1cc27828f96709243bce369d3c1544353b52f1ad978627dd5fe48f42faa",
+      "author": "phantomptr",
+      "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0"
+    },
+    {
       "id": "prosperomgr",
       "name": "ProsperoMgr",
       "filename": "prosperomgr_v1.2.2.elf",
@@ -18,6 +63,21 @@
       "checksum": "642e132dbd4323a259a42278d32fd4f6ff8d3d74058b339ac689b5df998fb1b1",
       "author": "notmaj0r",
       "icon_key": "03d660e623fc9a218311053121ed098ee7257cea306e9d4cfae83ef4d0e74dbb"
+    },
+    {
+      "id": "kraken-mount",
+      "name": "kraken-mount",
+      "filename": "kraken-mount_v0.6.4.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/kraken-mount_v0.6.4.elf",
+      "source": "https://github.com/quer3q/kraken-mount/releases",
+      "source_direct": "https://github.com/quer3q/kraken-mount/releases/download/v0.6.4/kraken-mount.elf",
+      "description": "Mounts PS5 game dumps from PKG, folders, and compressed images.",
+      "version": "v0.6.4",
+      "last_update": "2026-12-27",
+      "category": "Games",
+      "checksum": "8b9fa93dc980b2db3f26bb2b8c39aff7e817b48885d3c1ca77e4677ea793a7bc",
+      "author": "quer3q",
+      "icon_key": "2f3e6724de008b9a5db8d6ec44a976be35a30aa17cad7788a5e8a469f87f6a7e"
     },
     {
       "id": "cheatrunner",
@@ -50,21 +110,6 @@
       "icon_key": "bd943d614d5d000c34a8bd4e1c00df0bbb9881907accaabe58aab384711abb6c"
     },
     {
-      "id": "ytune",
-      "name": "YTune",
-      "filename": "ytune_v0.2.0.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ytune_v0.2.0.elf",
-      "source": "https://github.com/tonitsu-oss/ytune/releases",
-      "source_direct": "https://github.com/Tonitsu-oss/YTune/releases/download/v0.2.0/ytune-app.elf",
-      "description": "Best way to use youtube music almost natively on your Ps5",
-      "version": "v0.2.0",
-      "last_update": "2026-12-26",
-      "category": "Utilities & Tools",
-      "checksum": "9e895679b2d53d9f42d0d7d7cc449d2ed745bf6732964e17a442bdaf9a4ef958",
-      "author": "tonitsu-oss",
-      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
-    },
-    {
       "id": "welcomehubactivator",
       "name": "WelcomeHubActivator",
       "filename": "welcomehubactivator_v1.4.0.elf",
@@ -95,21 +140,6 @@
       "icon_key": "15077edac3d26a56e243b0cfd672d3308d3ff2f8e477cc97aa74704c5faf76d4"
     },
     {
-      "id": "vicehud-native-vyouweiyou",
-      "name": "ViceHUD-Native",
-      "filename": "vicehud-native-vyouweiyou_v0.10.2.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/vicehud-native-vyouweiyou_v0.10.2.elf",
-      "source": "https://github.com/vyouweiyou/vicehud-native/releases",
-      "source_direct": "https://github.com/vyouweiyou/ViceHUD-Native/releases/download/v0.10.2/ViceHUD-Native.elf",
-      "description": "Community PS5 payload from vyouweiyou.",
-      "version": "v0.10.2",
-      "last_update": "2026-12-26",
-      "category": "Utilities & Tools",
-      "checksum": "ca346b84bd9d5f490cb7e515d4b31972a08e6f2b0173ce22e5185c6ff378cd6f",
-      "author": "vyouweiyou",
-      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
-    },
-    {
       "id": "recompstore",
       "name": "RecompStore",
       "filename": "recompstore_v4.0.2.elf",
@@ -138,21 +168,6 @@
       "checksum": "c42aed850f0d9af3c0dfb6fd0c4dd814d8f2018b55a68548a18f6df4301e334f",
       "author": "mr-native",
       "icon_key": "332eb4f66315c3a1c74c98dac1ee0ca91783d4afb61854f2d0c83f107f2d0f65"
-    },
-    {
-      "id": "ps5upload",
-      "name": "ps5upload",
-      "filename": "ps5upload_v14.0.10.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5upload_v14.0.10.elf",
-      "source": "https://github.com/phantomptr/ps5upload/releases",
-      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.10/ps5upload-14.0.10.elf",
-      "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
-      "version": "v14.0.10",
-      "last_update": "2026-12-26",
-      "category": "Networking & Servers",
-      "checksum": "9d3048c8c164bdda3e18fc3e1d776f8ed5da17512f422fa9e91d1ab6f71ec08b",
-      "author": "phantomptr",
-      "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0"
     },
     {
       "id": "ps5-spotify-card",
@@ -288,21 +303,6 @@
       "checksum": "90696a2dbda2ba57f0bdc970d88da053cec2b0da5e3f30972ebf9c6ad87caf04",
       "author": "ItsJokerZz",
       "icon_key": "0167b190bdd837e5493ca1808870a5de2b16e50eedece55f25db37e3621aa3fe"
-    },
-    {
-      "id": "kraken-mount",
-      "name": "kraken-mount",
-      "filename": "kraken-mount_v0.6.3.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/kraken-mount_v0.6.3.elf",
-      "source": "https://github.com/quer3q/kraken-mount/releases",
-      "source_direct": "https://github.com/quer3q/kraken-mount/releases/download/v0.6.3/kraken-mount.elf",
-      "description": "Mounts PS5 game dumps from PKG, folders, and compressed images.",
-      "version": "v0.6.3",
-      "last_update": "2026-12-25",
-      "category": "Games",
-      "checksum": "8c2eb7eeb850a2893e7966996d696d2f6ed1e931a59f4bcee4d769a1efba6778",
-      "author": "quer3q",
-      "icon_key": "2f3e6724de008b9a5db8d6ec44a976be35a30aa17cad7788a5e8a469f87f6a7e"
     },
     {
       "id": "hearbridge-ps5",
@@ -468,6 +468,21 @@
       "checksum": "9accb9763d126fd012eb75d870791d6ed104036424d63cefd7bbc37713b1f464",
       "author": "drakmor",
       "icon_key": "f91480330373f6c7000f747adff3403d77660640911508519852561c3314205a"
+    },
+    {
+      "id": "kacpers-ps5-account-activator",
+      "name": "Kacpers-PS5-Account-Activator",
+      "filename": "kacpers-ps5-account-activator_v2.1.2-14.23.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/kacpers-ps5-account-activator_v2.1.2-14.23.elf",
+      "source": "https://github.com/kacperfr/kacpers-ps5-account-activator/releases",
+      "source_direct": "https://github.com/KacperFR/Kacpers-PS5-Account-Activator/releases/download/v2.1.2-14.23/AIO-Activator.elf",
+      "description": "All-in-one offline PS5 Account Activator & NP Fake Sign-in payload for firmware 14.00-14.42 (14.23 tested)",
+      "version": "v2.1.2-14.23",
+      "last_update": "2026-12-24",
+      "category": "Utilities & Tools",
+      "checksum": "f0a87e40486e33ef23d738438dc7771081821278bab6807c142d036d42d4dee7",
+      "author": "kacperfr",
+      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
     },
     {
       "id": "shadowmountplus",
