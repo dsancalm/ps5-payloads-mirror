@@ -36,7 +36,7 @@ class Paths:
         self.failure_state = sources / "failure-state.json"
         self.payloads = root / "payloads.json"
         self.sums = root / "SHA256SUMS"
-        self.readmes = {"en": root / "README.md", "es": root / "README.es.md"}
+        self.readmes = {"es": root / "README.md", "en": root / "README.en.md"}
         self.notices = root / "THIRD-PARTY-NOTICES.md"
         self.health = root / "mirror-health.json"
         self.icons = root / "icons.json"

@@ -4,7 +4,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 20
     groups:
       minor-and-patch:
         update-types: [minor, patch]
@@ -14,7 +14,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 20
     groups:
       minor-and-patch:
         update-types: [minor, patch]
@@ -24,7 +24,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 20
     # Hoy no agrupa: Dependabot no sabe comparar los rev con «v» (v6.0.0) y abre un PR por hook.
     groups:
       minor-and-patch:

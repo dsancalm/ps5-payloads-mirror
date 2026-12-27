@@ -40,13 +40,14 @@ for attempt in 1 2 3; do
   git reset --hard FETCH_HEAD
   cp -a "$saved/." .
   # Los README y los avisos tienen prosa escrita a mano: se parte de la de main y solo se rehace la tabla.
-  git checkout FETCH_HEAD -- README.md README.es.md THIRD-PARTY-NOTICES.md && python scripts/mirror.py render >/dev/null
+  git checkout FETCH_HEAD -- README.md README.en.md THIRD-PARTY-NOTICES.md && python scripts/mirror.py render >/dev/null
   stage
   if git diff --cached --quiet; then
     echo "Sin cambios respecto al main actual"
     exit 0
   fi
-  git commit -m "$message"
+  # Un push con clave de despliegue sí lanza los workflows (con GITHUB_TOKEN, no): [skip ci] evita una release y unos tests cada 6 horas.
+  git commit -m "$message" -m "[skip ci]"
   if git push origin HEAD:main; then
     echo "Publicado $(git rev-parse --short HEAD)"
     exit 0

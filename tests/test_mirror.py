@@ -27,6 +27,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
+import next_release
 from mirror import discover, github, icons, licenses, outputs, published, slots, sync, util
 from mirror.__main__ import main as mirror_main
 from mirror.http import Http, HttpError
@@ -364,7 +365,7 @@ class Workspace(unittest.TestCase):
     def setUp(self):
         self.tmp = tmpdir(self)
         (self.tmp / "sources" / "manual").mkdir(parents=True)
-        for name in ("README.md", "README.es.md", "THIRD-PARTY-NOTICES.md"):
+        for name in ("README.md", "README.en.md", "THIRD-PARTY-NOTICES.md"):
             shutil.copy(REPO_ROOT / name, self.tmp / name)
         (self.tmp / "sources" / "manual" / "additional.json").write_text("[]")
         self.paths = Paths(self.tmp)
@@ -867,7 +868,7 @@ class SyncTests(Workspace):
             ("Description | Updated | Source | Download |", "Descripción | Actualizado | Fuente | Descarga |"),
             ("[Download](https://github.com/", "[Descargar](https://github.com/"),
             ("**2 payloads published**", "**2 payloads publicados**"),
-            ("(README.es.md)", "(README.md)"),  # enlace a la otra lengua
+            ("(README.md)", "(README.en.md)"),  # enlace a la otra lengua
         ):
             self.assertIn(text_en, en)
             self.assertIn(text_es, es)
@@ -1937,6 +1938,10 @@ class CommitGeneratedTests(unittest.TestCase):
         self.assertTrue(notices.startswith("Aviso nuevo.\n"))
         self.assertNotIn("[" + gone.strip("*") + "](", notices)
         self.assertIn("2099-01-01", (tmp / "final" / "mirror-health.json").read_text())
+        log = ["git", "log", "-1", "--format=%an%n%B"]
+        author, *body = subprocess.check_output(log, cwd=tmp / "final", env=self.env, text=True).split("\n")
+        self.assertEqual(author, next_release.BOT)  # si no, sus commits contarían para la versión
+        self.assertIn("[skip ci]", body)  # si no, cada publicación lanzaría release.yml
 
 
 if __name__ == "__main__":

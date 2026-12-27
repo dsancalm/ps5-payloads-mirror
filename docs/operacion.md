@@ -30,6 +30,21 @@ En cada ejecución, `licenses` pregunta a la API de GitHub o de Gitea la licenci
 
 Si `sync` regeneró `payloads.json`, antes del commit `python scripts/mirror.py validate` lo comprueba contra [`payloads.schema.json`](../payloads.schema.json) y mira que cada `icon_key` exista en `icons.json`. Si algo falla no hay commit y `main` se queda con el catálogo anterior (los binarios ya subidos sí se quedan en la Release). Si menos del 95 % de los payloads tiene icono, solo avisa.
 
+## Publicación en `main`
+
+El workflow [`mirror.yml`](../.github/workflows/mirror.yml) sube los ficheros generados directamente a `main`, porque Payload Manager lee `payloads.json` de esa rama. Para ello utiliza la clave de despliegue guardada en el secreto `MIRROR_DEPLOY_KEY`. Si el secreto no existe, utiliza `GITHUB_TOKEN`, que deja de servir en cuanto una regla protege `main`.
+
+Los commits del mirror llevan `[skip ci]`. Un push hecho con clave de despliegue lanza los workflows con `on: push`, y sin esa marca se ejecutarían los tests y la release cada 6 horas.
+
+Para crear la clave, o sustituirla por otra:
+
+1. Genere el par de claves mediante el comando `ssh-keygen -t ed25519 -C mirror -f mirror-key` y pulse Intro dos veces para dejarla sin contraseña.
+2. Añada el contenido de `mirror-key.pub` en [Deploy keys](https://github.com/dsancalm/ps5-payloads-mirror/settings/keys/new), con «Allow write access» marcado.
+3. Guarde el contenido de `mirror-key` en un [secreto de Actions](https://github.com/dsancalm/ps5-payloads-mirror/settings/secrets/actions) con el nombre `MIRROR_DEPLOY_KEY`.
+4. Borre los dos ficheros de su equipo y, si había una clave anterior, elimínela de [Deploy keys](https://github.com/dsancalm/ps5-payloads-mirror/settings/keys).
+
+La regla que proteja `main` debe incluir «Deploy keys» en su lista de excepciones (Bypass list). La excepción vale para todas las claves de despliegue con escritura del repositorio, por lo que conviene que esta sea la única.
+
 ## Iconos
 
 Si no tiene un logo válido, el payload lleva el icono de su categoría. En `overrides.toml`, `icon = "<url>"` pone otro e `icon = false` lo quita.
