@@ -109,7 +109,7 @@ class Http:
         return headers | extra
 
     def _wait(self, url: str, err: HttpError, attempt: int) -> bool:
-        """Espera antes de reintentar; no viola un Retry-After demasiado largo."""
+        """Espera antes de reintentar; si el Retry-After supera el límite, no reintenta."""
         requested = _retry_after(err.headers)
         if requested is not None and requested > MAX_RATE_WAIT:
             util.log(

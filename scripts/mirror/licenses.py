@@ -1,4 +1,4 @@
-"""Paso `licenses`: apunta en `sources/licenses.json` la licencia SPDX del repo de cada payload publicado y
+"""Paso `licenses`: registra en `sources/licenses.json` la licencia SPDX del repo de cada payload publicado y
 avisa con una issue de los que no tienen o no se reconoce. Solo avisa: no excluye ni oculta nada."""
 
 from __future__ import annotations
@@ -12,7 +12,7 @@ from .paths import Paths
 # Los dos valores que SPDX reserva para «no hay» y «no se sabe».
 NONE, UNKNOWN = "NONE", "NOASSERTION"
 LABELS = {NONE: "Sin licencia", UNKNOWN: "Desconocida"}
-SPDX_ID = re.compile(r"[A-Za-z0-9.+-]+")  # lo que manda un forge ajeno acaba en una tabla Markdown
+SPDX_ID = re.compile(r"[A-Za-z0-9.+-]+")  # el valor que envía un forge ajeno acaba en una tabla Markdown
 
 
 def repo_license(http: Http, key: str) -> str:
@@ -23,7 +23,7 @@ def repo_license(http: Http, key: str) -> str:
             return NONE
         ids = [found.get("spdx_id")]
     else:
-        # Solo lo manda Gitea desde la 1.23, y vacío tanto si no hay licencia como si no la reconoce.
+        # Solo lo envía Gitea desde la 1.23, y vacío tanto si no hay licencia como si no la reconoce.
         ids = http.get_json(f"https://{host}/api/v1/repos/{owner}/{repo}").get("licenses")
     if not isinstance(ids, list) or not all(isinstance(i, str) and SPDX_ID.fullmatch(i) for i in ids):
         return UNKNOWN
@@ -45,9 +45,9 @@ def licenses(paths: Paths, http: Http, open_issue: bool = False, issues=None) ->
         old = previous.get(key)
         try:
             found = manual.get(key) or repo_license(http, key)
-        except Exception as err:  # noqa: BLE001 - un repo caído no para el resto
+        except Exception as err:  # noqa: BLE001 - un repo caído no detiene el resto
             util.log(f"::warning::{key}: no se pudo mirar su licencia ({err})")
-            if old:  # la copia publicada sigue siendo de cuando el repo estaba
+            if old:  # la copia publicada es de cuando el repo existía
                 state[key] = old
                 continue
             if not (isinstance(err, HttpError) and err.status in (404, 451)):

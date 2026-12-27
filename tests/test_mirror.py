@@ -204,7 +204,7 @@ class HttpTests(unittest.TestCase):
             # Un proxy puede reescribir la grafía (Go entrega `X-Ratelimit-Reset`).
             (http_error(403, {"X-Ratelimit-Remaining": "0", "X-Ratelimit-Reset": reset}), 20, 30),
             (http_error(403, body=b"You have exceeded a secondary rate limit"), 2, 2),
-            # GitHub manda X-RateLimit-* en todas las respuestas, también en un 503 pasajero.
+            # GitHub envía X-RateLimit-* en todas las respuestas, también en un 503 pasajero.
             (http_error(503, {"X-RateLimit-Remaining": "4990", "X-RateLimit-Reset": reset}), 2, 2),
         ):
             with self.subTest(error.code), serving(error, FakeResponse()) as (_, sleep):
@@ -662,7 +662,7 @@ class DiscoverTests(DiscoverWorkspace):
         self.assertEqual(self.catalog()["github.com/b/tool"]["name"], "Tool (b)")
         self.assertEqual(self.catalog()["github.com/a/tool"]["name"], "Tool")  # ya no choca con nadie
 
-    # Un dato raro en un catálogo de origen o en overrides.toml no tumba discover ni entra al catálogo.
+    # Un dato raro en un catálogo de origen o en overrides.toml no detiene discover ni entra en el catálogo.
 
     def test_non_string_fields_are_dropped_instead_of_crashing(self):
         weird = {
@@ -1070,7 +1070,7 @@ class FailureTrackingTests(Workspace):
 
 
 class LicenseTests(Workspace):
-    """Cada repo publicado tiene su licencia apuntada, y uno sin licencia clara avisa sin dejar de publicarse."""
+    """Cada repo publicado tiene su licencia registrada, y uno sin licencia clara avisa sin dejar de publicarse."""
 
     API = "https://api.github.com/repos/a/"
 
@@ -1155,7 +1155,7 @@ class LicenseTests(Workspace):
         util.write_json(self.paths.icon_state, icon_state)
         document = util.read_json(self.paths.payloads, {})
         for item in document["payloads"]:
-            # El de `odd` no es el apuntado: build_outputs le puso el de su categoría. `gitea` va sin icono.
+            # El de `odd` no es el registrado: build_outputs le asignó el de su categoría. `gitea` va sin icono.
             item["icon_key"] = {"mit": "mit", "none": "none", "odd": "otro"}.get(item["id"])
         util.write_json(self.paths.payloads, document)
         logos = {name: row.rsplit("|", 2)[1].strip() for name, row in self.rows().items()}
@@ -1169,7 +1169,7 @@ class LicenseTests(Workspace):
             {"licenses": ["MIT | [x](http://evil)"]},
             {"licenses": "MIT"},
             {"licenses": []},
-        ):  # Forgejo no manda el campo
+        ):  # Forgejo no envía el campo
             self.http.json_routes["https://forge.example/api/v1/repos/a/gitea"] = body
             self.assertEqual(self.run_step()["gitea"], "NOASSERTION")
 
@@ -1548,7 +1548,7 @@ class IconPipelineTests(Workspace):
 
     def test_a_repo_icon_dropped_because_it_was_not_published_is_searched_again(self):
         # «found» no se publica en esta ejecución (p. ej. falla su primera sync):
-        # build_outputs deja icons.json solo con lo publicado y su logo se cae.
+        # build_outputs deja icons.json solo con lo publicado y su logo desaparece.
         self.run_icons()
         found = self.icon_state("github.com/f/found")
         self.assertEqual(found["origin"], "auto")
@@ -1563,7 +1563,7 @@ class IconPipelineTests(Workspace):
         by_id, hosted = self.publish()
         self.assertEqual(by_id["found"]["icon_key"], sha(icons.category_fallback_icon(DEFAULT_CATEGORY).encode()))
         self.assertIn(by_id["found"]["icon_key"], hosted)
-        # Otro día, dentro de la semana sin revisar repos, se vuelve a sacar de su repo.
+        # Otro día, dentro de la semana sin revisar repos, se vuelve a obtener de su repo.
         checks = util.read_json(self.paths.icon_checks, {})
         util.write_json(self.paths.icon_checks, {**checks, "github.com/f/found": "2000-01-01"})
         with patch.object(icons, "ICON_RECHECK_DAYS", 10**6):

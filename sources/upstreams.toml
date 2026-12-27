@@ -2,15 +2,15 @@
 # públicos (datos); no se copia su código.
 #
 #   label           nombre corto con el que se anota el origen en catalog.json (`seen_in`)
-#   repo            página del repo de origen (solo para quien lee este fichero; el mirror no la usa)
+#   repo            página del repo de origen (solo a título informativo; el mirror no la utiliza)
 #   catalog         URL cruda del catálogo
 #   priority        1 = gana al combinar nombre, descripción, categoría y pistas
 #   ids_are_stable  sus `id` siguen el formato de Payload Manager y se reutilizan
 #   icons           URL de su icons.json; el paso `icons` copia de ahí los que usan sus `icon_key`
 #   hints           fichero opcional de correcciones al estilo de atlas (manual.toml)
 #
-# Al quitar un origen de aquí, lo que solo venía de él se quita del mirror en la
-# siguiente ejecución (lo que también listan otros orígenes se queda).
+# Al quitar un origen de este fichero, las fuentes que solo procedían de él se retiran del
+# mirror en la siguiente ejecución (las que también listan otros orígenes se mantienen).
 
 [[upstream]]
 name = "itsPLK-ps5-payloads-mirror"

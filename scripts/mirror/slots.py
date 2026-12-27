@@ -10,7 +10,7 @@ from . import util
 from .paths import DEFAULT_CATEGORY, Paths
 
 # Lo que se acepta de un catálogo de origen o de overrides.toml, con su tipo: un
-# nombre que es un número rompería el resto del pipeline.
+# nombre numérico provocaría un error en el resto del pipeline.
 STRING_FIELDS = ("name", "description", "category", "icon_key", "author", "asset_pattern", "extract_file")
 BOOL_FIELDS = ("include_prereleases",)
 OVERRIDE_FIELDS = ("id", "license") + STRING_FIELDS + BOOL_FIELDS
@@ -101,7 +101,7 @@ def merge(
     for key, override in overrides.items():
         skip = override.get("skip") is True  # `skip = "false"` no excluye: se avisa al cargar
         if key not in merged and not skip:
-            continue  # una corrección no da de alta nada: un origen quitado seguiría vivo
+            continue  # una corrección no da de alta fuentes: un origen quitado seguiría activo
         slot = merged.setdefault(key, {"key": key, "seen_in": [], "hints": []})
         for fld, value in override.items():
             if fld in ("skip", "reason") or not override_field_ok(fld, value):

@@ -83,7 +83,7 @@ def fetch_upstream(http: Http, upstream: dict, paths: Paths, report: list) -> li
     try:
         document = http.get_json(upstream["catalog"], use_cache=False)
         entries = normalize_upstream(document, upstream)
-    except Exception as err:  # noqa: BLE001 - un origen caído no para el resto
+    except Exception as err:  # noqa: BLE001 - un origen caído no detiene el resto
         util.log(f"::warning::{name}: no se pudo leer el catálogo ({err}); uso la copia anterior")
         report.append({"upstream": name, "status": "error", "reason": str(err)})
         return previous["entries"] if previous else []
