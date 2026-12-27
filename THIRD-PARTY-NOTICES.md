@@ -197,7 +197,7 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 | [ps5-patchdl](https://github.com/knutwurst/ps5-patchdl/releases) | `v0.3.19` | knutwurst | GPL-3.0 | de su repo |
 | [ps5-signal](https://github.com/marice/ps5-signal/releases) | `v0.2.1` | Marice | GPL-3.0 | dibujo propio |
 | [ps5-smbd](https://github.com/Marice/ps5-smbd/releases) | `v0.3.0` | marice | GPL-3.0 | del mirror original |
-| [ps5-spotify-card](https://github.com/maksio2019/ps5-spotify-card/releases) | `v0.4.0` | maksio2019 | MIT | dibujo propio |
+| [ps5-spotify-card](https://github.com/maksio2019/ps5-spotify-card/releases) | `v0.5.0` | maksio2019 | MIT | dibujo propio |
 | [ps5-syslang](https://github.com/owendswang/ps5-syslang/releases) | `v0.3` | owendswang | GPL-3.0 | dibujo propio |
 | [PS5-TabShifter](https://github.com/xvvulcanvx/ps5-tabshifter/releases) | `v1.4.0` | xvvulcanvx | Sin licencia | dibujo propio |
 | [ps5-tailscale (holdmysocks)](https://github.com/holdmysocks/ps5-tailscale/releases) | `v0.7.6` | holdmysocks | GPL-3.0 | de su repo |

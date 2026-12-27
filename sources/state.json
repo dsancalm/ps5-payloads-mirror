@@ -1412,18 +1412,18 @@
   },
   "ps5-spotify-card": {
     "id": "ps5-spotify-card",
-    "version": "v0.4.0",
-    "filename": "ps5-spotify-card_v0.4.0.elf",
-    "checksum": "8f55bf3e5eda71441d3e4f150fad01ead0f256076b6a7d9a05b4f751af5814be",
-    "size": 319272,
-    "last_update": "2026-12-26",
+    "version": "v0.5.0",
+    "filename": "ps5-spotify-card_v0.5.0.elf",
+    "checksum": "d941d1b5a50a7594958a1d3a70c17276a8eac2951b58d54d6f2cd1a4b8b5ca7e",
+    "size": 352088,
+    "last_update": "2026-12-27",
     "source_asset": "spotify-card.elf",
-    "source_direct": "https://github.com/Maksio2019/ps5-spotify-card/releases/download/v0.4.0/spotify-card.elf",
+    "source_direct": "https://github.com/Maksio2019/ps5-spotify-card/releases/download/v0.5.0/spotify-card.elf",
     "fingerprint": {
-      "asset_id": 948873050,
-      "size": 319272,
-      "updated_at": "2026-12-26T22:07:04Z",
-      "url": "https://github.com/Maksio2019/ps5-spotify-card/releases/download/v0.4.0/spotify-card.elf"
+      "asset_id": 952725132,
+      "size": 352088,
+      "updated_at": "2026-12-27T14:38:27Z",
+      "url": "https://github.com/Maksio2019/ps5-spotify-card/releases/download/v0.5.0/spotify-card.elf"
     },
     "prerelease": false
   },

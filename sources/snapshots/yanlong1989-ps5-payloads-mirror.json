@@ -370,7 +370,7 @@
       "category": "Games",
       "asset_pattern": "^kraken-mount\\.elf$",
       "asset_hint": "kraken-mount.elf",
-      "version_hint": "v0.6.3"
+      "version_hint": "v0.6.4"
     },
     {
       "key": "github.com/quer3q/ps5-dump-forge",
