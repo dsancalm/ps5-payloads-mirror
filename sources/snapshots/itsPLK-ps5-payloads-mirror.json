@@ -90,7 +90,7 @@
       "category": "System & Jailbreak",
       "icon_key": "bfb17e40ad9e638c1eaae93bc8d9a336dab35fd51eaeb7251f122e0b1fd53f8b",
       "asset_hint": "kstuff.elf",
-      "version_hint": "v1.05"
+      "version_hint": "v1.06"
     },
     {
       "key": "github.com/echostretch/ps5-app-dumper",
@@ -144,8 +144,8 @@
       "description": "A PS5 ELF payload that enables the Welcome Hub.",
       "category": "Utilities & Tools",
       "icon_key": "c056a87a3134ccd14cecb017514c0cfe39d75b66518bd1f22e4309f427ef6d8e",
-      "asset_hint": "WelcomeHubActivator-v1.3.0.elf",
-      "version_hint": "v1.3.0"
+      "asset_hint": "WelcomeHubActivator-v1.4.0.elf",
+      "version_hint": "v1.4.0"
     },
     {
       "key": "github.com/heni0xyz/ps5save",
@@ -189,7 +189,7 @@
       "category": "Files & Saves",
       "icon_key": "a70cf8ec24e00969dc832395bd378be25ae43e54e3537450e3b599da68ad74a4",
       "asset_hint": "bfpilot.elf",
-      "version_hint": "v0.5.1"
+      "version_hint": "v0.5.2"
     },
     {
       "key": "github.com/itsplk/pldmgr",
@@ -287,7 +287,7 @@
       "category": "Loaders",
       "icon_key": "332eb4f66315c3a1c74c98dac1ee0ca91783d4afb61854f2d0c83f107f2d0f65",
       "asset_hint": "PSWloader.elf",
-      "version_hint": "v1.4.2"
+      "version_hint": "v1.4.22"
     },
     {
       "key": "github.com/notmaj0r/cheatrunner",
@@ -298,7 +298,7 @@
       "category": "Games",
       "icon_key": "773bbf20ce184cad7fe08134e83220b8bc43079821c8f131df5c5d931a293219",
       "asset_hint": "CheatRunner.elf",
-      "version_hint": "v0.18.1"
+      "version_hint": "v0.18.2"
     },
     {
       "key": "github.com/owendswang/ps5-web-browser-fullscreen",
@@ -331,8 +331,8 @@
       "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
       "category": "Networking & Servers",
       "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0",
-      "asset_hint": "ps5upload-14.0.6.elf",
-      "version_hint": "v14.0.6"
+      "asset_hint": "ps5upload-14.0.10.elf",
+      "version_hint": "v14.0.10"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -442,8 +442,8 @@
       "category": "Networking & Servers",
       "icon_key": "bd943d614d5d000c34a8bd4e1c00df0bbb9881907accaabe58aab384711abb6c",
       "asset_pattern": "zhttp",
-      "asset_hint": "zftpd-ps5-zhttp-v1.8.0.elf",
-      "version_hint": "v1.8.0"
+      "asset_hint": "zftpd-ps5-zhttp-v1.8.1.elf",
+      "version_hint": "v1.8.1"
     },
     {
       "key": "github.com/x1nons/prefbar",
@@ -453,8 +453,8 @@
       "description": "On-screen performance overlay: FPS, CPU/GPU, temperatures, fan, memory",
       "category": "Monitoring & Debugging",
       "icon_key": "ce6f33eff9c54e5dbf7cd2955d2dc48b2f772666f04e07a73ed010244bb7c36a",
-      "asset_hint": "Prefbar_V0.4.1.elf",
-      "version_hint": "v0.4.1"
+      "asset_hint": "Prefbar_V0.4.2.elf",
+      "version_hint": "v0.4.2"
     },
     {
       "key": "github.com/zizc3/liveshell",

@@ -154,18 +154,18 @@
   },
   "cheatrunner": {
     "id": "cheatrunner",
-    "version": "v0.18.1",
-    "filename": "cheatrunner_v0.18.1.elf",
-    "checksum": "80535260027983f09fc9d131e11e13591de61ef5eeea458825598263862d2ce8",
+    "version": "v0.18.2",
+    "filename": "cheatrunner_v0.18.2.elf",
+    "checksum": "48876a10625637390b1a6cdb0849b97a67c363de1bb2de798b16b82f830c30f3",
     "size": 8289200,
-    "last_update": "2026-11-03",
+    "last_update": "2026-12-27",
     "source_asset": "CheatRunner.elf",
-    "source_direct": "https://github.com/notmaj0r/CheatRunner/releases/download/v0.18.1/CheatRunner.elf",
+    "source_direct": "https://github.com/notmaj0r/CheatRunner/releases/download/v0.18.2/CheatRunner.elf",
     "fingerprint": {
-      "asset_id": 706941738,
+      "asset_id": 949786408,
       "size": 8289200,
-      "updated_at": "2026-11-03T20:11:23Z",
-      "url": "https://github.com/notmaj0r/CheatRunner/releases/download/v0.18.1/CheatRunner.elf"
+      "updated_at": "2026-12-27T02:07:26Z",
+      "url": "https://github.com/notmaj0r/CheatRunner/releases/download/v0.18.2/CheatRunner.elf"
     },
     "prerelease": false
   },
@@ -579,18 +579,18 @@
   },
   "kstuff-ng": {
     "id": "kstuff-ng",
-    "version": "v1.05",
-    "filename": "kstuff-ng_v1.05.elf",
-    "checksum": "9eaf97eb17fe570ae8d30d553ff4b980252304ee06826070a5c565245e20bdcf",
-    "size": 2004280,
-    "last_update": "2026-12-16",
+    "version": "v1.06",
+    "filename": "kstuff-ng_v1.06.elf",
+    "checksum": "6dc551d67cbdf35fcaa5bf7f6f23c69e41b0304ebad8f32c5c5a19f1563663e3",
+    "size": 2094664,
+    "last_update": "2026-12-26",
     "source_asset": "kstuff.elf",
-    "source_direct": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.05/kstuff.elf",
+    "source_direct": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.06/kstuff.elf",
     "fingerprint": {
-      "asset_id": 889180357,
-      "size": 2004280,
-      "updated_at": "2026-12-16T07:10:41Z",
-      "url": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.05/kstuff.elf"
+      "asset_id": 948935363,
+      "size": 2094664,
+      "updated_at": "2026-12-26T22:23:00Z",
+      "url": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.06/kstuff.elf"
     },
     "prerelease": false
   },
@@ -815,6 +815,23 @@
     },
     "prerelease": false
   },
+  "playtime": {
+    "id": "playtime",
+    "version": "v1.0.0",
+    "filename": "playtime_v1.0.0.elf",
+    "checksum": "69cc6df2296c9a1fe5f9099700f362e99ca56c5da38496c0b27ceab2beb4d4d5",
+    "size": 1152192,
+    "last_update": "2026-10-23",
+    "source_asset": "PlayTime-v1.0.0.elf",
+    "source_direct": "https://github.com/ghost1372/PlayTime/releases/download/v1.0.0/PlayTime-v1.0.0.elf",
+    "fingerprint": {
+      "asset_id": 670237552,
+      "size": 1152192,
+      "updated_at": "2026-10-23T19:59:02Z",
+      "url": "https://github.com/ghost1372/PlayTime/releases/download/v1.0.0/PlayTime-v1.0.0.elf"
+    },
+    "prerelease": false
+  },
   "pldmgr": {
     "id": "pldmgr",
     "version": "v0.6.6",
@@ -885,18 +902,18 @@
   },
   "prosperomgr": {
     "id": "prosperomgr",
-    "version": "v1.2.1",
-    "filename": "prosperomgr_v1.2.1.elf",
-    "checksum": "f9240e53ac5f035b36fb6eca2845dd49827eddfb133d1bbb2810b1a025db9c5b",
-    "size": 9717896,
-    "last_update": "2026-11-15",
+    "version": "v1.2.2",
+    "filename": "prosperomgr_v1.2.2.elf",
+    "checksum": "642e132dbd4323a259a42278d32fd4f6ff8d3d74058b339ac689b5df998fb1b1",
+    "size": 9566288,
+    "last_update": "2026-12-27",
     "source_asset": "ProsperoMgr.elf",
-    "source_direct": "https://github.com/notmaj0r/ProsperoMgr/releases/download/v1.2.1/ProsperoMgr.elf",
+    "source_direct": "https://github.com/notmaj0r/ProsperoMgr/releases/download/v1.2.2/ProsperoMgr.elf",
     "fingerprint": {
-      "asset_id": 750205194,
-      "size": 9717896,
-      "updated_at": "2026-11-15T07:27:00Z",
-      "url": "https://github.com/notmaj0r/ProsperoMgr/releases/download/v1.2.1/ProsperoMgr.elf"
+      "asset_id": 949739449,
+      "size": 9566288,
+      "updated_at": "2026-12-27T01:53:39Z",
+      "url": "https://github.com/notmaj0r/ProsperoMgr/releases/download/v1.2.2/ProsperoMgr.elf"
     },
     "prerelease": false
   },
@@ -1376,6 +1393,23 @@
     },
     "prerelease": false
   },
+  "ps5-spotify-card": {
+    "id": "ps5-spotify-card",
+    "version": "v0.4.0",
+    "filename": "ps5-spotify-card_v0.4.0.elf",
+    "checksum": "8f55bf3e5eda71441d3e4f150fad01ead0f256076b6a7d9a05b4f751af5814be",
+    "size": 319272,
+    "last_update": "2026-12-26",
+    "source_asset": "spotify-card.elf",
+    "source_direct": "https://github.com/Maksio2019/ps5-spotify-card/releases/download/v0.4.0/spotify-card.elf",
+    "fingerprint": {
+      "asset_id": 948873050,
+      "size": 319272,
+      "updated_at": "2026-12-26T22:07:04Z",
+      "url": "https://github.com/Maksio2019/ps5-spotify-card/releases/download/v0.4.0/spotify-card.elf"
+    },
+    "prerelease": false
+  },
   "ps5-syslang": {
     "id": "ps5-syslang",
     "version": "v0.3",
@@ -1787,18 +1821,18 @@
   },
   "vicetuner": {
     "id": "vicetuner",
-    "version": "v2.4.3b",
-    "filename": "vicetuner_v2.4.3b.elf",
-    "checksum": "43dc89cad9bed2ff37c02ca76dd924e907d68ba37cc96a91944883f1437354f8",
-    "size": 560936,
-    "last_update": "2026-12-25",
-    "source_asset": "ViceTuner_v2.4.3b.elf",
-    "source_direct": "https://github.com/HSgod/ViceTuner/releases/download/v2.4.3b/ViceTuner_v2.4.3b.elf",
+    "version": "v2.4.4",
+    "filename": "vicetuner_v2.4.4.elf",
+    "checksum": "ec3637ce619dadb31b15e117c5bb8e8ac5e974dfebf4fa6d5f79ea151549447c",
+    "size": 579032,
+    "last_update": "2026-12-26",
+    "source_asset": "ViceTuner_v2.4.4.elf",
+    "source_direct": "https://github.com/HSgod/ViceTuner/releases/download/v2.4.4/ViceTuner_v2.4.4.elf",
     "fingerprint": {
-      "asset_id": 941500440,
-      "size": 560936,
-      "updated_at": "2026-12-25T16:11:04Z",
-      "url": "https://github.com/HSgod/ViceTuner/releases/download/v2.4.3b/ViceTuner_v2.4.3b.elf"
+      "asset_id": 949292780,
+      "size": 579032,
+      "updated_at": "2026-12-26T23:55:08Z",
+      "url": "https://github.com/HSgod/ViceTuner/releases/download/v2.4.4/ViceTuner_v2.4.4.elf"
     },
     "prerelease": false
   },
@@ -1938,20 +1972,37 @@
     },
     "prerelease": false
   },
+  "ytune": {
+    "id": "ytune",
+    "version": "v0.2.0",
+    "filename": "ytune_v0.2.0.elf",
+    "checksum": "9e895679b2d53d9f42d0d7d7cc449d2ed745bf6732964e17a442bdaf9a4ef958",
+    "size": 111496,
+    "last_update": "2026-12-26",
+    "source_asset": "ytune-app.elf",
+    "source_direct": "https://github.com/Tonitsu-oss/YTune/releases/download/v0.2.0/ytune-app.elf",
+    "fingerprint": {
+      "asset_id": 947002781,
+      "size": 111496,
+      "updated_at": "2026-12-26T14:54:34Z",
+      "url": "https://github.com/Tonitsu-oss/YTune/releases/download/v0.2.0/ytune-app.elf"
+    },
+    "prerelease": false
+  },
   "zftpd": {
     "id": "zftpd",
-    "version": "v1.9.0-beta",
-    "filename": "zftpd_v1.9.0-beta.elf",
-    "checksum": "902f46a9593dcd3ed3b2531ef192dc03b1d2aef8d810b68f424ba43104742382",
-    "size": 19296032,
+    "version": "v1.8.1",
+    "filename": "zftpd_v1.8.1.elf",
+    "checksum": "8e3dcf4aa3b18325d5f6ced2eaa2ae90f3d076406d56f201c31479648338a269",
+    "size": 19295856,
     "last_update": "2026-12-26",
-    "source_asset": "zftpd-ps5-zhttp-v1.9.0-beta.elf",
-    "source_direct": "https://github.com/seregonwar/zftpd/releases/download/v1.9.0-beta/zftpd-ps5-zhttp-v1.9.0-beta.elf",
+    "source_asset": "zftpd-ps5-zhttp-v1.8.1.elf",
+    "source_direct": "https://github.com/seregonwar/zftpd/releases/download/v1.8.1/zftpd-ps5-zhttp-v1.8.1.elf",
     "fingerprint": {
-      "asset_id": 946291408,
-      "size": 19296032,
-      "updated_at": "2026-12-26T12:17:35Z",
-      "url": "https://github.com/seregonwar/zftpd/releases/download/v1.9.0-beta/zftpd-ps5-zhttp-v1.9.0-beta.elf"
+      "asset_id": 946051990,
+      "size": 19295856,
+      "updated_at": "2026-12-26T11:22:26Z",
+      "url": "https://github.com/seregonwar/zftpd/releases/download/v1.8.1/zftpd-ps5-zhttp-v1.8.1.elf"
     },
     "prerelease": false
   },

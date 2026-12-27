@@ -174,6 +174,11 @@
     "blob": "f2df00cb7a1cbcd10addff894f68a3386d0b4383",
     "key": "c2dd09c690638a7e2e4cd585e875bf5f8455e456124fae981f8602f528c7149d"
   },
+  "github.com/ghost1372/playtime": {
+    "origin": "fallback",
+    "category": "Utilities & Tools",
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+  },
   "github.com/ghost1372/welcomehubactivator": {
     "origin": "upstream",
     "key": "c056a87a3134ccd14cecb017514c0cfe39d75b66518bd1f22e4309f427ef6d8e"
@@ -294,6 +299,11 @@
     "key": "690d305f31a8797597df5086a70f04f436ef56350bf5ea3a16381359ab8ec609"
   },
   "github.com/lilpez/lpz-framegen": {
+    "origin": "fallback",
+    "category": "Utilities & Tools",
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+  },
+  "github.com/maksio2019/ps5-spotify-card": {
     "origin": "fallback",
     "category": "Utilities & Tools",
     "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
@@ -521,6 +531,11 @@
     "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/tojala1998/ps5diag": {
+    "origin": "fallback",
+    "category": "Utilities & Tools",
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+  },
+  "github.com/tonitsu-oss/ytune": {
     "origin": "fallback",
     "category": "Utilities & Tools",
     "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"

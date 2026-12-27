@@ -1,7 +1,7 @@
 {
   "upstream": "lucaszhongsj-ps5-payloads-atlas",
   "catalog": "https://raw.githubusercontent.com/lucaszhongsj/ps5-payloads-atlas/main/payloads.json",
-  "count": 118,
+  "count": 121,
   "entries": [
     {
       "key": "codeberg.org/elmonomalva0/any-pad-ps5",
@@ -273,7 +273,7 @@
       "category": "System & Jailbreak",
       "author": "echostretch",
       "asset_hint": "kstuff.elf",
-      "version_hint": "v1.05"
+      "version_hint": "v1.06"
     },
     {
       "key": "github.com/echostretch/ps5-app-dumper",
@@ -373,6 +373,17 @@
       "version_hint": "v1.1.1"
     },
     {
+      "key": "github.com/ghost1372/playtime",
+      "source": "https://github.com/ghost1372/playtime",
+      "id": "playtime",
+      "name": "PlayTime",
+      "description": "A PS5 ELF payload that serves a web page listing every installed game, shows how long each one has been played, and lets you edit the play time.",
+      "category": "Utilities & Tools",
+      "author": "ghost1372",
+      "asset_hint": "PlayTime-v1.0.0.elf",
+      "version_hint": "v1.0.0"
+    },
+    {
       "key": "github.com/ghost1372/welcomehubactivator",
       "source": "https://github.com/ghost1372/welcomehubactivator",
       "id": "welcomehubactivator",
@@ -435,8 +446,8 @@
       "description": "Unlock FPS/FrameGen/VRR LFC and explore Vice City in a different way on jailbroken PS5, better than ever before [.elf]",
       "category": "Utilities & Tools",
       "author": "HSgod",
-      "asset_hint": "ViceTuner_v2.4.3b.elf",
-      "version_hint": "v2.4.3b"
+      "asset_hint": "ViceTuner_v2.4.4.elf",
+      "version_hint": "v2.4.4"
     },
     {
       "key": "github.com/hsgod/welcomehub",
@@ -641,6 +652,17 @@
       "version_hint": "v2.0"
     },
     {
+      "key": "github.com/maksio2019/ps5-spotify-card",
+      "source": "https://github.com/maksio2019/ps5-spotify-card",
+      "id": "ps5-spotify-card",
+      "name": "ps5-spotify-card",
+      "description": "Spotify in the PS5's own music card on jailbroken consoles, no PSN needed",
+      "category": "Utilities & Tools",
+      "author": "maksio2019",
+      "asset_hint": "spotify-card.elf",
+      "version_hint": "v0.4.0"
+    },
+    {
       "key": "github.com/mangoscango/ps5-account-tools",
       "source": "https://github.com/mangoscango/ps5-account-tools",
       "id": "ps5-account-tools",
@@ -811,7 +833,7 @@
       "category": "Utilities & Tools",
       "author": "notmaj0r",
       "asset_hint": "CheatRunner.elf",
-      "version_hint": "v0.18.1"
+      "version_hint": "v0.18.2"
     },
     {
       "key": "github.com/notmaj0r/prosperomgr",
@@ -822,7 +844,7 @@
       "category": "Utilities & Tools",
       "author": "notmaj0r",
       "asset_hint": "ProsperoMgr.elf",
-      "version_hint": "v1.2.1"
+      "version_hint": "v1.2.2"
     },
     {
       "key": "github.com/owendswang/ps5-aria2",
@@ -1091,8 +1113,8 @@
       "description": "Zero-copy FTP/HTTP Daemon compatible with all POSIX systems",
       "category": "Networking & Servers",
       "author": "seregonwar",
-      "asset_hint": "zftpd-ps5-zhttp-v1.9.0-beta.elf",
-      "version_hint": "v1.9.0-beta",
+      "asset_hint": "zftpd-ps5-zhttp-v1.8.1.elf",
+      "version_hint": "v1.8.1",
       "asset_pattern": "^zftpd-ps5-zhttp"
     },
     {
@@ -1150,6 +1172,17 @@
       "author": "tojala1998",
       "asset_hint": "ps5diag.elf",
       "version_hint": "v1.0.1"
+    },
+    {
+      "key": "github.com/tonitsu-oss/ytune",
+      "source": "https://github.com/tonitsu-oss/ytune",
+      "id": "ytune",
+      "name": "YTune",
+      "description": "Best way to use youtube music almost natively on your Ps5",
+      "category": "Utilities & Tools",
+      "author": "tonitsu-oss",
+      "asset_hint": "ytune-app.elf",
+      "version_hint": "v0.2.0"
     },
     {
       "key": "github.com/tsuramatsu1/apr-emu-updater",

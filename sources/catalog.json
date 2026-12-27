@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T22:09:31+00:00",
+  "generated": "2026-12-27T06:07:41+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -14,12 +14,12 @@
     {
       "upstream": "lucaszhongsj-ps5-payloads-atlas",
       "status": "ok",
-      "count": 118
+      "count": 121
     }
   ],
   "counts": {
-    "total": 128,
-    "active": 116,
+    "total": 131,
+    "active": 119,
     "excluded": 12
   },
   "sources": [
@@ -671,15 +671,15 @@
       "hints": [
         {
           "asset": "kstuff.elf",
-          "version": "v1.05"
+          "version": "v1.06"
         },
         {
           "asset": "kstuff.elf",
-          "version": "v1.05"
+          "version": "v1.06"
         },
         {
           "asset": "kstuff.elf",
-          "version": "v1.05"
+          "version": "v1.06"
         }
       ],
       "name": "kstuff-ng",
@@ -938,6 +938,26 @@
       "id": "ps5-game-compressor"
     },
     {
+      "key": "github.com/ghost1372/playtime",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "PlayTime-v1.0.0.elf",
+          "version": "v1.0.0"
+        }
+      ],
+      "name": "PlayTime",
+      "description": "A PS5 ELF payload that serves a web page listing every installed game, shows how long each one has been played, and lets you edit the play time.",
+      "category": "Utilities & Tools",
+      "author": "ghost1372",
+      "source": "https://github.com/ghost1372/playtime/releases",
+      "upstream_id": "playtime",
+      "status": "active",
+      "id": "playtime"
+    },
+    {
       "key": "github.com/ghost1372/welcomehubactivator",
       "seen_in": [
         "original",
@@ -946,8 +966,8 @@
       ],
       "hints": [
         {
-          "asset": "WelcomeHubActivator-v1.3.0.elf",
-          "version": "v1.3.0"
+          "asset": "WelcomeHubActivator-v1.4.0.elf",
+          "version": "v1.4.0"
         },
         {
           "asset": "WelcomeHubActivator-v1.4.0.elf",
@@ -1107,8 +1127,8 @@
       ],
       "hints": [
         {
-          "asset": "ViceTuner_v2.4.3b.elf",
-          "version": "v2.4.3b"
+          "asset": "ViceTuner_v2.4.4.elf",
+          "version": "v2.4.4"
         }
       ],
       "name": "ViceTuner",
@@ -1214,7 +1234,7 @@
       "hints": [
         {
           "asset": "bfpilot.elf",
-          "version": "v0.5.1"
+          "version": "v0.5.2"
         },
         {
           "asset": "bfpilot.elf",
@@ -1593,6 +1613,26 @@
       "id": "lpz-framegen"
     },
     {
+      "key": "github.com/maksio2019/ps5-spotify-card",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "spotify-card.elf",
+          "version": "v0.4.0"
+        }
+      ],
+      "name": "ps5-spotify-card",
+      "description": "Spotify in the PS5's own music card on jailbroken consoles, no PSN needed",
+      "category": "Utilities & Tools",
+      "author": "maksio2019",
+      "source": "https://github.com/maksio2019/ps5-spotify-card/releases",
+      "upstream_id": "ps5-spotify-card",
+      "status": "active",
+      "id": "ps5-spotify-card"
+    },
+    {
       "key": "github.com/mangoscango/ps5-account-tools",
       "seen_in": [
         "atlas"
@@ -1887,7 +1927,7 @@
       "hints": [
         {
           "asset": "PSWloader.elf",
-          "version": "v1.4.2"
+          "version": "v1.4.22"
         },
         {
           "asset": "PSWloader.elf",
@@ -1959,15 +1999,15 @@
       "hints": [
         {
           "asset": "CheatRunner.elf",
-          "version": "v0.18.1"
+          "version": "v0.18.2"
         },
         {
           "asset": "CheatRunner.elf",
-          "version": "v0.18.1"
+          "version": "v0.18.2"
         },
         {
           "asset": "CheatRunner.elf",
-          "version": "v0.18.1"
+          "version": "v0.18.2"
         }
       ],
       "name": "CheatRunner",
@@ -1988,7 +2028,7 @@
       "hints": [
         {
           "asset": "ProsperoMgr.elf",
-          "version": "v1.2.1"
+          "version": "v1.2.2"
         }
       ],
       "name": "ProsperoMgr",
@@ -2154,8 +2194,8 @@
       ],
       "hints": [
         {
-          "asset": "ps5upload-14.0.6.elf",
-          "version": "v14.0.6"
+          "asset": "ps5upload-14.0.10.elf",
+          "version": "v14.0.10"
         },
         {
           "asset": "ps5upload-14.0.10.elf",
@@ -2619,16 +2659,16 @@
       ],
       "hints": [
         {
-          "asset": "zftpd-ps5-zhttp-v1.8.0.elf",
-          "version": "v1.8.0"
+          "asset": "zftpd-ps5-zhttp-v1.8.1.elf",
+          "version": "v1.8.1"
         },
         {
-          "asset": "zftpd-ps5-zhttp-v1.9.0-beta.elf",
-          "version": "v1.9.0-beta"
+          "asset": "zftpd-ps5-zhttp-v1.8.1.elf",
+          "version": "v1.8.1"
         },
         {
-          "asset": "zftpd-ps5-zhttp-v1.9.0-beta.elf",
-          "version": "v1.9.0-beta"
+          "asset": "zftpd-ps5-zhttp-v1.8.1.elf",
+          "version": "v1.8.1"
         }
       ],
       "name": "zftpd",
@@ -2784,6 +2824,26 @@
       "id": "ps5diag"
     },
     {
+      "key": "github.com/tonitsu-oss/ytune",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ytune-app.elf",
+          "version": "v0.2.0"
+        }
+      ],
+      "name": "YTune",
+      "description": "Best way to use youtube music almost natively on your Ps5",
+      "category": "Utilities & Tools",
+      "author": "tonitsu-oss",
+      "source": "https://github.com/tonitsu-oss/ytune/releases",
+      "upstream_id": "ytune",
+      "status": "active",
+      "id": "ytune"
+    },
+    {
       "key": "github.com/tsuramatsu1/apr-emu-updater",
       "seen_in": [
         "atlas"
@@ -2890,8 +2950,8 @@
       ],
       "hints": [
         {
-          "asset": "Prefbar_V0.4.1.elf",
-          "version": "v0.4.1"
+          "asset": "Prefbar_V0.4.2.elf",
+          "version": "v0.4.2"
         },
         {
           "asset": "Prefbar_V0.4.2.elf",
