@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T15:00:12+00:00",
+  "generated": "2026-12-27T22:30:54+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -18,8 +18,8 @@
     }
   ],
   "counts": {
-    "total": 132,
-    "active": 120,
+    "total": 136,
+    "active": 124,
     "excluded": 12
   },
   "sources": [
@@ -577,7 +577,7 @@
       "hints": [
         {
           "asset": "garlic-worker-ps5.elf",
-          "version": "v1.7.13"
+          "version": "v1.7.15"
         }
       ],
       "name": "garlic-worker",
@@ -867,11 +867,11 @@
         },
         {
           "asset": "neo-manager.elf",
-          "version": "v0.8.0"
+          "version": "v0.8.1"
         },
         {
           "asset": "neo-manager.elf",
-          "version": "v0.8.0"
+          "version": "v0.8.1"
         }
       ],
       "name": "NeoEnabler",
@@ -1640,7 +1640,7 @@
       "hints": [
         {
           "asset": "spotify-card.elf",
-          "version": "v0.4.0"
+          "version": "v0.5.0"
         }
       ],
       "name": "ps5-spotify-card",
@@ -2218,12 +2218,12 @@
           "version": "v14.0.10"
         },
         {
-          "asset": "ps5upload-14.0.11.elf",
-          "version": "v14.0.11"
+          "asset": "ps5upload-14.0.12.elf",
+          "version": "v14.0.12"
         },
         {
-          "asset": "ps5upload-14.0.11.elf",
-          "version": "v14.0.11"
+          "asset": "ps5upload-14.0.12.elf",
+          "version": "v14.0.12"
         }
       ],
       "name": "ps5upload",
@@ -2249,12 +2249,12 @@
           "version": "1.3.4"
         },
         {
-          "asset": "ps5debug-NG_v1.3.4.elf",
-          "version": "1.3.4"
+          "asset": "ps5debug-NG_v1.3.5.elf",
+          "version": "1.3.5"
         },
         {
-          "asset": "ps5debug-NG_v1.3.4.elf",
-          "version": "1.3.4"
+          "asset": "ps5debug-NG_v1.3.5.elf",
+          "version": "1.3.5"
         }
       ],
       "name": "ps5debug-NG",
@@ -2512,7 +2512,7 @@
         },
         {
           "asset": "kraken-mount.elf",
-          "version": "v0.6.3"
+          "version": "v0.6.4"
         }
       ],
       "name": "kraken-mount",
@@ -2538,12 +2538,12 @@
           "version": "v0.7.2"
         },
         {
-          "asset": "ps5-dump-forge-0.7.2-ps5.elf",
-          "version": "v0.7.2"
+          "asset": "ps5-dump-forge-0.7.3-ps5.elf",
+          "version": "v0.7.3"
         },
         {
-          "asset": "ps5-dump-forge-0.7.2-ps5.elf",
-          "version": "v0.7.2"
+          "asset": "ps5-dump-forge-0.7.3-ps5.elf",
+          "version": "v0.7.3"
         }
       ],
       "name": "ps5-dump-forge",
@@ -2824,6 +2824,86 @@
       "id": "ps5_appcache_remove"
     },
     {
+      "key": "github.com/theghostonline1/007-first-light-ps5",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "bond-server-0.4.1.elf",
+          "version": "v0.4.2"
+        }
+      ],
+      "name": "007-First-Light-PS5",
+      "description": "007 First Light online on a jailbroken PS5, with the whole backend inside the payload. No PC needed.",
+      "category": "Utilities & Tools",
+      "author": "theghostonline",
+      "source": "https://github.com/theghostonline1/007-first-light-ps5/releases",
+      "upstream_id": "007-first-light-ps5",
+      "status": "active",
+      "id": "007-first-light-ps5-theghostonline1"
+    },
+    {
+      "key": "github.com/theghostonline1/nuvio-ps5",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "nuvio-ps5.elf",
+          "version": "v1.9.2"
+        }
+      ],
+      "name": "Nuvio-PS5",
+      "description": "Nuvio as a PS5 app, with a native 4K HDR player built for the console's own video hardware.",
+      "category": "Utilities & Tools",
+      "author": "theghostonline",
+      "source": "https://github.com/theghostonline1/nuvio-ps5/releases",
+      "upstream_id": "nuvio-ps5",
+      "status": "active",
+      "id": "nuvio-ps5-theghostonline1"
+    },
+    {
+      "key": "github.com/theghostonline1/ps5-game-updater",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "game-updater.elf",
+          "version": "v1.1.2"
+        }
+      ],
+      "name": "PS5-Game-Updater",
+      "description": "Update your installed PS5 games in a few taps, on the console. Finds the newest official update for each game and installs it, and applies a backport when an update needs a newer firmware than yours. No PC needed.",
+      "category": "Utilities & Tools",
+      "author": "theghostonline",
+      "source": "https://github.com/theghostonline1/ps5-game-updater/releases",
+      "upstream_id": "ps5-game-updater",
+      "status": "active",
+      "id": "ps5-game-updater-theghostonline1"
+    },
+    {
+      "key": "github.com/theghostonline1/ps5-lz4-compression",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "lz4-compression.elf",
+          "version": "v1.6.6"
+        }
+      ],
+      "name": "PS5-LZ4-Compression",
+      "description": "Shrink PS5 games on the console itself with LZ4 asset packs and .ffpfsc compression.",
+      "category": "Utilities & Tools",
+      "author": "theghostonline",
+      "source": "https://github.com/theghostonline1/ps5-lz4-compression/releases",
+      "upstream_id": "ps5-lz4-compression",
+      "status": "active",
+      "id": "ps5-lz4-compression"
+    },
+    {
       "key": "github.com/tojala1998/ps5diag",
       "seen_in": [
         "atlas"
@@ -2851,11 +2931,11 @@
       "hints": [
         {
           "asset": "ytune-app.elf",
-          "version": "v0.3.2"
+          "version": "v0.3.3"
         }
       ],
       "name": "YTune",
-      "description": "Best way to use youtube music almost natively on your Ps5",
+      "description": "Best way to use youtube music on your Ps5",
       "category": "Utilities & Tools",
       "author": "tonitsu-oss",
       "source": "https://github.com/tonitsu-oss/ytune/releases",
@@ -3109,9 +3189,7 @@
     },
     {
       "key": "theghostonline.dev/theghostonline/007-first-light-ps5",
-      "seen_in": [
-        "atlas"
-      ],
+      "seen_in": [],
       "hints": [
         {
           "asset": "bond-server-0.4.1.elf",
@@ -3124,15 +3202,13 @@
       "author": "theghostonline",
       "source": "https://theghostonline.dev/theghostonline/007-first-light-ps5/releases",
       "upstream_id": "007-first-light-ps5",
+      "id": "007-first-light-ps5",
       "status": "excluded",
-      "reason": "alojado en theghostonline.dev, que devuelve HTTP 500 al descargar desde GitHub Actions",
-      "id": "007-first-light-ps5"
+      "reason": "alojado en theghostonline.dev, que devuelve HTTP 500 al descargar desde GitHub Actions"
     },
     {
       "key": "theghostonline.dev/theghostonline/nuvio-ps5",
-      "seen_in": [
-        "atlas"
-      ],
+      "seen_in": [],
       "hints": [
         {
           "asset": "nuvio-ps5.elf",
@@ -3145,15 +3221,13 @@
       "author": "theghostonline",
       "source": "https://theghostonline.dev/theghostonline/nuvio-ps5/releases",
       "upstream_id": "nuvio-ps5",
+      "id": "nuvio-ps5",
       "status": "excluded",
-      "reason": "alojado en theghostonline.dev, que devuelve HTTP 500 al descargar desde GitHub Actions",
-      "id": "nuvio-ps5"
+      "reason": "alojado en theghostonline.dev, que devuelve HTTP 500 al descargar desde GitHub Actions"
     },
     {
       "key": "theghostonline.dev/theghostonline/ps5-game-updater",
-      "seen_in": [
-        "atlas"
-      ],
+      "seen_in": [],
       "hints": [
         {
           "asset": "game-updater.elf",
@@ -3166,15 +3240,13 @@
       "author": "theghostonline",
       "source": "https://theghostonline.dev/theghostonline/ps5-game-updater/releases",
       "upstream_id": "ps5-game-updater",
+      "id": "ps5-game-updater",
       "status": "excluded",
-      "reason": "alojado en theghostonline.dev, que devuelve HTTP 500 al descargar desde GitHub Actions",
-      "id": "ps5-game-updater"
+      "reason": "alojado en theghostonline.dev, que devuelve HTTP 500 al descargar desde GitHub Actions"
     },
     {
       "key": "theghostonline.dev/theghostonline/ps5-lz4-compression",
-      "seen_in": [
-        "atlas"
-      ],
+      "seen_in": [],
       "hints": [
         {
           "asset": "lz4-compression.elf",
@@ -3187,9 +3259,9 @@
       "author": "theghostonline",
       "source": "https://theghostonline.dev/theghostonline/ps5-lz4-compression/releases",
       "upstream_id": "lz4-compression-for-ps5",
+      "id": "lz4-compression-for-ps5",
       "status": "excluded",
-      "reason": "alojado en theghostonline.dev, que devuelve HTTP 500 al descargar desde GitHub Actions",
-      "id": "lz4-compression-for-ps5"
+      "reason": "alojado en theghostonline.dev, que devuelve HTTP 500 al descargar desde GitHub Actions"
     }
   ]
 }

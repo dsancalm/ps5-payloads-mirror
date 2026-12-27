@@ -535,6 +535,30 @@
     "category": "Utilities & Tools",
     "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
+  "github.com/theghostonline1/007-first-light-ps5": {
+    "origin": "auto",
+    "path": "app/bond-server/sce_sys/icon0.png",
+    "blob": "f83f67c529928636b795ab88757cb2356ef01018",
+    "key": "4b6cfd0790b5f3662468ae63d7edbe8696f14bc46b8142f7f000c57c2350d268"
+  },
+  "github.com/theghostonline1/nuvio-ps5": {
+    "origin": "auto",
+    "path": "app/sce_sys/icon0.png",
+    "blob": "abbcc9a1640d4f9638b529b2a390321ee1e90499",
+    "key": "cd2fb7263fce40ce922766c38c7701cf04d97fe0048328cd3fb9b0a1f82ab7c1"
+  },
+  "github.com/theghostonline1/ps5-game-updater": {
+    "origin": "auto",
+    "path": "app/game-updater/sce_sys/icon0.png",
+    "blob": "b1a06c18d10ceca42495707cb23b93bdefc2e5e2",
+    "key": "5d2bac15f332b45d54e73573bf6b646373ecef93fceb7b0c956198c83bf6151b"
+  },
+  "github.com/theghostonline1/ps5-lz4-compression": {
+    "origin": "auto",
+    "path": "assets-app/icon0.png",
+    "blob": "49167ff96ecf3621a567a134b88c7dc3c1628887",
+    "key": "09e70991bcfca970a90ade8a8a84b3871952db3facbfe749f855ebb62506e08c"
+  },
   "github.com/tojala1998/ps5diag": {
     "origin": "fallback",
     "category": "Utilities & Tools",

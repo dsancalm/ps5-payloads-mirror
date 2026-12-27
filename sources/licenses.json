@@ -337,6 +337,18 @@
   "github.com/techsociology/ps5_appcache_remove": {
     "license": "GPL-3.0"
   },
+  "github.com/theghostonline1/007-first-light-ps5": {
+    "license": "AGPL-3.0"
+  },
+  "github.com/theghostonline1/nuvio-ps5": {
+    "license": "GPL-3.0"
+  },
+  "github.com/theghostonline1/ps5-game-updater": {
+    "license": "GPL-3.0"
+  },
+  "github.com/theghostonline1/ps5-lz4-compression": {
+    "license": "GPL-3.0"
+  },
   "github.com/tojala1998/ps5diag": {
     "license": "MIT"
   },

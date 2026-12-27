@@ -231,7 +231,7 @@
       "category": "Utilities & Tools",
       "author": "earthonion",
       "asset_hint": "garlic-worker-ps5.elf",
-      "version_hint": "v1.7.13"
+      "version_hint": "v1.7.15"
     },
     {
       "key": "github.com/earthonion/np-fake-signin",
@@ -348,7 +348,7 @@
       "category": "Utilities & Tools",
       "author": "gasb07",
       "asset_hint": "neo-manager.elf",
-      "version_hint": "v0.8.0"
+      "version_hint": "v0.8.1"
     },
     {
       "key": "github.com/gasb07/ps4mount",
@@ -671,7 +671,7 @@
       "category": "Utilities & Tools",
       "author": "maksio2019",
       "asset_hint": "spotify-card.elf",
-      "version_hint": "v0.4.0"
+      "version_hint": "v0.5.0"
     },
     {
       "key": "github.com/mangoscango/ps5-account-tools",
@@ -934,8 +934,8 @@
       "description": "Send games, apps and homebrew to a jailbroken PS5, and manage the console from your computer, phone or browser.",
       "category": "Networking & Servers",
       "author": "phantomptr",
-      "asset_hint": "ps5upload-14.0.11.elf",
-      "version_hint": "v14.0.11"
+      "asset_hint": "ps5upload-14.0.12.elf",
+      "version_hint": "v14.0.12"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -945,8 +945,8 @@
       "description": "PS5 debugger payload - userland TCP wire-protocol server hosted inside SceShellCore. GPL-3.",
       "category": "Utilities & Tools",
       "author": "pharaoh2k",
-      "asset_hint": "ps5debug-NG_v1.3.4.elf",
-      "version_hint": "1.3.4"
+      "asset_hint": "ps5debug-NG_v1.3.5.elf",
+      "version_hint": "1.3.5"
     },
     {
       "key": "github.com/plabs5/plinux5-ng",
@@ -1047,7 +1047,7 @@
       "category": "Utilities & Tools",
       "author": "quer3q",
       "asset_hint": "kraken-mount.elf",
-      "version_hint": "v0.6.3"
+      "version_hint": "v0.6.4"
     },
     {
       "key": "github.com/quer3q/ps5-dump-forge",
@@ -1057,8 +1057,8 @@
       "description": "A toolkit for working with PS5/PS4 game dumps. Cross-platform - including the PS5 itself.",
       "category": "Utilities & Tools",
       "author": "quer3q",
-      "asset_hint": "ps5-dump-forge-0.7.2-ps5.elf",
-      "version_hint": "v0.7.2"
+      "asset_hint": "ps5-dump-forge-0.7.3-ps5.elf",
+      "version_hint": "v0.7.3"
     },
     {
       "key": "github.com/ramalhoboss/browserps5",
@@ -1174,6 +1174,50 @@
       "version_hint": "v1.0.1"
     },
     {
+      "key": "github.com/theghostonline1/007-first-light-ps5",
+      "source": "https://github.com/theghostonline1/007-first-light-ps5",
+      "id": "007-first-light-ps5",
+      "name": "007-First-Light-PS5",
+      "description": "007 First Light online on a jailbroken PS5, with the whole backend inside the payload. No PC needed.",
+      "category": "Utilities & Tools",
+      "author": "theghostonline",
+      "asset_hint": "bond-server-0.4.1.elf",
+      "version_hint": "v0.4.2"
+    },
+    {
+      "key": "github.com/theghostonline1/nuvio-ps5",
+      "source": "https://github.com/theghostonline1/nuvio-ps5",
+      "id": "nuvio-ps5",
+      "name": "Nuvio-PS5",
+      "description": "Nuvio as a PS5 app, with a native 4K HDR player built for the console's own video hardware.",
+      "category": "Utilities & Tools",
+      "author": "theghostonline",
+      "asset_hint": "nuvio-ps5.elf",
+      "version_hint": "v1.9.2"
+    },
+    {
+      "key": "github.com/theghostonline1/ps5-game-updater",
+      "source": "https://github.com/theghostonline1/ps5-game-updater",
+      "id": "ps5-game-updater",
+      "name": "PS5-Game-Updater",
+      "description": "Update your installed PS5 games in a few taps, on the console. Finds the newest official update for each game and installs it, and applies a backport when an update needs a newer firmware than yours. No PC needed.",
+      "category": "Utilities & Tools",
+      "author": "theghostonline",
+      "asset_hint": "game-updater.elf",
+      "version_hint": "v1.1.2"
+    },
+    {
+      "key": "github.com/theghostonline1/ps5-lz4-compression",
+      "source": "https://github.com/theghostonline1/ps5-lz4-compression",
+      "id": "ps5-lz4-compression",
+      "name": "PS5-LZ4-Compression",
+      "description": "Shrink PS5 games on the console itself with LZ4 asset packs and .ffpfsc compression.",
+      "category": "Utilities & Tools",
+      "author": "theghostonline",
+      "asset_hint": "lz4-compression.elf",
+      "version_hint": "v1.6.6"
+    },
+    {
       "key": "github.com/tojala1998/ps5diag",
       "source": "https://github.com/tojala1998/ps5diag",
       "id": "ps5diag",
@@ -1189,11 +1233,11 @@
       "source": "https://github.com/tonitsu-oss/ytune",
       "id": "ytune",
       "name": "YTune",
-      "description": "Best way to use youtube music almost natively on your Ps5",
+      "description": "Best way to use youtube music on your Ps5",
       "category": "Utilities & Tools",
       "author": "tonitsu-oss",
       "asset_hint": "ytune-app.elf",
-      "version_hint": "v0.3.2"
+      "version_hint": "v0.3.3"
     },
     {
       "key": "github.com/tsuramatsu1/apr-emu-updater",
@@ -1305,50 +1349,6 @@
       "asset_hint": "liveshell.elf",
       "version_hint": "v1.7.0",
       "asset_pattern": "^liveshell\\.elf$"
-    },
-    {
-      "key": "theghostonline.dev/theghostonline/007-first-light-ps5",
-      "source": "https://theghostonline.dev/theghostonline/007-first-light-ps5",
-      "id": "007-first-light-ps5",
-      "name": "007-First-Light-PS5",
-      "description": "007 First Light online on a jailbroken PS5, with the whole backend inside the payload. No PC needed.",
-      "category": "Utilities & Tools",
-      "author": "theghostonline",
-      "asset_hint": "bond-server-0.4.1.elf",
-      "version_hint": "v0.4.1"
-    },
-    {
-      "key": "theghostonline.dev/theghostonline/nuvio-ps5",
-      "source": "https://theghostonline.dev/theghostonline/nuvio-ps5",
-      "id": "nuvio-ps5",
-      "name": "Nuvio-PS5",
-      "description": "Nuvio as a PS5 app, with a native 4K HDR player built for the console's own video hardware.",
-      "category": "Utilities & Tools",
-      "author": "theghostonline",
-      "asset_hint": "nuvio-ps5.elf",
-      "version_hint": "v1.9.1"
-    },
-    {
-      "key": "theghostonline.dev/theghostonline/ps5-game-updater",
-      "source": "https://theghostonline.dev/theghostonline/ps5-game-updater",
-      "id": "ps5-game-updater",
-      "name": "PS5-Game-Updater",
-      "description": "Update your installed PS5 games in a few taps, on the console. Finds the newest official update for each game and installs it, and applies a backport when an update needs a newer firmware than yours. No PC needed.",
-      "category": "Utilities & Tools",
-      "author": "theghostonline",
-      "asset_hint": "game-updater.elf",
-      "version_hint": "v1.1.2"
-    },
-    {
-      "key": "theghostonline.dev/theghostonline/ps5-lz4-compression",
-      "source": "https://theghostonline.dev/theghostonline/ps5-lz4-compression",
-      "id": "lz4-compression-for-ps5",
-      "name": "PS5-LZ4-Compression",
-      "description": "Shrink PS5 games on the console itself with LZ4 asset packs and .ffpfsc compression.",
-      "category": "Utilities & Tools",
-      "author": "theghostonline",
-      "asset_hint": "lz4-compression.elf",
-      "version_hint": "v1.6.5"
     }
   ]
 }

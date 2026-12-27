@@ -1,4 +1,21 @@
 {
+  "007-first-light-ps5-theghostonline1": {
+    "id": "007-first-light-ps5-theghostonline1",
+    "version": "v0.4.2",
+    "filename": "007-first-light-ps5-theghostonline1_v0.4.2.elf",
+    "checksum": "0bc2ba558cc7adfb2d0bd69e268c12125bacb3d2cfe9c7722e01d54da5eca60a",
+    "size": 1110032,
+    "last_update": "2026-12-27",
+    "source_asset": "bond-server-0.4.1.elf",
+    "source_direct": "https://github.com/theghostonline1/007-First-Light-PS5/releases/download/v0.4.2/bond-server-0.4.1.elf",
+    "fingerprint": {
+      "asset_id": 953376287,
+      "size": 1110032,
+      "updated_at": "2026-12-27T17:00:13Z",
+      "url": "https://github.com/theghostonline1/007-First-Light-PS5/releases/download/v0.4.2/bond-server-0.4.1.elf"
+    },
+    "prerelease": false
+  },
   "anypad-ps5": {
     "id": "anypad-ps5",
     "version": "v0.9.5-beta",
@@ -375,18 +392,18 @@
   },
   "garlic-worker": {
     "id": "garlic-worker",
-    "version": "v1.7.13",
-    "filename": "garlic-worker_v1.7.13.elf",
-    "checksum": "c3f4c3f4a29ddfa9dbb93cd6e925becfa2ee9d69ab606f790e673e7424c928a1",
-    "size": 263936,
-    "last_update": "2026-12-25",
+    "version": "v1.7.15",
+    "filename": "garlic-worker_v1.7.15.elf",
+    "checksum": "a59ec19b23f0812ff7b4b444e3206c2f1f9686ac8fb2766138f49cae4f32887a",
+    "size": 264024,
+    "last_update": "2026-12-27",
     "source_asset": "garlic-worker-ps5.elf",
-    "source_direct": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.13/garlic-worker-ps5.elf",
+    "source_direct": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.15/garlic-worker-ps5.elf",
     "fingerprint": {
-      "asset_id": 938051966,
-      "size": 263936,
-      "updated_at": "2026-12-25T02:31:18Z",
-      "url": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.13/garlic-worker-ps5.elf"
+      "asset_id": 953718367,
+      "size": 264024,
+      "updated_at": "2026-12-27T18:17:37Z",
+      "url": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.15/garlic-worker-ps5.elf"
     },
     "prerelease": false
   },
@@ -698,18 +715,18 @@
   },
   "neoenabler": {
     "id": "neoenabler",
-    "version": "v0.8.0",
-    "filename": "neoenabler_v0.8.0.elf",
-    "checksum": "1004116f467bad96c75623f1992317cc55c6196db0cd72830a3a5369fa554852",
-    "size": 324744,
-    "last_update": "2026-12-08",
+    "version": "v0.8.1",
+    "filename": "neoenabler_v0.8.1.elf",
+    "checksum": "51d4f76f591fc20866bb400f94518cf1cb09ef2f4f95fb69c96ad864c021be3d",
+    "size": 324928,
+    "last_update": "2026-12-27",
     "source_asset": "neo-manager.elf",
-    "source_direct": "https://github.com/gasb07/NeoEnabler/releases/download/v0.8.0/neo-manager.elf",
+    "source_direct": "https://github.com/gasb07/NeoEnabler/releases/download/v0.8.1/neo-manager.elf",
     "fingerprint": {
-      "asset_id": 848935814,
-      "size": 324744,
-      "updated_at": "2026-12-08T05:38:29Z",
-      "url": "https://github.com/gasb07/NeoEnabler/releases/download/v0.8.0/neo-manager.elf"
+      "asset_id": 953609689,
+      "size": 324928,
+      "updated_at": "2026-12-27T17:52:13Z",
+      "url": "https://github.com/gasb07/NeoEnabler/releases/download/v0.8.1/neo-manager.elf"
     },
     "prerelease": false
   },
@@ -744,6 +761,23 @@
       "size": 121784,
       "updated_at": "2026-12-25T02:41:54Z",
       "url": "https://github.com/earthonion/np-fake-signin/releases/download/v1.5/np-fake-signin-ps5.elf"
+    },
+    "prerelease": false
+  },
+  "nuvio-ps5-theghostonline1": {
+    "id": "nuvio-ps5-theghostonline1",
+    "version": "v1.9.2",
+    "filename": "nuvio-ps5-theghostonline1_v1.9.2.elf",
+    "checksum": "68303080b5054a6c3c4dd983c95a75ea99fac23864c76834fdcd6ad350b2f3d0",
+    "size": 58099800,
+    "last_update": "2026-12-27",
+    "source_asset": "nuvio-ps5.elf",
+    "source_direct": "https://github.com/theghostonline1/Nuvio-PS5/releases/download/v1.9.2/nuvio-ps5.elf",
+    "fingerprint": {
+      "asset_id": 953325681,
+      "size": 58099800,
+      "updated_at": "2026-12-27T16:49:12Z",
+      "url": "https://github.com/theghostonline1/Nuvio-PS5/releases/download/v1.9.2/nuvio-ps5.elf"
     },
     "prerelease": false
   },
@@ -1191,18 +1225,18 @@
   },
   "ps5-dump-forge": {
     "id": "ps5-dump-forge",
-    "version": "v0.7.2",
-    "filename": "ps5-dump-forge_v0.7.2.elf",
-    "checksum": "43a309b0bd4494b31333f827d0f9442b49ad756e2beb5dede4d25400394bff14",
-    "size": 21647144,
-    "last_update": "2026-12-23",
-    "source_asset": "ps5-dump-forge-0.7.2-ps5.elf",
-    "source_direct": "https://github.com/quer3q/ps5-dump-forge/releases/download/v0.7.2/ps5-dump-forge-0.7.2-ps5.elf",
+    "version": "v0.7.3",
+    "filename": "ps5-dump-forge_v0.7.3.elf",
+    "checksum": "a68ceb3d5f9774c907e95bea5aff601c6c438669f9ebcdf4a7f7ddb1c1e914c8",
+    "size": 21925672,
+    "last_update": "2026-12-27",
+    "source_asset": "ps5-dump-forge-0.7.3-ps5.elf",
+    "source_direct": "https://github.com/quer3q/ps5-dump-forge/releases/download/v0.7.3/ps5-dump-forge-0.7.3-ps5.elf",
     "fingerprint": {
-      "asset_id": 927206634,
-      "size": 21647144,
-      "updated_at": "2026-12-23T10:02:48Z",
-      "url": "https://github.com/quer3q/ps5-dump-forge/releases/download/v0.7.2/ps5-dump-forge-0.7.2-ps5.elf"
+      "asset_id": 952937882,
+      "size": 21925672,
+      "updated_at": "2026-12-27T15:25:16Z",
+      "url": "https://github.com/quer3q/ps5-dump-forge/releases/download/v0.7.3/ps5-dump-forge-0.7.3-ps5.elf"
     },
     "prerelease": false
   },
@@ -1308,6 +1342,23 @@
     },
     "prerelease": false
   },
+  "ps5-game-updater-theghostonline1": {
+    "id": "ps5-game-updater-theghostonline1",
+    "version": "v1.1.2",
+    "filename": "ps5-game-updater-theghostonline1_v1.1.2.elf",
+    "checksum": "3a21c41c901c29536e3e1a303861f8d4000c76957f52ea482eff8220d125759c",
+    "size": 9002008,
+    "last_update": "2026-12-12",
+    "source_asset": "game-updater.elf",
+    "source_direct": "https://github.com/theghostonline1/PS5-Game-Updater/releases/download/v1.1.2/game-updater.elf",
+    "fingerprint": {
+      "asset_id": 869315676,
+      "size": 9002008,
+      "updated_at": "2026-12-12T08:47:40Z",
+      "url": "https://github.com/theghostonline1/PS5-Game-Updater/releases/download/v1.1.2/game-updater.elf"
+    },
+    "prerelease": false
+  },
   "ps5-homeassistant": {
     "id": "ps5-homeassistant",
     "version": "v0.3.0",
@@ -1356,6 +1407,23 @@
       "size": 1836288,
       "updated_at": "2026-12-10T14:34:17Z",
       "url": "https://github.com/Edigax/PS5-LiteJB/releases/download/v1.0.3/PS5_LiteJB_v1.0.3.elf"
+    },
+    "prerelease": false
+  },
+  "ps5-lz4-compression": {
+    "id": "ps5-lz4-compression",
+    "version": "v1.6.6",
+    "filename": "ps5-lz4-compression_v1.6.6.elf",
+    "checksum": "d4c19c5711b996d1901b72714b8026dbd57c3538e346655289cfb6fd7ddfca1e",
+    "size": 2078448,
+    "last_update": "2026-12-27",
+    "source_asset": "lz4-compression.elf",
+    "source_direct": "https://github.com/theghostonline1/PS5-LZ4-Compression/releases/download/v1.6.6/lz4-compression.elf",
+    "fingerprint": {
+      "asset_id": 953300788,
+      "size": 2078448,
+      "updated_at": "2026-12-27T16:43:42Z",
+      "url": "https://github.com/theghostonline1/PS5-LZ4-Compression/releases/download/v1.6.6/lz4-compression.elf"
     },
     "prerelease": false
   },
@@ -1565,18 +1633,18 @@
   },
   "ps5debug-ng": {
     "id": "ps5debug-ng",
-    "version": "1.3.4",
-    "filename": "ps5debug-ng_1.3.4.elf",
-    "checksum": "befc55b6209ebb3b51b820fe251a6ac6f7fb60f93ec20b3bda9c63a2b37cdc9d",
+    "version": "1.3.5",
+    "filename": "ps5debug-ng_1.3.5.elf",
+    "checksum": "a71392faca9a02439973f82daac72180f22a1bae1054b6f3d8dae81af22bddf1",
     "size": 4076072,
-    "last_update": "2026-12-25",
-    "source_asset": "ps5debug-NG_v1.3.4.elf",
-    "source_direct": "https://github.com/Pharaoh2k/ps5debug-NG/releases/download/1.3.4/ps5debug-NG_v1.3.4.elf",
+    "last_update": "2026-12-27",
+    "source_asset": "ps5debug-NG_v1.3.5.elf",
+    "source_direct": "https://github.com/Pharaoh2k/ps5debug-NG/releases/download/1.3.5/ps5debug-NG_v1.3.5.elf",
     "fingerprint": {
-      "asset_id": 941096179,
+      "asset_id": 953154272,
       "size": 4076072,
-      "updated_at": "2026-12-25T14:40:22Z",
-      "url": "https://github.com/Pharaoh2k/ps5debug-NG/releases/download/1.3.4/ps5debug-NG_v1.3.4.elf"
+      "updated_at": "2026-12-27T16:12:47Z",
+      "url": "https://github.com/Pharaoh2k/ps5debug-NG/releases/download/1.3.5/ps5debug-NG_v1.3.5.elf"
     },
     "prerelease": false
   },
@@ -1633,18 +1701,18 @@
   },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v14.0.11",
-    "filename": "ps5upload_v14.0.11.elf",
-    "checksum": "f063c1cc27828f96709243bce369d3c1544353b52f1ad978627dd5fe48f42faa",
-    "size": 12708880,
+    "version": "v14.0.12",
+    "filename": "ps5upload_v14.0.12.elf",
+    "checksum": "34c3b4b24d40cd1c860e084beec76d2823a8bd8798f58f95ce3eeb631661931b",
+    "size": 12709416,
     "last_update": "2026-12-27",
-    "source_asset": "ps5upload-14.0.11.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.11/ps5upload-14.0.11.elf",
+    "source_asset": "ps5upload-14.0.12.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.12/ps5upload-14.0.12.elf",
     "fingerprint": {
-      "asset_id": 952255401,
-      "size": 12708880,
-      "updated_at": "2026-12-27T12:56:07Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.11/ps5upload-14.0.11.elf"
+      "asset_id": 953520434,
+      "size": 12709416,
+      "updated_at": "2026-12-27T17:32:02Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.12/ps5upload-14.0.12.elf"
     },
     "prerelease": false
   },
@@ -1991,18 +2059,18 @@
   },
   "ytune": {
     "id": "ytune",
-    "version": "v0.3.2",
-    "filename": "ytune_v0.3.2.elf",
+    "version": "v0.3.3",
+    "filename": "ytune_v0.3.3.elf",
     "checksum": "c901c58d0c9e8e3e403ce3439af546969589b1afb9e26a7dd0f351ec6a026064",
     "size": 111344,
     "last_update": "2026-12-27",
     "source_asset": "ytune-app.elf",
-    "source_direct": "https://github.com/Tonitsu-oss/YTune/releases/download/v0.3.2/ytune-app.elf",
+    "source_direct": "https://github.com/Tonitsu-oss/YTune/releases/download/v0.3.3/ytune-app.elf",
     "fingerprint": {
-      "asset_id": 952173847,
+      "asset_id": 952920838,
       "size": 111344,
-      "updated_at": "2026-12-27T12:37:15Z",
-      "url": "https://github.com/Tonitsu-oss/YTune/releases/download/v0.3.2/ytune-app.elf"
+      "updated_at": "2026-12-27T15:21:13Z",
+      "url": "https://github.com/Tonitsu-oss/YTune/releases/download/v0.3.3/ytune-app.elf"
     },
     "prerelease": false
   },
