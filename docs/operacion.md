@@ -1,4 +1,4 @@
-# Fallos, avisos e iconos
+# Operación del mirror
 
 ## Payloads que fallan
 
@@ -38,10 +38,10 @@ Los commits del mirror llevan `[skip ci]`. Un push hecho con clave de despliegue
 
 Para crear la clave, o sustituirla por otra:
 
-1. Genere el par de claves mediante el comando `ssh-keygen -t ed25519 -C mirror -f mirror-key` y pulse Intro dos veces para dejarla sin contraseña.
-2. Añada el contenido de `mirror-key.pub` en [Deploy keys](https://github.com/dsancalm/ps5-payloads-mirror/settings/keys/new), con «Allow write access» marcado.
-3. Guarde el contenido de `mirror-key` en un [secreto de Actions](https://github.com/dsancalm/ps5-payloads-mirror/settings/secrets/actions) con el nombre `MIRROR_DEPLOY_KEY`.
-4. Borre los dos ficheros de su equipo y, si había una clave anterior, elimínela de [Deploy keys](https://github.com/dsancalm/ps5-payloads-mirror/settings/keys).
+1. Genera el par de claves mediante el comando `ssh-keygen -t ed25519 -C mirror -f mirror-key` y pulsa Intro dos veces para dejarla sin contraseña.
+2. Añade el contenido de `mirror-key.pub` en [Deploy keys](https://github.com/dsancalm/ps5-payloads-mirror/settings/keys/new), con «Allow write access» marcado.
+3. Guarda el contenido de `mirror-key` en un [secreto de Actions](https://github.com/dsancalm/ps5-payloads-mirror/settings/secrets/actions) con el nombre `MIRROR_DEPLOY_KEY`.
+4. Borra los dos ficheros de tu equipo y, si había una clave anterior, elimínala de [Deploy keys](https://github.com/dsancalm/ps5-payloads-mirror/settings/keys).
 
 La regla que proteja `main` debe incluir «Deploy keys» en su lista de excepciones (Bypass list). La excepción vale para todas las claves de despliegue con escritura del repositorio, por lo que conviene que esta sea la única.
 

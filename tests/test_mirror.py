@@ -1943,6 +1943,17 @@ class CommitGeneratedTests(unittest.TestCase):
         self.assertEqual(author, next_release.BOT)  # si no, sus commits contarían para la versión
         self.assertIn("[skip ci]", body)  # si no, cada publicación lanzaría release.yml
 
+        # Si main renombra un README mientras corre, no se publica: la copia vieja desharía el cambio.
+        self.run_in(human, "git", "pull", "-q", "origin", "main")
+        self.run_in(human, "git", "mv", "README.en.md", "README.fr.md")
+        self.run_in(human, "git", "-c", "user.name=h", "-c", "user.email=h@x", "commit", "-qm", "renombra")
+        self.run_in(human, "git", "push", "-q", "origin", "main")
+        (runner / "mirror-health.json").write_text(json.dumps(health | {"last_check": "2100-01-01T00:00:00+00:00"}))
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.run_in(runner, "bash", "scripts/commit-generated.sh", "Actualiza")
+        self.run_in(human, "git", "pull", "-q", "origin", "main")
+        self.assertFalse((human / "README.en.md").exists())
+
 
 if __name__ == "__main__":
     unittest.main()
