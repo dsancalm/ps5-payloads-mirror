@@ -1,6 +1,6 @@
 pillow==13.0.0  # solo para el paso icons (reducir imágenes)
 jsonschema==4.26.0  # solo para el paso validate (payloads.json contra su esquema)
-# Las que arrastra jsonschema, fijadas también: mirror.yml las instala con permiso de escritura en el repo.
+# Dependencias de jsonschema, también fijadas porque mirror.yml las instala con permiso de escritura en el repo.
 attrs==26.1.0
 jsonschema-specifications==2025.9.1
 referencing==0.37.0

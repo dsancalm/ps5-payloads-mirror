@@ -2,7 +2,7 @@ name: Mirror cada 6 horas
 
 on:
   schedule:
-    - cron: '23 */6 * * *' # 00:23, 06:23, 12:23 y 18:23 UTC; lejos del minuto 0, en el que se acumulan las colas
+    - cron: '23 */6 * * *' # 00:23, 06:23, 12:23 y 18:23 UTC; se evita el minuto 0, en el que se acumulan las colas
   workflow_dispatch:
   push:
     branches: [main]
@@ -40,7 +40,7 @@ jobs:
           python-version: '3.12'
 
       - name: Dependencias
-        # Solo las fijadas en requirements.txt: este job puede escribir en el repo.
+        # Solo las fijadas en requirements.txt, porque este job puede escribir en el repo.
         run: pip install -r requirements.txt
 
       - name: Tests
@@ -72,7 +72,7 @@ jobs:
         run: python scripts/mirror.py sync --publish
 
       - name: 3. prune (borrar ficheros obsoletos)
-        # Antes del commit, para que retired.json vaya con payloads.json. Sin if: si sync falla, no corre.
+        # Antes del commit, para que retired.json se publique con payloads.json. Sin if: si sync falla, no se ejecuta.
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/mirror.py prune --apply
@@ -86,7 +86,7 @@ jobs:
         run: python scripts/mirror.py licenses --issues
 
       - name: 4. render y commit
-        # Publica lo que dejó sync aunque fallara (el job sigue en rojo).
+        # Publica el resultado de sync aunque haya fallado (el job sigue en rojo).
         if: always() && steps.sync.outcome != 'skipped'
         env:
           SYNC_OUTCOME: ${{ steps.sync.outcome }}

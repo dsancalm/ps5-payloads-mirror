@@ -25,7 +25,7 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 20
-    # Hoy no agrupa: Dependabot no sabe comparar los rev con «v» (v6.0.0) y abre un PR por hook.
+    # Por ahora no agrupa: Dependabot no compara los rev con «v» (v6.0.0) y abre un PR por hook.
     groups:
       minor-and-patch:
         update-types: [minor, patch]

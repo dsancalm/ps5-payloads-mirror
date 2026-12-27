@@ -1,24 +1,24 @@
 # Correcciones por fuente. La clave es host/owner/repo en minúsculas.
-# Si un repo da más de un payload, cada uno de los demás lleva host/owner/repo#variante
+# Si un repo ofrece más de un payload, cada uno de los demás lleva host/owner/repo#variante
 # (la misma #variante que en additional.json) y su propio asset_pattern.
-# Para dejar de publicar una variante, ponle skip = true: no basta con borrarla.
+# Para dejar de publicar una variante es necesario indicar skip = true; no basta con borrarla.
 # Campos admitidos:
 #   skip = true            no se publica; `reason` explica por qué
 #   asset_pattern          regex (sin distinguir mayúsculas) para elegir el fichero de la release
 #   extract_file           fichero a extraer cuando la release es un ZIP
 #   include_prereleases    true = seguir también las pre-releases
-#   name, description, category       sustituyen a lo que digan los repos de origen
-#   id                     id para Payload Manager; solo vale para una fuente nueva:
-#                          un id ya publicado no cambia nunca (favoritos y autoload van por él)
+#   name, description, category       sustituyen a los valores de los repos de origen
+#   id                     id para Payload Manager; solo se aplica a una fuente nueva:
+#                          un id ya publicado no cambia nunca (los favoritos y el autoload dependen de él)
 #   (sin skip, una corrección solo se aplica si algún origen o additional.json lista el repo:
-#   no da de alta nada por sí misma. Al quitar una corrección, sus campos vuelven a lo que
-#   digan los orígenes; al quitar un skip de un repo que ya no lista nadie, el repo sale del catálogo)
-#   icon                   URL de la imagen del icono (vale la de la página `blob` de GitHub);
+#   no da de alta nada por sí misma. Al quitar una corrección, sus campos recuperan los valores
+#   de los orígenes; al quitar un skip de un repo que ya no lista nadie, el repo sale del catálogo)
+#   icon                   URL de la imagen del icono (se admite la de la página `blob` de GitHub);
 #                          gana al icono del original y al que se encuentre en el repo.
 #                          `icon = false` deja el payload sin icono.
-#   license                identificador SPDX, si GitHub o Gitea no dan con la licencia del repo
-#                          pero su autor la dice en otro sitio; gana a la que detecten y vale
-#                          para todas las variantes del repo
+#   license                identificador SPDX, si GitHub o Gitea no detectan la licencia del repo
+#                          pero su autor la indica en otro sitio; gana a la que detecten y se
+#                          aplica a todas las variantes del repo
 
 
 # Excepciones a «solo releases estables»: el autor solo publica pre-releases y
@@ -26,7 +26,7 @@
 ["github.com/plabs5/plinux5-ng"]
 include_prereleases = true
 
-# La API de Codeberg no da la licencia; la pone el README del repo.
+# La API de Codeberg no proporciona la licencia; se indica en el README del repo.
 ["codeberg.org/elmonomalva0/any-pad-ps5"]
 license = "GPL-3.0-or-later"
 
@@ -123,8 +123,8 @@ description = "An experimental all-in-one PS5 homebrew environment."
 ["github.com/mounirhero/ps-play"]
 description = "An all-in-one media hub for jailbroken PS5: DLNA, Stremio, IPTV/Live TV and USB playback."
 
-# Los catálogos de origen dejan estos payloads en «Utilities & Tools» aunque
-# encajan en otra de sus categorías.
+# Los catálogos de origen clasifican estos payloads en «Utilities & Tools», aunque
+# corresponden a otra de sus categorías.
 ["github.com/knutwurst/ps5-patchdl"]
 category = "Game Patches"
 

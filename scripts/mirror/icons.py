@@ -24,7 +24,7 @@ ICON_PREFIXES = ("data:image/png;base64,", "data:image/jpeg;base64,", "data:imag
 ICON_MAX_CHARS = 12288
 ICON_SIZES = (128, 96, 64)
 ICON_MIN_SIDE = 64  # en la búsqueda automática: menos es un favicon, no un icono
-ICON_MAX_SIDE = 4096  # un logo mayor que esto es una foto o algo peor; no se descomprime
+ICON_MAX_SIDE = 4096  # una imagen mayor no se considera un logo y no se descomprime
 ICON_MAX_SOURCE = 5 * 1024 * 1024
 GIT_TIMEOUT = 45  # un repo congelado no debe ocupar el workflow entero
 ICON_RECHECK_DAYS = 7  # cada cuánto se vuelve a mirar el repo de un payload
@@ -322,7 +322,7 @@ class IconResolver:
             )
         # Un icono del repo que ya no está en icons.json (la fuente no se publicó) se
         # vuelve a buscar aunque sea pronto, como mucho una vez al día; entre tanto se
-        # deja como está (si se publica antes, build_outputs le pone el de categoría).
+        # deja como está (si se publica antes, build_outputs le asigna el de categoría).
         auto = bool(old) and old.get("origin") == "auto"
         last = self.checks.get(key)
         recent = last and (self.today - datetime.fromisoformat(last).date()).days < ICON_RECHECK_DAYS
@@ -330,7 +330,7 @@ class IconResolver:
             if auto and (old.get("key") in self.store or last == self.today.isoformat()):
                 return old
             if not auto:
-                # El de categoría se rehace siempre: así sigue al dibujo y a la categoría actuales.
+                # El de categoría se regenera siempre, para que corresponda al dibujo y a la categoría actuales.
                 return self.fallback(slot)
         try:
             found = self._search_repo(util.repo_key(key), old)
@@ -397,7 +397,7 @@ def icons(paths: Paths, http: Http, open_repo=GitRepo) -> dict:
     catalog = util.read_json(paths.catalog, None)
     if not catalog:
         raise SystemExit("falta sources/catalog.json: ejecuta antes `discover`")
-    import PIL  # noqa: F401 - sin Pillow se para aquí y no a mitad de la búsqueda
+    import PIL  # noqa: F401 - sin Pillow se detiene aquí y no a mitad de la búsqueda
 
     state = util.read_json(paths.icon_state, {})
     checks = util.read_json(paths.icon_checks, {})
@@ -408,7 +408,7 @@ def icons(paths: Paths, http: Http, open_repo=GitRepo) -> dict:
         old = state.get(key)
         try:
             entry = resolver.resolve(slot, old)
-        except Exception as err:  # noqa: BLE001 - un repo caído no para el resto
+        except Exception as err:  # noqa: BLE001 - un repo caído no detiene el resto
             util.log(f"::warning::{key}: icono no actualizado ({err})")
             keep = old and old.get("origin") != "fallback" and old.get("key") in store
             entry = old if keep else resolver.fallback(slot)

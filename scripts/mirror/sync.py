@@ -18,7 +18,7 @@ from .paths import FAILURE_WARN_THRESHOLD, MAX_DOWNLOAD, PAYLOAD_EXTS, SYNC_WORK
 MAX_ZIP_MEMBERS = 10_000
 MAX_ZIP_RATIO = 1000  # descomprimido/comprimido: más es una zip bomb
 MAX_ZIP_TOTAL = 2 * MAX_DOWNLOAD  # descomprimido total máximo de un ZIP
-MAX_RELEASE_PAGES = 10  # un origen que ignora `page` no debe dejar el sync en bucle
+MAX_RELEASE_PAGES = 10  # evita un bucle si un origen ignora `page`
 PAGE_SIZE = 30
 
 
@@ -56,7 +56,7 @@ def release_date(rel: dict) -> str:
 
 def release_version(rel: dict) -> str:
     """La etiqueta de la release, salvo que sea un número de build largo como
-    `48007192576`, que no dice nada a quien lo lee: entonces su fecha (AAAA.MM.DD)."""
+    `48007192576`, que no aporta información al lector; en ese caso, su fecha (AAAA.MM.DD)."""
     tag = (rel.get("tag_name") or "").strip()
     date = release_date(rel).replace("-", ".")
     if BUILD_NUMBER_TAG.match(tag) and date:
@@ -261,7 +261,7 @@ def _sync_slot(
     try:
         status, record, reason = sync_one(slot, old, http, release, paths, publish, duplicate_of)
         transient = False
-    except Exception as err:  # noqa: BLE001 - un payload roto no para el resto
+    except Exception as err:  # noqa: BLE001 - un payload con errores no detiene el resto
         status, record, reason = "failed", None, str(err)
         # 0 = sin respuesta (red caída, timeout)
         transient = isinstance(err, HttpError) and (err.rate_limited() or err.status in (0,) + RETRYABLE)
@@ -270,7 +270,7 @@ def _sync_slot(
 
 
 def _update_failure_state(paths: Paths, catalog: dict, results: list[dict], issues) -> None:
-    """Los errores transitorios (rate limit, red, 5xx) no cuentan ni borran: no dicen nada de la fuente.
+    """Los errores transitorios (rate limit, red, 5xx) no cuentan ni borran, porque no indican nada sobre la fuente.
     Una issue por racha; si no se pudo abrir, se reintenta en la siguiente ejecución."""
     failures = util.read_json(paths.failure_state, {})
     shown = {s["id"] for s in published.select(catalog["sources"], util.read_json(paths.state, {})).slots}
@@ -286,7 +286,7 @@ def _update_failure_state(paths: Paths, catalog: dict, results: list[dict], issu
         entry["failures"] += 1
         entry["last_failure"] = now
         entry["last_error"] = result["reason"]
-    # Fuera las que ya no están en el catálogo o están excluidas a mano.
+    # Se descartan las que ya no están en el catálogo o están excluidas a mano.
     active = {k for k, s in by_id.items() if s.get("status") == "active"}
     failures = {k: v for k, v in failures.items() if k in active}
     for slot_id, entry in sorted(failures.items()):
@@ -311,13 +311,13 @@ def _update_failure_state(paths: Paths, catalog: dict, results: list[dict], issu
 
 def _upload_missing(catalog, state, http, release, paths, active, duplicate_of, collect) -> None:
     """Nada se publica sin su fichero en la Release: un duplicado que deja de serlo se sube aquí y, si no
-    se puede y no estaba publicado, se olvida su copia hasta la siguiente ejecución."""
+    se puede y no estaba publicado, se descarta su copia hasta la siguiente ejecución."""
     synced = {s["id"] for s in active}
     previous = util.read_json(paths.payloads, None)
-    # Sin payloads.json anterior no se sabe qué estaba publicado: no se olvida nada.
+    # Sin payloads.json anterior no se sabe qué estaba publicado y no se descarta nada.
     already = None if previous is None else {p.get("id") for p in previous.get("payloads", [])}
     seen: set[str] = set()
-    while True:  # olvidar un duplicado puede hacer que se publique otro del mismo grupo
+    while True:  # descartar un duplicado puede hacer que se publique otro del mismo grupo
         pending = [
             s
             for s in published.select(catalog["sources"], state).slots

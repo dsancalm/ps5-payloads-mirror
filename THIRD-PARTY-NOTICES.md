@@ -7,9 +7,9 @@ Los iconos de categoría que el paso `icons` genera para los payloads sin logo p
 (paquete `lucide-static` 1.93.0): wrench, lock-keyhole-open, gauge, folder-open, network,
 gamepad-2, rocket, puzzle y activity.
 
-Abajo va el `LICENSE` del paquete, copiado tal cual. Además de la licencia ISC trae la MIT de
-Feather, que solo cubre los iconos de Lucide que salen de Feather (los de su lista). Ninguno de
-los nueve que usamos está en esa lista.
+A continuación se reproduce el `LICENSE` del paquete. Además de la licencia ISC, incluye la MIT de
+Feather, que solo cubre los iconos de Lucide derivados de Feather (los de su lista). Ninguno de
+los nueve que se utilizan aquí está en esa lista.
 
 ```
 ISC License
@@ -61,7 +61,8 @@ SOFTWARE.
 
 `scripts/commit-generated.sh` está adaptado de
 [lucaszhongsj/ps5-payloads-atlas](https://github.com/lucaszhongsj/ps5-payloads-atlas), con licencia MIT.
-Entró en este repo el 10-12-2026, sin apuntar de qué versión o commit salía. Su aviso:
+Se incorporó a este repo el 10-12-2026, sin anotar de qué versión o commit procedía. Su aviso de
+licencia es el siguiente:
 
 ```
 MIT License
@@ -89,24 +90,24 @@ SOFTWARE.
 
 ## Payloads y logos de cada proyecto
 
-Los binarios de la Release `payloads-mirror` y los logos incrustados en `icons.json` son de sus
-autores y mantienen la licencia de su proyecto. La MIT de este repo no los cubre.
+Los binarios de la Release `payloads-mirror` y los logos incrustados en `icons.json` pertenecen
+a sus autores y mantienen la licencia de su proyecto. La MIT de este repo no los cubre.
 
-La tabla la rehace el mirror en cada ejecución. La licencia es la que detecta la API de GitHub o de
-Gitea en el repo de cada payload, con su identificador [SPDX](https://spdx.org/licenses/), y vale
-también para su logo:
+El mirror regenera la tabla en cada ejecución. La licencia es la que detecta la API de GitHub o de
+Gitea en el repo de cada payload, con su identificador [SPDX](https://spdx.org/licenses/), y se
+aplica también a su logo. Puede tomar además los siguientes valores:
 
-- «Sin licencia»: no hay fichero de licencia en el repo. Puede que el autor la ponga en otro sitio,
+- «Sin licencia»: no hay fichero de licencia en el repo. Puede que el autor la indique en otro sitio,
   por ejemplo en su README.
-- «Desconocida»: hay licencia pero no se reconoce, la API de ese servidor no aclara cuál es o el repo
+- «Desconocida»: hay licencia pero no se reconoce, la API de ese servidor no indica cuál es o el repo
   ya no existe.
-- «Sin comprobar»: todavía no se ha podido mirar.
+- «Sin comprobar»: todavía no se ha podido consultar.
 
-Que un payload no tenga licencia clara no lo saca del mirror: se avisa con una issue y se decide a
-mano.
+Los payloads sin una licencia clara no se retiran del mirror: se avisa mediante una issue y la
+decisión se toma a mano.
 
-La columna «Logo» dice de dónde sale cada icono: del repo del payload, del mirror original de
-[itsPLK](https://github.com/itsPLK/ps5-payloads-mirror) o de una URL puesta en
+La columna «Logo» indica la procedencia de cada icono: del repo del payload, del mirror original de
+[itsPLK](https://github.com/itsPLK/ps5-payloads-mirror) o de una URL indicada en
 `sources/manual/overrides.toml`. «Dibujo propio» es el de su categoría, con glifos de Lucide.
 
 <!-- LICENSES_START -->
@@ -236,4 +237,4 @@ La columna «Logo» dice de dónde sale cada icono: del repo del payload, del mi
 | [zsshd](https://github.com/jinxcase000/zsshd/releases) | `v0.8.1` | jinxcase000 | MIT | dibujo propio |
 <!-- LICENSES_END -->
 
-Si eres autor y quieres que se retire algo, abre una issue.
+Los autores que quieran que se retire algún contenido pueden solicitarlo mediante una issue.

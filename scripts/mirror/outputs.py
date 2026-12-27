@@ -56,8 +56,8 @@ def build_outputs(paths: Paths) -> dict:
         entry = icon_state.get(slot["key"])
         icon = entry and entry.get("key")
         if entry and icon not in store:
-            # Su logo se cayó de icons.json al no publicarse antes; hasta que `icons`
-            # lo vuelva a sacar de su repo, va el de su categoría.
+            # Su logo ya no está en icons.json porque no se publicó antes; hasta que `icons`
+            # lo vuelva a obtener de su repo, se utiliza el de su categoría.
             icon = store.add(category_fallback_icon(item["category"]))
         if icon:
             item["icon_key"] = icon
@@ -145,7 +145,7 @@ def license_table(paths: Paths, items: list[dict]) -> str:
         found = state.get(util.source_key(item["source"]), {}).get("license")
         unclear += found is None or found in LABELS
         icon = icon_state.get(keys.get(item["id"]), {})
-        # Si no coincide, build_outputs ha puesto el de su categoría.
+        # Si no coincide, build_outputs ha asignado el de su categoría.
         origin = icon.get("origin") if icon.get("key") == item.get("icon_key") else "fallback"
         rows.append(
             f"| [{util.cell(item['name'], 60)}]({item['source']}) | `{util.cell(item['version'], 40)}` | "
