@@ -35,6 +35,21 @@
       "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0"
     },
     {
+      "id": "ps5-spotify-card",
+      "name": "ps5-spotify-card",
+      "filename": "ps5-spotify-card_v0.6.1.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-spotify-card_v0.6.1.elf",
+      "source": "https://github.com/maksio2019/ps5-spotify-card/releases",
+      "source_direct": "https://github.com/Maksio2019/ps5-spotify-card/releases/download/v0.6.1/spotify-card.elf",
+      "description": "Spotify in the PS5's own music card on jailbroken consoles, no PSN needed",
+      "version": "v0.6.1",
+      "last_update": "2026-12-28",
+      "category": "Utilities & Tools",
+      "checksum": "5add39882a44af389c73dee564af7b2d64dc18105773e3c931c380020bbe713c",
+      "author": "maksio2019",
+      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+    },
+    {
       "id": "ps5-patchdl",
       "name": "ps5-patchdl",
       "filename": "ps5-patchdl_v0.3.20.elf",
@@ -138,21 +153,6 @@
       "checksum": "a71392faca9a02439973f82daac72180f22a1bae1054b6f3d8dae81af22bddf1",
       "author": "pharaoh2k",
       "icon_key": "3b36ccc3ede9cf0aed3baea3cddc67d1df892ce9ef5a14104e275ef920270dd1"
-    },
-    {
-      "id": "ps5-spotify-card",
-      "name": "ps5-spotify-card",
-      "filename": "ps5-spotify-card_v0.5.0.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-spotify-card_v0.5.0.elf",
-      "source": "https://github.com/maksio2019/ps5-spotify-card/releases",
-      "source_direct": "https://github.com/Maksio2019/ps5-spotify-card/releases/download/v0.5.0/spotify-card.elf",
-      "description": "Spotify in the PS5's own music card on jailbroken consoles, no PSN needed",
-      "version": "v0.5.0",
-      "last_update": "2026-12-27",
-      "category": "Utilities & Tools",
-      "checksum": "d941d1b5a50a7594958a1d3a70c17276a8eac2951b58d54d6f2cd1a4b8b5ca7e",
-      "author": "maksio2019",
-      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
     },
     {
       "id": "ps5-lz4-compression",
