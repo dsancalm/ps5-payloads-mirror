@@ -132,10 +132,23 @@ description = "An experimental all-in-one PS5 homebrew environment."
 ["github.com/mounirhero/ps-play"]
 description = "An all-in-one media hub for jailbroken PS5: DLNA, Stremio, IPTV/Live TV and USB playback."
 
+# atlas no da descripción de la primera y da en chino la de la segunda.
+["github.com/vyouweiyou/vicehud-native"]
+description = "Subtitle and HUD enhancement plugin for GTA VI on PS5."
+
+["github.com/a872617/vicehud-native"]
+description = "Modified build of vyouweiyou's ViceHUD-Native: GTA VI subtitles and HUD."
+
 # Los catálogos de origen clasifican estos payloads en «Utilities & Tools», aunque
 # corresponden a otra de sus categorías.
 ["github.com/knutwurst/ps5-patchdl"]
 category = "Game Patches"
+
+["github.com/theghostonline1/ps5-game-updater"]
+category = "Game Patches"
+
+["github.com/edigax/ps5-litejb"]
+category = "Loaders"
 
 ["github.com/x-f1reball-x/elf-launcher"]
 category = "Loaders"
