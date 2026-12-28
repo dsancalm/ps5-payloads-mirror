@@ -138,7 +138,7 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 | [ftpsrv](https://github.com/ps5-payload-dev/ftpsrv/releases) | `v0.23` | ps5-payload-dev | GPL-3.0 | del mirror original |
 | [ftpsrv-drakmor](https://github.com/drakmor/ftpsrv/releases) | `1.16.1-ng` | drakmor | GPL-3.0 | del mirror original |
 | [ftpsrv-streamextract](https://github.com/ruinelson/ftpsrv-streamextract/releases) | `1.0.1` | RuiNelson | GPL-3.0 | dibujo propio |
-| [garlic-savemgr](https://github.com/earthonion/garlic-savemgr/releases) | `v2.0.8-sdk-src` | earthonion | GPL-3.0 | del mirror original |
+| [garlic-savemgr](https://github.com/earthonion/garlic-savemgr/releases) | `v2.0.12` | earthonion | GPL-3.0 | del mirror original |
 | [garlic-worker](https://github.com/earthonion/garlic-worker/releases) | `v1.7.15` | earthonion | GPL-3.0 | dibujo propio |
 | [gdbsrv](https://github.com/ps5-payload-dev/gdbsrv/releases) | `v0.9` | ps5-payload-dev | GPL-3.0 | dibujo propio |
 | [gta6-voice-loader](https://github.com/mixiaodiao/gta6-voice-loader/releases) | `v0.9.26.1214.2` | mixiaodiao | GPL-3.0 | dibujo propio |
@@ -195,7 +195,7 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 | [PS5-Game-Compressor](https://github.com/gcoding97/ps5-game-compressor/releases) | `v1.1.1` | gcoding97 | Sin licencia | de su repo |
 | [PS5-Game-Updater](https://github.com/theghostonline1/ps5-game-updater/releases) | `v1.1.2` | theghostonline | GPL-3.0 | de su repo |
 | [ps5-homeassistant](https://github.com/Marice/ps5-homeassistant/releases) | `v0.3.0` | marice | GPL-3.0 | del mirror original |
-| [ps5-linux-loader](https://github.com/ps5-linux/ps5-linux-loader/releases) | `v2.5` | ps5-linux | GPL-3.0 | del mirror original |
+| [ps5-linux-loader](https://github.com/ps5-linux/ps5-linux-loader/releases) | `v2.6` | ps5-linux | GPL-3.0 | del mirror original |
 | [PS5-LiteJB](https://github.com/edigax/ps5-litejb/releases) | `v1.0.3` | edigax | GPL-3.0 | de su repo |
 | [PS5-LZ4-Compression](https://github.com/theghostonline1/ps5-lz4-compression/releases) | `v1.6.6` | theghostonline | GPL-3.0 | de su repo |
 | [ps5-patchdl](https://github.com/knutwurst/ps5-patchdl/releases) | `v0.3.19` | knutwurst | GPL-3.0 | de su repo |
@@ -215,11 +215,11 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 | [PS5Diag](https://github.com/tojala1998/ps5diag/releases) | `v1.0.1` | tojala1998 | MIT | dibujo propio |
 | [PS5HomeScreenManager](https://github.com/lazyboy6791/ps5homescreenmanager/releases) | `v2.5` | lazyboy6791 | GPL-3.0 | de su repo |
 | [PS5Save](https://github.com/heni0xyz/PS5Save/releases) | `v4` | heni0xyz | GPL-3.0 | del mirror original |
-| [ps5upload](https://github.com/phantomptr/ps5upload/releases) | `v14.0.12` | phantomptr | GPL-3.0 | del mirror original |
+| [ps5upload](https://github.com/phantomptr/ps5upload/releases) | `v14.0.14` | phantomptr | GPL-3.0 | del mirror original |
 | [psstats](https://github.com/chongchonghaoman/psstats/releases) | `v0.3.1-rc8` | chongchonghaoman | MIT | de su repo |
 | [PSWloader](https://github.com/mr-Native/PSWloader/releases) | `v1.4.22` | mr-native | Desconocida | del mirror original |
 | [rdr2-60fps-runtime-patcher](https://github.com/armanate/rdr2-60fps-runtime-patcher/releases) | `v2.0` | armanate | Desconocida | dibujo propio |
-| [RecompStore](https://github.com/elripalda/recompstore/releases) | `v4.0.2` | elripalda | GPL-3.0 | de su repo |
+| [RecompStore](https://github.com/elripalda/recompstore/releases) | `v4.0.3` | elripalda | GPL-3.0 | de su repo |
 | [ShadowMountPlus](https://github.com/drakmor/ShadowMountPlus/releases) | `1.17beta13b` | drakmor | GPL-3.0 | del mirror original |
 | [ShadowRipper](https://github.com/muhammad939/shadowripper/releases) | `v1.0.3` | Muhammad939 | Apache-2.0 | dibujo propio |
 | [shsrv](https://github.com/ps5-payload-dev/shsrv/releases) | `v0.20` | ps5-payload-dev | GPL-3.0 | del mirror original |

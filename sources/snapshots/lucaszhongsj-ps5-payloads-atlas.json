@@ -220,7 +220,7 @@
       "category": "Utilities & Tools",
       "author": "earthonion",
       "asset_hint": "garlic-savemgr.elf",
-      "version_hint": "v2.0.8-sdk-src"
+      "version_hint": "v2.0.12"
     },
     {
       "key": "github.com/earthonion/garlic-worker",
@@ -315,7 +315,7 @@
       "category": "Utilities & Tools",
       "author": "elripalda",
       "asset_hint": "RecompStore-Installer.elf",
-      "version_hint": "v4.0.2"
+      "version_hint": "v4.0.3"
     },
     {
       "key": "github.com/epinorr/y2jb-update-blocker",
@@ -934,8 +934,8 @@
       "description": "Send games, apps and homebrew to a jailbroken PS5, and manage the console from your computer, phone or browser.",
       "category": "Networking & Servers",
       "author": "phantomptr",
-      "asset_hint": "ps5upload-14.0.12.elf",
-      "version_hint": "v14.0.12"
+      "asset_hint": "ps5upload-14.0.14.elf",
+      "version_hint": "v14.0.14"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -969,7 +969,7 @@
       "category": "Loaders",
       "author": "ps5-linux",
       "asset_hint": "ps5-linux-loader.elf",
-      "version_hint": "v2.5"
+      "version_hint": "v2.6"
     },
     {
       "key": "github.com/ps5-payload-dev/elfldr",

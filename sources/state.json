@@ -375,18 +375,18 @@
   },
   "garlic-savemgr": {
     "id": "garlic-savemgr",
-    "version": "v2.0.8-sdk-src",
-    "filename": "garlic-savemgr_v2.0.8-sdk-src.elf",
-    "checksum": "40fc6f798d6d0bd40901ddf65e000d697b3955082b5b9258abf38fc5b93e65f2",
-    "size": 1885080,
-    "last_update": "2026-12-25",
+    "version": "v2.0.12",
+    "filename": "garlic-savemgr_v2.0.12.elf",
+    "checksum": "5a85e5a2fa78b0bc8663d9c228fdd8274d6b49220b21c8439c1e124c2e4ac3cc",
+    "size": 2413192,
+    "last_update": "2026-12-28",
     "source_asset": "garlic-savemgr.elf",
-    "source_direct": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.8-sdk-src/garlic-savemgr.elf",
+    "source_direct": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.12/garlic-savemgr.elf",
     "fingerprint": {
-      "asset_id": 938054249,
-      "size": 1885080,
-      "updated_at": "2026-12-25T02:31:58Z",
-      "url": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.8-sdk-src/garlic-savemgr.elf"
+      "asset_id": 955768714,
+      "size": 2413192,
+      "updated_at": "2026-12-28T02:39:02Z",
+      "url": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.12/garlic-savemgr.elf"
     },
     "prerelease": false
   },
@@ -1378,18 +1378,18 @@
   },
   "ps5-linux-loader": {
     "id": "ps5-linux-loader",
-    "version": "v2.5",
-    "filename": "ps5-linux-loader_v2.5.elf",
-    "checksum": "9fc48733077145d1d204a4c9cdb879baaab1e711a604dd73af0dd4a807d6bc49",
-    "size": 180528,
-    "last_update": "2026-09-05",
+    "version": "v2.6",
+    "filename": "ps5-linux-loader_v2.6.elf",
+    "checksum": "914e5a52c95953eb760b468b4880bd58dfa81dbd3a619fdad16097ffc0cb4d36",
+    "size": 340360,
+    "last_update": "2026-12-28",
     "source_asset": "ps5-linux-loader.elf",
-    "source_direct": "https://github.com/ps5-linux/ps5-linux-loader/releases/download/v2.5/ps5-linux-loader.elf",
+    "source_direct": "https://github.com/ps5-linux/ps5-linux-loader/releases/download/v2.6/ps5-linux-loader.elf",
     "fingerprint": {
-      "asset_id": 545702621,
-      "size": 180528,
-      "updated_at": "2026-09-05T10:38:58Z",
-      "url": "https://github.com/ps5-linux/ps5-linux-loader/releases/download/v2.5/ps5-linux-loader.elf"
+      "asset_id": 956060878,
+      "size": 340360,
+      "updated_at": "2026-12-28T03:55:07Z",
+      "url": "https://github.com/ps5-linux/ps5-linux-loader/releases/download/v2.6/ps5-linux-loader.elf"
     },
     "prerelease": false
   },
@@ -1701,18 +1701,18 @@
   },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v14.0.12",
-    "filename": "ps5upload_v14.0.12.elf",
-    "checksum": "34c3b4b24d40cd1c860e084beec76d2823a8bd8798f58f95ce3eeb631661931b",
-    "size": 12709416,
-    "last_update": "2026-12-27",
-    "source_asset": "ps5upload-14.0.12.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.12/ps5upload-14.0.12.elf",
+    "version": "v14.0.14",
+    "filename": "ps5upload_v14.0.14.elf",
+    "checksum": "2427be05dea27187101cb068672e4329243a5bdb6f74814577e0cd1ba2b13e7f",
+    "size": 12920440,
+    "last_update": "2026-12-28",
+    "source_asset": "ps5upload-14.0.14.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.14/ps5upload-14.0.14.elf",
     "fingerprint": {
-      "asset_id": 953520434,
-      "size": 12709416,
-      "updated_at": "2026-12-27T17:32:02Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.12/ps5upload-14.0.12.elf"
+      "asset_id": 956231888,
+      "size": 12920440,
+      "updated_at": "2026-12-28T04:38:15Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.14/ps5upload-14.0.14.elf"
     },
     "prerelease": false
   },
@@ -1769,18 +1769,18 @@
   },
   "recompstore": {
     "id": "recompstore",
-    "version": "v4.0.2",
-    "filename": "recompstore_v4.0.2.elf",
-    "checksum": "51e4b18cd0f1de0cb9466484c1254b73b4070dca1866a7e36338632ddf006756",
-    "size": 26304152,
-    "last_update": "2026-12-26",
+    "version": "v4.0.3",
+    "filename": "recompstore_v4.0.3.elf",
+    "checksum": "4180618c2e6e360cb20d09be7902ef5c01cf4690e1ec0ea3e56b27bbd9cee230",
+    "size": 26320536,
+    "last_update": "2026-12-27",
     "source_asset": "RecompStore-Installer.elf",
-    "source_direct": "https://github.com/elripalda/RecompStore/releases/download/v4.0.2/RecompStore-Installer.elf",
+    "source_direct": "https://github.com/elripalda/RecompStore/releases/download/v4.0.3/RecompStore-Installer.elf",
     "fingerprint": {
-      "asset_id": 948093433,
-      "size": 26304152,
-      "updated_at": "2026-12-26T18:57:00Z",
-      "url": "https://github.com/elripalda/RecompStore/releases/download/v4.0.2/RecompStore-Installer.elf"
+      "asset_id": 954985027,
+      "size": 26320536,
+      "updated_at": "2026-12-27T23:20:24Z",
+      "url": "https://github.com/elripalda/RecompStore/releases/download/v4.0.3/RecompStore-Installer.elf"
     },
     "prerelease": false
   },

@@ -68,7 +68,7 @@
       "category": "Files & Saves",
       "icon_key": "2cc3ca2be798749bb50ba4dc2afcb00a321542352e95087aa89b0e53c9b3e2ed",
       "asset_hint": "garlic-savemgr.elf",
-      "version_hint": "v2.0.8-sdk-src"
+      "version_hint": "v2.0.12"
     },
     {
       "key": "github.com/echostretch/kstuff-lite",
@@ -123,7 +123,7 @@
       "category": "Games",
       "icon_key": "faacbcbeedaf4e72af5398f611d4d5ff788dfddf8d4080b500492e6cf55cc35d",
       "asset_hint": "neo-manager.elf",
-      "version_hint": "v0.8.0"
+      "version_hint": "v0.8.1"
     },
     {
       "key": "github.com/gasb07/ps4mount",
@@ -331,8 +331,8 @@
       "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
       "category": "Networking & Servers",
       "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0",
-      "asset_hint": "ps5upload-14.0.10.elf",
-      "version_hint": "v14.0.10"
+      "asset_hint": "ps5upload-14.0.14.elf",
+      "version_hint": "v14.0.14"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -342,8 +342,8 @@
       "description": "PS5 debugger payload - userland TCP wire-protocol server hosted inside SceShellCore.",
       "category": "Monitoring & Debugging",
       "icon_key": "3b36ccc3ede9cf0aed3baea3cddc67d1df892ce9ef5a14104e275ef920270dd1",
-      "asset_hint": "ps5debug-NG_v1.3.4.elf",
-      "version_hint": "1.3.4"
+      "asset_hint": "ps5debug-NG_v1.3.5.elf",
+      "version_hint": "1.3.5"
     },
     {
       "key": "github.com/ps5-linux/ps5-linux-loader",
@@ -354,7 +354,7 @@
       "category": "Loaders",
       "icon_key": "b3d73d513d62b4d6c880873e46cbea07b977c9bc03295c7e3a31e091fda7a8f7",
       "asset_hint": "ps5-linux-loader.elf",
-      "version_hint": "v2.5"
+      "version_hint": "v2.6"
     },
     {
       "key": "github.com/ps5-payload-dev/elfldr",
@@ -419,8 +419,8 @@
       "description": "A toolkit for working with PS5 game dumps",
       "category": "Games",
       "icon_key": "5ab5a0df9580b7ed460face021e302fe2c4496183699aeffc891232046288261",
-      "asset_hint": "ps5-dump-forge-0.7.2-ps5.elf",
-      "version_hint": "v0.7.2"
+      "asset_hint": "ps5-dump-forge-0.7.3-ps5.elf",
+      "version_hint": "v0.7.3"
     },
     {
       "key": "github.com/saawant12/orbit-play-ps5",
