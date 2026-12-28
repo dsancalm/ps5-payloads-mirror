@@ -46,6 +46,12 @@
     "blob": "d15611688e677de0411f2453e45dcbc14673665f",
     "key": "e3cfaeee4e1c196d61fcbe3e4b8a1bb2264e491b6ccc28cd2065347cba31e60a"
   },
+  "github.com/corgan2222/ps5-payload-manager": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "68a309d3e7e6ec5f805c767d2d8102b1d9b73a5c",
+    "key": "8bb98e9d602e5f08899828c9566f6a09aa52421120018d9cf8b977e29814e8ce"
+  },
   "github.com/coru182/ps5-control-hub": {
     "origin": "auto",
     "path": "launcher/sce_sys/icon0.png",
@@ -187,6 +193,12 @@
   "github.com/ghost1372/welcomehubactivator": {
     "origin": "upstream",
     "key": "c056a87a3134ccd14cecb017514c0cfe39d75b66518bd1f22e4309f427ef6d8e"
+  },
+  "github.com/gowithme-club/ps5-playtime-tracker": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "16310d69861c6157677993db3a24ddd697673a94",
+    "key": "215a0b0de428b056ea4166a725ffa47555d0b0e1de459be7a3539139c265db3f"
   },
   "github.com/grimmtroll2285-dot/callione": {
     "origin": "fallback",
@@ -388,6 +400,11 @@
     "category": "Utilities & Tools",
     "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
+  "github.com/natkokrasevac/store-autoloader": {
+    "origin": "fallback",
+    "category": "Loaders",
+    "key": "b64e790c5ad0abf94d5e24ebd4d12a3973a3dc416eb4fc85380d3583e57662e0"
+  },
   "github.com/neokuze/ps5-tailscale": {
     "origin": "auto",
     "path": "appicon/icon0.png",
@@ -490,6 +507,12 @@
     "blob": "fd0fb448007c705e86c8e2fbf4a30f4e2f194fee",
     "key": "9b2dab571bc788c9b372a0eab5067fd7a4d959a6be514d09636294d512440cbd"
   },
+  "github.com/reallesiedd/fileden": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "67668411bfbb1f8123972063450cb237e45e6713",
+    "key": "0dfb10095e6eb1145177a46f24f4ea0fa8ef04e539a6da1f710ff3f744d12b7a"
+  },
   "github.com/rodri0x/ps5-airplay": {
     "origin": "auto",
     "path": "assets/icon0.png",
@@ -589,6 +612,12 @@
     "path": "native/tools/vicefx/logo.svg",
     "blob": "8663d9c88b765e776d2244977187f94a94d11fce",
     "key": "f2a87e982535206d728bebcd35162e4d52fe5827d22382127ab57a7236648dd9"
+  },
+  "github.com/x-f1reball-x/elf-launcher": {
+    "origin": "auto",
+    "path": "host/hbinstall/sce_sys/icon0.png",
+    "blob": "aad656ebb0d48ac3aca6c80971f10eeec477f33a",
+    "key": "9120203390201d1d6629e4db061914b6be9fb604dba2880d647e8ba5a93996f3"
   },
   "github.com/x-f1reball-x/hearbridge-ps5": {
     "origin": "auto",

@@ -20,6 +20,21 @@
       "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
     },
     {
+      "id": "store-autoloader",
+      "name": "store-autoloader",
+      "filename": "store-autoloader_v0.9.1.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/store-autoloader_v0.9.1.elf",
+      "source": "https://github.com/natkokrasevac/store-autoloader/releases",
+      "source_direct": "https://github.com/natkokrasevac/store-autoloader/releases/download/v0.9.1/Store_Autoloader_v0.9.1.elf",
+      "description": "Community PS5 payload from natkokrasevac.",
+      "version": "v0.9.1",
+      "last_update": "2026-12-28",
+      "category": "Loaders",
+      "checksum": "4ae2d9f450039deadea888d30ca34f893c32618019a08b4ebceb61a51af8fb78",
+      "author": "natkokrasevac",
+      "icon_key": "b64e790c5ad0abf94d5e24ebd4d12a3973a3dc416eb4fc85380d3583e57662e0"
+    },
+    {
       "id": "ps5upload",
       "name": "ps5upload",
       "filename": "ps5upload_v14.0.14.elf",
@@ -500,6 +515,36 @@
       "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
     },
     {
+      "id": "fileden",
+      "name": "FileDen",
+      "filename": "fileden_v0.0.2.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/fileden_v0.0.2.elf",
+      "source": "https://github.com/reallesiedd/fileden/releases",
+      "source_direct": "https://github.com/realLesiedd/FileDen/releases/download/v0.0.2/fileden.elf",
+      "description": "File manager for jailbroken PS5: browse, copy, move, ZIP / 7z / RAR, game icons and a web UI, with PS5 system files protected.",
+      "version": "v0.0.2",
+      "last_update": "2026-12-25",
+      "category": "Utilities & Tools",
+      "checksum": "1a7e8d830cfa1873ac428bfb0b3eccd28e3d4eb354b5c591c8b3fd45056f0509",
+      "author": "reallesiedd",
+      "icon_key": "0dfb10095e6eb1145177a46f24f4ea0fa8ef04e539a6da1f710ff3f744d12b7a"
+    },
+    {
+      "id": "elf-launcher",
+      "name": "elf-launcher",
+      "filename": "elf-launcher_v2.1.8.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/elf-launcher_v2.1.8.elf",
+      "source": "https://github.com/x-f1reball-x/elf-launcher/releases",
+      "source_direct": "https://github.com/X-F1REBALL-X/elf-launcher/releases/download/v2.1.8/elf-launcher.elf",
+      "description": "Home screen and browser ELF payload launcher for a jailbroken PS5.",
+      "version": "v2.1.8",
+      "last_update": "2026-12-25",
+      "category": "Loaders",
+      "checksum": "ff8baba9c4015418a365c8bef34c3ffd59a4102275a960b3744ee730ef418c61",
+      "author": "x-f1reball-x",
+      "icon_key": "9120203390201d1d6629e4db061914b6be9fb604dba2880d647e8ba5a93996f3"
+    },
+    {
       "id": "breeze",
       "name": "Breeze",
       "filename": "breeze_v1.9.2.elf",
@@ -603,6 +648,21 @@
       "checksum": "ae28a25402ffa3d11edf0de835aab052d2514ac7b1a4b0a50c38ddb853b5986e",
       "author": "drakmor",
       "icon_key": "2d83b692b57d424d0165cad9be37d9e0abe47a17dca0d7c6b9c05c30c4a0ab90"
+    },
+    {
+      "id": "ps5-playtime-tracker",
+      "name": "ps5-playtime-tracker",
+      "filename": "ps5-playtime-tracker_v1.6.1.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-playtime-tracker_v1.6.1.elf",
+      "source": "https://github.com/gowithme-club/ps5-playtime-tracker/releases",
+      "source_direct": "https://github.com/gowithme-club/ps5-playtime-tracker/releases/download/v1.6.1/gowithme.club_v1.6.1.elf",
+      "description": "PS5 playtime and trophy tracker for jailbroken consoles: hours played, sessions and trophies in PS5 and PS4 games, synced to your gowithme.club profile. No PSN required.",
+      "version": "v1.6.1",
+      "last_update": "2026-12-23",
+      "category": "Utilities & Tools",
+      "checksum": "e79de09de9911680932c90ede56c2c5a652b69c07f8c3f6dd73a62bc27dec1dc",
+      "author": "gowithme-club",
+      "icon_key": "215a0b0de428b056ea4166a725ffa47555d0b0e1de459be7a3539139c265db3f"
     },
     {
       "id": "ps5-cleanup",
@@ -918,6 +978,21 @@
       "checksum": "03e2de13b59fb7f845e3344e90757a96df6dc851b7261eb952dfcb0166807bfa",
       "author": "Darkatek7",
       "icon_key": "5302a9fc91515f58d78f74f695f4c93bb2724cb5139299cecef919e99d5d0bf2"
+    },
+    {
+      "id": "ps5-payload-manager-2",
+      "name": "ps5-payload-manager",
+      "filename": "ps5-payload-manager-2_v0.7.8.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-payload-manager-2_v0.7.8.elf",
+      "source": "https://github.com/corgan2222/ps5-payload-manager/releases",
+      "source_direct": "https://github.com/corgan2222/ps5-payload-manager/releases/download/v0.7.8/pldmgr-ng_v0.7.8.elf",
+      "description": "A modern, web-based dashboard to easily manage, import, and automatically load payloads on your PS5.",
+      "version": "v0.7.8",
+      "last_update": "2026-12-11",
+      "category": "Utilities & Tools",
+      "checksum": "51d2048c2cb21637759525e18423a967e1aaea33f39a04b8b816dc6201c3ed80",
+      "author": "corgan2222",
+      "icon_key": "8bb98e9d602e5f08899828c9566f6a09aa52421120018d9cf8b977e29814e8ce"
     },
     {
       "id": "ps5-litejb",

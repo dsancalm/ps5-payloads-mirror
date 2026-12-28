@@ -1,7 +1,7 @@
 {
   "upstream": "lucaszhongsj-ps5-payloads-atlas",
   "catalog": "https://raw.githubusercontent.com/lucaszhongsj/ps5-payloads-atlas/main/payloads.json",
-  "count": 122,
+  "count": 127,
   "entries": [
     {
       "key": "codeberg.org/elmonomalva0/any-pad-ps5",
@@ -112,6 +112,17 @@
       "author": "chongchonghaoman",
       "asset_hint": "psstats-connect.elf",
       "version_hint": "v0.3.1-rc8"
+    },
+    {
+      "key": "github.com/corgan2222/ps5-payload-manager",
+      "source": "https://github.com/corgan2222/ps5-payload-manager",
+      "id": "ps5-payload-manager-2",
+      "name": "ps5-payload-manager",
+      "description": "A modern, web-based dashboard to easily manage, import, and automatically load payloads on your PS5.",
+      "category": "Utilities & Tools",
+      "author": "corgan2222",
+      "asset_hint": "pldmgr-ng_v0.7.8.elf",
+      "version_hint": "v0.7.8"
     },
     {
       "key": "github.com/coru182/ps5-control-hub",
@@ -395,6 +406,17 @@
       "version_hint": "v1.4.0"
     },
     {
+      "key": "github.com/gowithme-club/ps5-playtime-tracker",
+      "source": "https://github.com/gowithme-club/ps5-playtime-tracker",
+      "id": "ps5-playtime-tracker",
+      "name": "ps5-playtime-tracker",
+      "description": "PS5 playtime and trophy tracker for jailbroken consoles: hours played, sessions and trophies in PS5 and PS4 games, synced to your gowithme.club profile. No PSN required.",
+      "category": "Utilities & Tools",
+      "author": "gowithme-club",
+      "asset_hint": "gowithme.club_v1.6.1.elf",
+      "version_hint": "v1.6.1"
+    },
+    {
       "key": "github.com/grimmtroll2285-dot/callione",
       "source": "https://github.com/grimmtroll2285-dot/callione",
       "id": "callione",
@@ -616,7 +638,7 @@
       "category": "Utilities & Tools",
       "author": "kacperfr",
       "asset_hint": "AIO-Activator.elf",
-      "version_hint": "v2.1.2-14.23"
+      "version_hint": "v2.2.0-14.xx"
     },
     {
       "key": "github.com/kerrdec97/ps5-date-time-sync",
@@ -637,8 +659,8 @@
       "description": "Official updates for your PS5 and PS4 games, from any browser. PatchDL runs on the PS5, finds the newest update for every installed game, downloads it with parallel connections and resume, and installs it on the console. Web UI for phone, laptop and TV, plus a home-screen tile. Runs on firmware 1.00 to 13.60.",
       "category": "Utilities & Tools",
       "author": "knutwurst",
-      "asset_hint": "patchdl_0.3.19.elf",
-      "version_hint": "v0.3.19"
+      "asset_hint": "patchdl_0.3.20.elf",
+      "version_hint": "v0.3.20"
     },
     {
       "key": "github.com/lazyboy6791/ps5homescreenmanager",
@@ -671,7 +693,7 @@
       "category": "Utilities & Tools",
       "author": "maksio2019",
       "asset_hint": "spotify-card.elf",
-      "version_hint": "v0.5.0"
+      "version_hint": "v0.6.1"
     },
     {
       "key": "github.com/mangoscango/ps5-account-tools",
@@ -823,6 +845,16 @@
       "author": "Muhammad939",
       "asset_hint": "shadowripper-v1.0.3.elf",
       "version_hint": "v1.0.3"
+    },
+    {
+      "key": "github.com/natkokrasevac/store-autoloader",
+      "source": "https://github.com/natkokrasevac/store-autoloader",
+      "id": "store-autoloader",
+      "name": "store-autoloader",
+      "category": "Loaders",
+      "author": "natkokrasevac",
+      "asset_hint": "Store_Autoloader_v0.9.1.elf",
+      "version_hint": "v0.9.1"
     },
     {
       "key": "github.com/neokuze/ps5-tailscale",
@@ -1073,6 +1105,17 @@
       "asset_pattern": "^BrowserPS5\\.elf$"
     },
     {
+      "key": "github.com/reallesiedd/fileden",
+      "source": "https://github.com/reallesiedd/fileden",
+      "id": "fileden",
+      "name": "FileDen",
+      "description": "File manager for jailbroken PS5: browse, copy, move, ZIP / 7z / RAR, game icons and a web UI, with PS5 system files protected.",
+      "category": "Utilities & Tools",
+      "author": "reallesiedd",
+      "asset_hint": "fileden.elf",
+      "version_hint": "v0.0.2"
+    },
+    {
       "key": "github.com/rodri0x/ps5-airplay",
       "source": "https://github.com/rodri0x/ps5-airplay",
       "id": "ps5-airplay",
@@ -1255,10 +1298,11 @@
       "source": "https://github.com/vyouweiyou/vicehud-native",
       "id": "vicehud-native",
       "name": "ViceHUD-Native",
+      "description": "Offline PS5 native 4K HUD & supplementary subtitles for GTA VI: Police Radio, NPC (bar/overhead), Radio DJ & scrolling lyrics, bilingual mode, 4K menu & multi-lang.",
       "category": "Utilities & Tools",
       "author": "vyouweiyou",
       "asset_hint": "ViceHUD-Native.elf",
-      "version_hint": "v0.11.0"
+      "version_hint": "v0.12.0"
     },
     {
       "key": "github.com/windystrife/ps5-vicefx",
@@ -1270,6 +1314,17 @@
       "author": "windystrife",
       "asset_hint": "ps5-vicefx-1.1.2.elf",
       "version_hint": "v1.1.2"
+    },
+    {
+      "key": "github.com/x-f1reball-x/elf-launcher",
+      "source": "https://github.com/x-f1reball-x/elf-launcher",
+      "id": "elf-launcher",
+      "name": "elf-launcher",
+      "description": "Home screen and browser ELF payload launcher for a jailbroken PS5.",
+      "category": "Utilities & Tools",
+      "author": "x-f1reball-x",
+      "asset_hint": "elf-launcher.elf",
+      "version_hint": "v2.1.8"
     },
     {
       "key": "github.com/x-f1reball-x/hearbridge-ps5",

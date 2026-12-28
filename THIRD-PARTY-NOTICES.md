@@ -111,7 +111,7 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 `sources/manual/overrides.toml`. «Dibujo propio» es el de su categoría, con glifos de Lucide.
 
 <!-- LICENSES_START -->
-125 payloads, 19 de ellos sin licencia, con licencia desconocida o sin comprobar.
+130 payloads, 20 de ellos sin licencia, con licencia desconocida o sin comprobar.
 
 | Payload | Versión | Autor | Licencia | Logo |
 | --- | --- | --- | --- | --- |
@@ -130,9 +130,11 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 | [ChronicLoader-PS5-Payload](https://github.com/stonedmodder/chronicloader-ps5-payload/releases) | `0.1` | StonedModder | Sin licencia | dibujo propio |
 | [davinci-core](https://github.com/b4ckd0orl/davinci-core/releases) | `v1.0.1` | b4ckd0orl | Sin licencia | de su repo |
 | [Disk Space Analyzer](https://github.com/igorwojda/ps5-disk-space-analyzer/releases) | `v1.6.2` | igorwojda | GPL-3.0 | del mirror original |
+| [elf-launcher](https://github.com/x-f1reball-x/elf-launcher/releases) | `v2.1.8` | x-f1reball-x | GPL-3.0 | de su repo |
 | [elfldr](https://github.com/ps5-payload-dev/elfldr/releases) | `v0.28` | ps5-payload-dev | GPL-3.0 | del mirror original |
 | [etaHEN](https://github.com/etaHEN/etaHEN/releases) | `2.5B` | etahen | GPL-3.0 | del mirror original |
 | [etahen-11.00-13.60](https://github.com/gronedwaffel/etahen-11.00-13.60/releases) | `v2.5B-14x-experimental.1` | GronedWaffel | GPL-3.0 | de su repo |
+| [FileDen](https://github.com/reallesiedd/fileden/releases) | `v0.0.2` | reallesiedd | GPL-3.0 | de su repo |
 | [Force-120Hz](https://github.com/dsancalm/ps5-force-120hz/releases) | `v2.1.0` | dsancalm | Apache-2.0 | dibujo propio |
 | [FreeSync VRR Unlock](https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases) | `v1.3.9` | hadobedo | GPL-3.0 | dibujo propio |
 | [ftpsrv](https://github.com/ps5-payload-dev/ftpsrv/releases) | `v0.23` | ps5-payload-dev | GPL-3.0 | del mirror original |
@@ -200,6 +202,8 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 | [PS5-LiteJB](https://github.com/edigax/ps5-litejb/releases) | `v1.0.3` | edigax | GPL-3.0 | de su repo |
 | [PS5-LZ4-Compression](https://github.com/theghostonline1/ps5-lz4-compression/releases) | `v1.6.6` | theghostonline | GPL-3.0 | de su repo |
 | [ps5-patchdl](https://github.com/knutwurst/ps5-patchdl/releases) | `v0.3.20` | knutwurst | GPL-3.0 | de su repo |
+| [ps5-payload-manager](https://github.com/corgan2222/ps5-payload-manager/releases) | `v0.7.8` | corgan2222 | GPL-3.0 | de su repo |
+| [ps5-playtime-tracker](https://github.com/gowithme-club/ps5-playtime-tracker/releases) | `v1.6.1` | gowithme-club | MIT | de su repo |
 | [ps5-signal](https://github.com/marice/ps5-signal/releases) | `v0.2.1` | Marice | GPL-3.0 | dibujo propio |
 | [ps5-smbd](https://github.com/Marice/ps5-smbd/releases) | `v0.3.0` | marice | GPL-3.0 | del mirror original |
 | [ps5-spotify-card](https://github.com/maksio2019/ps5-spotify-card/releases) | `v0.6.1` | maksio2019 | MIT | dibujo propio |
@@ -225,6 +229,7 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 | [ShadowRipper](https://github.com/muhammad939/shadowripper/releases) | `v1.0.3` | Muhammad939 | Apache-2.0 | dibujo propio |
 | [shsrv](https://github.com/ps5-payload-dev/shsrv/releases) | `v0.20` | ps5-payload-dev | GPL-3.0 | del mirror original |
 | [spotless](https://github.com/abhi245y/spotless/releases) | `v0.2.0-beta` | abhi245y | GPL-3.0 | de su repo |
+| [store-autoloader](https://github.com/natkokrasevac/store-autoloader/releases) | `v0.9.1` | natkokrasevac | Sin licencia | dibujo propio |
 | [unrar-ps5](https://github.com/bizkut/unrar-ps5/releases) | `v1.4.0` | bizkut | Sin licencia | dibujo propio |
 | [ViceHUD-Native](https://github.com/vyouweiyou/vicehud-native/releases) | `v0.12.0` | vyouweiyou | MIT | dibujo propio |
 | [ViceHUD-Native (a872617)](https://github.com/a872617/vicehud-native/releases) | `v1.1.42` | a872617 | MIT | dibujo propio |

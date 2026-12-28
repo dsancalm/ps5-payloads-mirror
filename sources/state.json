@@ -220,6 +220,23 @@
     },
     "prerelease": false
   },
+  "elf-launcher": {
+    "id": "elf-launcher",
+    "version": "v2.1.8",
+    "filename": "elf-launcher_v2.1.8.elf",
+    "checksum": "ff8baba9c4015418a365c8bef34c3ffd59a4102275a960b3744ee730ef418c61",
+    "size": 1630992,
+    "last_update": "2026-12-25",
+    "source_asset": "elf-launcher.elf",
+    "source_direct": "https://github.com/X-F1REBALL-X/elf-launcher/releases/download/v2.1.8/elf-launcher.elf",
+    "fingerprint": {
+      "asset_id": 940177932,
+      "size": 1630992,
+      "updated_at": "2026-12-25T11:10:27Z",
+      "url": "https://github.com/X-F1REBALL-X/elf-launcher/releases/download/v2.1.8/elf-launcher.elf"
+    },
+    "prerelease": false
+  },
   "elfldr": {
     "id": "elfldr",
     "version": "v0.28",
@@ -268,6 +285,23 @@
       "size": 35010744,
       "updated_at": "2026-12-20T21:09:19Z",
       "url": "https://github.com/GronedWaffel/etahen-11.00-13.60/releases/download/v2.5B-14x-experimental.1/etaHEN-14.00-14.10-experimental.elf"
+    },
+    "prerelease": false
+  },
+  "fileden": {
+    "id": "fileden",
+    "version": "v0.0.2",
+    "filename": "fileden_v0.0.2.elf",
+    "checksum": "1a7e8d830cfa1873ac428bfb0b3eccd28e3d4eb354b5c591c8b3fd45056f0509",
+    "size": 8998760,
+    "last_update": "2026-12-25",
+    "source_asset": "fileden.elf",
+    "source_direct": "https://github.com/realLesiedd/FileDen/releases/download/v0.0.2/fileden.elf",
+    "fingerprint": {
+      "asset_id": 943260071,
+      "size": 8998760,
+      "updated_at": "2026-12-25T23:14:26Z",
+      "url": "https://github.com/realLesiedd/FileDen/releases/download/v0.0.2/fileden.elf"
     },
     "prerelease": false
   },
@@ -1461,6 +1495,40 @@
     },
     "prerelease": false
   },
+  "ps5-payload-manager-2": {
+    "id": "ps5-payload-manager-2",
+    "version": "v0.7.8",
+    "filename": "ps5-payload-manager-2_v0.7.8.elf",
+    "checksum": "51d2048c2cb21637759525e18423a967e1aaea33f39a04b8b816dc6201c3ed80",
+    "size": 3713528,
+    "last_update": "2026-12-11",
+    "source_asset": "pldmgr-ng_v0.7.8.elf",
+    "source_direct": "https://github.com/corgan2222/ps5-payload-manager/releases/download/v0.7.8/pldmgr-ng_v0.7.8.elf",
+    "fingerprint": {
+      "asset_id": 867420292,
+      "size": 3713528,
+      "updated_at": "2026-12-11T21:54:22Z",
+      "url": "https://github.com/corgan2222/ps5-payload-manager/releases/download/v0.7.8/pldmgr-ng_v0.7.8.elf"
+    },
+    "prerelease": false
+  },
+  "ps5-playtime-tracker": {
+    "id": "ps5-playtime-tracker",
+    "version": "v1.6.1",
+    "filename": "ps5-playtime-tracker_v1.6.1.elf",
+    "checksum": "e79de09de9911680932c90ede56c2c5a652b69c07f8c3f6dd73a62bc27dec1dc",
+    "size": 1828168,
+    "last_update": "2026-12-23",
+    "source_asset": "gowithme.club_v1.6.1.elf",
+    "source_direct": "https://github.com/gowithme-club/ps5-playtime-tracker/releases/download/v1.6.1/gowithme.club_v1.6.1.elf",
+    "fingerprint": {
+      "asset_id": 928613524,
+      "size": 1828168,
+      "updated_at": "2026-12-23T14:51:07Z",
+      "url": "https://github.com/gowithme-club/ps5-playtime-tracker/releases/download/v1.6.1/gowithme.club_v1.6.1.elf"
+    },
+    "prerelease": false
+  },
   "ps5-signal": {
     "id": "ps5-signal",
     "version": "v0.2.1",
@@ -1867,6 +1935,23 @@
       "size": 153624,
       "updated_at": "2026-10-19T20:58:18Z",
       "url": "https://github.com/abhi245y/spotless/releases/download/v0.2.0-beta/Spotless.elf"
+    },
+    "prerelease": false
+  },
+  "store-autoloader": {
+    "id": "store-autoloader",
+    "version": "v0.9.1",
+    "filename": "store-autoloader_v0.9.1.elf",
+    "checksum": "4ae2d9f450039deadea888d30ca34f893c32618019a08b4ebceb61a51af8fb78",
+    "size": 2831816,
+    "last_update": "2026-12-28",
+    "source_asset": "Store_Autoloader_v0.9.1.elf",
+    "source_direct": "https://github.com/natkokrasevac/store-autoloader/releases/download/v0.9.1/Store_Autoloader_v0.9.1.elf",
+    "fingerprint": {
+      "asset_id": 958784945,
+      "size": 2831816,
+      "updated_at": "2026-12-28T13:55:03Z",
+      "url": "https://github.com/natkokrasevac/store-autoloader/releases/download/v0.9.1/Store_Autoloader_v0.9.1.elf"
     },
     "prerelease": false
   },
