@@ -163,4 +163,4 @@ def create_new_sources_issue(issues, new: list[dict]) -> None:
             f"{', '.join(slot['seen_in'])} | {slot['status']} |"
         )
     lines += ["", "Para excluir uno, añádelo a `sources/manual/overrides.toml` con `skip = true`."]
-    issues.open(f"Nuevos payloads detectados ({len(new)})", "\n".join(lines))
+    issues.add("Nuevos payloads detectados", "\n".join(lines))

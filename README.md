@@ -19,7 +19,7 @@ The source repos are:
 - [yanlong1989/ps5-payloads-mirror](https://github.com/yanlong1989/ps5-payloads-mirror)
 - [lucaszhongsj/ps5-payloads-atlas](https://github.com/lucaszhongsj/ps5-payloads-atlas)
 
-If one of them adds a payload that isn't in this catalog, it is added on the next run and an issue is opened to review it.
+If one of them adds a payload that isn't in this catalog, it is added on the next run and reported in an issue for review. While that issue stays open, later ones are added to it as comments.
 
 ## Using it in Payload Manager
 

@@ -97,6 +97,8 @@ class MemoryIssues:
         self.opened.append({"title": title, "body": body})
         return True
 
+    add = open  # comentar en la que ya está abierta se prueba en GitHubAdapterTests
+
 
 class FakeHttp(Http):
     """Sirve JSON y ficheros de los repos de origen desde diccionarios."""
@@ -596,7 +598,9 @@ class DiscoverTests(DiscoverWorkspace):
         result = discover.discover(self.paths, http, open_issue=True, issues=http.issues)
         self.assertEqual(sorted(result["new"]), ["github.com/c/new", "github.com/d/another"])
         [issue] = http.issues.opened
-        self.assertIn("(2)", issue["title"])
+        self.assertEqual(issue["title"], "Nuevos payloads detectados")  # fijo: por él se reutiliza la issue abierta
+        self.assertIn("github.com/c/new", issue["body"])
+        self.assertIn("github.com/d/another", issue["body"])
         self.assertIn("Tool by @\u200boctocat", issue["body"])  # el nombre ajeno no menciona a nadie
 
     def test_failed_or_shrunk_upstream_keeps_previous_snapshot(self):
@@ -1774,7 +1778,8 @@ class GitHubApiHttp(Http):
         self.log: list[tuple[str, str]] = []
         self.upload_timeouts: list[int] = []
         self.bodies: list[dict] = []
-        self.issue_error = self.tag_error = None
+        self.issue_error = self.tag_error = self.comment_error = None
+        self.open_issues: list[dict] = []
 
     def get_json(self, url, use_cache=True):
         self.log.append(("GET", url))
@@ -1784,6 +1789,8 @@ class GitHubApiHttp(Http):
             if not self.release_exists:
                 raise HttpError(404, url)
             return {"id": 1}
+        if "/issues?" in url:
+            return self.open_issues
         query = dict(p.split("=") for p in url.split("?", 1)[1].split("&"))
         size, page = int(query["per_page"]), int(query["page"])
         return list(self.assets.values())[(page - 1) * size : page * size]
@@ -1801,6 +1808,8 @@ class GitHubApiHttp(Http):
             self.bodies.append(json.loads(data))
         if url.endswith("/issues") and self.issue_error:
             raise self.issue_error
+        if url.endswith("/comments") and self.comment_error:
+            raise self.comment_error
         return 201, {}, b'{"id": 1}'
 
 
@@ -1864,6 +1873,20 @@ class GitHubAdapterTests(unittest.TestCase):
         self.assertEqual(http.bodies, [{"title": "t", "body": "b"}])
         http.issue_error = HttpError(403, "x", "issues permission required")
         self.assertFalse(github.Issues(http).open("t", "b"))
+
+    def test_new_notices_go_to_the_open_issue_and_are_never_lost(self):
+        api = f"https://api.github.com/repos/{REPO}/issues"
+        http = GitHubApiHttp()
+        http.open_issues = [{"number": 4, "title": "otra"}]
+        self.assertTrue(github.Issues(http).add("t", "b"))  # ninguna con ese título: se abre
+        self.assertEqual((http.log[-1], http.bodies[-1]), (("POST", api), {"title": "t", "body": "b"}))
+        http.open_issues.append({"number": 5, "title": "t"})
+        self.assertTrue(github.Issues(http).add("t", "b2"))
+        self.assertEqual((http.log[-1], http.bodies[-1]), (("POST", f"{api}/5/comments"), {"body": "b2"}))
+        self.assertIn("creator=github-actions%5Bbot%5D", http.log[-2][1])  # no la de un tercero con el mismo título
+        http.comment_error = HttpError(403, "x", "locked")  # si no se puede comentar, se abre otra
+        self.assertTrue(github.Issues(http).add("t", "b3"))
+        self.assertEqual((http.log[-1], http.bodies[-1]), (("POST", api), {"title": "t", "body": "b3"}))
 
 
 class ZipGuardTests(unittest.TestCase):
