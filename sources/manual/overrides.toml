@@ -71,6 +71,7 @@ id = "kstuff-ng-14xx"
 name = "kstuff-ng (FW 14.xx)"
 description = "Next-generation kstuff with FPKG support. Only for FW 14.00-14.42; use kstuff-ng on 13.60 and below."
 asset_pattern = '^kstuff-14xx\.elf$'
+category = "System & Jailbreak"
 
 # Duplicados y ficheros equivocados.
 ["github.com/itsplk/ps5-payload-manager"]
