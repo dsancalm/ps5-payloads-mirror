@@ -19,7 +19,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Mirror unificado de payloads PS5.")
     sub = parser.add_subparsers(dest="command", required=True)
     p = sub.add_parser("discover", help="une los catálogos de origen en sources/catalog.json")
-    p.add_argument("--issues", action="store_true", help="abre una issue con las fuentes nuevas")
+    p.add_argument("--issues", action="store_true", help="avisa de las fuentes nuevas en una issue")
     p = sub.add_parser("sync", help="descarga, verifica y publica")
     p.add_argument("--publish", action="store_true", help="sube a la Release y actualiza payloads.json")
     p.add_argument("--only", help="un solo payload (id, nombre o host/owner/repo)")

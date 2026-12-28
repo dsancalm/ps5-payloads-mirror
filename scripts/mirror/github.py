@@ -123,3 +123,23 @@ class Issues:
             return False
         util.log(f"issue creada: {title}")
         return True
+
+    def add(self, title: str, body: str) -> bool:
+        """Comenta en la issue abierta del mirror con ese título; si no la hay, o falla, abre una."""
+        try:
+            # Solo las del bot: en un repo público cualquiera puede abrir una con el mismo título.
+            url = f"{API}/issues?state=open&creator=github-actions%5Bbot%5D&per_page=100"
+            found = [i["number"] for i in self.http.get_json(url, use_cache=False) if i["title"] == title]
+            if not found:
+                return self.open(title, body)
+            self.http.request(
+                "POST",
+                f"{API}/issues/{found[0]}/comments",
+                data=json.dumps({"body": body}).encode(),
+                headers={"Content-Type": "application/json"},
+            )
+        except HttpError as err:
+            util.log(f"::warning::no se pudo comentar en la issue «{title}»: {err}")
+            return self.open(title, body)
+        util.log(f"aviso añadido a la issue #{found[0]}: {title}")
+        return True

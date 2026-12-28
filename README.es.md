@@ -19,7 +19,7 @@ Los repos de origen son los siguientes:
 - [yanlong1989/ps5-payloads-mirror](https://github.com/yanlong1989/ps5-payloads-mirror)
 - [lucaszhongsj/ps5-payloads-atlas](https://github.com/lucaszhongsj/ps5-payloads-atlas)
 
-Si alguno de ellos añade un payload que no está en este catálogo, se incorpora en la siguiente ejecución y se abre una issue para revisarlo.
+Si alguno de ellos añade un payload que no está en este catálogo, se incorpora en la siguiente ejecución y se avisa en una issue para revisarlo. Mientras esa issue siga abierta, los siguientes se añaden como comentarios.
 
 ## Usarlo en Payload Manager
 
