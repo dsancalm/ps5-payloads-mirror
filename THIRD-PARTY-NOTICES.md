@@ -111,7 +111,7 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 `sources/manual/overrides.toml`. «Dibujo propio» es el de su categoría, con glifos de Lucide.
 
 <!-- LICENSES_START -->
-124 payloads, 19 de ellos sin licencia, con licencia desconocida o sin comprobar.
+125 payloads, 19 de ellos sin licencia, con licencia desconocida o sin comprobar.
 
 | Payload | Versión | Autor | Licencia | Logo |
 | --- | --- | --- | --- | --- |
@@ -153,6 +153,7 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 | [kstuff-lite](https://github.com/EchoStretch/kstuff-lite/releases) | `v1.11` | echostretch | Sin licencia | del mirror original |
 | [kstuff-lite-drakmor](https://github.com/drakmor/kstuff-lite/releases) | `1.2-dr-test2` | drakmor | Sin licencia | dibujo propio |
 | [kstuff-ng](https://github.com/EchoStretch/kstuff-ng/releases) | `v1.06` | echostretch | GPL-3.0 | del mirror original |
+| [kstuff-ng (FW 14.xx)](https://github.com/EchoStretch/kstuff-ng/releases) | `v1.06` | echostretch | GPL-3.0 | dibujo propio |
 | [Lapy-JB-Daemon](https://github.com/itsPLK/PS5-Lapy-JB-Daemon/releases) | `v1.2` | itsplk | Desconocida | dibujo propio |
 | [LiveShell](https://github.com/ZiZc3/LiveShell/releases) | `v1.7.0` | zizc3 | GPL-3.0 | del mirror original |
 | [LPZ-Framegen](https://github.com/lilpez/lpz-framegen/releases) | `v2.0` | Lilpez | GPL-3.0 | dibujo propio |

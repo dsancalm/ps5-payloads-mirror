@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-28T07:02:34+00:00",
+  "generated": "2026-12-28T07:47:06+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -18,8 +18,8 @@
     }
   ],
   "counts": {
-    "total": 136,
-    "active": 124,
+    "total": 137,
+    "active": 125,
     "excluded": 12
   },
   "sources": [
@@ -692,6 +692,27 @@
       "author": "echostretch",
       "status": "active",
       "id": "kstuff-ng"
+    },
+    {
+      "key": "github.com/echostretch/kstuff-ng#14xx",
+      "seen_in": [
+        "manual"
+      ],
+      "hints": [],
+      "source": "https://github.com/EchoStretch/kstuff-ng/releases",
+      "id": "kstuff-ng-14xx",
+      "overridden": {
+        "name": null,
+        "description": null,
+        "asset_pattern": null,
+        "category": null
+      },
+      "name": "kstuff-ng (FW 14.xx)",
+      "description": "Next-generation kstuff with FPKG support. Only for FW 14.00-14.42; use kstuff-ng on 13.60 and below.",
+      "asset_pattern": "^kstuff-14xx\\.elf$",
+      "category": "System & Jailbreak",
+      "status": "active",
+      "author": "echostretch"
     },
     {
       "key": "github.com/echostretch/ps5-app-dumper",

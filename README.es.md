@@ -10,7 +10,7 @@
 Mirror de payloads para PS5. Reúne en un solo catálogo los payloads de tres mirrors de la comunidad, comprueba cada 6 horas si sus autores han publicado versiones nuevas y guarda una copia verificada de cada binario en la [Release `payloads-mirror`](../../releases/tag/payloads-mirror).
 
 <!-- BADGES_START -->
-[![CI](https://img.shields.io/github/actions/workflow/status/dsancalm/ps5-payloads-mirror/verify.yml?branch=main&label=CI)](https://github.com/dsancalm/ps5-payloads-mirror/actions) ![payloads](https://img.shields.io/badge/payloads-124-blue) [![licencia](https://img.shields.io/github/license/dsancalm/ps5-payloads-mirror?label=licencia)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/dsancalm/ps5-payloads-mirror/verify.yml?branch=main&label=CI)](https://github.com/dsancalm/ps5-payloads-mirror/actions) ![payloads](https://img.shields.io/badge/payloads-125-blue) [![licencia](https://img.shields.io/github/license/dsancalm/ps5-payloads-mirror?label=licencia)](LICENSE)
 <!-- BADGES_END -->
 
 Los repos de origen son los siguientes:
@@ -40,7 +40,7 @@ Cada entrada incluye su SHA-256, de modo que Payload Manager rechaza una descarg
 ## Payloads
 
 <!-- STATS_START -->
-**124 payloads publicados** de 124 fuentes activas (12 excluidas); iconos: 124/124 (icono de categoría cuando no hay logo). Categorías: Utilities & Tools 71, Networking & Servers 16, Games 10, System & Jailbreak 9, Loaders 6, Monitoring & Debugging 6, Files & Saves 5, Game Patches 1.
+**125 payloads publicados** de 125 fuentes activas (12 excluidas); iconos: 125/125 (icono de categoría cuando no hay logo). Categorías: Utilities & Tools 71, Networking & Servers 16, Games 10, System & Jailbreak 10, Loaders 6, Monitoring & Debugging 6, Files & Saves 5, Game Patches 1.
 <!-- STATS_END -->
 
 <!-- PAYLOADS_START -->
@@ -69,6 +69,7 @@ Cada entrada incluye su SHA-256, de modo que Payload Manager rechaza una descarg
 | **PSWloader** | `v1.4.22` | Boots a custom UEFI to run Windows 11 natively on PS5 | `2026-12-26` | [Fuente](https://github.com/mr-Native/PSWloader/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/pswloader_v1.4.22.elf) |
 | **ps5-patchdl** | `v0.3.19` | Official updates for your PS5 and PS4 games, from any browser. PatchDL runs on the PS5, finds the newest update for every installed game, d… | `2026-12-26` | [Fuente](https://github.com/knutwurst/ps5-patchdl/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-patchdl_v0.3.19.elf) |
 | **PrefBar** | `v0.4.2` | On-screen performance overlay: FPS, CPU/GPU, temperatures, fan, memory | `2026-12-26` | [Fuente](https://github.com/X1NONs/PrefBar/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/prefbar_v0.4.2.elf) |
+| **kstuff-ng (FW 14.xx)** | `v1.06` | Next-generation kstuff with FPKG support. Only for FW 14.00-14.42; use kstuff-ng on 13.60 and below. | `2026-12-26` | [Fuente](https://github.com/EchoStretch/kstuff-ng/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/kstuff-ng-14xx_v1.06.elf) |
 | **kstuff-ng** | `v1.06` | Next-generation kstuff with FPKG support (FW 1.00-13.60) | `2026-12-26` | [Fuente](https://github.com/EchoStretch/kstuff-ng/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/kstuff-ng_v1.06.elf) |
 | **Haul** | `v2.4.3` | PS5 game storage and file manager for jailbroken consoles. See every game on every drive, move them safely between internal storage, M.2 an… | `2026-12-26` | [Fuente](https://github.com/dang3rzone/haul/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/haul_v2.4.3.elf) |
 | **BFpilot** | `v0.5.2` | Lightweight PS5 file manager, browser based | `2026-12-26` | [Fuente](https://github.com/ItsBlurf/BFpilot/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/bfpilot_v0.5.2.elf) |

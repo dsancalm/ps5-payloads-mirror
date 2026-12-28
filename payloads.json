@@ -350,6 +350,21 @@
       "icon_key": "ce6f33eff9c54e5dbf7cd2955d2dc48b2f772666f04e07a73ed010244bb7c36a"
     },
     {
+      "id": "kstuff-ng-14xx",
+      "name": "kstuff-ng (FW 14.xx)",
+      "filename": "kstuff-ng-14xx_v1.06.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/kstuff-ng-14xx_v1.06.elf",
+      "source": "https://github.com/EchoStretch/kstuff-ng/releases",
+      "source_direct": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.06/kstuff-14xx.elf",
+      "description": "Next-generation kstuff with FPKG support. Only for FW 14.00-14.42; use kstuff-ng on 13.60 and below.",
+      "version": "v1.06",
+      "last_update": "2026-12-26",
+      "category": "System & Jailbreak",
+      "checksum": "4774ca67f714d2ea2e26b7cd24f59ea949ecf51ecd3545908e84b903046df002",
+      "author": "echostretch",
+      "icon_key": "244ba032f4622a4e35993b19468a7bd20fdbcefaa7b3d9526ff5e47aa8e44262"
+    },
+    {
       "id": "kstuff-ng",
       "name": "kstuff-ng",
       "filename": "kstuff-ng_v1.06.elf",

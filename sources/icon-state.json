@@ -124,6 +124,11 @@
     "origin": "upstream",
     "key": "bfb17e40ad9e638c1eaae93bc8d9a336dab35fd51eaeb7251f122e0b1fd53f8b"
   },
+  "github.com/echostretch/kstuff-ng#14xx": {
+    "origin": "fallback",
+    "category": "System & Jailbreak",
+    "key": "244ba032f4622a4e35993b19468a7bd20fdbcefaa7b3d9526ff5e47aa8e44262"
+  },
   "github.com/echostretch/ps5-app-dumper": {
     "origin": "upstream",
     "key": "bfb17e40ad9e638c1eaae93bc8d9a336dab35fd51eaeb7251f122e0b1fd53f8b"

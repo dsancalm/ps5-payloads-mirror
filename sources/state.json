@@ -628,6 +628,23 @@
     },
     "prerelease": false
   },
+  "kstuff-ng-14xx": {
+    "id": "kstuff-ng-14xx",
+    "version": "v1.06",
+    "filename": "kstuff-ng-14xx_v1.06.elf",
+    "checksum": "4774ca67f714d2ea2e26b7cd24f59ea949ecf51ecd3545908e84b903046df002",
+    "size": 2173752,
+    "last_update": "2026-12-26",
+    "source_asset": "kstuff-14xx.elf",
+    "source_direct": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.06/kstuff-14xx.elf",
+    "fingerprint": {
+      "asset_id": 948935364,
+      "size": 2173752,
+      "updated_at": "2026-12-26T22:23:00Z",
+      "url": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.06/kstuff-14xx.elf"
+    },
+    "prerelease": false
+  },
   "lapy-jb-daemon": {
     "id": "lapy-jb-daemon",
     "version": "v1.2",
