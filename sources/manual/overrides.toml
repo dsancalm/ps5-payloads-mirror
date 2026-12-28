@@ -64,6 +64,15 @@ name = "ps5-fgng (LSFG 4.0)"
 description = "FGNG with Lossless Scaling 4.0 frame generation. Needs a pack you build on your PC with the release's fgng-lsfg4 kit."
 asset_pattern = '^ps5-fg-ng-[0-9.]+-lsfg4\.elf$'
 
+# El autor prevé volver a un único kstuff.elf para todos los firmwares. Cuando lo publique,
+# es necesario indicar aquí skip = true.
+["github.com/echostretch/kstuff-ng#14xx"]
+id = "kstuff-ng-14xx"
+name = "kstuff-ng (FW 14.xx)"
+description = "Next-generation kstuff with FPKG support. Only for FW 14.00-14.42; use kstuff-ng on 13.60 and below."
+asset_pattern = '^kstuff-14xx\.elf$'
+category = "System & Jailbreak"
+
 # Duplicados y ficheros equivocados.
 ["github.com/itsplk/ps5-payload-manager"]
 skip = true
