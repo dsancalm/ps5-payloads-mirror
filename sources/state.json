@@ -1906,18 +1906,18 @@
   },
   "vicehud-native-vyouweiyou": {
     "id": "vicehud-native-vyouweiyou",
-    "version": "v0.11.0",
-    "filename": "vicehud-native-vyouweiyou_v0.11.0.elf",
-    "checksum": "cee540a3340dfa8939417c774c70e7ebd11ac52e719839575e2a2dea6a736c70",
-    "size": 1845920,
-    "last_update": "2026-12-27",
+    "version": "v0.12.0",
+    "filename": "vicehud-native-vyouweiyou_v0.12.0.elf",
+    "checksum": "666bb93d190359515337a05294cad9a701af366fcbb2166d3fa426f9e2e51806",
+    "size": 2003016,
+    "last_update": "2026-12-28",
     "source_asset": "ViceHUD-Native.elf",
-    "source_direct": "https://github.com/vyouweiyou/ViceHUD-Native/releases/download/v0.11.0/ViceHUD-Native.elf",
+    "source_direct": "https://github.com/vyouweiyou/ViceHUD-Native/releases/download/v0.12.0/ViceHUD-Native.elf",
     "fingerprint": {
-      "asset_id": 950957948,
-      "size": 1845920,
-      "updated_at": "2026-12-27T07:34:45Z",
-      "url": "https://github.com/vyouweiyou/ViceHUD-Native/releases/download/v0.11.0/ViceHUD-Native.elf"
+      "asset_id": 957229012,
+      "size": 2003016,
+      "updated_at": "2026-12-28T08:35:54Z",
+      "url": "https://github.com/vyouweiyou/ViceHUD-Native/releases/download/v0.12.0/ViceHUD-Native.elf"
     },
     "prerelease": false
   },

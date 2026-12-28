@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-28T07:47:06+00:00",
+  "generated": "2026-12-28T08:56:02+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -77,12 +77,15 @@
         }
       ],
       "name": "ViceHUD-Native (a872617)",
-      "description": "PS5 GTA VI 字幕与 HUD 增强插件（业务本体 vyouweiyou，优化修改 鱼加面）",
+      "description": "Modified build of vyouweiyou's ViceHUD-Native: GTA VI subtitles and HUD.",
       "category": "Utilities & Tools",
       "author": "a872617",
       "source": "https://github.com/a872617/vicehud-native/releases",
       "upstream_id": "vicehud-native",
       "id": "vicehud-native",
+      "overridden": {
+        "description": "PS5 GTA VI 字幕与 HUD 增强插件（业务本体 vyouweiyou，优化修改 鱼加面）"
+      },
       "status": "active"
     },
     {
@@ -758,10 +761,13 @@
       ],
       "name": "PS5-LiteJB",
       "description": "100% Offline PS5 homescreen WebKit autoloader (3.00–13.60) with Wobkot Relapse, Poops fallback & Payload Manager",
-      "category": "Utilities & Tools",
+      "category": "Loaders",
       "author": "edigax",
       "source": "https://github.com/edigax/ps5-litejb/releases",
       "upstream_id": "ps5-litejb",
+      "overridden": {
+        "category": "Utilities & Tools"
+      },
       "status": "active",
       "id": "ps5-litejb"
     },
@@ -2897,10 +2903,13 @@
       ],
       "name": "PS5-Game-Updater",
       "description": "Update your installed PS5 games in a few taps, on the console. Finds the newest official update for each game and installs it, and applies a backport when an update needs a newer firmware than yours. No PC needed.",
-      "category": "Utilities & Tools",
+      "category": "Game Patches",
       "author": "theghostonline",
       "source": "https://github.com/theghostonline1/ps5-game-updater/releases",
       "upstream_id": "ps5-game-updater",
+      "overridden": {
+        "category": "Utilities & Tools"
+      },
       "status": "active",
       "id": "ps5-game-updater-theghostonline1"
     },
@@ -3000,6 +3009,10 @@
       "author": "vyouweiyou",
       "source": "https://github.com/vyouweiyou/vicehud-native/releases",
       "upstream_id": "vicehud-native",
+      "overridden": {
+        "description": null
+      },
+      "description": "Subtitle and HUD enhancement plugin for GTA VI on PS5.",
       "status": "active",
       "id": "vicehud-native-vyouweiyou"
     },

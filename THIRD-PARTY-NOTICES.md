@@ -226,7 +226,7 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 | [shsrv](https://github.com/ps5-payload-dev/shsrv/releases) | `v0.20` | ps5-payload-dev | GPL-3.0 | del mirror original |
 | [spotless](https://github.com/abhi245y/spotless/releases) | `v0.2.0-beta` | abhi245y | GPL-3.0 | de su repo |
 | [unrar-ps5](https://github.com/bizkut/unrar-ps5/releases) | `v1.4.0` | bizkut | Sin licencia | dibujo propio |
-| [ViceHUD-Native](https://github.com/vyouweiyou/vicehud-native/releases) | `v0.11.0` | vyouweiyou | MIT | dibujo propio |
+| [ViceHUD-Native](https://github.com/vyouweiyou/vicehud-native/releases) | `v0.12.0` | vyouweiyou | MIT | dibujo propio |
 | [ViceHUD-Native (a872617)](https://github.com/a872617/vicehud-native/releases) | `v1.1.42` | a872617 | MIT | dibujo propio |
 | [ViceTuner](https://github.com/hsgod/vicetuner/releases) | `v2.4.4` | HSgod | GPL-3.0 | de su repo |
 | [WebKit-Autoloader-Installer](https://github.com/itsPLK/ps5-webkit-autoloader/releases) | `v0.9.0` | itsplk | GPL-3.0 | del mirror original |

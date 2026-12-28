@@ -5,6 +5,21 @@
   "icons_url": "icons.json",
   "payloads": [
     {
+      "id": "vicehud-native-vyouweiyou",
+      "name": "ViceHUD-Native",
+      "filename": "vicehud-native-vyouweiyou_v0.12.0.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/vicehud-native-vyouweiyou_v0.12.0.elf",
+      "source": "https://github.com/vyouweiyou/vicehud-native/releases",
+      "source_direct": "https://github.com/vyouweiyou/ViceHUD-Native/releases/download/v0.12.0/ViceHUD-Native.elf",
+      "description": "Subtitle and HUD enhancement plugin for GTA VI on PS5.",
+      "version": "v0.12.0",
+      "last_update": "2026-12-28",
+      "category": "Utilities & Tools",
+      "checksum": "666bb93d190359515337a05294cad9a701af366fcbb2166d3fa426f9e2e51806",
+      "author": "vyouweiyou",
+      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+    },
+    {
       "id": "ps5upload",
       "name": "ps5upload",
       "filename": "ps5upload_v14.0.14.elf",
@@ -62,21 +77,6 @@
       "category": "Utilities & Tools",
       "checksum": "c901c58d0c9e8e3e403ce3439af546969589b1afb9e26a7dd0f351ec6a026064",
       "author": "tonitsu-oss",
-      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
-    },
-    {
-      "id": "vicehud-native-vyouweiyou",
-      "name": "ViceHUD-Native",
-      "filename": "vicehud-native-vyouweiyou_v0.11.0.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/vicehud-native-vyouweiyou_v0.11.0.elf",
-      "source": "https://github.com/vyouweiyou/vicehud-native/releases",
-      "source_direct": "https://github.com/vyouweiyou/ViceHUD-Native/releases/download/v0.11.0/ViceHUD-Native.elf",
-      "description": "Community PS5 payload from vyouweiyou.",
-      "version": "v0.11.0",
-      "last_update": "2026-12-27",
-      "category": "Utilities & Tools",
-      "checksum": "cee540a3340dfa8939417c774c70e7ebd11ac52e719839575e2a2dea6a736c70",
-      "author": "vyouweiyou",
       "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
     },
     {
@@ -521,7 +521,7 @@
       "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/vicehud-native_v1.1.42.elf",
       "source": "https://github.com/a872617/vicehud-native/releases",
       "source_direct": "https://github.com/a872617/ViceHUD-Native/releases/download/v1.1.42/ViceHUD-Native_v1.1.42.elf",
-      "description": "PS5 GTA VI 字幕与 HUD 增强插件（业务本体 vyouweiyou，优化修改 鱼加面）",
+      "description": "Modified build of vyouweiyou's ViceHUD-Native: GTA VI subtitles and HUD.",
       "version": "v1.1.42",
       "last_update": "2026-12-24",
       "category": "Utilities & Tools",
@@ -899,7 +899,7 @@
       "description": "Update your installed PS5 games in a few taps, on the console. Finds the newest official update for each game and installs it, and applies a backport when an update needs a newer firmware than yours. No PC needed.",
       "version": "v1.1.2",
       "last_update": "2026-12-12",
-      "category": "Utilities & Tools",
+      "category": "Game Patches",
       "checksum": "3a21c41c901c29536e3e1a303861f8d4000c76957f52ea482eff8220d125759c",
       "author": "theghostonline",
       "icon_key": "5d2bac15f332b45d54e73573bf6b646373ecef93fceb7b0c956198c83bf6151b"
@@ -929,7 +929,7 @@
       "description": "100% Offline PS5 homescreen WebKit autoloader (3.00–13.60) with Wobkot Relapse, Poops fallback & Payload Manager",
       "version": "v1.0.3",
       "last_update": "2026-12-10",
-      "category": "Utilities & Tools",
+      "category": "Loaders",
       "checksum": "b58684ee7e72b81f8da25c0c2ed80276c3f07bfab84722df306085463e48b302",
       "author": "edigax",
       "icon_key": "0d3df454bc963777aa32452d219168965291065a20b73db4ccdeaad4bd2d16a9"
