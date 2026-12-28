@@ -146,7 +146,7 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 | [HearBridge-PS5](https://github.com/x-f1reball-x/hearbridge-ps5/releases) | `v1.5.3` | x-f1reball-x | GPL-3.0 | de su repo |
 | [hush](https://github.com/disco-trooper/hush/releases) | `v1.1.1` | disco-trooper | GPL-3.0 | de su repo |
 | [kabuki-ps5](https://github.com/stupiditytries/kabuki-ps5/releases) | `v0.2.0-rc.1` | stupiditytries | GPL-3.0 | dibujo propio |
-| [Kacpers-PS5-Account-Activator](https://github.com/kacperfr/kacpers-ps5-account-activator/releases) | `v2.1.2-14.23` | kacperfr | GPL-3.0 | dibujo propio |
+| [Kacpers-PS5-Account-Activator](https://github.com/kacperfr/kacpers-ps5-account-activator/releases) | `v2.2.0-14.xx` | kacperfr | GPL-3.0 | dibujo propio |
 | [KeepAwake](https://github.com/mortyzip/keepawake/releases) | `v1.5.0` | mortyzip | MIT | dibujo propio |
 | [klogsrv](https://github.com/ps5-payload-dev/klogsrv/releases) | `v0.9` | ps5-payload-dev | GPL-3.0 | del mirror original |
 | [kraken-mount](https://github.com/quer3q/kraken-mount/releases) | `v0.6.4` | quer3q | GPL-3.0 | de su repo |
@@ -199,7 +199,7 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 | [ps5-linux-loader](https://github.com/ps5-linux/ps5-linux-loader/releases) | `v2.6` | ps5-linux | GPL-3.0 | del mirror original |
 | [PS5-LiteJB](https://github.com/edigax/ps5-litejb/releases) | `v1.0.3` | edigax | GPL-3.0 | de su repo |
 | [PS5-LZ4-Compression](https://github.com/theghostonline1/ps5-lz4-compression/releases) | `v1.6.6` | theghostonline | GPL-3.0 | de su repo |
-| [ps5-patchdl](https://github.com/knutwurst/ps5-patchdl/releases) | `v0.3.19` | knutwurst | GPL-3.0 | de su repo |
+| [ps5-patchdl](https://github.com/knutwurst/ps5-patchdl/releases) | `v0.3.20` | knutwurst | GPL-3.0 | de su repo |
 | [ps5-signal](https://github.com/marice/ps5-signal/releases) | `v0.2.1` | Marice | GPL-3.0 | dibujo propio |
 | [ps5-smbd](https://github.com/Marice/ps5-smbd/releases) | `v0.3.0` | marice | GPL-3.0 | del mirror original |
 | [ps5-spotify-card](https://github.com/maksio2019/ps5-spotify-card/releases) | `v0.5.0` | maksio2019 | MIT | dibujo propio |

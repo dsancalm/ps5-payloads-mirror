@@ -35,6 +35,21 @@
       "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0"
     },
     {
+      "id": "ps5-patchdl",
+      "name": "ps5-patchdl",
+      "filename": "ps5-patchdl_v0.3.20.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-patchdl_v0.3.20.elf",
+      "source": "https://github.com/knutwurst/ps5-patchdl/releases",
+      "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.20/patchdl_0.3.20.elf",
+      "description": "Official updates for your PS5 and PS4 games, from any browser. PatchDL runs on the PS5, finds the newest update for every installed game, downloads it with parallel connections and resume, and installs it on the console. Web UI for phone, laptop and TV, plus a home-screen tile. Runs on firmware 1.00 to 13.60.",
+      "version": "v0.3.20",
+      "last_update": "2026-12-28",
+      "category": "Game Patches",
+      "checksum": "8489503dbc0f66b966c6083bcec1803e66071834101c80d895334605ddb30cae",
+      "author": "knutwurst",
+      "icon_key": "1c4ac040504d89e16705bff96a0f10eeba0c8d074fc5c2053b1747bcce210dc6"
+    },
+    {
       "id": "ps5-linux-loader",
       "name": "ps5-linux-loader",
       "filename": "ps5-linux-loader_v2.6.elf",
@@ -48,6 +63,21 @@
       "checksum": "914e5a52c95953eb760b468b4880bd58dfa81dbd3a619fdad16097ffc0cb4d36",
       "author": "ps5-linux",
       "icon_key": "b3d73d513d62b4d6c880873e46cbea07b977c9bc03295c7e3a31e091fda7a8f7"
+    },
+    {
+      "id": "kacpers-ps5-account-activator",
+      "name": "Kacpers-PS5-Account-Activator",
+      "filename": "kacpers-ps5-account-activator_v2.2.0-14.xx.elf",
+      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/kacpers-ps5-account-activator_v2.2.0-14.xx.elf",
+      "source": "https://github.com/kacperfr/kacpers-ps5-account-activator/releases",
+      "source_direct": "https://github.com/KacperFR/Kacpers-PS5-Account-Activator/releases/download/v2.2.0-14.xx/AIO-Activator.elf",
+      "description": "All-in-one offline PS5 Account Activator & NP Fake Sign-in payload for firmware 14.00-14.42 (14.23 tested)",
+      "version": "v2.2.0-14.xx",
+      "last_update": "2026-12-28",
+      "category": "Utilities & Tools",
+      "checksum": "5f325eab0167757ed85f38837d016158fd94c754f7879e47d01bc9f61abc20c0",
+      "author": "kacperfr",
+      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
     },
     {
       "id": "garlic-savemgr",
@@ -320,21 +350,6 @@
       "icon_key": "332eb4f66315c3a1c74c98dac1ee0ca91783d4afb61854f2d0c83f107f2d0f65"
     },
     {
-      "id": "ps5-patchdl",
-      "name": "ps5-patchdl",
-      "filename": "ps5-patchdl_v0.3.19.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-patchdl_v0.3.19.elf",
-      "source": "https://github.com/knutwurst/ps5-patchdl/releases",
-      "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.19/patchdl_0.3.19.elf",
-      "description": "Official updates for your PS5 and PS4 games, from any browser. PatchDL runs on the PS5, finds the newest update for every installed game, downloads it with parallel connections and resume, and installs it on the console. Web UI for phone, laptop and TV, plus a home-screen tile. Runs on firmware 1.00 to 13.60.",
-      "version": "v0.3.19",
-      "last_update": "2026-12-26",
-      "category": "Game Patches",
-      "checksum": "66b894fadfc2a9c29827b03a1121c2c552c60827f9dd2eaa6ede8a1af27d8c17",
-      "author": "knutwurst",
-      "icon_key": "1c4ac040504d89e16705bff96a0f10eeba0c8d074fc5c2053b1747bcce210dc6"
-    },
-    {
       "id": "prefbar",
       "name": "PrefBar",
       "filename": "prefbar_v0.4.2.elf",
@@ -573,21 +588,6 @@
       "checksum": "9accb9763d126fd012eb75d870791d6ed104036424d63cefd7bbc37713b1f464",
       "author": "drakmor",
       "icon_key": "f91480330373f6c7000f747adff3403d77660640911508519852561c3314205a"
-    },
-    {
-      "id": "kacpers-ps5-account-activator",
-      "name": "Kacpers-PS5-Account-Activator",
-      "filename": "kacpers-ps5-account-activator_v2.1.2-14.23.elf",
-      "url": "https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/kacpers-ps5-account-activator_v2.1.2-14.23.elf",
-      "source": "https://github.com/kacperfr/kacpers-ps5-account-activator/releases",
-      "source_direct": "https://github.com/KacperFR/Kacpers-PS5-Account-Activator/releases/download/v2.1.2-14.23/AIO-Activator.elf",
-      "description": "All-in-one offline PS5 Account Activator & NP Fake Sign-in payload for firmware 14.00-14.42 (14.23 tested)",
-      "version": "v2.1.2-14.23",
-      "last_update": "2026-12-24",
-      "category": "Utilities & Tools",
-      "checksum": "f0a87e40486e33ef23d738438dc7771081821278bab6807c142d036d42d4dee7",
-      "author": "kacperfr",
-      "icon_key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
     },
     {
       "id": "shadowmountplus",

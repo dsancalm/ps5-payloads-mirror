@@ -511,18 +511,18 @@
   },
   "kacpers-ps5-account-activator": {
     "id": "kacpers-ps5-account-activator",
-    "version": "v2.1.2-14.23",
-    "filename": "kacpers-ps5-account-activator_v2.1.2-14.23.elf",
-    "checksum": "f0a87e40486e33ef23d738438dc7771081821278bab6807c142d036d42d4dee7",
+    "version": "v2.2.0-14.xx",
+    "filename": "kacpers-ps5-account-activator_v2.2.0-14.xx.elf",
+    "checksum": "5f325eab0167757ed85f38837d016158fd94c754f7879e47d01bc9f61abc20c0",
     "size": 108960,
-    "last_update": "2026-12-24",
+    "last_update": "2026-12-28",
     "source_asset": "AIO-Activator.elf",
-    "source_direct": "https://github.com/KacperFR/Kacpers-PS5-Account-Activator/releases/download/v2.1.2-14.23/AIO-Activator.elf",
+    "source_direct": "https://github.com/KacperFR/Kacpers-PS5-Account-Activator/releases/download/v2.2.0-14.xx/AIO-Activator.elf",
     "fingerprint": {
-      "asset_id": 934825874,
+      "asset_id": 957806711,
       "size": 108960,
-      "updated_at": "2026-12-24T13:59:17Z",
-      "url": "https://github.com/KacperFR/Kacpers-PS5-Account-Activator/releases/download/v2.1.2-14.23/AIO-Activator.elf"
+      "updated_at": "2026-12-28T10:36:43Z",
+      "url": "https://github.com/KacperFR/Kacpers-PS5-Account-Activator/releases/download/v2.2.0-14.xx/AIO-Activator.elf"
     },
     "prerelease": false
   },
@@ -1446,18 +1446,18 @@
   },
   "ps5-patchdl": {
     "id": "ps5-patchdl",
-    "version": "v0.3.19",
-    "filename": "ps5-patchdl_v0.3.19.elf",
-    "checksum": "66b894fadfc2a9c29827b03a1121c2c552c60827f9dd2eaa6ede8a1af27d8c17",
-    "size": 10483128,
-    "last_update": "2026-12-26",
-    "source_asset": "patchdl_0.3.19.elf",
-    "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.19/patchdl_0.3.19.elf",
+    "version": "v0.3.20",
+    "filename": "ps5-patchdl_v0.3.20.elf",
+    "checksum": "8489503dbc0f66b966c6083bcec1803e66071834101c80d895334605ddb30cae",
+    "size": 10501616,
+    "last_update": "2026-12-28",
+    "source_asset": "patchdl_0.3.20.elf",
+    "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.20/patchdl_0.3.20.elf",
     "fingerprint": {
-      "asset_id": 945342412,
-      "size": 10483128,
-      "updated_at": "2026-12-26T08:32:29Z",
-      "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.19/patchdl_0.3.19.elf"
+      "asset_id": 957516855,
+      "size": 10501616,
+      "updated_at": "2026-12-28T09:37:22Z",
+      "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.20/patchdl_0.3.20.elf"
     },
     "prerelease": false
   },
