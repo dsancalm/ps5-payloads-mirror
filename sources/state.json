@@ -970,18 +970,18 @@
   },
   "onionhen": {
     "id": "onionhen",
-    "version": "v1.0.0-beta9",
-    "filename": "onionhen_v1.0.0-beta9.elf",
-    "checksum": "f2d4877d42f0a8ecb5595772eea76ecc415da4a71084e89151d745adf32c5515",
-    "size": 1740264,
-    "last_update": "2026-12-17",
+    "version": "v1.1.0",
+    "filename": "onionhen_v1.1.0.elf",
+    "checksum": "a88f144b6b4b9c034ed54589be2193dcfa05c913f7391f5071ed78d5b5c36b67",
+    "size": 1773536,
+    "last_update": "2026-12-29",
     "source_asset": "OnionHEN.elf",
-    "source_direct": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta9/OnionHEN.elf",
+    "source_direct": "https://github.com/aydencharles/onionHEN/releases/download/v1.1.0/OnionHEN.elf",
     "fingerprint": {
-      "asset_id": 894084680,
-      "size": 1740264,
-      "updated_at": "2026-12-17T05:01:07Z",
-      "url": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta9/OnionHEN.elf"
+      "asset_id": 965290000,
+      "size": 1773536,
+      "updated_at": "2026-12-29T13:33:56Z",
+      "url": "https://github.com/aydencharles/onionHEN/releases/download/v1.1.0/OnionHEN.elf"
     },
     "prerelease": false
   },
@@ -1378,18 +1378,18 @@
   },
   "ps5-date-time-sync": {
     "id": "ps5-date-time-sync",
-    "version": "v1.0.0",
-    "filename": "ps5-date-time-sync_v1.0.0.elf",
-    "checksum": "91806229803845930b2173174e1afeadf509e4c171f6396788f929558fad6849",
-    "size": 130240,
-    "last_update": "2026-08-24",
+    "version": "v1.1.0",
+    "filename": "ps5-date-time-sync_v1.1.0.elf",
+    "checksum": "c6c9633615f0d6b1bdaae9195b3eefac8df5f3c7f1179117c92ac93f2c329357",
+    "size": 131576,
+    "last_update": "2026-12-29",
     "source_asset": "ps5-date-time-sync.elf",
-    "source_direct": "https://github.com/kerrdec97/ps5-date-time-sync/releases/download/v1.0.0/ps5-date-time-sync.elf",
+    "source_direct": "https://github.com/kerrdec97/ps5-date-time-sync/releases/download/v1.1.0/ps5-date-time-sync.elf",
     "fingerprint": {
-      "asset_id": 527741587,
-      "size": 130240,
-      "updated_at": "2026-08-24T14:44:15Z",
-      "url": "https://github.com/kerrdec97/ps5-date-time-sync/releases/download/v1.0.0/ps5-date-time-sync.elf"
+      "asset_id": 965531362,
+      "size": 131576,
+      "updated_at": "2026-12-29T14:22:35Z",
+      "url": "https://github.com/kerrdec97/ps5-date-time-sync/releases/download/v1.1.0/ps5-date-time-sync.elf"
     },
     "prerelease": false
   },
@@ -1786,18 +1786,18 @@
   },
   "ps5-memcard": {
     "id": "ps5-memcard",
-    "version": "v0.5.0",
-    "filename": "ps5-memcard_v0.5.0.elf",
-    "checksum": "7670f2cca93b8416d2475cee0357ad8f612cf006e531e6690d020ebe48636b9b",
-    "size": 2309280,
+    "version": "v0.6.0",
+    "filename": "ps5-memcard_v0.6.0.elf",
+    "checksum": "0bdad040c6b4bd2303863601d932a6583b6ef84360a7f520567ac5b410be912b",
+    "size": 2325888,
     "last_update": "2026-12-29",
     "source_asset": "ps5-memcard.elf",
-    "source_direct": "https://github.com/heydemoura/ps5-memcard/releases/download/v0.5.0/ps5-memcard.elf",
+    "source_direct": "https://github.com/heydemoura/ps5-memcard/releases/download/v0.6.0/ps5-memcard.elf",
     "fingerprint": {
-      "asset_id": 962827699,
-      "size": 2309280,
-      "updated_at": "2026-12-29T04:39:42Z",
-      "url": "https://github.com/heydemoura/ps5-memcard/releases/download/v0.5.0/ps5-memcard.elf"
+      "asset_id": 965001679,
+      "size": 2325888,
+      "updated_at": "2026-12-29T12:33:55Z",
+      "url": "https://github.com/heydemoura/ps5-memcard/releases/download/v0.6.0/ps5-memcard.elf"
     },
     "prerelease": false
   },
@@ -1922,18 +1922,18 @@
   },
   "ps5-spotify-card": {
     "id": "ps5-spotify-card",
-    "version": "v0.6.2",
-    "filename": "ps5-spotify-card_v0.6.2.elf",
-    "checksum": "e09f5d784657d3c7bec504daa5eced5b624edc08bbb5d79f204f1491c8a15996",
+    "version": "v0.6.3",
+    "filename": "ps5-spotify-card_v0.6.3.elf",
+    "checksum": "1043a1e7cc259de00e858bb0a519cb29c6f8d666296dc1625911f4047fd39961",
     "size": 368776,
     "last_update": "2026-12-29",
     "source_asset": "spotify-card.elf",
-    "source_direct": "https://github.com/Maksio2019/ps5-spotify-card/releases/download/v0.6.2/spotify-card.elf",
+    "source_direct": "https://github.com/Maksio2019/ps5-spotify-card/releases/download/v0.6.3/spotify-card.elf",
     "fingerprint": {
-      "asset_id": 961949156,
+      "asset_id": 966279129,
       "size": 368776,
-      "updated_at": "2026-12-29T01:14:17Z",
-      "url": "https://github.com/Maksio2019/ps5-spotify-card/releases/download/v0.6.2/spotify-card.elf"
+      "updated_at": "2026-12-29T16:49:45Z",
+      "url": "https://github.com/Maksio2019/ps5-spotify-card/releases/download/v0.6.3/spotify-card.elf"
     },
     "prerelease": false
   },
@@ -2383,16 +2383,16 @@
   "store-autoloader": {
     "id": "store-autoloader",
     "version": "v0.9.1",
-    "filename": "store-autoloader_v0.9.1.elf",
-    "checksum": "4ae2d9f450039deadea888d30ca34f893c32618019a08b4ebceb61a51af8fb78",
+    "filename": "store-autoloader_v0.9.1_0c7ac615.elf",
+    "checksum": "0c7ac61594ae3f9fb161d137b38c04e3be7669fca0ecb89566ccee74b74fe4aa",
     "size": 2831816,
     "last_update": "2026-12-28",
     "source_asset": "Store_Autoloader_v0.9.1.elf",
     "source_direct": "https://github.com/natkokrasevac/store-autoloader/releases/download/v0.9.1/Store_Autoloader_v0.9.1.elf",
     "fingerprint": {
-      "asset_id": 958784945,
+      "asset_id": 966149998,
       "size": 2831816,
-      "updated_at": "2026-12-28T13:55:03Z",
+      "updated_at": "2026-12-29T16:23:34Z",
       "url": "https://github.com/natkokrasevac/store-autoloader/releases/download/v0.9.1/Store_Autoloader_v0.9.1.elf"
     },
     "prerelease": false
@@ -2450,18 +2450,18 @@
   },
   "vicehud-native-vyouweiyou": {
     "id": "vicehud-native-vyouweiyou",
-    "version": "v0.12.1",
-    "filename": "vicehud-native-vyouweiyou_v0.12.1.elf",
-    "checksum": "fccd714c36b9ce25e2957d65b3910122dcdd01f5780853555514b05966464315",
-    "size": 2003960,
+    "version": "v0.13.0",
+    "filename": "vicehud-native-vyouweiyou_v0.13.0.elf",
+    "checksum": "c9411d5949255682df510a18b0f6a0407c84cf84d5f26d292418bd939bfeba95",
+    "size": 2128352,
     "last_update": "2026-12-29",
     "source_asset": "ViceHUD-Native.elf",
-    "source_direct": "https://github.com/vyouweiyou/ViceHUD-Native/releases/download/v0.12.1/ViceHUD-Native.elf",
+    "source_direct": "https://github.com/vyouweiyou/ViceHUD-Native/releases/download/v0.13.0/ViceHUD-Native.elf",
     "fingerprint": {
-      "asset_id": 963454635,
-      "size": 2003960,
-      "updated_at": "2026-12-29T07:08:09Z",
-      "url": "https://github.com/vyouweiyou/ViceHUD-Native/releases/download/v0.12.1/ViceHUD-Native.elf"
+      "asset_id": 964735921,
+      "size": 2128352,
+      "updated_at": "2026-12-29T11:37:53Z",
+      "url": "https://github.com/vyouweiyou/ViceHUD-Native/releases/download/v0.13.0/ViceHUD-Native.elf"
     },
     "prerelease": false
   },

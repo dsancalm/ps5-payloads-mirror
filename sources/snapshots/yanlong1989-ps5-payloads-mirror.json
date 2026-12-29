@@ -10,7 +10,7 @@
       "description": "A homebrew enabler and Toolbox for jailbroken PS5 consoles, built on etaHEN",
       "category": "System & Jailbreak",
       "asset_hint": "OnionHEN.elf",
-      "version_hint": "v1.0.0-beta10"
+      "version_hint": "v1.1.0"
     },
     {
       "key": "github.com/bestpig/backpork",
@@ -220,7 +220,7 @@
       "category": "Utilities & Tools",
       "asset_pattern": "^ps5-date-time-sync\\.elf$",
       "asset_hint": "ps5-date-time-sync.elf",
-      "version_hint": "v1.0.0"
+      "version_hint": "v1.1.0"
     },
     {
       "key": "github.com/marice/ps5-exporter",

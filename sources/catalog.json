@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T08:51:28+00:00",
+  "generated": "2026-12-29T16:56:22+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -244,7 +244,7 @@
         },
         {
           "asset": "OnionHEN.elf",
-          "version": "v1.0.0-beta10"
+          "version": "v1.1.0"
         },
         {
           "asset": "OnionHEN.elf",
@@ -1976,7 +1976,7 @@
         },
         {
           "asset": "ps5-date-time-sync.elf",
-          "version": "v1.0.0"
+          "version": "v1.1.0"
         },
         {
           "asset": "ps5-date-time-sync.elf",
