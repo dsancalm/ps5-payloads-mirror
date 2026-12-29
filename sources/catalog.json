@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-28T22:47:43+00:00",
+  "generated": "2026-12-29T08:51:28+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -14,12 +14,12 @@
     {
       "upstream": "lucaszhongsj-ps5-payloads-atlas",
       "status": "ok",
-      "count": 127
+      "count": 154
     }
   ],
   "counts": {
-    "total": 142,
-    "active": 130,
+    "total": 169,
+    "active": 157,
     "excluded": 12
   },
   "sources": [
@@ -68,6 +68,46 @@
       "id": "np-fake-signin"
     },
     {
+      "key": "github.com/0xz3n0x/bluev",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "bluev.elf",
+          "version": "v0.5.0"
+        }
+      ],
+      "name": "BlueV",
+      "description": "Bluetooth audio for PS5: stream the console's sound to Bluetooth speakers and headphones",
+      "category": "Utilities & Tools",
+      "author": "0xz3n0x",
+      "source": "https://github.com/0xz3n0x/bluev/releases",
+      "upstream_id": "bluev",
+      "status": "active",
+      "id": "bluev"
+    },
+    {
+      "key": "github.com/0xz3n0x/orangehud",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "OrangeHUD.elf",
+          "version": "v1.2.0"
+        }
+      ],
+      "name": "orangehud",
+      "description": "MangoHud-style in-game performance HUD for jailbroken PlayStation 5 consoles.",
+      "category": "Utilities & Tools",
+      "author": "0xz3n0x",
+      "source": "https://github.com/0xz3n0x/orangehud/releases",
+      "upstream_id": "orangehud",
+      "status": "active",
+      "id": "orangehud"
+    },
+    {
       "key": "github.com/a872617/vicehud-native",
       "seen_in": [],
       "hints": [
@@ -87,6 +127,26 @@
         "description": "PS5 GTA VI 字幕与 HUD 增强插件（业务本体 vyouweiyou，优化修改 鱼加面）"
       },
       "status": "active"
+    },
+    {
+      "key": "github.com/abcde6543/ps5-ntfs-browser",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ntfs-browser.elf",
+          "version": "v1.4.0"
+        }
+      ],
+      "name": "PS5-NTFS-BROWSER",
+      "description": "PS5-NTFS-BROWSER",
+      "category": "Utilities & Tools",
+      "author": "abcde6543",
+      "source": "https://github.com/abcde6543/ps5-ntfs-browser/releases",
+      "upstream_id": "ps5-ntfs-browser",
+      "status": "active",
+      "id": "ps5-ntfs-browser"
     },
     {
       "key": "github.com/abhi245y/spotless",
@@ -128,6 +188,26 @@
       "upstream_id": "rdr2-60fps-ps5-runtime-patcher",
       "status": "active",
       "id": "rdr2-60fps-ps5-runtime-patcher"
+    },
+    {
+      "key": "github.com/atreus04-gg/ps5tailscale",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5tailscale-v1.0.3.elf",
+          "version": "v1.0.3-beta"
+        }
+      ],
+      "name": "ps5tailscale",
+      "description": "PS5 instance of tailscale",
+      "category": "Networking & Servers",
+      "author": "atreus04-gg",
+      "source": "https://github.com/atreus04-gg/ps5tailscale/releases",
+      "upstream_id": "ps5tailscale",
+      "status": "active",
+      "id": "ps5tailscale"
     },
     {
       "key": "github.com/aydencharles/kylin-core-release",
@@ -253,6 +333,46 @@
       "id": "unrar_ps5"
     },
     {
+      "key": "github.com/blaze414/ps5-theme",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5-theme.elf",
+          "version": "v2.05"
+        }
+      ],
+      "name": "ps5-theme",
+      "description": "Custom home-screen themes for jailbroken PS5 consoles (etaHEN plugin or standalone payload): backgrounds, icons, sounds, fonts and home music as read-only overlays.",
+      "category": "Utilities & Tools",
+      "author": "blaze414",
+      "source": "https://github.com/blaze414/ps5-theme/releases",
+      "upstream_id": "ps5-theme",
+      "status": "active",
+      "id": "ps5-theme"
+    },
+    {
+      "key": "github.com/blitzaceking-ux/anyace-ps5",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "AnyACE-PS5-0.9.3-beta.elf",
+          "version": "v0.9.3-beta"
+        }
+      ],
+      "name": "AnyACE-PS5",
+      "description": "Any controller on a jailbroken PS5: DualShock 4, Xbox, Switch Pro, 8BitDo, 2.4G dongles and any Bluetooth/USB gamepad as virtual DualSense pads (firmware 4.XX to 13.60, tested on 11.60 and 13.60)",
+      "category": "Utilities & Tools",
+      "author": "blitzaceking-ux",
+      "source": "https://github.com/blitzaceking-ux/anyace-ps5/releases",
+      "upstream_id": "anyace-ps5",
+      "status": "active",
+      "id": "anyace-ps5"
+    },
+    {
       "key": "github.com/chongchonghaoman/psstats",
       "seen_in": [
         "atlas"
@@ -274,6 +394,26 @@
       },
       "status": "active",
       "id": "psstats"
+    },
+    {
+      "key": "github.com/consolecenterstudio/ps5-backup-center",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5-backup-center-3.3.0-engine.elf",
+          "version": "v3.3.0"
+        }
+      ],
+      "name": "ps5-backup-center",
+      "description": "Back up, compare and sync PS5 games, saves, apps and DLC between two PS5s, USB drives, a NAS, and Switch / Switch 2 emulators — from the TV or any browser. Free, GPL-3.0, 19 languages.",
+      "category": "Utilities & Tools",
+      "author": "consolecenterstudio",
+      "source": "https://github.com/consolecenterstudio/ps5-backup-center/releases",
+      "upstream_id": "ps5-backup-center",
+      "status": "active",
+      "id": "ps5-backup-center"
     },
     {
       "key": "github.com/corgan2222/ps5-payload-manager",
@@ -354,6 +494,26 @@
       "upstream_id": "prosperosunshine",
       "status": "active",
       "id": "prosperosunshine"
+    },
+    {
+      "key": "github.com/darkatek7/ps5-mcp",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "avcap.elf",
+          "version": "v0.5.0"
+        }
+      ],
+      "name": "ps5-mcp",
+      "description": "Let Claude (or any MCP client) see a jailbroken PS5's screen and press its buttons: virtual-controller payload + MCP server",
+      "category": "Utilities & Tools",
+      "author": "darkatek7",
+      "source": "https://github.com/darkatek7/ps5-mcp/releases",
+      "upstream_id": "ps5-mcp",
+      "status": "active",
+      "id": "ps5-mcp"
     },
     {
       "key": "github.com/diegobarbosaa/omnipad-ps5",
@@ -815,6 +975,25 @@
       "id": "ps5-60fps"
     },
     {
+      "key": "github.com/eladharels/ps5-netdis",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "NetDis.elf",
+          "version": "v1.0.0"
+        }
+      ],
+      "name": "PS5-NetDis",
+      "category": "Utilities & Tools",
+      "author": "eladharels",
+      "source": "https://github.com/eladharels/ps5-netdis/releases",
+      "upstream_id": "ps5-netdis",
+      "status": "active",
+      "id": "ps5-netdis"
+    },
+    {
       "key": "github.com/elripalda/recompstore",
       "seen_in": [
         "atlas"
@@ -873,6 +1052,26 @@
       "upstream_id": "ps5-dualsense-overlay",
       "status": "active",
       "id": "ps5-dualsense-overlay"
+    },
+    {
+      "key": "github.com/erickdavestech/ps5-hud-dualsense-overlay",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5-hud-dualsense-overlay-v1.0.0.elf",
+          "version": "v1.0.0"
+        }
+      ],
+      "name": "ps5-hud-dualsense-overlay",
+      "description": "PS5 HUD and DualSense Controller Overlay: on-screen performance HUD and DualSense controller overlay for PS5 homebrew (educational)",
+      "category": "Utilities & Tools",
+      "author": "erickdavestech",
+      "source": "https://github.com/erickdavestech/ps5-hud-dualsense-overlay/releases",
+      "upstream_id": "ps5-hud-dualsense-overlay",
+      "status": "active",
+      "id": "ps5-hud-dualsense-overlay"
     },
     {
       "key": "github.com/etahen/etahen",
@@ -1057,6 +1256,26 @@
       "id": "ps5-playtime-tracker"
     },
     {
+      "key": "github.com/griches/ps5_devtools",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5devtools.elf",
+          "version": "v0.1.0"
+        }
+      ],
+      "name": "PS5_DevTools",
+      "description": "Crash reports and memory graphs for homebrew on a jailbroken PS5: a resident payload that records every crash with backtraces and graphs each title's memory, with a dashboard on your network.",
+      "category": "Utilities & Tools",
+      "author": "griches",
+      "source": "https://github.com/griches/ps5_devtools/releases",
+      "upstream_id": "ps5_devtools",
+      "status": "active",
+      "id": "ps5_devtools"
+    },
+    {
       "key": "github.com/grimmtroll2285-dot/callione",
       "seen_in": [
         "atlas"
@@ -1149,6 +1368,46 @@
       "id": "ps5save"
     },
     {
+      "key": "github.com/heydemoura/ps5-hltb",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "hltb.elf",
+          "version": "v0.2.0"
+        }
+      ],
+      "name": "ps5-hltb (heydemoura)",
+      "description": "PS5 native home-screen HowLongToBeat Main Story completion times",
+      "category": "Utilities & Tools",
+      "author": "heydemoura",
+      "source": "https://github.com/heydemoura/ps5-hltb/releases",
+      "upstream_id": "ps5-hltb",
+      "status": "active",
+      "id": "ps5-hltb"
+    },
+    {
+      "key": "github.com/heydemoura/ps5-memcard",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5-memcard.elf",
+          "version": "v0.5.0"
+        }
+      ],
+      "name": "ps5-memcard",
+      "description": "PS5 payload that mirrors every save to a USB drive under /memcard and imports them into any profile from a web page",
+      "category": "Utilities & Tools",
+      "author": "heydemoura",
+      "source": "https://github.com/heydemoura/ps5-memcard/releases",
+      "upstream_id": "ps5-memcard",
+      "status": "active",
+      "id": "ps5-memcard"
+    },
+    {
       "key": "github.com/holdmysocks/ps5-tailscale",
       "seen_in": [
         "atlas"
@@ -1226,6 +1485,26 @@
       "upstream_id": "welcomehub",
       "status": "active",
       "id": "welcomehub"
+    },
+    {
+      "key": "github.com/icepuente/tailscale-ps5",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "hello.elf",
+          "version": "v0.1.0"
+        }
+      ],
+      "name": "tailscale-ps5",
+      "description": "Tailscale on a jailbroken PS5: a native tsnet node via a patched Go runtime, plus elfldr over your tailnet",
+      "category": "Networking & Servers",
+      "author": "icepuente",
+      "source": "https://github.com/icepuente/tailscale-ps5/releases",
+      "upstream_id": "tailscale-ps5",
+      "status": "active",
+      "id": "tailscale-ps5"
     },
     {
       "key": "github.com/igorwojda/ps5-disk-space-analyzer",
@@ -1392,12 +1671,12 @@
       ],
       "hints": [
         {
-          "asset": "pldmgr_v0.6.6.elf",
-          "version": "v0.6.6"
+          "asset": "pldmgr_v0.6.7.elf",
+          "version": "v0.6.7"
         },
         {
-          "asset": "pldmgr_v0.6.6.elf",
-          "version": "v0.6.6"
+          "asset": "pldmgr_v0.6.7.elf",
+          "version": "v0.6.7"
         }
       ],
       "name": "pldmgr",
@@ -1447,8 +1726,8 @@
       ],
       "hints": [
         {
-          "asset": "pldmgr_v0.6.6.elf",
-          "version": "v0.6.6"
+          "asset": "pldmgr_v0.6.7.elf",
+          "version": "v0.6.7"
         }
       ],
       "name": "ps5-payload-manager",
@@ -1470,16 +1749,16 @@
       ],
       "hints": [
         {
-          "asset": "pkg-manager_v1.5.1.elf",
-          "version": "v1.5.1"
+          "asset": "pkg-manager_v1.5.2.elf",
+          "version": "v1.5.2"
         },
         {
-          "asset": "pkg-manager_v1.5.1.elf",
-          "version": "v1.5.1"
+          "asset": "pkg-manager_v1.5.2.elf",
+          "version": "v1.5.2"
         },
         {
-          "asset": "pkg-manager_v1.5.1.elf",
-          "version": "v1.5.1"
+          "asset": "pkg-manager_v1.5.2.elf",
+          "version": "v1.5.2"
         }
       ],
       "name": "PKG-Manager",
@@ -1501,16 +1780,16 @@
       ],
       "hints": [
         {
-          "asset": "webkit-autoloader-installer_v0.9.0.elf",
-          "version": "v0.9.0"
+          "asset": "webkit-autoloader-installer_v0.9.1.elf",
+          "version": "v0.9.1"
         },
         {
-          "asset": "webkit-autoloader-installer_v0.9.0.elf",
-          "version": "v0.9.0"
+          "asset": "webkit-autoloader-installer_v0.9.1.elf",
+          "version": "v0.9.1"
         },
         {
-          "asset": "webkit-autoloader-installer_v0.9.0.elf",
-          "version": "v0.9.0"
+          "asset": "webkit-autoloader-installer_v0.9.1.elf",
+          "version": "v0.9.1"
         }
       ],
       "name": "WebKit-Autoloader-Installer",
@@ -1522,6 +1801,26 @@
       "author": "itsplk",
       "status": "active",
       "id": "webkit-autoloader-installer"
+    },
+    {
+      "key": "github.com/iziman127/ps5-dualsense-deadzone",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5-dualsense-deadzone.elf",
+          "version": "v0.1"
+        }
+      ],
+      "name": "ps5-dualsense-deadzone",
+      "description": "Deadzone filter for a drifting DualSense on a jailbroken PS5",
+      "category": "Utilities & Tools",
+      "author": "iziman127",
+      "source": "https://github.com/iziman127/ps5-dualsense-deadzone/releases",
+      "upstream_id": "ps5-dualsense-deadzone",
+      "status": "active",
+      "id": "ps5-dualsense-deadzone"
     },
     {
       "key": "github.com/jinxcase000/zsshd",
@@ -1542,6 +1841,45 @@
       "upstream_id": "zsshd",
       "status": "active",
       "id": "zsshd"
+    },
+    {
+      "key": "github.com/jlozde/ps5-thermal-doctor",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5-thermal-doctor.elf",
+          "version": "v0.2.3"
+        }
+      ],
+      "name": "PS5-Thermal-Doctor",
+      "category": "Utilities & Tools",
+      "author": "jlozde",
+      "source": "https://github.com/jlozde/ps5-thermal-doctor/releases",
+      "upstream_id": "ps5-thermal-doctor",
+      "status": "active",
+      "id": "ps5-thermal-doctor"
+    },
+    {
+      "key": "github.com/jpemendonca/bluebird",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "BlueBird.elf",
+          "version": "v1.0.0"
+        }
+      ],
+      "name": "BlueBird",
+      "description": "Bluetooth audio for your PS5, simple and light. Plug a USB adapter, pair your speaker or headphones, and play.",
+      "category": "Utilities & Tools",
+      "author": "jpemendonca",
+      "source": "https://github.com/jpemendonca/bluebird/releases",
+      "upstream_id": "bluebird",
+      "status": "active",
+      "id": "bluebird"
     },
     {
       "key": "github.com/juma-sayeh/ps5-file-explorer",
@@ -1583,6 +1921,26 @@
       "upstream_id": "ps5-console",
       "status": "active",
       "id": "ps5-console"
+    },
+    {
+      "key": "github.com/junmoxiaoqiu/ps5-heatline",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "heatline.elf",
+          "version": "v0.1.1"
+        }
+      ],
+      "name": "ps5-heatline",
+      "description": "Live hardware and game-performance monitor for jailbroken PS5: temperatures, fan, power, clocks, CPU/RAM/storage and FPS metrics in a web dashboard on your local network.",
+      "category": "Utilities & Tools",
+      "author": "junmoxiaoqiu",
+      "source": "https://github.com/junmoxiaoqiu/ps5-heatline/releases",
+      "upstream_id": "ps5-heatline",
+      "status": "active",
+      "id": "ps5-heatline"
     },
     {
       "key": "github.com/kacperfr/kacpers-ps5-account-activator",
@@ -1635,6 +1993,26 @@
       "author": "kerrdec97",
       "status": "active",
       "id": "ps5-date-time-sync"
+    },
+    {
+      "key": "github.com/kh-mitya/ghostcontrol-8bitdo",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "GC_v0.8.1_8bitdo.elf",
+          "version": "v0.8.1"
+        }
+      ],
+      "name": "ghostcontrol-8bitdo",
+      "description": "Xbox controllers on a jailbroken PS5 via the 8BitDo USB Adapter 2 or by wire, as virtual DualSense pads. Lightweight GhostControl rework.",
+      "category": "Utilities & Tools",
+      "author": "kh-mitya",
+      "source": "https://github.com/kh-mitya/ghostcontrol-8bitdo/releases",
+      "upstream_id": "ghostcontrol-8bitdo",
+      "status": "active",
+      "id": "ghostcontrol-8bitdo"
     },
     {
       "key": "github.com/knutwurst/ps5-patchdl",
@@ -1707,7 +2085,7 @@
       "hints": [
         {
           "asset": "spotify-card.elf",
-          "version": "v0.6.1"
+          "version": "v0.6.2"
         }
       ],
       "name": "ps5-spotify-card",
@@ -2057,6 +2435,26 @@
       "id": "shadowripper"
     },
     {
+      "key": "github.com/natkokrasevac/ps5-hltb",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "PS5-HLTB.elf",
+          "version": "v1.3.1"
+        }
+      ],
+      "name": "PS5-HLTB (natkokrasevac)",
+      "description": "A PS5 ELF payload that tracks and edits console play time, displays interactive stats, and automatically syncs game completion times with HowLongToBeat.",
+      "category": "Utilities & Tools",
+      "author": "natkokrasevac",
+      "source": "https://github.com/natkokrasevac/ps5-hltb/releases",
+      "upstream_id": "ps5-hltb-2",
+      "status": "active",
+      "id": "ps5-hltb-2"
+    },
+    {
       "key": "github.com/natkokrasevac/store-autoloader",
       "seen_in": [
         "atlas"
@@ -2300,16 +2698,16 @@
       ],
       "hints": [
         {
-          "asset": "ps5upload-14.0.14.elf",
-          "version": "v14.0.14"
+          "asset": "ps5upload-14.0.15.elf",
+          "version": "v14.0.15"
         },
         {
-          "asset": "ps5upload-14.0.14.elf",
-          "version": "v14.0.14"
+          "asset": "ps5upload-14.0.15.elf",
+          "version": "v14.0.15"
         },
         {
-          "asset": "ps5upload-14.0.14.elf",
-          "version": "v14.0.14"
+          "asset": "ps5upload-14.0.15.elf",
+          "version": "v14.0.15"
         }
       ],
       "name": "ps5upload",
@@ -2354,6 +2752,26 @@
       "id": "ps5debug-ng"
     },
     {
+      "key": "github.com/phynix88/ps5-hass-payload",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5-hass.elf",
+          "version": "v0.4.2"
+        }
+      ],
+      "name": "ps5-hass-payload",
+      "description": "PS5 payload (jailbroken consoles) that connects the console to Home Assistant: state, apps with covers, launch, play time, notifications, keep awake, rest mode, power off, fan threshold, SoC power, start and stop payloads",
+      "category": "Utilities & Tools",
+      "author": "phynix88",
+      "source": "https://github.com/phynix88/ps5-hass-payload/releases",
+      "upstream_id": "ps5-hass-payload",
+      "status": "active",
+      "id": "ps5-hass-payload"
+    },
+    {
       "key": "github.com/plabs5/plinux5-ng",
       "seen_in": [
         "atlas"
@@ -2377,6 +2795,26 @@
       "include_prereleases": true,
       "status": "active",
       "id": "plinux5-ng"
+    },
+    {
+      "key": "github.com/porhe911/app-title",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "App_Title_v0.2.17.elf",
+          "version": "v0.2.17"
+        }
+      ],
+      "name": "App-Title",
+      "description": "Standalone PS5 ELF payload for game and application title IDs, configurable placement and colours, and a Media settings shortcut.",
+      "category": "Utilities & Tools",
+      "author": "porhe911",
+      "source": "https://github.com/porhe911/app-title/releases",
+      "upstream_id": "app-title",
+      "status": "active",
+      "id": "app-title"
     },
     {
       "key": "github.com/ps5-linux/ps5-linux-loader",
@@ -2665,6 +3103,25 @@
       "id": "browserps5"
     },
     {
+      "key": "github.com/rawalakshay/fps-monitor-panel",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "fps-monitor-1.0.0.elf",
+          "version": "v1.0.0"
+        }
+      ],
+      "name": "fps-monitor-panel",
+      "category": "Utilities & Tools",
+      "author": "rawalakshay",
+      "source": "https://github.com/rawalakshay/fps-monitor-panel/releases",
+      "upstream_id": "fps-monitor-panel",
+      "status": "active",
+      "id": "fps-monitor-panel"
+    },
+    {
       "key": "github.com/reallesiedd/fileden",
       "seen_in": [
         "atlas"
@@ -2827,6 +3284,26 @@
       "upstream_id": "chronicloader-ps5-payload",
       "status": "active",
       "id": "chronicloader-ps5-payload"
+    },
+    {
+      "key": "github.com/strongt1me/ps5-medic-ui-tool",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5medic-launcher.elf",
+          "version": "v0.7.1"
+        }
+      ],
+      "name": "ps5-medic-ui-tool",
+      "description": "PS5 Medic: check-up, plain-language diagnosis and safe repair for jailbroken PS5 consoles",
+      "category": "Utilities & Tools",
+      "author": "strongt1me",
+      "source": "https://github.com/strongt1me/ps5-medic-ui-tool/releases",
+      "upstream_id": "ps5-medic-ui-tool",
+      "status": "active",
+      "id": "ps5-medic-ui-tool"
     },
     {
       "key": "github.com/stupiditytries/kabuki-ps5",
@@ -3013,6 +3490,26 @@
       "id": "ps5-lz4-compression"
     },
     {
+      "key": "github.com/tiancheng91/ps5-unicontroller",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "unicontroller.elf",
+          "version": "v0.2.0"
+        }
+      ],
+      "name": "ps5-unicontroller",
+      "description": "Universal Controller Support for PS5",
+      "category": "Utilities & Tools",
+      "author": "tiancheng91",
+      "source": "https://github.com/tiancheng91/ps5-unicontroller/releases",
+      "upstream_id": "ps5-unicontroller",
+      "status": "active",
+      "id": "ps5-unicontroller"
+    },
+    {
       "key": "github.com/tojala1998/ps5diag",
       "seen_in": [
         "atlas"
@@ -3133,6 +3630,26 @@
       "upstream_id": "ps5-vicefx",
       "status": "active",
       "id": "ps5-vicefx"
+    },
+    {
+      "key": "github.com/x-f1reball-x/dualsense-turbo",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "DualSense_Turbo_1.0.0.elf",
+          "version": "1.0.0"
+        }
+      ],
+      "name": "dualsense-turbo",
+      "description": "Turbo and macros for the real DualSense on jailbroken PS5, configured from a web page.",
+      "category": "Utilities & Tools",
+      "author": "x-f1reball-x",
+      "source": "https://github.com/x-f1reball-x/dualsense-turbo/releases",
+      "upstream_id": "dualsense-turbo",
+      "status": "active",
+      "id": "dualsense-turbo"
     },
     {
       "key": "github.com/x-f1reball-x/elf-launcher",
@@ -3270,6 +3787,26 @@
       "upstream_id": "blackwiresmb",
       "status": "active",
       "id": "blackwiresmb"
+    },
+    {
+      "key": "github.com/yahballon/ps5-media-gallery-payload",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5-media-gallery.elf",
+          "version": "v0.1.3"
+        }
+      ],
+      "name": "PS5-Media-Gallery-Payload",
+      "description": "Your PS5 Screenshots & Clips Browse your console's captured moments, organized by game.",
+      "category": "Utilities & Tools",
+      "author": "yahballon",
+      "source": "https://github.com/yahballon/ps5-media-gallery-payload/releases",
+      "upstream_id": "ps5-media-gallery-payload",
+      "status": "active",
+      "id": "ps5-media-gallery-payload"
     },
     {
       "key": "github.com/zerodayofficial/noupdate",

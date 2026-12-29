@@ -16,6 +16,23 @@
     },
     "prerelease": false
   },
+  "anyace-ps5": {
+    "id": "anyace-ps5",
+    "version": "v0.9.3-beta",
+    "filename": "anyace-ps5_v0.9.3-beta.elf",
+    "checksum": "bdfe6133be9bba4d85d5ed4763874fa1a6b7c1982c6f6379919be3e29b6c6207",
+    "size": 448600,
+    "last_update": "2026-11-17",
+    "source_asset": "AnyACE-PS5-0.9.3-beta.elf",
+    "source_direct": "https://github.com/blitzaceking-ux/AnyACE-PS5/releases/download/v0.9.3-beta/AnyACE-PS5-0.9.3-beta.elf",
+    "fingerprint": {
+      "asset_id": 756968334,
+      "size": 448600,
+      "updated_at": "2026-11-17T00:13:19Z",
+      "url": "https://github.com/blitzaceking-ux/AnyACE-PS5/releases/download/v0.9.3-beta/AnyACE-PS5-0.9.3-beta.elf"
+    },
+    "prerelease": false
+  },
   "anypad-ps5": {
     "id": "anypad-ps5",
     "version": "v0.9.5-beta",
@@ -30,6 +47,23 @@
       "size": 577096,
       "updated_at": null,
       "url": "https://codeberg.org/elmonomalva0/Any-Pad-ps5/releases/download/v0.9.5-beta/AnyPad-PS5-0.9.5-beta.elf"
+    },
+    "prerelease": false
+  },
+  "app-title": {
+    "id": "app-title",
+    "version": "v0.2.17",
+    "filename": "app-title_v0.2.17.elf",
+    "checksum": "b16392c6f53398f053bddf01026bde723aff46fe285e7ca616a819de4dc2f7cf",
+    "size": 299400,
+    "last_update": "2026-11-25",
+    "source_asset": "App_Title_v0.2.17.elf",
+    "source_direct": "https://github.com/porhe911/App-Title/releases/download/v0.2.17/App_Title_v0.2.17.elf",
+    "fingerprint": {
+      "asset_id": 792798278,
+      "size": 299400,
+      "updated_at": "2026-11-25T19:14:10Z",
+      "url": "https://github.com/porhe911/App-Title/releases/download/v0.2.17/App_Title_v0.2.17.elf"
     },
     "prerelease": false
   },
@@ -117,6 +151,40 @@
       "url": "https://github.com/XXD3V3L0P3RXX/BlackwireSMB/releases/download/v0.3.0-beta.3/Blackwire.elf"
     },
     "prerelease": true
+  },
+  "bluebird": {
+    "id": "bluebird",
+    "version": "v1.0.0",
+    "filename": "bluebird_v1.0.0.elf",
+    "checksum": "bcedf725dc07f28f7195d197f01723f54ac6b329e6a0e39872b61b136a20a13f",
+    "size": 608792,
+    "last_update": "2026-11-13",
+    "source_asset": "BlueBird.elf",
+    "source_direct": "https://github.com/jpemendonca/BlueBird/releases/download/v1.0.0/BlueBird.elf",
+    "fingerprint": {
+      "asset_id": 743813969,
+      "size": 608792,
+      "updated_at": "2026-11-13T13:44:49Z",
+      "url": "https://github.com/jpemendonca/BlueBird/releases/download/v1.0.0/BlueBird.elf"
+    },
+    "prerelease": false
+  },
+  "bluev": {
+    "id": "bluev",
+    "version": "v0.5.0",
+    "filename": "bluev_v0.5.0.elf",
+    "checksum": "16b9912160119eb3a6561738a29aad03d4e549594a802734f61edbeed60358e8",
+    "size": 952056,
+    "last_update": "2026-11-09",
+    "source_asset": "bluev.elf",
+    "source_direct": "https://github.com/0xZ3n0x/BlueV/releases/download/v0.5.0/bluev.elf",
+    "fingerprint": {
+      "asset_id": 728845563,
+      "size": 952056,
+      "updated_at": "2026-11-09T20:20:31Z",
+      "url": "https://github.com/0xZ3n0x/BlueV/releases/download/v0.5.0/bluev.elf"
+    },
+    "prerelease": false
   },
   "breeze": {
     "id": "breeze",
@@ -217,6 +285,23 @@
       "size": 17402024,
       "updated_at": "2026-11-29T21:10:39Z",
       "url": "https://github.com/B4ckd0orl/davinci-core/releases/download/v1.0.1/Davinci-Core-v1.0.elf"
+    },
+    "prerelease": false
+  },
+  "dualsense-turbo": {
+    "id": "dualsense-turbo",
+    "version": "1.0.0",
+    "filename": "dualsense-turbo_1.0.0.elf",
+    "checksum": "aa230372fabf735f3e707ef1144ec67d775c5717fd79c0b2fb075f6b54af31c4",
+    "size": 1834896,
+    "last_update": "2026-11-06",
+    "source_asset": "DualSense_Turbo_1.0.0.elf",
+    "source_direct": "https://github.com/X-F1REBALL-X/dualsense-turbo/releases/download/1.0.0/DualSense_Turbo_1.0.0.elf",
+    "fingerprint": {
+      "asset_id": 716730534,
+      "size": 1834896,
+      "updated_at": "2026-11-06T10:12:39Z",
+      "url": "https://github.com/X-F1REBALL-X/dualsense-turbo/releases/download/1.0.0/DualSense_Turbo_1.0.0.elf"
     },
     "prerelease": false
   },
@@ -339,6 +424,23 @@
     },
     "prerelease": false
   },
+  "fps-monitor-panel": {
+    "id": "fps-monitor-panel",
+    "version": "v1.0.0",
+    "filename": "fps-monitor-panel_v1.0.0.elf",
+    "checksum": "f8b0e972926ffff408e0ebe0fb9e61195c3fdf6a8bd1370fc635cdf5aa3d757f",
+    "size": 1151240,
+    "last_update": "2026-11-10",
+    "source_asset": "fps-monitor-1.0.0.elf",
+    "source_direct": "https://github.com/rawalakshay/fps-monitor-panel/releases/download/v1.0.0/fps-monitor-1.0.0.elf",
+    "fingerprint": {
+      "asset_id": 732420676,
+      "size": 1151240,
+      "updated_at": "2026-11-10T18:04:33Z",
+      "url": "https://github.com/rawalakshay/fps-monitor-panel/releases/download/v1.0.0/fps-monitor-1.0.0.elf"
+    },
+    "prerelease": false
+  },
   "freesync-vrr-unlock": {
     "id": "freesync-vrr-unlock",
     "version": "v1.3.9",
@@ -455,6 +557,23 @@
       "size": 174248,
       "updated_at": "2026-08-02T16:51:55Z",
       "url": "https://github.com/ps5-payload-dev/gdbsrv/releases/download/v0.9/gdbsrv-ps5.elf"
+    },
+    "prerelease": false
+  },
+  "ghostcontrol-8bitdo": {
+    "id": "ghostcontrol-8bitdo",
+    "version": "v0.8.1",
+    "filename": "ghostcontrol-8bitdo_v0.8.1.elf",
+    "checksum": "5909824650b0d2c056751fba254c4abbe5a7f90ec61b5bb93f0216fe7553e30e",
+    "size": 293080,
+    "last_update": "2026-12-29",
+    "source_asset": "GC_v0.8.1_8bitdo.elf",
+    "source_direct": "https://github.com/kh-mitya/ghostcontrol-8bitdo/releases/download/v0.8.1/GC_v0.8.1_8bitdo.elf",
+    "fingerprint": {
+      "asset_id": 962524383,
+      "size": 293080,
+      "updated_at": "2026-12-29T03:27:43Z",
+      "url": "https://github.com/kh-mitya/ghostcontrol-8bitdo/releases/download/v0.8.1/GC_v0.8.1_8bitdo.elf"
     },
     "prerelease": false
   },
@@ -866,6 +985,23 @@
     },
     "prerelease": false
   },
+  "orangehud": {
+    "id": "orangehud",
+    "version": "v1.2.0",
+    "filename": "orangehud_v1.2.0.elf",
+    "checksum": "d88b6ee16fc81dad6432dca1928b325128c4851601303978c65d332dbaa209b2",
+    "size": 821176,
+    "last_update": "2026-12-06",
+    "source_asset": "OrangeHUD.elf",
+    "source_direct": "https://github.com/0xZ3n0x/orangehud/releases/download/v1.2.0/OrangeHUD.elf",
+    "fingerprint": {
+      "asset_id": 842422688,
+      "size": 821176,
+      "updated_at": "2026-12-06T20:22:55Z",
+      "url": "https://github.com/0xZ3n0x/orangehud/releases/download/v1.2.0/OrangeHUD.elf"
+    },
+    "prerelease": false
+  },
   "orbit-play-ps5": {
     "id": "orbit-play-ps5",
     "version": "v0.8.1",
@@ -902,18 +1038,18 @@
   },
   "pkg-manager": {
     "id": "pkg-manager",
-    "version": "v1.5.1",
-    "filename": "pkg-manager_v1.5.1.elf",
-    "checksum": "82e3548edcc41419b644482cccaef65689334fc0315dc20247f48b90bf182dca",
+    "version": "v1.5.2",
+    "filename": "pkg-manager_v1.5.2.elf",
+    "checksum": "ca0917b574e5ddf9bfc9569e4bbda982486bcb143dd3a0574daa859b555e67d4",
     "size": 1988168,
-    "last_update": "2026-10-10",
-    "source_asset": "pkg-manager_v1.5.1.elf",
-    "source_direct": "https://github.com/itsPLK/ps5-pkg-manager/releases/download/v1.5.1/pkg-manager_v1.5.1.elf",
+    "last_update": "2026-12-28",
+    "source_asset": "pkg-manager_v1.5.2.elf",
+    "source_direct": "https://github.com/itsPLK/ps5-pkg-manager/releases/download/v1.5.2/pkg-manager_v1.5.2.elf",
     "fingerprint": {
-      "asset_id": 628321729,
+      "asset_id": 961513843,
       "size": 1988168,
-      "updated_at": "2026-10-10T15:38:09Z",
-      "url": "https://github.com/itsPLK/ps5-pkg-manager/releases/download/v1.5.1/pkg-manager_v1.5.1.elf"
+      "updated_at": "2026-12-28T23:31:12Z",
+      "url": "https://github.com/itsPLK/ps5-pkg-manager/releases/download/v1.5.2/pkg-manager_v1.5.2.elf"
     },
     "prerelease": false
   },
@@ -936,18 +1072,18 @@
   },
   "pldmgr": {
     "id": "pldmgr",
-    "version": "v0.6.6",
-    "filename": "pldmgr_v0.6.6.elf",
-    "checksum": "43817f3d8bc7ab7fde0d38b042b16bd5593999ffca00cbcceef0d9efde087e43",
+    "version": "v0.6.7",
+    "filename": "pldmgr_v0.6.7.elf",
+    "checksum": "08a7d721f2f266f292cbb13d64d6b1e21f671b75e8d7c87b2cb098e9ccb844fb",
     "size": 2845144,
-    "last_update": "2026-12-05",
-    "source_asset": "pldmgr_v0.6.6.elf",
-    "source_direct": "https://github.com/itsPLK/ps5-payload-manager/releases/download/v0.6.6/pldmgr_v0.6.6.elf",
+    "last_update": "2026-12-28",
+    "source_asset": "pldmgr_v0.6.7.elf",
+    "source_direct": "https://github.com/itsPLK/ps5-payload-manager/releases/download/v0.6.7/pldmgr_v0.6.7.elf",
     "fingerprint": {
-      "asset_id": 834589994,
+      "asset_id": 961502050,
       "size": 2845144,
-      "updated_at": "2026-12-05T00:31:06Z",
-      "url": "https://github.com/itsPLK/ps5-payload-manager/releases/download/v0.6.6/pldmgr_v0.6.6.elf"
+      "updated_at": "2026-12-28T23:28:37Z",
+      "url": "https://github.com/itsPLK/ps5-payload-manager/releases/download/v0.6.7/pldmgr_v0.6.7.elf"
     },
     "prerelease": false
   },
@@ -1172,6 +1308,23 @@
     },
     "prerelease": false
   },
+  "ps5-backup-center": {
+    "id": "ps5-backup-center",
+    "version": "v3.3.0",
+    "filename": "ps5-backup-center_v3.3.0.elf",
+    "checksum": "2d7b3e66f0fb05dc0ac36c743bf5cecbcf2164e175d1aafa3c59f4a82cc7826f",
+    "size": 40739440,
+    "last_update": "2026-12-05",
+    "source_asset": "ps5-backup-center-3.3.0-engine.elf",
+    "source_direct": "https://github.com/consolecenterstudio/ps5-backup-center/releases/download/v3.3.0/ps5-backup-center-3.3.0-engine.elf",
+    "fingerprint": {
+      "asset_id": 834993184,
+      "size": 40739440,
+      "updated_at": "2026-12-05T02:57:43Z",
+      "url": "https://github.com/consolecenterstudio/ps5-backup-center/releases/download/v3.3.0/ps5-backup-center-3.3.0-engine.elf"
+    },
+    "prerelease": false
+  },
   "ps5-cleanup": {
     "id": "ps5-cleanup",
     "version": "v1.9",
@@ -1254,6 +1407,23 @@
       "size": 11694896,
       "updated_at": "2026-12-04T01:44:32Z",
       "url": "https://github.com/igorwojda/ps5-disk-space-analyzer/releases/download/v1.6.2/disk-space-analyzer-v1.6.2.elf"
+    },
+    "prerelease": false
+  },
+  "ps5-dualsense-deadzone": {
+    "id": "ps5-dualsense-deadzone",
+    "version": "v0.1",
+    "filename": "ps5-dualsense-deadzone_v0.1.elf",
+    "checksum": "a9ea11297b58f66d1ba693c53c4a4e4bbad37ec455fc9bb0b56dc16e2c6ddbfa",
+    "size": 221640,
+    "last_update": "2026-10-13",
+    "source_asset": "ps5-dualsense-deadzone.elf",
+    "source_direct": "https://github.com/Iziman127/ps5-dualsense-deadzone/releases/download/v0.1/ps5-dualsense-deadzone.elf",
+    "fingerprint": {
+      "asset_id": 638409516,
+      "size": 221640,
+      "updated_at": "2026-10-13T22:17:43Z",
+      "url": "https://github.com/Iziman127/ps5-dualsense-deadzone/releases/download/v0.1/ps5-dualsense-deadzone.elf"
     },
     "prerelease": false
   },
@@ -1410,6 +1580,74 @@
     },
     "prerelease": false
   },
+  "ps5-hass-payload": {
+    "id": "ps5-hass-payload",
+    "version": "v0.4.2",
+    "filename": "ps5-hass-payload_v0.4.2.elf",
+    "checksum": "a4ded58303157abe15b33fb27c351b4c2737922a8ff8bb74cb9bfc70bafc5131",
+    "size": 1392600,
+    "last_update": "2026-11-07",
+    "source_asset": "ps5-hass.elf",
+    "source_direct": "https://github.com/Phynix88/ps5-hass-payload/releases/download/v0.4.2/ps5-hass.elf",
+    "fingerprint": {
+      "asset_id": 720862404,
+      "size": 1392600,
+      "updated_at": "2026-11-07T14:00:16Z",
+      "url": "https://github.com/Phynix88/ps5-hass-payload/releases/download/v0.4.2/ps5-hass.elf"
+    },
+    "prerelease": false
+  },
+  "ps5-heatline": {
+    "id": "ps5-heatline",
+    "version": "v0.1.1",
+    "filename": "ps5-heatline_v0.1.1.elf",
+    "checksum": "200c215e28ac98e544d81032fbb31b3717762abc9691cc9f12067412ae461d09",
+    "size": 1319800,
+    "last_update": "2026-11-18",
+    "source_asset": "heatline.elf",
+    "source_direct": "https://github.com/JunMoXiaoQiu/ps5-heatline/releases/download/v0.1.1/heatline.elf",
+    "fingerprint": {
+      "asset_id": 765216541,
+      "size": 1319800,
+      "updated_at": "2026-11-18T22:17:53Z",
+      "url": "https://github.com/JunMoXiaoQiu/ps5-heatline/releases/download/v0.1.1/heatline.elf"
+    },
+    "prerelease": false
+  },
+  "ps5-hltb": {
+    "id": "ps5-hltb",
+    "version": "v0.2.0",
+    "filename": "ps5-hltb_v0.2.0.elf",
+    "checksum": "198d92545f24219448e98e7dbece5264a4927b6d4349e4b0fcdaed1957a0f44d",
+    "size": 775192,
+    "last_update": "2026-10-17",
+    "source_asset": "hltb.elf",
+    "source_direct": "https://github.com/heydemoura/ps5-hltb/releases/download/v0.2.0/hltb.elf",
+    "fingerprint": {
+      "asset_id": 651199642,
+      "size": 775192,
+      "updated_at": "2026-10-17T18:09:10Z",
+      "url": "https://github.com/heydemoura/ps5-hltb/releases/download/v0.2.0/hltb.elf"
+    },
+    "prerelease": false
+  },
+  "ps5-hltb-2": {
+    "id": "ps5-hltb-2",
+    "version": "v1.3.1",
+    "filename": "ps5-hltb-2_v1.3.1.elf",
+    "checksum": "33d738ab8f3e935e2bb35d90ba80bd7952323492d5d3682381b84fa90f6f9219",
+    "size": 1421512,
+    "last_update": "2026-12-05",
+    "source_asset": "PS5-HLTB.elf",
+    "source_direct": "https://github.com/natkokrasevac/PS5-HLTB/releases/download/v1.3.1/PS5-HLTB.elf",
+    "fingerprint": {
+      "asset_id": 838677823,
+      "size": 1421512,
+      "updated_at": "2026-12-05T23:36:24Z",
+      "url": "https://github.com/natkokrasevac/PS5-HLTB/releases/download/v1.3.1/PS5-HLTB.elf"
+    },
+    "prerelease": false
+  },
   "ps5-homeassistant": {
     "id": "ps5-homeassistant",
     "version": "v0.3.0",
@@ -1424,6 +1662,23 @@
       "size": 1089344,
       "updated_at": "2026-10-23T10:00:14Z",
       "url": "https://github.com/Marice/ps5-homeassistant/releases/download/v0.3.0/ps5-homeassistant.elf"
+    },
+    "prerelease": false
+  },
+  "ps5-hud-dualsense-overlay": {
+    "id": "ps5-hud-dualsense-overlay",
+    "version": "v1.0.0",
+    "filename": "ps5-hud-dualsense-overlay_v1.0.0.elf",
+    "checksum": "616f67eb96b560992689658cd68d10316ff49f68ec246014a487b545869d9e3e",
+    "size": 1439672,
+    "last_update": "2026-10-05",
+    "source_asset": "ps5-hud-dualsense-overlay-v1.0.0.elf",
+    "source_direct": "https://github.com/erickdavestech/ps5-hud-dualsense-overlay/releases/download/v1.0.0/ps5-hud-dualsense-overlay-v1.0.0.elf",
+    "fingerprint": {
+      "asset_id": 611352901,
+      "size": 1439672,
+      "updated_at": "2026-10-05T03:20:14Z",
+      "url": "https://github.com/erickdavestech/ps5-hud-dualsense-overlay/releases/download/v1.0.0/ps5-hud-dualsense-overlay-v1.0.0.elf"
     },
     "prerelease": false
   },
@@ -1475,6 +1730,108 @@
       "size": 2078448,
       "updated_at": "2026-12-27T16:43:42Z",
       "url": "https://github.com/theghostonline1/PS5-LZ4-Compression/releases/download/v1.6.6/lz4-compression.elf"
+    },
+    "prerelease": false
+  },
+  "ps5-mcp": {
+    "id": "ps5-mcp",
+    "version": "v0.5.0",
+    "filename": "ps5-mcp_v0.5.0.elf",
+    "checksum": "4e52424adc6c9468db8a5178d4666031227222b199997e8510642d8acb3368b6",
+    "size": 111712,
+    "last_update": "2026-12-25",
+    "source_asset": "avcap.elf",
+    "source_direct": "https://github.com/Darkatek7/ps5-mcp/releases/download/v0.5.0/avcap.elf",
+    "fingerprint": {
+      "asset_id": 940079701,
+      "size": 111712,
+      "updated_at": "2026-12-25T10:47:36Z",
+      "url": "https://github.com/Darkatek7/ps5-mcp/releases/download/v0.5.0/avcap.elf"
+    },
+    "prerelease": false
+  },
+  "ps5-media-gallery-payload": {
+    "id": "ps5-media-gallery-payload",
+    "version": "v0.1.3",
+    "filename": "ps5-media-gallery-payload_v0.1.3.elf",
+    "checksum": "6caa76171fd8c50bcb6d98f44b4e3b065910700d171afa4e045f991cb5e56686",
+    "size": 162824,
+    "last_update": "2026-10-13",
+    "source_asset": "ps5-media-gallery.elf",
+    "source_direct": "https://github.com/Yahballon/PS5-Media-Gallery-Payload/releases/download/v0.1.3/ps5-media-gallery.elf",
+    "fingerprint": {
+      "asset_id": 638287952,
+      "size": 162824,
+      "updated_at": "2026-10-13T21:20:46Z",
+      "url": "https://github.com/Yahballon/PS5-Media-Gallery-Payload/releases/download/v0.1.3/ps5-media-gallery.elf"
+    },
+    "prerelease": false
+  },
+  "ps5-medic-ui-tool": {
+    "id": "ps5-medic-ui-tool",
+    "version": "v0.7.1",
+    "filename": "ps5-medic-ui-tool_v0.7.1.elf",
+    "checksum": "18be2dba91eeb1b3fea331913fe267069941b67e373b03a8509ea3f99a56ffd0",
+    "size": 14722336,
+    "last_update": "2026-12-25",
+    "source_asset": "ps5medic-launcher.elf",
+    "source_direct": "https://github.com/strongt1me/ps5-medic-ui-tool/releases/download/v0.7.1/ps5medic-launcher.elf",
+    "fingerprint": {
+      "asset_id": 937682376,
+      "size": 14722336,
+      "updated_at": "2026-12-25T01:00:09Z",
+      "url": "https://github.com/strongt1me/ps5-medic-ui-tool/releases/download/v0.7.1/ps5medic-launcher.elf"
+    },
+    "prerelease": false
+  },
+  "ps5-memcard": {
+    "id": "ps5-memcard",
+    "version": "v0.5.0",
+    "filename": "ps5-memcard_v0.5.0.elf",
+    "checksum": "7670f2cca93b8416d2475cee0357ad8f612cf006e531e6690d020ebe48636b9b",
+    "size": 2309280,
+    "last_update": "2026-12-29",
+    "source_asset": "ps5-memcard.elf",
+    "source_direct": "https://github.com/heydemoura/ps5-memcard/releases/download/v0.5.0/ps5-memcard.elf",
+    "fingerprint": {
+      "asset_id": 962827699,
+      "size": 2309280,
+      "updated_at": "2026-12-29T04:39:42Z",
+      "url": "https://github.com/heydemoura/ps5-memcard/releases/download/v0.5.0/ps5-memcard.elf"
+    },
+    "prerelease": false
+  },
+  "ps5-netdis": {
+    "id": "ps5-netdis",
+    "version": "v1.0.0",
+    "filename": "ps5-netdis_v1.0.0.elf",
+    "checksum": "9b635ff7aacd785ff79c09d17c3734fd0427d0a7c644abb7f8bea4093420c534",
+    "size": 376200,
+    "last_update": "2026-10-16",
+    "source_asset": "NetDis.elf",
+    "source_direct": "https://github.com/eladharels/PS5-NetDis/releases/download/v1.0.0/NetDis.elf",
+    "fingerprint": {
+      "asset_id": 646275333,
+      "size": 376200,
+      "updated_at": "2026-10-16T05:38:03Z",
+      "url": "https://github.com/eladharels/PS5-NetDis/releases/download/v1.0.0/NetDis.elf"
+    },
+    "prerelease": false
+  },
+  "ps5-ntfs-browser": {
+    "id": "ps5-ntfs-browser",
+    "version": "v1.4.0",
+    "filename": "ps5-ntfs-browser_v1.4.0.elf",
+    "checksum": "e2e0b1f6b3501edf703a25fdafb0b08b3e1b9568de11c581a42b1fc953d35fb0",
+    "size": 358312,
+    "last_update": "2026-11-22",
+    "source_asset": "ntfs-browser.elf",
+    "source_direct": "https://github.com/abcde6543/PS5-NTFS-BROWSER/releases/download/v1.4.0/ntfs-browser.elf",
+    "fingerprint": {
+      "asset_id": 780744986,
+      "size": 358312,
+      "updated_at": "2026-11-22T22:59:15Z",
+      "url": "https://github.com/abcde6543/PS5-NTFS-BROWSER/releases/download/v1.4.0/ntfs-browser.elf"
     },
     "prerelease": false
   },
@@ -1565,18 +1922,18 @@
   },
   "ps5-spotify-card": {
     "id": "ps5-spotify-card",
-    "version": "v0.6.1",
-    "filename": "ps5-spotify-card_v0.6.1.elf",
-    "checksum": "5add39882a44af389c73dee564af7b2d64dc18105773e3c931c380020bbe713c",
-    "size": 368576,
-    "last_update": "2026-12-28",
+    "version": "v0.6.2",
+    "filename": "ps5-spotify-card_v0.6.2.elf",
+    "checksum": "e09f5d784657d3c7bec504daa5eced5b624edc08bbb5d79f204f1491c8a15996",
+    "size": 368776,
+    "last_update": "2026-12-29",
     "source_asset": "spotify-card.elf",
-    "source_direct": "https://github.com/Maksio2019/ps5-spotify-card/releases/download/v0.6.1/spotify-card.elf",
+    "source_direct": "https://github.com/Maksio2019/ps5-spotify-card/releases/download/v0.6.2/spotify-card.elf",
     "fingerprint": {
-      "asset_id": 959897519,
-      "size": 368576,
-      "updated_at": "2026-12-28T17:35:04Z",
-      "url": "https://github.com/Maksio2019/ps5-spotify-card/releases/download/v0.6.1/spotify-card.elf"
+      "asset_id": 961949156,
+      "size": 368776,
+      "updated_at": "2026-12-29T01:14:17Z",
+      "url": "https://github.com/Maksio2019/ps5-spotify-card/releases/download/v0.6.2/spotify-card.elf"
     },
     "prerelease": false
   },
@@ -1648,6 +2005,57 @@
     },
     "prerelease": false
   },
+  "ps5-theme": {
+    "id": "ps5-theme",
+    "version": "v2.05",
+    "filename": "ps5-theme_v2.05.elf",
+    "checksum": "954a9df6543a95e64cab7e18c8d5820a94b88700d5b0681a7b917fffc87b7a66",
+    "size": 2471896,
+    "last_update": "2026-12-17",
+    "source_asset": "ps5-theme.elf",
+    "source_direct": "https://github.com/Blaze414/ps5-theme/releases/download/v2.05/ps5-theme.elf",
+    "fingerprint": {
+      "asset_id": 893875105,
+      "size": 2471896,
+      "updated_at": "2026-12-17T03:56:43Z",
+      "url": "https://github.com/Blaze414/ps5-theme/releases/download/v2.05/ps5-theme.elf"
+    },
+    "prerelease": false
+  },
+  "ps5-thermal-doctor": {
+    "id": "ps5-thermal-doctor",
+    "version": "v0.2.3",
+    "filename": "ps5-thermal-doctor_v0.2.3.elf",
+    "checksum": "85515c794acd32258fcfbeeef55519043f9834fce048497b957a4a6697616210",
+    "size": 312864,
+    "last_update": "2026-11-07",
+    "source_asset": "ps5-thermal-doctor.elf",
+    "source_direct": "https://github.com/Jlozde/PS5-Thermal-Doctor/releases/download/v0.2.3/ps5-thermal-doctor.elf",
+    "fingerprint": {
+      "asset_id": 721993408,
+      "size": 312864,
+      "updated_at": "2026-11-07T21:28:29Z",
+      "url": "https://github.com/Jlozde/PS5-Thermal-Doctor/releases/download/v0.2.3/ps5-thermal-doctor.elf"
+    },
+    "prerelease": false
+  },
+  "ps5-unicontroller": {
+    "id": "ps5-unicontroller",
+    "version": "v0.2.0",
+    "filename": "ps5-unicontroller_v0.2.0.elf",
+    "checksum": "433d9073dbb6ebbe4203fcef970cc00195ead6977db47450256b2cfb5e603f4f",
+    "size": 736232,
+    "last_update": "2026-11-22",
+    "source_asset": "unicontroller.elf",
+    "source_direct": "https://github.com/tiancheng91/ps5-unicontroller/releases/download/v0.2.0/unicontroller.elf",
+    "fingerprint": {
+      "asset_id": 779637508,
+      "size": 736232,
+      "updated_at": "2026-11-22T16:14:10Z",
+      "url": "https://github.com/tiancheng91/ps5-unicontroller/releases/download/v0.2.0/unicontroller.elf"
+    },
+    "prerelease": false
+  },
   "ps5-vicefx": {
     "id": "ps5-vicefx",
     "version": "v1.1.2",
@@ -1713,6 +2121,23 @@
       "size": 118120,
       "updated_at": "2026-12-22T21:57:36Z",
       "url": "https://github.com/Techsociology/ps5_appcache_remove/releases/download/v1.0.1/Browser_appCache_remove.elf"
+    },
+    "prerelease": false
+  },
+  "ps5_devtools": {
+    "id": "ps5_devtools",
+    "version": "v0.1.0",
+    "filename": "ps5_devtools_v0.1.0.elf",
+    "checksum": "f5289ed268a0549d593ffcdca41ce86312ccaf76995ceea3dd48b076a6c8fc0b",
+    "size": 273840,
+    "last_update": "2026-10-14",
+    "source_asset": "ps5devtools.elf",
+    "source_direct": "https://github.com/griches/PS5_DevTools/releases/download/v0.1.0/ps5devtools.elf",
+    "fingerprint": {
+      "asset_id": 640695022,
+      "size": 273840,
+      "updated_at": "2026-10-14T14:51:12Z",
+      "url": "https://github.com/griches/PS5_DevTools/releases/download/v0.1.0/ps5devtools.elf"
     },
     "prerelease": false
   },
@@ -1784,20 +2209,37 @@
     },
     "prerelease": false
   },
+  "ps5tailscale": {
+    "id": "ps5tailscale",
+    "version": "v1.0.3-beta",
+    "filename": "ps5tailscale_v1.0.3-beta.elf",
+    "checksum": "ecfbb8fb8bdc0047f196753e3562d249087f8fcdeaa283a778c56ef75ca3a956",
+    "size": 28637440,
+    "last_update": "2026-10-08",
+    "source_asset": "ps5tailscale-v1.0.3.elf",
+    "source_direct": "https://github.com/atreus04-GG/ps5tailscale/releases/download/v1.0.3-beta/ps5tailscale-v1.0.3.elf",
+    "fingerprint": {
+      "asset_id": 620329976,
+      "size": 28637440,
+      "updated_at": "2026-10-08T01:26:07Z",
+      "url": "https://github.com/atreus04-GG/ps5tailscale/releases/download/v1.0.3-beta/ps5tailscale-v1.0.3.elf"
+    },
+    "prerelease": false
+  },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v14.0.14",
-    "filename": "ps5upload_v14.0.14.elf",
-    "checksum": "2427be05dea27187101cb068672e4329243a5bdb6f74814577e0cd1ba2b13e7f",
-    "size": 12920440,
-    "last_update": "2026-12-28",
-    "source_asset": "ps5upload-14.0.14.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.14/ps5upload-14.0.14.elf",
+    "version": "v14.0.15",
+    "filename": "ps5upload_v14.0.15.elf",
+    "checksum": "2a550b9f2e798525a274ae69b7d5d6712d7688ff3fa2bcf2d84b14b83502ad0f",
+    "size": 12921552,
+    "last_update": "2026-12-29",
+    "source_asset": "ps5upload-14.0.15.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.15/ps5upload-14.0.15.elf",
     "fingerprint": {
-      "asset_id": 956231888,
-      "size": 12920440,
-      "updated_at": "2026-12-28T04:38:15Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.14/ps5upload-14.0.14.elf"
+      "asset_id": 962883586,
+      "size": 12921552,
+      "updated_at": "2026-12-29T04:53:05Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.15/ps5upload-14.0.15.elf"
     },
     "prerelease": false
   },
@@ -1955,6 +2397,23 @@
     },
     "prerelease": false
   },
+  "tailscale-ps5": {
+    "id": "tailscale-ps5",
+    "version": "v0.1.0",
+    "filename": "tailscale-ps5_v0.1.0.elf",
+    "checksum": "8e6fd4548a3a2324955554e3eb39812ac3415b010a8782c114072454c3a453b6",
+    "size": 110648,
+    "last_update": "2026-11-04",
+    "source_asset": "hello.elf",
+    "source_direct": "https://github.com/icepuente/tailscale-ps5/releases/download/v0.1.0/hello.elf",
+    "fingerprint": {
+      "asset_id": 708852098,
+      "size": 110648,
+      "updated_at": "2026-11-04T08:45:53Z",
+      "url": "https://github.com/icepuente/tailscale-ps5/releases/download/v0.1.0/hello.elf"
+    },
+    "prerelease": false
+  },
   "unrar_ps5": {
     "id": "unrar_ps5",
     "version": "v1.4.0",
@@ -1991,18 +2450,18 @@
   },
   "vicehud-native-vyouweiyou": {
     "id": "vicehud-native-vyouweiyou",
-    "version": "v0.12.0",
-    "filename": "vicehud-native-vyouweiyou_v0.12.0.elf",
-    "checksum": "666bb93d190359515337a05294cad9a701af366fcbb2166d3fa426f9e2e51806",
-    "size": 2003016,
-    "last_update": "2026-12-28",
+    "version": "v0.12.1",
+    "filename": "vicehud-native-vyouweiyou_v0.12.1.elf",
+    "checksum": "fccd714c36b9ce25e2957d65b3910122dcdd01f5780853555514b05966464315",
+    "size": 2003960,
+    "last_update": "2026-12-29",
     "source_asset": "ViceHUD-Native.elf",
-    "source_direct": "https://github.com/vyouweiyou/ViceHUD-Native/releases/download/v0.12.0/ViceHUD-Native.elf",
+    "source_direct": "https://github.com/vyouweiyou/ViceHUD-Native/releases/download/v0.12.1/ViceHUD-Native.elf",
     "fingerprint": {
-      "asset_id": 957229012,
-      "size": 2003016,
-      "updated_at": "2026-12-28T08:35:54Z",
-      "url": "https://github.com/vyouweiyou/ViceHUD-Native/releases/download/v0.12.0/ViceHUD-Native.elf"
+      "asset_id": 963454635,
+      "size": 2003960,
+      "updated_at": "2026-12-29T07:08:09Z",
+      "url": "https://github.com/vyouweiyou/ViceHUD-Native/releases/download/v0.12.1/ViceHUD-Native.elf"
     },
     "prerelease": false
   },
@@ -2025,18 +2484,18 @@
   },
   "webkit-autoloader-installer": {
     "id": "webkit-autoloader-installer",
-    "version": "v0.9.0",
-    "filename": "webkit-autoloader-installer_v0.9.0.elf",
-    "checksum": "64a06c787918d2eb8822545e98a8a187dee3e3a21d5e2485c30512719300fdbe",
+    "version": "v0.9.1",
+    "filename": "webkit-autoloader-installer_v0.9.1.elf",
+    "checksum": "ef36d77f5bc83fca3a580326c6cef74820b96321578d7d344ec246f858271904",
     "size": 1819904,
-    "last_update": "2026-12-07",
-    "source_asset": "webkit-autoloader-installer_v0.9.0.elf",
-    "source_direct": "https://github.com/itsPLK/ps5-webkit-autoloader/releases/download/v0.9.0/webkit-autoloader-installer_v0.9.0.elf",
+    "last_update": "2026-12-29",
+    "source_asset": "webkit-autoloader-installer_v0.9.1.elf",
+    "source_direct": "https://github.com/itsPLK/ps5-webkit-autoloader/releases/download/v0.9.1/webkit-autoloader-installer_v0.9.1.elf",
     "fingerprint": {
-      "asset_id": 846734960,
+      "asset_id": 961692221,
       "size": 1819904,
-      "updated_at": "2026-12-07T17:53:07Z",
-      "url": "https://github.com/itsPLK/ps5-webkit-autoloader/releases/download/v0.9.0/webkit-autoloader-installer_v0.9.0.elf"
+      "updated_at": "2026-12-29T00:12:12Z",
+      "url": "https://github.com/itsPLK/ps5-webkit-autoloader/releases/download/v0.9.1/webkit-autoloader-installer_v0.9.1.elf"
     },
     "prerelease": false
   },

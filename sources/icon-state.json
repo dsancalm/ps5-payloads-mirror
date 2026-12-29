@@ -5,7 +5,24 @@
     "blob": "38d7f853d7bce199f6060e278d51e0e99425fcc2",
     "key": "88384a9d46f5bd1341422be65c339647de824c9c55873fe09bef30d22f5e189a"
   },
+  "github.com/0xz3n0x/bluev": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "780a95abc89472b65fd324fae051e0009a375100",
+    "key": "57c919f6a6d4afd3fffc5b2fc49b230513e2c31af9065a8a3e2879b76fdc1a1d"
+  },
+  "github.com/0xz3n0x/orangehud": {
+    "origin": "auto",
+    "path": "assets/icon.jpeg",
+    "blob": "1f8b028f36b0876c333e7e09ec0acf3749e9197a",
+    "key": "4a62540dc6ebb2f9be282567c6d5c59245644ee78467955eb7ad1bb54f2d6a11"
+  },
   "github.com/a872617/vicehud-native": {
+    "origin": "fallback",
+    "category": "Utilities & Tools",
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+  },
+  "github.com/abcde6543/ps5-ntfs-browser": {
     "origin": "fallback",
     "category": "Utilities & Tools",
     "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
@@ -20,6 +37,12 @@
     "origin": "fallback",
     "category": "Utilities & Tools",
     "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+  },
+  "github.com/atreus04-gg/ps5tailscale": {
+    "origin": "auto",
+    "path": "assets/tailscale-media/icon0.png",
+    "blob": "93f31d2cfd33aab8639884c9fc1409d596f8a277",
+    "key": "83d3b1cd36f4c5bcd55ad3e31f24b328c0a524f6f49e8e42d224781f0d5b283d"
   },
   "github.com/aydencharles/onionhen": {
     "origin": "upstream",
@@ -40,11 +63,29 @@
     "category": "Utilities & Tools",
     "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
+  "github.com/blaze414/ps5-theme": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "bc3207f5f0071e71ad160d665d677d7c95abe361",
+    "key": "006e22ddbe62b7411d7d69cda473205701c4ca850f2a1ebfa70d8a5c147ae858"
+  },
+  "github.com/blitzaceking-ux/anyace-ps5": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "8f01222eed7427f1a3ca511f7ad78f32e702d697",
+    "key": "be6bd7d06227abdb0d51d3825145ddf3e996549e8f45cfe1a911ed793a1a3170"
+  },
   "github.com/chongchonghaoman/psstats": {
     "origin": "auto",
     "path": "server/branding/panel-logo.png",
     "blob": "d15611688e677de0411f2453e45dcbc14673665f",
     "key": "e3cfaeee4e1c196d61fcbe3e4b8a1bb2264e491b6ccc28cd2065347cba31e60a"
+  },
+  "github.com/consolecenterstudio/ps5-backup-center": {
+    "origin": "auto",
+    "path": "app/package/PPSA99950/sce_sys/icon0.png",
+    "blob": "05cfa9c5927919c33f5906db5dc8ccb329145269",
+    "key": "5a4e3f67fbf40cd603575069b38b47251913ea268da18dc96f7059f233ae99de"
   },
   "github.com/corgan2222/ps5-payload-manager": {
     "origin": "auto",
@@ -69,6 +110,11 @@
     "path": "assets/app/icon0.png",
     "blob": "f93a42eb0ef6d607d5401eb54f6051e9b125b5b1",
     "key": "5302a9fc91515f58d78f74f695f4c93bb2724cb5139299cecef919e99d5d0bf2"
+  },
+  "github.com/darkatek7/ps5-mcp": {
+    "origin": "fallback",
+    "category": "Utilities & Tools",
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/diegobarbosaa/omnipad-ps5": {
     "origin": "fallback",
@@ -151,6 +197,12 @@
     "blob": "c06842cdc3488cb6a797213fb5b800f06833578d",
     "key": "c41bdaa505d7d830cad4918a2123c04ca2d6d6dd60179aef6d863e85905eee06"
   },
+  "github.com/eladharels/ps5-netdis": {
+    "origin": "auto",
+    "path": "netdis/assets/icon0.png",
+    "blob": "361dd3f1a21e48cf05b11170552399f493a1aa69",
+    "key": "17823eef095e11bc9dce4eb12b8a0825b4f0d41bd1a7a227cb04198164615634"
+  },
   "github.com/elripalda/recompstore": {
     "origin": "auto",
     "path": "app/sce_sys/icon0.png",
@@ -163,6 +215,11 @@
     "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/erickdavestech/ps5-dualsense-overlay": {
+    "origin": "fallback",
+    "category": "Utilities & Tools",
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+  },
+  "github.com/erickdavestech/ps5-hud-dualsense-overlay": {
     "origin": "fallback",
     "category": "Utilities & Tools",
     "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
@@ -200,6 +257,11 @@
     "blob": "16310d69861c6157677993db3a24ddd697673a94",
     "key": "215a0b0de428b056ea4166a725ffa47555d0b0e1de459be7a3539139c265db3f"
   },
+  "github.com/griches/ps5_devtools": {
+    "origin": "fallback",
+    "category": "Utilities & Tools",
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+  },
   "github.com/grimmtroll2285-dot/callione": {
     "origin": "fallback",
     "category": "Utilities & Tools",
@@ -220,6 +282,17 @@
     "origin": "upstream",
     "key": "6b0563518b0f643c3123c8cd93b4fb329217b2433c92f75e58b71cf7e90a52e5"
   },
+  "github.com/heydemoura/ps5-hltb": {
+    "origin": "fallback",
+    "category": "Utilities & Tools",
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+  },
+  "github.com/heydemoura/ps5-memcard": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "f3d7ad1eb742ec3cf97884991a198c9769680a5a",
+    "key": "a05f2eed4e6a71385265f1f647127935566231f93dbb5669e8409de99fbc475f"
+  },
   "github.com/holdmysocks/ps5-tailscale": {
     "origin": "auto",
     "path": "appicon/icon0.png",
@@ -236,6 +309,11 @@
     "origin": "fallback",
     "category": "Utilities & Tools",
     "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+  },
+  "github.com/icepuente/tailscale-ps5": {
+    "origin": "fallback",
+    "category": "Networking & Servers",
+    "key": "6f3a8ec989697fa2586217de04c8090780059d0d233575527841f08c5cf522e6"
   },
   "github.com/igorwojda/ps5-disk-space-analyzer": {
     "origin": "upstream",
@@ -283,10 +361,27 @@
     "origin": "upstream",
     "key": "cf0638e2449462e5df0467fbebb46f4404b66374650ce0dec4457408252815c7"
   },
+  "github.com/iziman127/ps5-dualsense-deadzone": {
+    "origin": "fallback",
+    "category": "Utilities & Tools",
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+  },
   "github.com/jinxcase000/zsshd": {
     "origin": "fallback",
     "category": "Networking & Servers",
     "key": "6f3a8ec989697fa2586217de04c8090780059d0d233575527841f08c5cf522e6"
+  },
+  "github.com/jlozde/ps5-thermal-doctor": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "bc60d9d68c11074b3ad2f23729dfb786ef3339d9",
+    "key": "71ee6dd429fb9d0f1f2af6fbcc825a894e244a7af3537a3efe4ae8fb5a9cf576"
+  },
+  "github.com/jpemendonca/bluebird": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "83e010de4f69ed0b797e8ab5baad8d090440f793",
+    "key": "0197c1c11353304dbb69db2b1e7783bff114f8a34167207edb9b252b32f2938f"
   },
   "github.com/juma-sayeh/ps5-file-explorer": {
     "origin": "auto",
@@ -299,6 +394,12 @@
     "category": "Networking & Servers",
     "key": "6f3a8ec989697fa2586217de04c8090780059d0d233575527841f08c5cf522e6"
   },
+  "github.com/junmoxiaoqiu/ps5-heatline": {
+    "origin": "auto",
+    "path": "icon0.png",
+    "blob": "3e2eee6f4fc5412ecdfbf649d0c061b3663d68ac",
+    "key": "f60ce3d0e39f9584e90fd1e3d6de9e9cd3ddb15ae9ece73218cb4e94d36746c7"
+  },
   "github.com/kacperfr/kacpers-ps5-account-activator": {
     "origin": "fallback",
     "category": "Utilities & Tools",
@@ -307,6 +408,12 @@
   "github.com/kerrdec97/ps5-date-time-sync": {
     "origin": "upstream",
     "key": "0dd16a96b5d67ffa328df5e08c4ca2ce78c5d5e634975930980193fb7c6174aa"
+  },
+  "github.com/kh-mitya/ghostcontrol-8bitdo": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "ed88cc494a112b95e49c754a8be4fc4b0296f915",
+    "key": "34d9c45885fb5449c8287674bc45ffba80111e6c10e619d3c32a408079bf14fe"
   },
   "github.com/knutwurst/ps5-patchdl": {
     "origin": "auto",
@@ -400,6 +507,12 @@
     "category": "Utilities & Tools",
     "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
+  "github.com/natkokrasevac/ps5-hltb": {
+    "origin": "auto",
+    "path": "src/Resources/app_icon.png",
+    "blob": "83cc4b584af774f2dcc49eb4b70a71f09e5166ea",
+    "key": "b39a3ab8c303e4f913c0aae6a67f1118acbf1cd0d7006254f5841a21bebdaf59"
+  },
   "github.com/natkokrasevac/store-autoloader": {
     "origin": "fallback",
     "category": "Loaders",
@@ -457,10 +570,21 @@
     "origin": "upstream",
     "key": "3b36ccc3ede9cf0aed3baea3cddc67d1df892ce9ef5a14104e275ef920270dd1"
   },
+  "github.com/phynix88/ps5-hass-payload": {
+    "origin": "fallback",
+    "category": "Utilities & Tools",
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+  },
   "github.com/plabs5/plinux5-ng": {
     "origin": "fallback",
     "category": "Utilities & Tools",
     "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+  },
+  "github.com/porhe911/app-title": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "89feb3239c7cf7cca78a87654afb8e4efc919804",
+    "key": "d3b6d323ce54d7ad12a0250a7adeea46909877d98ee11b350f6638ffe928b3a8"
   },
   "github.com/ps5-linux/ps5-linux-loader": {
     "origin": "upstream",
@@ -507,6 +631,12 @@
     "blob": "fd0fb448007c705e86c8e2fbf4a30f4e2f194fee",
     "key": "9b2dab571bc788c9b372a0eab5067fd7a4d959a6be514d09636294d512440cbd"
   },
+  "github.com/rawalakshay/fps-monitor-panel": {
+    "origin": "auto",
+    "path": "source/fps_monitor/assets/tile_icon0.png",
+    "blob": "e2551633e5a64a9d28706175a2697e21657f7ac1",
+    "key": "41c22c24db03070e0b596bee798dfbf7736abd72b23bb797c70c5634a420da39"
+  },
   "github.com/reallesiedd/fileden": {
     "origin": "auto",
     "path": "assets/icon0.png",
@@ -542,6 +672,12 @@
     "origin": "fallback",
     "category": "Loaders",
     "key": "b64e790c5ad0abf94d5e24ebd4d12a3973a3dc416eb4fc85380d3583e57662e0"
+  },
+  "github.com/strongt1me/ps5-medic-ui-tool": {
+    "origin": "auto",
+    "path": "ps5/homebrew/sce_sys/icon0.png",
+    "blob": "acd437fcd19940f7ce925c84e43b1f69af9659c3",
+    "key": "4fcf86b275886b58deeb3b138fced8c2ea5b563cc19f91cef1fc99462a8318c5"
   },
   "github.com/stupiditytries/kabuki-ps5": {
     "origin": "fallback",
@@ -587,6 +723,12 @@
     "blob": "49167ff96ecf3621a567a134b88c7dc3c1628887",
     "key": "09e70991bcfca970a90ade8a8a84b3871952db3facbfe749f855ebb62506e08c"
   },
+  "github.com/tiancheng91/ps5-unicontroller": {
+    "origin": "auto",
+    "path": "assets/branding/icon0.png",
+    "blob": "feeb9368897999ab34fe7f9c5d8661795e1d52a7",
+    "key": "e661bc2e05b9a36078a3963a608cb046529c3888d5b487304b64bc4e4b7632c6"
+  },
   "github.com/tojala1998/ps5diag": {
     "origin": "fallback",
     "category": "Utilities & Tools",
@@ -612,6 +754,12 @@
     "path": "native/tools/vicefx/logo.svg",
     "blob": "8663d9c88b765e776d2244977187f94a94d11fce",
     "key": "f2a87e982535206d728bebcd35162e4d52fe5827d22382127ab57a7236648dd9"
+  },
+  "github.com/x-f1reball-x/dualsense-turbo": {
+    "origin": "auto",
+    "path": "web/turbo/icon0.png",
+    "blob": "2657f70fd1504fb5af964e27a49165e539f54584",
+    "key": "5ccb7410fdc1cec8e692fe693f7c13540b9cea43fe7d9d75163d91a593582aad"
   },
   "github.com/x-f1reball-x/elf-launcher": {
     "origin": "auto",
@@ -645,6 +793,11 @@
     "path": "src/blackwire/library/icon0.png",
     "blob": "3b244054cd3e9cc273ca0b3ab6376728c709c391",
     "key": "70787706a432cf3fd3809ed541fe27c47ce8c2e2b095d6158aa9507a06411f89"
+  },
+  "github.com/yahballon/ps5-media-gallery-payload": {
+    "origin": "fallback",
+    "category": "Utilities & Tools",
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/zizc3/liveshell": {
     "origin": "upstream",

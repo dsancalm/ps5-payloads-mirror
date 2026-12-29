@@ -199,8 +199,8 @@
       "description": "A modern, web-based dashboard to easily manage, import, and automatically load payloads on your PS5.",
       "category": "Utilities & Tools",
       "icon_key": "450a56e0558f8df054e4b51487e370a87e88e139b354d435c64bb4eeaf593346",
-      "asset_hint": "pldmgr_v0.6.6.elf",
-      "version_hint": "v0.6.6"
+      "asset_hint": "pldmgr_v0.6.7.elf",
+      "version_hint": "v0.6.7"
     },
     {
       "key": "github.com/itsplk/ps5-lapy-jb-daemon",
@@ -220,8 +220,8 @@
       "description": "Browse and install PKGs from USB, disc, or SMB shares directly on your PS5",
       "category": "Games",
       "icon_key": "cf00f6f4c5d15c190c59cce408f0eae1da80b0f8bd5a3a1cdc28be9a7aacd2db",
-      "asset_hint": "pkg-manager_v1.5.1.elf",
-      "version_hint": "v1.5.1"
+      "asset_hint": "pkg-manager_v1.5.2.elf",
+      "version_hint": "v1.5.2"
     },
     {
       "key": "github.com/itsplk/ps5-webkit-autoloader",
@@ -231,8 +231,8 @@
       "description": "Installs WebKit Autoloader on homescreen (FW 7.00-13.60)",
       "category": "Loaders",
       "icon_key": "cf0638e2449462e5df0467fbebb46f4404b66374650ce0dec4457408252815c7",
-      "asset_hint": "webkit-autoloader-installer_v0.9.0.elf",
-      "version_hint": "v0.9.0"
+      "asset_hint": "webkit-autoloader-installer_v0.9.1.elf",
+      "version_hint": "v0.9.1"
     },
     {
       "key": "github.com/kerrdec97/ps5-date-time-sync",
@@ -331,8 +331,8 @@
       "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
       "category": "Networking & Servers",
       "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0",
-      "asset_hint": "ps5upload-14.0.14.elf",
-      "version_hint": "v14.0.14"
+      "asset_hint": "ps5upload-14.0.15.elf",
+      "version_hint": "v14.0.15"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",

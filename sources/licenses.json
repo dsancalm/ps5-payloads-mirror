@@ -2,8 +2,17 @@
   "codeberg.org/elmonomalva0/any-pad-ps5": {
     "license": "GPL-3.0-or-later"
   },
+  "github.com/0xz3n0x/bluev": {
+    "license": "GPL-3.0"
+  },
+  "github.com/0xz3n0x/orangehud": {
+    "license": "GPL-3.0"
+  },
   "github.com/a872617/vicehud-native": {
     "license": "MIT"
+  },
+  "github.com/abcde6543/ps5-ntfs-browser": {
+    "license": "GPL-3.0"
   },
   "github.com/abhi245y/spotless": {
     "license": "GPL-3.0"
@@ -11,6 +20,9 @@
   "github.com/armanate/rdr2-60fps-runtime-patcher": {
     "license": "NOASSERTION",
     "warned": true
+  },
+  "github.com/atreus04-gg/ps5tailscale": {
+    "license": "GPL-3.0"
   },
   "github.com/aydencharles/onionhen": {
     "license": "NONE",
@@ -27,8 +39,17 @@
     "license": "NONE",
     "warned": true
   },
+  "github.com/blaze414/ps5-theme": {
+    "license": "GPL-3.0"
+  },
+  "github.com/blitzaceking-ux/anyace-ps5": {
+    "license": "GPL-3.0"
+  },
   "github.com/chongchonghaoman/psstats": {
     "license": "MIT"
+  },
+  "github.com/consolecenterstudio/ps5-backup-center": {
+    "license": "GPL-3.0"
   },
   "github.com/corgan2222/ps5-payload-manager": {
     "license": "GPL-3.0"
@@ -40,6 +61,9 @@
     "license": "GPL-3.0"
   },
   "github.com/darkatek7/prosperosunshine": {
+    "license": "GPL-3.0"
+  },
+  "github.com/darkatek7/ps5-mcp": {
     "license": "GPL-3.0"
   },
   "github.com/diegobarbosaa/omnipad-ps5": {
@@ -92,6 +116,10 @@
     "license": "NONE",
     "warned": true
   },
+  "github.com/eladharels/ps5-netdis": {
+    "license": "NONE",
+    "warned": true
+  },
   "github.com/elripalda/recompstore": {
     "license": "GPL-3.0"
   },
@@ -99,6 +127,9 @@
     "license": "GPL-3.0"
   },
   "github.com/erickdavestech/ps5-dualsense-overlay": {
+    "license": "GPL-3.0"
+  },
+  "github.com/erickdavestech/ps5-hud-dualsense-overlay": {
     "license": "GPL-3.0"
   },
   "github.com/etahen/etahen": {
@@ -123,6 +154,9 @@
   "github.com/gowithme-club/ps5-playtime-tracker": {
     "license": "MIT"
   },
+  "github.com/griches/ps5_devtools": {
+    "license": "GPL-3.0"
+  },
   "github.com/grimmtroll2285-dot/callione": {
     "license": "GPL-3.0"
   },
@@ -135,6 +169,12 @@
   "github.com/heni0xyz/ps5save": {
     "license": "GPL-3.0"
   },
+  "github.com/heydemoura/ps5-hltb": {
+    "license": "GPL-3.0"
+  },
+  "github.com/heydemoura/ps5-memcard": {
+    "license": "GPL-3.0"
+  },
   "github.com/holdmysocks/ps5-tailscale": {
     "license": "GPL-3.0"
   },
@@ -142,6 +182,9 @@
     "license": "GPL-3.0"
   },
   "github.com/hsgod/welcomehub": {
+    "license": "GPL-3.0"
+  },
+  "github.com/icepuente/tailscale-ps5": {
     "license": "GPL-3.0"
   },
   "github.com/igorwojda/ps5-disk-space-analyzer": {
@@ -175,8 +218,18 @@
   "github.com/itsplk/ps5-webkit-autoloader": {
     "license": "GPL-3.0"
   },
+  "github.com/iziman127/ps5-dualsense-deadzone": {
+    "license": "GPL-3.0"
+  },
   "github.com/jinxcase000/zsshd": {
     "license": "MIT"
+  },
+  "github.com/jlozde/ps5-thermal-doctor": {
+    "license": "NOASSERTION",
+    "warned": true
+  },
+  "github.com/jpemendonca/bluebird": {
+    "license": "GPL-3.0"
   },
   "github.com/juma-sayeh/ps5-file-explorer": {
     "license": "NONE",
@@ -186,12 +239,18 @@
     "license": "NONE",
     "warned": true
   },
+  "github.com/junmoxiaoqiu/ps5-heatline": {
+    "license": "GPL-3.0"
+  },
   "github.com/kacperfr/kacpers-ps5-account-activator": {
     "license": "GPL-3.0"
   },
   "github.com/kerrdec97/ps5-date-time-sync": {
     "license": "NONE",
     "warned": true
+  },
+  "github.com/kh-mitya/ghostcontrol-8bitdo": {
+    "license": "GPL-3.0"
   },
   "github.com/knutwurst/ps5-patchdl": {
     "license": "GPL-3.0"
@@ -248,6 +307,9 @@
   "github.com/muhammad939/shadowripper": {
     "license": "Apache-2.0"
   },
+  "github.com/natkokrasevac/ps5-hltb": {
+    "license": "MIT"
+  },
   "github.com/natkokrasevac/store-autoloader": {
     "license": "NONE",
     "warned": true
@@ -286,8 +348,14 @@
   "github.com/pharaoh2k/ps5debug-ng": {
     "license": "GPL-3.0"
   },
+  "github.com/phynix88/ps5-hass-payload": {
+    "license": "GPL-3.0"
+  },
   "github.com/plabs5/plinux5-ng": {
     "license": "AGPL-3.0"
+  },
+  "github.com/porhe911/app-title": {
+    "license": "GPL-3.0"
   },
   "github.com/ps5-linux/ps5-linux-loader": {
     "license": "GPL-3.0"
@@ -319,6 +387,9 @@
   "github.com/ramalhoboss/browserps5": {
     "license": "GPL-3.0"
   },
+  "github.com/rawalakshay/fps-monitor-panel": {
+    "license": "GPL-3.0"
+  },
   "github.com/reallesiedd/fileden": {
     "license": "GPL-3.0"
   },
@@ -341,6 +412,9 @@
     "license": "NONE",
     "warned": true
   },
+  "github.com/strongt1me/ps5-medic-ui-tool": {
+    "license": "GPL-3.0"
+  },
   "github.com/stupiditytries/kabuki-ps5": {
     "license": "GPL-3.0"
   },
@@ -362,6 +436,9 @@
   "github.com/theghostonline1/ps5-lz4-compression": {
     "license": "GPL-3.0"
   },
+  "github.com/tiancheng91/ps5-unicontroller": {
+    "license": "GPL-3.0"
+  },
   "github.com/tojala1998/ps5diag": {
     "license": "MIT"
   },
@@ -376,6 +453,9 @@
     "license": "MIT"
   },
   "github.com/windystrife/ps5-vicefx": {
+    "license": "GPL-3.0"
+  },
+  "github.com/x-f1reball-x/dualsense-turbo": {
     "license": "GPL-3.0"
   },
   "github.com/x-f1reball-x/elf-launcher": {
@@ -395,6 +475,9 @@
     "license": "GPL-3.0"
   },
   "github.com/xxd3v3l0p3rxx/blackwiresmb": {
+    "license": "GPL-3.0"
+  },
+  "github.com/yahballon/ps5-media-gallery-payload": {
     "license": "GPL-3.0"
   },
   "github.com/zizc3/liveshell": {
