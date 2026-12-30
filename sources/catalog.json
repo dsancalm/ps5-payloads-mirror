@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-30T07:20:44+00:00",
+  "generated": "2026-12-30T21:34:17+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -14,12 +14,12 @@
     {
       "upstream": "lucaszhongsj-ps5-payloads-atlas",
       "status": "ok",
-      "count": 155
+      "count": 158
     }
   ],
   "counts": {
-    "total": 170,
-    "active": 158,
+    "total": 173,
+    "active": 161,
     "excluded": 12
   },
   "sources": [
@@ -380,7 +380,7 @@
       "hints": [
         {
           "asset": "psstats-connect.elf",
-          "version": "v0.3.1-rc8"
+          "version": "v0.3.3"
         }
       ],
       "name": "psstats",
@@ -734,7 +734,7 @@
         },
         {
           "asset": "garlic-savemgr.elf",
-          "version": "v2.0.12"
+          "version": "v2.0.15"
         },
         {
           "asset": "garlic-savemgr.elf",
@@ -1098,6 +1098,26 @@
       "status": "active",
       "author": "etahen",
       "id": "etahen"
+    },
+    {
+      "key": "github.com/fggstore/fgg-playpods",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "fgg-playpods.elf",
+          "version": "1.0"
+        }
+      ],
+      "name": "FGG-PlayPods",
+      "description": "Hear your PS5 on any Bluetooth headset — game audio and system sounds streamed over the console's own Bluetooth, no dongle, DualSense stays wireless. Payload for jailbroken PS5.",
+      "category": "Utilities & Tools",
+      "author": "fggstore",
+      "source": "https://github.com/fggstore/fgg-playpods/releases",
+      "upstream_id": "fgg-playpods",
+      "status": "active",
+      "id": "fgg-playpods"
     },
     {
       "key": "github.com/gasb07/neoenabler",
@@ -2294,6 +2314,26 @@
       "id": "yetanothercontrollerenabler"
     },
     {
+      "key": "github.com/menfis911/fgg-playpods-gui",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "fgg-playpods-gui.elf",
+          "version": "v0.1.5"
+        }
+      ],
+      "name": "FGG-PlayPods-GUI",
+      "description": "AudioBridge — GUI: PS5 Bluetooth A2DP Web GUI, based on FGG-PlayPods by FathiGhanem.",
+      "category": "Utilities & Tools",
+      "author": "menfis911",
+      "source": "https://github.com/menfis911/fgg-playpods-gui/releases",
+      "upstream_id": "fgg-playpods-gui",
+      "status": "active",
+      "id": "fgg-playpods-gui"
+    },
+    {
       "key": "github.com/michele-m-media/pizza-hen",
       "seen_in": [
         "atlas"
@@ -2453,6 +2493,26 @@
       "upstream_id": "shadowripper",
       "status": "active",
       "id": "shadowripper"
+    },
+    {
+      "key": "github.com/nakashiko/plancia",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "plancia_v0.18.elf",
+          "version": "v0.18"
+        }
+      ],
+      "name": "plancia",
+      "description": "Your PS5's bridge: space, files, homebrew catalogue, versions and crash diagnostics in one page (homebrew payload)",
+      "category": "Utilities & Tools",
+      "author": "nakashiko",
+      "source": "https://github.com/nakashiko/plancia/releases",
+      "upstream_id": "plancia",
+      "status": "active",
+      "id": "plancia"
     },
     {
       "key": "github.com/natkokrasevac/ps5-hltb",
@@ -2670,8 +2730,8 @@
           "version": "v1.18"
         },
         {
-          "asset": "web-file-mgr-v1.18.elf",
-          "version": "v1.18"
+          "asset": "web-file-mgr-v1.19.elf",
+          "version": "v1.19"
         },
         {
           "asset": "web-file-mgr-v1.18.elf",
@@ -2722,12 +2782,12 @@
           "version": "v14.0.18"
         },
         {
-          "asset": "ps5upload-14.0.18.elf",
-          "version": "v14.0.18"
+          "asset": "ps5upload-14.0.20.elf",
+          "version": "v14.0.20"
         },
         {
-          "asset": "ps5upload-14.0.18.elf",
-          "version": "v14.0.18"
+          "asset": "ps5upload-14.0.20.elf",
+          "version": "v14.0.20"
         }
       ],
       "name": "ps5upload",
@@ -3052,7 +3112,7 @@
       "hints": [
         {
           "asset": "kraken-mount.elf",
-          "version": "v0.6.4"
+          "version": "v0.6.5"
         },
         {
           "asset": "kraken-mount.elf",
@@ -3266,12 +3326,12 @@
           "version": "v1.8.1"
         },
         {
-          "asset": "zftpd-ps5-zhttp-v1.8.1.elf",
-          "version": "v1.8.1"
+          "asset": "zftpd-ps5-zhttp-v1.9.0.elf",
+          "version": "v1.9.0"
         },
         {
-          "asset": "zftpd-ps5-zhttp-v1.8.1.elf",
-          "version": "v1.8.1"
+          "asset": "zftpd-ps5-zhttp-v1.9.0.elf",
+          "version": "v1.9.0"
         }
       ],
       "name": "zftpd",

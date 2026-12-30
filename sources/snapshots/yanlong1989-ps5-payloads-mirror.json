@@ -69,7 +69,7 @@
       "category": "Files & Saves",
       "asset_pattern": "^garlic-savemgr\\.elf$",
       "asset_hint": "garlic-savemgr.elf",
-      "version_hint": "v2.0.12"
+      "version_hint": "v2.0.15"
     },
     {
       "key": "github.com/echostretch/kstuff-lite",
@@ -287,8 +287,8 @@
       "name": "ps5-web-file-manager",
       "description": "A file manager for PS5 with a web UI",
       "category": "Files & Saves",
-      "asset_hint": "web-file-mgr-v1.18.elf",
-      "version_hint": "v1.18"
+      "asset_hint": "web-file-mgr-v1.19.elf",
+      "version_hint": "v1.19"
     },
     {
       "key": "github.com/phantomptr/ps5upload",
@@ -296,8 +296,8 @@
       "name": "ps5upload",
       "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
       "category": "Networking & Servers",
-      "asset_hint": "ps5upload-14.0.18.elf",
-      "version_hint": "v14.0.18"
+      "asset_hint": "ps5upload-14.0.20.elf",
+      "version_hint": "v14.0.20"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -370,7 +370,7 @@
       "category": "Games",
       "asset_pattern": "^kraken-mount\\.elf$",
       "asset_hint": "kraken-mount.elf",
-      "version_hint": "v0.6.4"
+      "version_hint": "v0.6.5"
     },
     {
       "key": "github.com/quer3q/ps5-dump-forge",
@@ -399,8 +399,8 @@
       "description": "Zero-copy FTP/HTTP Server",
       "category": "Networking & Servers",
       "asset_pattern": "zhttp",
-      "asset_hint": "zftpd-ps5-zhttp-v1.8.1.elf",
-      "version_hint": "v1.8.1"
+      "asset_hint": "zftpd-ps5-zhttp-v1.9.0.elf",
+      "version_hint": "v1.9.0"
     },
     {
       "key": "github.com/x1nons/prefbar",

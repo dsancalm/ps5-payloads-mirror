@@ -228,6 +228,11 @@
     "origin": "upstream",
     "key": "6f211e808fe2ea7408186264fe3c7afe5f0d69b236bcb7d697f2ca48a8ddebcd"
   },
+  "github.com/fggstore/fgg-playpods": {
+    "origin": "fallback",
+    "category": "Utilities & Tools",
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+  },
   "github.com/gasb07/neoenabler": {
     "origin": "upstream",
     "key": "faacbcbeedaf4e72af5398f611d4d5ff788dfddf8d4080b500492e6cf55cc35d"
@@ -476,6 +481,11 @@
     "category": "Utilities & Tools",
     "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
+  "github.com/menfis911/fgg-playpods-gui": {
+    "origin": "fallback",
+    "category": "Utilities & Tools",
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+  },
   "github.com/michele-m-media/pizza-hen": {
     "origin": "auto",
     "path": "BRANDING/PIZZA_HEN_FULL_LOGO.png",
@@ -512,6 +522,12 @@
     "origin": "fallback",
     "category": "Utilities & Tools",
     "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+  },
+  "github.com/nakashiko/plancia": {
+    "origin": "auto",
+    "path": "riquadro/icon0.png",
+    "blob": "c206f0647ef6b6a7fede384295e0d034263a6f57",
+    "key": "f14a9498cb306590ebc11ce3750463b92268668b26716c67c71529afdf52296e"
   },
   "github.com/natkokrasevac/ps5-hltb": {
     "origin": "auto",

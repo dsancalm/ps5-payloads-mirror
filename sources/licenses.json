@@ -135,6 +135,9 @@
   "github.com/etahen/etahen": {
     "license": "GPL-3.0"
   },
+  "github.com/fggstore/fgg-playpods": {
+    "license": "GPL-3.0"
+  },
   "github.com/gasb07/neoenabler": {
     "license": "GPL-3.0"
   },
@@ -288,6 +291,9 @@
   "github.com/megacadedev/yetanothercontrollerenabler": {
     "license": "GPL-3.0"
   },
+  "github.com/menfis911/fgg-playpods-gui": {
+    "license": "GPL-3.0"
+  },
   "github.com/michele-m-media/pizza-hen": {
     "license": "GPL-3.0"
   },
@@ -309,6 +315,9 @@
   },
   "github.com/muhammad939/shadowripper": {
     "license": "Apache-2.0"
+  },
+  "github.com/nakashiko/plancia": {
+    "license": "GPL-3.0"
   },
   "github.com/natkokrasevac/ps5-hltb": {
     "license": "MIT"

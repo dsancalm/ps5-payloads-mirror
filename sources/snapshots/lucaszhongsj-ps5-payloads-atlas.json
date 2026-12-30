@@ -1,7 +1,7 @@
 {
   "upstream": "lucaszhongsj-ps5-payloads-atlas",
   "catalog": "https://raw.githubusercontent.com/lucaszhongsj/ps5-payloads-atlas/main/payloads.json",
-  "count": 155,
+  "count": 158,
   "entries": [
     {
       "key": "codeberg.org/elmonomalva0/any-pad-ps5",
@@ -177,7 +177,7 @@
       "category": "Utilities & Tools",
       "author": "chongchonghaoman",
       "asset_hint": "psstats-connect.elf",
-      "version_hint": "v0.3.1-rc8"
+      "version_hint": "v0.3.3"
     },
     {
       "key": "github.com/consolecenterstudio/ps5-backup-center",
@@ -458,6 +458,17 @@
       "author": "erickdavestech",
       "asset_hint": "ps5-hud-dualsense-overlay-v1.0.0.elf",
       "version_hint": "v1.0.0"
+    },
+    {
+      "key": "github.com/fggstore/fgg-playpods",
+      "source": "https://github.com/fggstore/fgg-playpods",
+      "id": "fgg-playpods",
+      "name": "FGG-PlayPods",
+      "description": "Hear your PS5 on any Bluetooth headset — game audio and system sounds streamed over the console's own Bluetooth, no dongle, DualSense stays wireless. Payload for jailbroken PS5.",
+      "category": "Utilities & Tools",
+      "author": "fggstore",
+      "asset_hint": "fgg-playpods.elf",
+      "version_hint": "1.0"
     },
     {
       "key": "github.com/gasb07/neoenabler",
@@ -991,6 +1002,17 @@
       "version_hint": "v0.0.1"
     },
     {
+      "key": "github.com/menfis911/fgg-playpods-gui",
+      "source": "https://github.com/menfis911/fgg-playpods-gui",
+      "id": "fgg-playpods-gui",
+      "name": "FGG-PlayPods-GUI",
+      "description": "AudioBridge — GUI: PS5 Bluetooth A2DP Web GUI, based on FGG-PlayPods by FathiGhanem.",
+      "category": "Utilities & Tools",
+      "author": "menfis911",
+      "asset_hint": "fgg-playpods-gui.elf",
+      "version_hint": "v0.1.5"
+    },
+    {
       "key": "github.com/michele-m-media/pizza-hen",
       "source": "https://github.com/michele-m-media/pizza-hen",
       "id": "pizza-hen",
@@ -1063,6 +1085,17 @@
       "author": "Muhammad939",
       "asset_hint": "shadowripper-v1.0.3.elf",
       "version_hint": "v1.0.3"
+    },
+    {
+      "key": "github.com/nakashiko/plancia",
+      "source": "https://github.com/nakashiko/plancia",
+      "id": "plancia",
+      "name": "plancia",
+      "description": "Your PS5's bridge: space, files, homebrew catalogue, versions and crash diagnostics in one page (homebrew payload)",
+      "category": "Utilities & Tools",
+      "author": "nakashiko",
+      "asset_hint": "plancia_v0.18.elf",
+      "version_hint": "v0.18"
     },
     {
       "key": "github.com/natkokrasevac/ps5-hltb",
@@ -1195,8 +1228,8 @@
       "description": "Send games, apps and homebrew to a jailbroken PS5, and manage the console from your computer, phone or browser.",
       "category": "Networking & Servers",
       "author": "phantomptr",
-      "asset_hint": "ps5upload-14.0.18.elf",
-      "version_hint": "v14.0.18"
+      "asset_hint": "ps5upload-14.0.20.elf",
+      "version_hint": "v14.0.20"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -1428,8 +1461,8 @@
       "description": "Zero-copy FTP/HTTP Daemon compatible with all POSIX systems",
       "category": "Networking & Servers",
       "author": "seregonwar",
-      "asset_hint": "zftpd-ps5-zhttp-v1.8.1.elf",
-      "version_hint": "v1.8.1",
+      "asset_hint": "zftpd-ps5-zhttp-v1.9.0.elf",
+      "version_hint": "v1.9.0",
       "asset_pattern": "^zftpd-ps5-zhttp"
     },
     {
