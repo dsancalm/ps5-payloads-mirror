@@ -985,6 +985,23 @@
     },
     "prerelease": false
   },
+  "openpsapp": {
+    "id": "openpsapp",
+    "version": "v0.3.6",
+    "filename": "openpsapp_v0.3.6.elf",
+    "checksum": "44914a8bb79b8e083eccad4b2ed43bbb3d79a311cb6cfc95583f922cb10f78ac",
+    "size": 6257272,
+    "last_update": "2026-12-30",
+    "source_asset": "openpsapp.elf",
+    "source_direct": "https://github.com/marcelorsdd/OpenPSApp/releases/download/v0.3.6/openpsapp.elf",
+    "fingerprint": {
+      "asset_id": 969431273,
+      "size": 6257272,
+      "updated_at": "2026-12-30T04:38:32Z",
+      "url": "https://github.com/marcelorsdd/OpenPSApp/releases/download/v0.3.6/openpsapp.elf"
+    },
+    "prerelease": false
+  },
   "orangehud": {
     "id": "orangehud",
     "version": "v1.2.0",
@@ -1616,18 +1633,18 @@
   },
   "ps5-hltb": {
     "id": "ps5-hltb",
-    "version": "v0.2.0",
-    "filename": "ps5-hltb_v0.2.0.elf",
-    "checksum": "198d92545f24219448e98e7dbece5264a4927b6d4349e4b0fcdaed1957a0f44d",
-    "size": 775192,
-    "last_update": "2026-10-17",
+    "version": "v0.3.0",
+    "filename": "ps5-hltb_v0.3.0.elf",
+    "checksum": "42130381e5e9c82c2a924bf8b819810f9cd10c750b65d778b20951ff1ae30264",
+    "size": 849496,
+    "last_update": "2026-12-30",
     "source_asset": "hltb.elf",
-    "source_direct": "https://github.com/heydemoura/ps5-hltb/releases/download/v0.2.0/hltb.elf",
+    "source_direct": "https://github.com/heydemoura/ps5-hltb/releases/download/v0.3.0/hltb.elf",
     "fingerprint": {
-      "asset_id": 651199642,
-      "size": 775192,
-      "updated_at": "2026-10-17T18:09:10Z",
-      "url": "https://github.com/heydemoura/ps5-hltb/releases/download/v0.2.0/hltb.elf"
+      "asset_id": 968690889,
+      "size": 849496,
+      "updated_at": "2026-12-30T01:40:41Z",
+      "url": "https://github.com/heydemoura/ps5-hltb/releases/download/v0.3.0/hltb.elf"
     },
     "prerelease": false
   },
@@ -1922,18 +1939,18 @@
   },
   "ps5-spotify-card": {
     "id": "ps5-spotify-card",
-    "version": "v0.6.4",
-    "filename": "ps5-spotify-card_v0.6.4.elf",
-    "checksum": "991d7b741eaa0991b897139a3fda1ebfeedf81c5c8663dfb74983504f27850ba",
-    "size": 385160,
-    "last_update": "2026-12-29",
+    "version": "v0.7.0",
+    "filename": "ps5-spotify-card_v0.7.0.elf",
+    "checksum": "c53e50432af235c8fd55d45d5ec7052d68867748881302fbf30243d3a40f94e7",
+    "size": 417928,
+    "last_update": "2026-12-30",
     "source_asset": "spotify-card.elf",
-    "source_direct": "https://github.com/Maksio2019/ps5-spotify-card/releases/download/v0.6.4/spotify-card.elf",
+    "source_direct": "https://github.com/Maksio2019/ps5-spotify-card/releases/download/v0.7.0/spotify-card.elf",
     "fingerprint": {
-      "asset_id": 968024193,
-      "size": 385160,
-      "updated_at": "2026-12-29T23:01:04Z",
-      "url": "https://github.com/Maksio2019/ps5-spotify-card/releases/download/v0.6.4/spotify-card.elf"
+      "asset_id": 968829099,
+      "size": 417928,
+      "updated_at": "2026-12-30T02:13:51Z",
+      "url": "https://github.com/Maksio2019/ps5-spotify-card/releases/download/v0.7.0/spotify-card.elf"
     },
     "prerelease": false
   },
@@ -2228,35 +2245,35 @@
   },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v14.0.17",
-    "filename": "ps5upload_v14.0.17.elf",
-    "checksum": "820fba26c23a44b8e7983f9f82b63ea180c23d7c75f8d80ed0b37a2203034efd",
+    "version": "v14.0.18",
+    "filename": "ps5upload_v14.0.18.elf",
+    "checksum": "c5fcccc870598eb1aefed542300e83bf6f462d6921d93de8dcd884d6d012d866",
     "size": 12921400,
-    "last_update": "2026-12-29",
-    "source_asset": "ps5upload-14.0.17.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.17/ps5upload-14.0.17.elf",
+    "last_update": "2026-12-30",
+    "source_asset": "ps5upload-14.0.18.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.18/ps5upload-14.0.18.elf",
     "fingerprint": {
-      "asset_id": 967164867,
+      "asset_id": 968511906,
       "size": 12921400,
-      "updated_at": "2026-12-29T19:56:09Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.17/ps5upload-14.0.17.elf"
+      "updated_at": "2026-12-30T00:58:36Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.18/ps5upload-14.0.18.elf"
     },
     "prerelease": false
   },
   "psstats": {
     "id": "psstats",
-    "version": "v0.3.1-rc8",
-    "filename": "psstats_v0.3.1-rc8.elf",
-    "checksum": "f0c523f0dc19882fa5b3d730dd3daeb51d823401621fb9569ccfcfd3b60b70c8",
-    "size": 2845328,
-    "last_update": "2026-12-16",
+    "version": "v0.3.3",
+    "filename": "psstats_v0.3.3.elf",
+    "checksum": "957b1d4e8c3f9379a6dadc4df633c519ab8c46f59a4501256ef196c475a4f630",
+    "size": 2946288,
+    "last_update": "2026-12-30",
     "source_asset": "psstats-connect.elf",
-    "source_direct": "https://github.com/chongchonghaoman/psstats/releases/download/v0.3.1-rc8/psstats-connect.elf",
+    "source_direct": "https://github.com/chongchonghaoman/psstats/releases/download/v0.3.3/psstats-connect.elf",
     "fingerprint": {
-      "asset_id": 891913112,
-      "size": 2845328,
-      "updated_at": "2026-12-16T18:45:40Z",
-      "url": "https://github.com/chongchonghaoman/psstats/releases/download/v0.3.1-rc8/psstats-connect.elf"
+      "asset_id": 970105001,
+      "size": 2946288,
+      "updated_at": "2026-12-30T07:18:52Z",
+      "url": "https://github.com/chongchonghaoman/psstats/releases/download/v0.3.3/psstats-connect.elf"
     },
     "prerelease": false
   },

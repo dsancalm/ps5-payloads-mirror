@@ -111,7 +111,7 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 `sources/manual/overrides.toml`. «Dibujo propio» es el de su categoría, con glifos de Lucide.
 
 <!-- LICENSES_START -->
-157 payloads, 22 de ellos sin licencia, con licencia desconocida o sin comprobar.
+158 payloads, 22 de ellos sin licencia, con licencia desconocida o sin comprobar.
 
 | Payload | Versión | Autor | Licencia | Logo |
 | --- | --- | --- | --- | --- |
@@ -174,6 +174,7 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 | [Nuvio-PS5](https://github.com/theghostonline1/nuvio-ps5/releases) | `v1.9.2` | theghostonline | GPL-3.0 | de su repo |
 | [OmniPad-PS5](https://github.com/diegobarbosaa/omnipad-ps5/releases) | `v1.0.4-hotfix1` | diegobarbosaa | GPL-3.0 | dibujo propio |
 | [onionHEN](https://github.com/aydencharles/onionHEN/releases) | `v1.1.0` | aydencharles | Sin licencia | del mirror original |
+| [OpenPSApp](https://github.com/marcelorsdd/openpsapp/releases) | `v0.3.6` | marcelorsdd | GPL-3.0 | de su repo |
 | [orangehud](https://github.com/0xz3n0x/orangehud/releases) | `v1.2.0` | 0xz3n0x | GPL-3.0 | de su repo |
 | [orbit-play-ps5](https://github.com/saawant12/orbit-play-ps5/releases) | `v0.8.1` | saawant12 | AGPL-3.0 | del mirror original |
 | [PIZZA-HEN](https://github.com/michele-m-media/pizza-hen/releases) | `v2.00` | michele-m-media | GPL-3.0 | de su repo |
@@ -209,7 +210,7 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 | [PS5-Game-Updater](https://github.com/theghostonline1/ps5-game-updater/releases) | `v1.1.2` | theghostonline | GPL-3.0 | de su repo |
 | [ps5-hass-payload](https://github.com/phynix88/ps5-hass-payload/releases) | `v0.4.2` | phynix88 | GPL-3.0 | dibujo propio |
 | [ps5-heatline](https://github.com/junmoxiaoqiu/ps5-heatline/releases) | `v0.1.1` | junmoxiaoqiu | GPL-3.0 | de su repo |
-| [ps5-hltb (heydemoura)](https://github.com/heydemoura/ps5-hltb/releases) | `v0.2.0` | heydemoura | GPL-3.0 | dibujo propio |
+| [ps5-hltb (heydemoura)](https://github.com/heydemoura/ps5-hltb/releases) | `v0.3.0` | heydemoura | GPL-3.0 | dibujo propio |
 | [PS5-HLTB (natkokrasevac)](https://github.com/natkokrasevac/ps5-hltb/releases) | `v1.3.1` | natkokrasevac | MIT | de su repo |
 | [ps5-homeassistant](https://github.com/Marice/ps5-homeassistant/releases) | `v0.3.0` | marice | GPL-3.0 | del mirror original |
 | [ps5-hud-dualsense-overlay](https://github.com/erickdavestech/ps5-hud-dualsense-overlay/releases) | `v1.0.0` | erickdavestech | GPL-3.0 | dibujo propio |
@@ -227,7 +228,7 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 | [ps5-playtime-tracker](https://github.com/gowithme-club/ps5-playtime-tracker/releases) | `v1.6.1` | gowithme-club | MIT | de su repo |
 | [ps5-signal](https://github.com/marice/ps5-signal/releases) | `v0.2.1` | Marice | GPL-3.0 | dibujo propio |
 | [ps5-smbd](https://github.com/Marice/ps5-smbd/releases) | `v0.3.0` | marice | GPL-3.0 | del mirror original |
-| [ps5-spotify-card](https://github.com/maksio2019/ps5-spotify-card/releases) | `v0.6.4` | maksio2019 | MIT | dibujo propio |
+| [ps5-spotify-card](https://github.com/maksio2019/ps5-spotify-card/releases) | `v0.7.0` | maksio2019 | MIT | dibujo propio |
 | [ps5-syslang](https://github.com/owendswang/ps5-syslang/releases) | `v0.3` | owendswang | GPL-3.0 | dibujo propio |
 | [PS5-TabShifter](https://github.com/xvvulcanvx/ps5-tabshifter/releases) | `v1.4.0` | xvvulcanvx | Sin licencia | dibujo propio |
 | [ps5-tailscale (holdmysocks)](https://github.com/holdmysocks/ps5-tailscale/releases) | `v0.7.6` | holdmysocks | GPL-3.0 | de su repo |
@@ -246,8 +247,8 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 | [PS5HomeScreenManager](https://github.com/lazyboy6791/ps5homescreenmanager/releases) | `v2.5` | lazyboy6791 | GPL-3.0 | de su repo |
 | [PS5Save](https://github.com/heni0xyz/PS5Save/releases) | `v4` | heni0xyz | GPL-3.0 | del mirror original |
 | [ps5tailscale](https://github.com/atreus04-gg/ps5tailscale/releases) | `v1.0.3-beta` | atreus04-gg | GPL-3.0 | de su repo |
-| [ps5upload](https://github.com/phantomptr/ps5upload/releases) | `v14.0.17` | phantomptr | GPL-3.0 | del mirror original |
-| [psstats](https://github.com/chongchonghaoman/psstats/releases) | `v0.3.1-rc8` | chongchonghaoman | MIT | de su repo |
+| [ps5upload](https://github.com/phantomptr/ps5upload/releases) | `v14.0.18` | phantomptr | GPL-3.0 | del mirror original |
+| [psstats](https://github.com/chongchonghaoman/psstats/releases) | `v0.3.3` | chongchonghaoman | MIT | de su repo |
 | [PSWloader](https://github.com/mr-Native/PSWloader/releases) | `v1.4.22` | mr-native | Desconocida | del mirror original |
 | [rdr2-60fps-runtime-patcher](https://github.com/armanate/rdr2-60fps-runtime-patcher/releases) | `v2.0` | armanate | Desconocida | dibujo propio |
 | [RecompStore](https://github.com/elripalda/recompstore/releases) | `v4.0.3` | elripalda | GPL-3.0 | de su repo |

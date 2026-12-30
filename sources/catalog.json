@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-30T00:18:42+00:00",
+  "generated": "2026-12-30T07:20:44+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -14,12 +14,12 @@
     {
       "upstream": "lucaszhongsj-ps5-payloads-atlas",
       "status": "ok",
-      "count": 154
+      "count": 155
     }
   ],
   "counts": {
-    "total": 169,
-    "active": 157,
+    "total": 170,
+    "active": 158,
     "excluded": 12
   },
   "sources": [
@@ -240,7 +240,7 @@
       "hints": [
         {
           "asset": "OnionHEN.elf",
-          "version": "v1.0.0-beta10"
+          "version": "v1.1.0"
         },
         {
           "asset": "OnionHEN.elf",
@@ -1109,7 +1109,7 @@
       "hints": [
         {
           "asset": "neo-manager.elf",
-          "version": "v0.8.1"
+          "version": "v0.9.0"
         },
         {
           "asset": "neo-manager.elf",
@@ -1141,7 +1141,7 @@
       "hints": [
         {
           "asset": "ps4mount.elf",
-          "version": "v0.8.0"
+          "version": "v0.8.1"
         },
         {
           "asset": "ps4mount.elf",
@@ -1149,7 +1149,7 @@
         },
         {
           "asset": "ps4mount.elf",
-          "version": "v0.8.0"
+          "version": "v0.8.1"
         }
       ],
       "name": "ps4mount",
@@ -1375,7 +1375,7 @@
       "hints": [
         {
           "asset": "hltb.elf",
-          "version": "v0.2.0"
+          "version": "v0.3.0"
         }
       ],
       "name": "ps5-hltb (heydemoura)",
@@ -1972,7 +1972,7 @@
       "hints": [
         {
           "asset": "ps5-date-time-sync.elf",
-          "version": "v1.0.0"
+          "version": "v1.1.0"
         },
         {
           "asset": "ps5-date-time-sync.elf",
@@ -2085,7 +2085,7 @@
       "hints": [
         {
           "asset": "spotify-card.elf",
-          "version": "v0.6.3"
+          "version": "v0.7.0"
         }
       ],
       "name": "ps5-spotify-card",
@@ -2115,6 +2115,26 @@
       "upstream_id": "ps5-account-tools",
       "status": "active",
       "id": "ps5-account-tools"
+    },
+    {
+      "key": "github.com/marcelorsdd/openpsapp",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "openpsapp.elf",
+          "version": "v0.3.6"
+        }
+      ],
+      "name": "OpenPSApp",
+      "description": "PS5 homebrew: trophy and playtime tracker for jailbroken consoles, PlayStation App style, with a Media-tab tile. Follow your profile from your phone at openpsapp.com",
+      "category": "Utilities & Tools",
+      "author": "marcelorsdd",
+      "source": "https://github.com/marcelorsdd/openpsapp/releases",
+      "upstream_id": "openpsapp",
+      "status": "active",
+      "id": "openpsapp"
     },
     {
       "key": "github.com/marice/ps5-exporter",
@@ -2698,16 +2718,16 @@
       ],
       "hints": [
         {
-          "asset": "ps5upload-14.0.15.elf",
-          "version": "v14.0.15"
+          "asset": "ps5upload-14.0.18.elf",
+          "version": "v14.0.18"
         },
         {
-          "asset": "ps5upload-14.0.17.elf",
-          "version": "v14.0.17"
+          "asset": "ps5upload-14.0.18.elf",
+          "version": "v14.0.18"
         },
         {
-          "asset": "ps5upload-14.0.15.elf",
-          "version": "v14.0.15"
+          "asset": "ps5upload-14.0.18.elf",
+          "version": "v14.0.18"
         }
       ],
       "name": "ps5upload",

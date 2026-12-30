@@ -1,7 +1,7 @@
 {
   "upstream": "lucaszhongsj-ps5-payloads-atlas",
   "catalog": "https://raw.githubusercontent.com/lucaszhongsj/ps5-payloads-atlas/main/payloads.json",
-  "count": 154,
+  "count": 155,
   "entries": [
     {
       "key": "codeberg.org/elmonomalva0/any-pad-ps5",
@@ -479,7 +479,7 @@
       "category": "Utilities & Tools",
       "author": "gasb07",
       "asset_hint": "ps4mount.elf",
-      "version_hint": "v0.8.0"
+      "version_hint": "v0.8.1"
     },
     {
       "key": "github.com/gcoding97/ps5-game-compressor",
@@ -578,7 +578,7 @@
       "category": "Utilities & Tools",
       "author": "heydemoura",
       "asset_hint": "hltb.elf",
-      "version_hint": "v0.2.0"
+      "version_hint": "v0.3.0"
     },
     {
       "key": "github.com/heydemoura/ps5-memcard",
@@ -900,7 +900,7 @@
       "category": "Utilities & Tools",
       "author": "maksio2019",
       "asset_hint": "spotify-card.elf",
-      "version_hint": "v0.6.3"
+      "version_hint": "v0.7.0"
     },
     {
       "key": "github.com/mangoscango/ps5-account-tools",
@@ -911,6 +911,17 @@
       "author": "mangoscango",
       "asset_hint": "ps5-account-tools-v1.3.elf",
       "version_hint": "v1.3"
+    },
+    {
+      "key": "github.com/marcelorsdd/openpsapp",
+      "source": "https://github.com/marcelorsdd/openpsapp",
+      "id": "openpsapp",
+      "name": "OpenPSApp",
+      "description": "PS5 homebrew: trophy and playtime tracker for jailbroken consoles, PlayStation App style, with a Media-tab tile. Follow your profile from your phone at openpsapp.com",
+      "category": "Utilities & Tools",
+      "author": "marcelorsdd",
+      "asset_hint": "openpsapp.elf",
+      "version_hint": "v0.3.6"
     },
     {
       "key": "github.com/marice/ps5-exporter",
@@ -1184,8 +1195,8 @@
       "description": "Send games, apps and homebrew to a jailbroken PS5, and manage the console from your computer, phone or browser.",
       "category": "Networking & Servers",
       "author": "phantomptr",
-      "asset_hint": "ps5upload-14.0.15.elf",
-      "version_hint": "v14.0.15"
+      "asset_hint": "ps5upload-14.0.18.elf",
+      "version_hint": "v14.0.18"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
