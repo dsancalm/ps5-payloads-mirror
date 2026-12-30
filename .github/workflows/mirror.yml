@@ -2,7 +2,7 @@ name: Mirror cada 6 horas
 
 on:
   schedule:
-    - cron: '23 */6 * * *' # 00:23, 06:23, 12:23 y 18:23 UTC; se evita el minuto 0, en el que se acumulan las colas
+    - cron: '37 */6 * * *' # 00:37, 06:37, 12:37 y 18:37 UTC; se evita el minuto 0, en el que se acumulan las colas
   workflow_dispatch:
   push:
     branches: [main]
