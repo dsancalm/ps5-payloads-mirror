@@ -111,7 +111,7 @@
       "category": "System & Jailbreak",
       "author": "aydencharles",
       "asset_hint": "OnionHEN.elf",
-      "version_hint": "v1.0.0-beta9"
+      "version_hint": "v1.1.0"
     },
     {
       "key": "github.com/b4ckd0orl/davinci-core",
@@ -232,7 +232,7 @@
       "category": "Utilities & Tools",
       "author": "Darkatek7",
       "asset_hint": "prospero_sunshine.elf",
-      "version_hint": "v0.9.4"
+      "version_hint": "v1.0.0"
     },
     {
       "key": "github.com/darkatek7/ps5-mcp",
@@ -468,7 +468,7 @@
       "category": "Utilities & Tools",
       "author": "gasb07",
       "asset_hint": "neo-manager.elf",
-      "version_hint": "v0.8.1"
+      "version_hint": "v0.9.0"
     },
     {
       "key": "github.com/gasb07/ps4mount",
@@ -589,7 +589,7 @@
       "category": "Utilities & Tools",
       "author": "heydemoura",
       "asset_hint": "ps5-memcard.elf",
-      "version_hint": "v0.5.0"
+      "version_hint": "v0.6.0"
     },
     {
       "key": "github.com/holdmysocks/ps5-tailscale",
@@ -845,7 +845,7 @@
       "category": "Utilities & Tools",
       "author": "kerrdec97",
       "asset_hint": "ps5-date-time-sync.elf",
-      "version_hint": "v1.0.0"
+      "version_hint": "v1.1.0"
     },
     {
       "key": "github.com/kh-mitya/ghostcontrol-8bitdo",
@@ -900,7 +900,7 @@
       "category": "Utilities & Tools",
       "author": "maksio2019",
       "asset_hint": "spotify-card.elf",
-      "version_hint": "v0.6.2"
+      "version_hint": "v0.6.3"
     },
     {
       "key": "github.com/mangoscango/ps5-account-tools",
@@ -1574,7 +1574,7 @@
       "category": "Utilities & Tools",
       "author": "vyouweiyou",
       "asset_hint": "ViceHUD-Native.elf",
-      "version_hint": "v0.12.0"
+      "version_hint": "v0.13.0"
     },
     {
       "key": "github.com/windystrife/ps5-vicefx",

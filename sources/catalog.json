@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T16:56:22+00:00",
+  "generated": "2026-12-30T00:18:42+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -248,7 +248,7 @@
         },
         {
           "asset": "OnionHEN.elf",
-          "version": "v1.0.0-beta9"
+          "version": "v1.1.0"
         }
       ],
       "name": "onionHEN",
@@ -483,7 +483,7 @@
       "hints": [
         {
           "asset": "prospero_sunshine.elf",
-          "version": "v0.9.4"
+          "version": "v1.0.0"
         }
       ],
       "name": "ProsperoSunshine",
@@ -1113,11 +1113,11 @@
         },
         {
           "asset": "neo-manager.elf",
-          "version": "v0.8.1"
+          "version": "v0.9.0"
         },
         {
           "asset": "neo-manager.elf",
-          "version": "v0.8.1"
+          "version": "v0.9.0"
         }
       ],
       "name": "NeoEnabler",
@@ -1145,7 +1145,7 @@
         },
         {
           "asset": "ps4mount.elf",
-          "version": "v0.8.0"
+          "version": "v0.8.1"
         },
         {
           "asset": "ps4mount.elf",
@@ -1395,7 +1395,7 @@
       "hints": [
         {
           "asset": "ps5-memcard.elf",
-          "version": "v0.5.0"
+          "version": "v0.6.0"
         }
       ],
       "name": "ps5-memcard",
@@ -1980,7 +1980,7 @@
         },
         {
           "asset": "ps5-date-time-sync.elf",
-          "version": "v1.0.0"
+          "version": "v1.1.0"
         }
       ],
       "name": "ps5-date-time-sync",
@@ -2085,7 +2085,7 @@
       "hints": [
         {
           "asset": "spotify-card.elf",
-          "version": "v0.6.2"
+          "version": "v0.6.3"
         }
       ],
       "name": "ps5-spotify-card",
@@ -2702,8 +2702,8 @@
           "version": "v14.0.15"
         },
         {
-          "asset": "ps5upload-14.0.15.elf",
-          "version": "v14.0.15"
+          "asset": "ps5upload-14.0.17.elf",
+          "version": "v14.0.17"
         },
         {
           "asset": "ps5upload-14.0.15.elf",
@@ -3577,7 +3577,7 @@
       "hints": [
         {
           "asset": "ViceHUD-Native.elf",
-          "version": "v0.12.0"
+          "version": "v0.13.0"
         }
       ],
       "name": "ViceHUD-Native",
