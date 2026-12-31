@@ -588,6 +588,11 @@
     "origin": "upstream",
     "key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0"
   },
+  "github.com/pharaoh2k/kstuff-ng-p2k": {
+    "origin": "fallback",
+    "category": "System & Jailbreak",
+    "key": "244ba032f4622a4e35993b19468a7bd20fdbcefaa7b3d9526ff5e47aa8e44262"
+  },
   "github.com/pharaoh2k/ps5debug-ng": {
     "origin": "upstream",
     "key": "3b36ccc3ede9cf0aed3baea3cddc67d1df892ce9ef5a14104e275ef920270dd1"

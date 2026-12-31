@@ -1,7 +1,7 @@
 {
   "upstream": "lucaszhongsj-ps5-payloads-atlas",
   "catalog": "https://raw.githubusercontent.com/lucaszhongsj/ps5-payloads-atlas/main/payloads.json",
-  "count": 158,
+  "count": 159,
   "entries": [
     {
       "key": "codeberg.org/elmonomalva0/any-pad-ps5",
@@ -177,7 +177,7 @@
       "category": "Utilities & Tools",
       "author": "chongchonghaoman",
       "asset_hint": "psstats-connect.elf",
-      "version_hint": "v0.3.3"
+      "version_hint": "v0.3.4"
     },
     {
       "key": "github.com/consolecenterstudio/ps5-backup-center",
@@ -319,7 +319,7 @@
       "category": "Utilities & Tools",
       "author": "earthonion",
       "asset_hint": "garlic-savemgr.elf",
-      "version_hint": "v2.0.12"
+      "version_hint": "v2.0.16"
     },
     {
       "key": "github.com/earthonion/garlic-worker",
@@ -479,7 +479,7 @@
       "category": "Utilities & Tools",
       "author": "gasb07",
       "asset_hint": "neo-manager.elf",
-      "version_hint": "v0.9.0"
+      "version_hint": "v0.9.1"
     },
     {
       "key": "github.com/gasb07/ps4mount",
@@ -654,8 +654,8 @@
       "description": "Disk Space Analyzer for PS5",
       "category": "Utilities & Tools",
       "author": "igorwojda",
-      "asset_hint": "disk-space-analyzer-v1.6.2.elf",
-      "version_hint": "v1.6.2"
+      "asset_hint": "disk-space-analyzer-v1.7.0.elf",
+      "version_hint": "v1.7.0"
     },
     {
       "key": "github.com/illusionyy/ps-patch-system",
@@ -920,8 +920,8 @@
       "name": "ps5-account-tools",
       "category": "Utilities & Tools",
       "author": "mangoscango",
-      "asset_hint": "ps5-account-tools-v1.3.elf",
-      "version_hint": "v1.3"
+      "asset_hint": "ps5-account-tools-v1.4.elf",
+      "version_hint": "v1.4"
     },
     {
       "key": "github.com/marcelorsdd/openpsapp",
@@ -1094,8 +1094,8 @@
       "description": "Your PS5's bridge: space, files, homebrew catalogue, versions and crash diagnostics in one page (homebrew payload)",
       "category": "Utilities & Tools",
       "author": "nakashiko",
-      "asset_hint": "plancia_v0.18.elf",
-      "version_hint": "v0.18"
+      "asset_hint": "plancia_v0.21.elf",
+      "version_hint": "v0.21"
     },
     {
       "key": "github.com/natkokrasevac/ps5-hltb",
@@ -1205,8 +1205,8 @@
       "description": "A file manager for PS5 with a web UI.",
       "category": "Utilities & Tools",
       "author": "owendswang",
-      "asset_hint": "web-file-mgr-v1.18.elf",
-      "version_hint": "v1.18",
+      "asset_hint": "web-file-mgr-v1.19.elf",
+      "version_hint": "v1.19",
       "asset_pattern": "^web-file-mgr"
     },
     {
@@ -1228,8 +1228,18 @@
       "description": "Send games, apps and homebrew to a jailbroken PS5, and manage the console from your computer, phone or browser.",
       "category": "Networking & Servers",
       "author": "phantomptr",
-      "asset_hint": "ps5upload-14.0.20.elf",
-      "version_hint": "v14.0.20"
+      "asset_hint": "ps5upload-14.0.21.elf",
+      "version_hint": "v14.0.21"
+    },
+    {
+      "key": "github.com/pharaoh2k/kstuff-ng-p2k",
+      "source": "https://github.com/pharaoh2k/kstuff-ng-p2k",
+      "id": "kstuff-ng-p2k",
+      "name": "kstuff-ng-p2k",
+      "category": "System & Jailbreak",
+      "author": "pharaoh2k",
+      "asset_hint": "kstuff.elf",
+      "version_hint": "v1.06-p2k.4"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -1363,7 +1373,7 @@
       "category": "Utilities & Tools",
       "author": "quer3q",
       "asset_hint": "kraken-mount.elf",
-      "version_hint": "v0.6.4"
+      "version_hint": "v0.6.5"
     },
     {
       "key": "github.com/quer3q/ps5-dump-forge",

@@ -545,18 +545,18 @@
   },
   "garlic-savemgr": {
     "id": "garlic-savemgr",
-    "version": "v2.0.15",
-    "filename": "garlic-savemgr_v2.0.15.elf",
-    "checksum": "a08179a12313d8ef41c4fe9473946f164128d8ffd6297dbcb071569e42a3af01",
-    "size": 2565288,
+    "version": "v2.0.16",
+    "filename": "garlic-savemgr_v2.0.16.elf",
+    "checksum": "de64d5e7fca2d226114f93bde49c82c81d44f5457fa943c449943ed86ced3c24",
+    "size": 2570648,
     "last_update": "2026-12-30",
     "source_asset": "garlic-savemgr.elf",
-    "source_direct": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.15/garlic-savemgr.elf",
+    "source_direct": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.16/garlic-savemgr.elf",
     "fingerprint": {
-      "asset_id": 973047586,
-      "size": 2565288,
-      "updated_at": "2026-12-30T17:26:34Z",
-      "url": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.15/garlic-savemgr.elf"
+      "asset_id": 974726018,
+      "size": 2570648,
+      "updated_at": "2026-12-30T23:37:28Z",
+      "url": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.16/garlic-savemgr.elf"
     },
     "prerelease": false
   },
@@ -829,6 +829,23 @@
       "size": 2173752,
       "updated_at": "2026-12-26T22:23:00Z",
       "url": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.06/kstuff-14xx.elf"
+    },
+    "prerelease": false
+  },
+  "kstuff-ng-p2k": {
+    "id": "kstuff-ng-p2k",
+    "version": "v1.06-p2k.4",
+    "filename": "kstuff-ng-p2k_v1.06-p2k.4.elf",
+    "checksum": "0e1b1097e49b51db41ab5c0ecfa62b7b36c64f1e89eca4a83be5c038034e3b31",
+    "size": 2252328,
+    "last_update": "2026-12-31",
+    "source_asset": "kstuff.elf",
+    "source_direct": "https://github.com/Pharaoh2k/kstuff-ng-p2k/releases/download/v1.06-p2k.4/kstuff.elf",
+    "fingerprint": {
+      "asset_id": 975775621,
+      "size": 2252328,
+      "updated_at": "2026-12-31T03:50:30Z",
+      "url": "https://github.com/Pharaoh2k/kstuff-ng-p2k/releases/download/v1.06-p2k.4/kstuff.elf"
     },
     "prerelease": false
   },
@@ -2296,18 +2313,18 @@
   },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v14.0.20",
-    "filename": "ps5upload_v14.0.20.elf",
-    "checksum": "d9efdabdc67588c9b36e39859689a1963049617b3e25e66e797c536fe7b75b71",
-    "size": 12939312,
-    "last_update": "2026-12-30",
-    "source_asset": "ps5upload-14.0.20.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.20/ps5upload-14.0.20.elf",
+    "version": "v14.0.21",
+    "filename": "ps5upload_v14.0.21.elf",
+    "checksum": "390b682c869a2cb849260e53b3c6bfdb977c2f93f4eb5e91f9ef0eb4f804b9f4",
+    "size": 13047824,
+    "last_update": "2026-12-31",
+    "source_asset": "ps5upload-14.0.21.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.21/ps5upload-14.0.21.elf",
     "fingerprint": {
-      "asset_id": 971975094,
-      "size": 12939312,
-      "updated_at": "2026-12-30T13:52:41Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.20/ps5upload-14.0.20.elf"
+      "asset_id": 975847467,
+      "size": 13047824,
+      "updated_at": "2026-12-31T04:08:24Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.21/ps5upload-14.0.21.elf"
     },
     "prerelease": false
   },

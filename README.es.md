@@ -10,7 +10,7 @@
 Mirror de payloads para PS5. Reúne en un solo catálogo los payloads de tres mirrors de la comunidad, comprueba cada 6 horas si sus autores han publicado versiones nuevas y guarda una copia verificada de cada binario en la [Release `payloads-mirror`](../../releases/tag/payloads-mirror).
 
 <!-- BADGES_START -->
-[![CI](https://img.shields.io/github/actions/workflow/status/dsancalm/ps5-payloads-mirror/verify.yml?branch=main&label=CI)](https://github.com/dsancalm/ps5-payloads-mirror/actions) ![payloads](https://img.shields.io/badge/payloads-161-blue) [![licencia](https://img.shields.io/github/license/dsancalm/ps5-payloads-mirror?label=licencia)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/dsancalm/ps5-payloads-mirror/verify.yml?branch=main&label=CI)](https://github.com/dsancalm/ps5-payloads-mirror/actions) ![payloads](https://img.shields.io/badge/payloads-162-blue) [![licencia](https://img.shields.io/github/license/dsancalm/ps5-payloads-mirror?label=licencia)](LICENSE)
 <!-- BADGES_END -->
 
 Los repos de origen son los siguientes:
@@ -40,15 +40,16 @@ Cada entrada incluye su SHA-256, de modo que Payload Manager rechaza una descarg
 ## Payloads
 
 <!-- STATS_START -->
-**161 payloads publicados** de 161 fuentes activas (12 excluidas); iconos: 161/161 (icono de categoría cuando no hay logo). Categorías: Utilities & Tools 101, Networking & Servers 18, Games 10, System & Jailbreak 10, Loaders 9, Monitoring & Debugging 6, Files & Saves 5, Game Patches 2.
+**162 payloads publicados** de 162 fuentes activas (12 excluidas); iconos: 162/162 (icono de categoría cuando no hay logo). Categorías: Utilities & Tools 101, Networking & Servers 18, System & Jailbreak 11, Games 10, Loaders 9, Monitoring & Debugging 6, Files & Saves 5, Game Patches 2.
 <!-- STATS_END -->
 
 <!-- PAYLOADS_START -->
 | Payload | Versión | Descripción | Actualizado | Fuente | Descarga |
 | --- | --- | --- | --- | --- | --- |
+| **ps5upload** | `v14.0.21` | Fast, reliable transfers from your computer to your PS5 (requires PC app) | `2026-12-31` | [Fuente](https://github.com/phantomptr/ps5upload/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5upload_v14.0.21.elf) |
+| **kstuff-ng-p2k** | `v1.06-p2k.4` | Community PS5 payload from pharaoh2k. | `2026-12-31` | [Fuente](https://github.com/pharaoh2k/kstuff-ng-p2k/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/kstuff-ng-p2k_v1.06-p2k.4.elf) |
 | **zftpd** | `v1.9.0` | Zero-copy FTP/HTTP Server | `2026-12-30` | [Fuente](https://github.com/seregonwar/zftpd/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/zftpd_v1.9.0.elf) |
 | **psstats** | `v0.3.4` | PSStats — Sync PS5 playtime, 4-grade trophies & library covers via TV QR pairing to a Light/Dark/PlayStation App themed PWA. | `2026-12-30` | [Fuente](https://github.com/chongchonghaoman/psstats/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/psstats_v0.3.4.elf) |
-| **ps5upload** | `v14.0.20` | Fast, reliable transfers from your computer to your PS5 (requires PC app) | `2026-12-30` | [Fuente](https://github.com/phantomptr/ps5upload/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5upload_v14.0.20.elf) |
 | **ps5-web-file-manager** | `v1.19` | A file manager for PS5 with a web UI | `2026-12-30` | [Fuente](https://github.com/owendswang/ps5-web-file-manager/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-web-file-manager_v1.19.elf) |
 | **ps5-spotify-card** | `v0.7.0` | Spotify in the PS5's own music card on jailbroken consoles, no PSN needed | `2026-12-30` | [Fuente](https://github.com/maksio2019/ps5-spotify-card/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-spotify-card_v0.7.0.elf) |
 | **ps5-hltb (heydemoura)** | `v0.3.0` | PS5 native home-screen HowLongToBeat Main Story completion times | `2026-12-30` | [Fuente](https://github.com/heydemoura/ps5-hltb/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-hltb_v0.3.0.elf) |
@@ -57,7 +58,7 @@ Cada entrada incluye su SHA-256, de modo que Payload Manager rechaza una descarg
 | **OpenPSApp** | `v0.3.6` | PS5 homebrew: trophy and playtime tracker for jailbroken consoles, PlayStation App style, with a Media-tab tile. Follow your profile from y… | `2026-12-30` | [Fuente](https://github.com/marcelorsdd/openpsapp/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/openpsapp_v0.3.6.elf) |
 | **NeoEnabler** | `v0.9.1` | Allows PS4 games with no PS4 Support to receive patches via illusionyy's ps-patch-system that can unlock higher resolutions | `2026-12-30` | [Fuente](https://github.com/gasb07/NeoEnabler/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/neoenabler_v0.9.1.elf) |
 | **kraken-mount** | `v0.6.5` | Mounts PS5 game dumps from PKG, folders, and compressed images. | `2026-12-30` | [Fuente](https://github.com/quer3q/kraken-mount/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/kraken-mount_v0.6.5.elf) |
-| **garlic-savemgr** | `v2.0.15` | PS5 save decrypt/encrypt/browse with embedded web UI. | `2026-12-30` | [Fuente](https://github.com/earthonion/garlic-savemgr/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/garlic-savemgr_v2.0.15.elf) |
+| **garlic-savemgr** | `v2.0.16` | PS5 save decrypt/encrypt/browse with embedded web UI. | `2026-12-30` | [Fuente](https://github.com/earthonion/garlic-savemgr/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/garlic-savemgr_v2.0.16.elf) |
 | **Disk Space Analyzer** | `v1.7.0` | Storage usage by folder, game and file; delete, move, export report | `2026-12-30` | [Fuente](https://github.com/igorwojda/ps5-disk-space-analyzer/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/ps5-disk-space-analyzer_v1.7.0.elf) |
 | **WebKit-Autoloader-Installer** | `v0.9.1` | Installs WebKit Autoloader on homescreen (FW 7.00-13.60) | `2026-12-29` | [Fuente](https://github.com/itsPLK/ps5-webkit-autoloader/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/webkit-autoloader-installer_v0.9.1.elf) |
 | **ViceHUD-Native** | `v0.13.0` | Subtitle and HUD enhancement plugin for GTA VI on PS5. | `2026-12-29` | [Fuente](https://github.com/vyouweiyou/vicehud-native/releases) | [Descargar](https://github.com/dsancalm/ps5-payloads-mirror/releases/download/payloads-mirror/vicehud-native-vyouweiyou_v0.13.0.elf) |

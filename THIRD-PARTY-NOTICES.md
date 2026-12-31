@@ -111,7 +111,7 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 `sources/manual/overrides.toml`. «Dibujo propio» es el de su categoría, con glifos de Lucide.
 
 <!-- LICENSES_START -->
-161 payloads, 22 de ellos sin licencia, con licencia desconocida o sin comprobar.
+162 payloads, 22 de ellos sin licencia, con licencia desconocida o sin comprobar.
 
 | Payload | Versión | Autor | Licencia | Logo |
 | --- | --- | --- | --- | --- |
@@ -148,7 +148,7 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 | [ftpsrv](https://github.com/ps5-payload-dev/ftpsrv/releases) | `v0.23` | ps5-payload-dev | GPL-3.0 | del mirror original |
 | [ftpsrv-drakmor](https://github.com/drakmor/ftpsrv/releases) | `1.16.1-ng` | drakmor | GPL-3.0 | del mirror original |
 | [ftpsrv-streamextract](https://github.com/ruinelson/ftpsrv-streamextract/releases) | `1.0.1` | RuiNelson | GPL-3.0 | dibujo propio |
-| [garlic-savemgr](https://github.com/earthonion/garlic-savemgr/releases) | `v2.0.15` | earthonion | GPL-3.0 | del mirror original |
+| [garlic-savemgr](https://github.com/earthonion/garlic-savemgr/releases) | `v2.0.16` | earthonion | GPL-3.0 | del mirror original |
 | [garlic-worker](https://github.com/earthonion/garlic-worker/releases) | `v1.7.15` | earthonion | GPL-3.0 | dibujo propio |
 | [gdbsrv](https://github.com/ps5-payload-dev/gdbsrv/releases) | `v0.9` | ps5-payload-dev | GPL-3.0 | dibujo propio |
 | [ghostcontrol-8bitdo](https://github.com/kh-mitya/ghostcontrol-8bitdo/releases) | `v0.8.1` | kh-mitya | GPL-3.0 | de su repo |
@@ -165,6 +165,7 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 | [kstuff-lite-drakmor](https://github.com/drakmor/kstuff-lite/releases) | `1.2-dr-test2` | drakmor | Sin licencia | dibujo propio |
 | [kstuff-ng](https://github.com/EchoStretch/kstuff-ng/releases) | `v1.06` | echostretch | GPL-3.0 | del mirror original |
 | [kstuff-ng (FW 14.xx)](https://github.com/EchoStretch/kstuff-ng/releases) | `v1.06` | echostretch | GPL-3.0 | dibujo propio |
+| [kstuff-ng-p2k](https://github.com/pharaoh2k/kstuff-ng-p2k/releases) | `v1.06-p2k.4` | pharaoh2k | GPL-3.0 | dibujo propio |
 | [Lapy-JB-Daemon](https://github.com/itsPLK/PS5-Lapy-JB-Daemon/releases) | `v1.2` | itsplk | Desconocida | dibujo propio |
 | [LiveShell](https://github.com/ZiZc3/LiveShell/releases) | `v1.7.0` | zizc3 | GPL-3.0 | del mirror original |
 | [LPZ-Framegen](https://github.com/lilpez/lpz-framegen/releases) | `v2.0` | Lilpez | GPL-3.0 | dibujo propio |
@@ -250,7 +251,7 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 | [PS5HomeScreenManager](https://github.com/lazyboy6791/ps5homescreenmanager/releases) | `v2.5` | lazyboy6791 | GPL-3.0 | de su repo |
 | [PS5Save](https://github.com/heni0xyz/PS5Save/releases) | `v4` | heni0xyz | GPL-3.0 | del mirror original |
 | [ps5tailscale](https://github.com/atreus04-gg/ps5tailscale/releases) | `v1.0.3-beta` | atreus04-gg | GPL-3.0 | de su repo |
-| [ps5upload](https://github.com/phantomptr/ps5upload/releases) | `v14.0.20` | phantomptr | GPL-3.0 | del mirror original |
+| [ps5upload](https://github.com/phantomptr/ps5upload/releases) | `v14.0.21` | phantomptr | GPL-3.0 | del mirror original |
 | [psstats](https://github.com/chongchonghaoman/psstats/releases) | `v0.3.4` | chongchonghaoman | MIT | de su repo |
 | [PSWloader](https://github.com/mr-Native/PSWloader/releases) | `v1.4.22` | mr-native | Desconocida | del mirror original |
 | [rdr2-60fps-runtime-patcher](https://github.com/armanate/rdr2-60fps-runtime-patcher/releases) | `v2.0` | armanate | Desconocida | dibujo propio |

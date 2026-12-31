@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-30T21:34:17+00:00",
+  "generated": "2026-12-31T07:17:15+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -14,12 +14,12 @@
     {
       "upstream": "lucaszhongsj-ps5-payloads-atlas",
       "status": "ok",
-      "count": 158
+      "count": 159
     }
   ],
   "counts": {
-    "total": 173,
-    "active": 161,
+    "total": 174,
+    "active": 162,
     "excluded": 12
   },
   "sources": [
@@ -380,7 +380,7 @@
       "hints": [
         {
           "asset": "psstats-connect.elf",
-          "version": "v0.3.3"
+          "version": "v0.3.4"
         }
       ],
       "name": "psstats",
@@ -730,15 +730,15 @@
       "hints": [
         {
           "asset": "garlic-savemgr.elf",
-          "version": "v2.0.12"
+          "version": "v2.0.16"
         },
         {
           "asset": "garlic-savemgr.elf",
-          "version": "v2.0.15"
+          "version": "v2.0.16"
         },
         {
           "asset": "garlic-savemgr.elf",
-          "version": "v2.0.12"
+          "version": "v2.0.16"
         }
       ],
       "name": "garlic-savemgr",
@@ -1129,15 +1129,15 @@
       "hints": [
         {
           "asset": "neo-manager.elf",
-          "version": "v0.9.0"
+          "version": "v0.9.1"
         },
         {
           "asset": "neo-manager.elf",
-          "version": "v0.9.0"
+          "version": "v0.9.1"
         },
         {
           "asset": "neo-manager.elf",
-          "version": "v0.9.0"
+          "version": "v0.9.1"
         }
       ],
       "name": "NeoEnabler",
@@ -1535,16 +1535,16 @@
       ],
       "hints": [
         {
-          "asset": "disk-space-analyzer-v1.6.2.elf",
-          "version": "v1.6.2"
+          "asset": "disk-space-analyzer-v1.7.0.elf",
+          "version": "v1.7.0"
         },
         {
-          "asset": "disk-space-analyzer-v1.6.2.elf",
-          "version": "v1.6.2"
+          "asset": "disk-space-analyzer-v1.7.0.elf",
+          "version": "v1.7.0"
         },
         {
-          "asset": "disk-space-analyzer-v1.6.2.elf",
-          "version": "v1.6.2"
+          "asset": "disk-space-analyzer-v1.7.0.elf",
+          "version": "v1.7.0"
         }
       ],
       "name": "Disk Space Analyzer",
@@ -2124,8 +2124,8 @@
       ],
       "hints": [
         {
-          "asset": "ps5-account-tools-v1.3.elf",
-          "version": "v1.3"
+          "asset": "ps5-account-tools-v1.4.elf",
+          "version": "v1.4"
         }
       ],
       "name": "ps5-account-tools",
@@ -2501,8 +2501,8 @@
       ],
       "hints": [
         {
-          "asset": "plancia_v0.18.elf",
-          "version": "v0.18"
+          "asset": "plancia_v0.21.elf",
+          "version": "v0.21"
         }
       ],
       "name": "plancia",
@@ -2726,16 +2726,16 @@
       ],
       "hints": [
         {
-          "asset": "web-file-mgr-v1.18.elf",
-          "version": "v1.18"
+          "asset": "web-file-mgr-v1.19.elf",
+          "version": "v1.19"
         },
         {
           "asset": "web-file-mgr-v1.19.elf",
           "version": "v1.19"
         },
         {
-          "asset": "web-file-mgr-v1.18.elf",
-          "version": "v1.18"
+          "asset": "web-file-mgr-v1.19.elf",
+          "version": "v1.19"
         }
       ],
       "name": "ps5-web-file-manager",
@@ -2778,16 +2778,16 @@
       ],
       "hints": [
         {
-          "asset": "ps5upload-14.0.18.elf",
-          "version": "v14.0.18"
+          "asset": "ps5upload-14.0.21.elf",
+          "version": "v14.0.21"
         },
         {
-          "asset": "ps5upload-14.0.20.elf",
-          "version": "v14.0.20"
+          "asset": "ps5upload-14.0.21.elf",
+          "version": "v14.0.21"
         },
         {
-          "asset": "ps5upload-14.0.20.elf",
-          "version": "v14.0.20"
+          "asset": "ps5upload-14.0.21.elf",
+          "version": "v14.0.21"
         }
       ],
       "name": "ps5upload",
@@ -2799,6 +2799,25 @@
       "author": "phantomptr",
       "status": "active",
       "id": "ps5upload"
+    },
+    {
+      "key": "github.com/pharaoh2k/kstuff-ng-p2k",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "kstuff.elf",
+          "version": "v1.06-p2k.4"
+        }
+      ],
+      "name": "kstuff-ng-p2k",
+      "category": "System & Jailbreak",
+      "author": "pharaoh2k",
+      "source": "https://github.com/pharaoh2k/kstuff-ng-p2k/releases",
+      "upstream_id": "kstuff-ng-p2k",
+      "status": "active",
+      "id": "kstuff-ng-p2k"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -3116,7 +3135,7 @@
         },
         {
           "asset": "kraken-mount.elf",
-          "version": "v0.6.4"
+          "version": "v0.6.5"
         }
       ],
       "name": "kraken-mount",
@@ -3322,8 +3341,8 @@
       ],
       "hints": [
         {
-          "asset": "zftpd-ps5-zhttp-v1.8.1.elf",
-          "version": "v1.8.1"
+          "asset": "zftpd-ps5-zhttp-v1.9.0.elf",
+          "version": "v1.9.0"
         },
         {
           "asset": "zftpd-ps5-zhttp-v1.9.0.elf",
