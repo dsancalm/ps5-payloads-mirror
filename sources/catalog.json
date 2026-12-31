@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T07:17:15+00:00",
+  "generated": "2026-12-31T20:11:55+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -14,12 +14,12 @@
     {
       "upstream": "lucaszhongsj-ps5-payloads-atlas",
       "status": "ok",
-      "count": 159
+      "count": 165
     }
   ],
   "counts": {
-    "total": 174,
-    "active": 162,
+    "total": 180,
+    "active": 168,
     "excluded": 12
   },
   "sources": [
@@ -100,7 +100,7 @@
       ],
       "name": "orangehud",
       "description": "MangoHud-style in-game performance HUD for jailbroken PlayStation 5 consoles.",
-      "category": "Utilities & Tools",
+      "category": "Monitoring & Debugging",
       "author": "0xz3n0x",
       "source": "https://github.com/0xz3n0x/orangehud/releases",
       "upstream_id": "orangehud",
@@ -141,7 +141,7 @@
       ],
       "name": "PS5-NTFS-BROWSER",
       "description": "PS5-NTFS-BROWSER",
-      "category": "Utilities & Tools",
+      "category": "Files & Saves",
       "author": "abcde6543",
       "source": "https://github.com/abcde6543/ps5-ntfs-browser/releases",
       "upstream_id": "ps5-ntfs-browser",
@@ -182,7 +182,7 @@
       ],
       "name": "rdr2-60fps-runtime-patcher",
       "description": "Unlocks 60 FPS in Red Dead Redemption 2 (PS4, v1.32) on a jailbroken PS5.",
-      "category": "Utilities & Tools",
+      "category": "Games",
       "author": "armanate",
       "source": "https://github.com/armanate/rdr2-60fps-runtime-patcher/releases",
       "upstream_id": "rdr2-60fps-ps5-runtime-patcher",
@@ -222,7 +222,7 @@
       ],
       "name": "kylin-core-release",
       "description": "kylin-core-release",
-      "category": "Utilities & Tools",
+      "category": "Games",
       "author": "aydencharles",
       "source": "https://github.com/aydencharles/kylin-core-release/releases",
       "upstream_id": "kylin-core",
@@ -274,7 +274,7 @@
       ],
       "name": "davinci-core",
       "description": "DAVVINCI-CORE-PS5-payload",
-      "category": "Utilities & Tools",
+      "category": "Games",
       "author": "b4ckd0orl",
       "source": "https://github.com/b4ckd0orl/davinci-core/releases",
       "upstream_id": "davinci-core",
@@ -325,7 +325,7 @@
       ],
       "name": "unrar-ps5",
       "description": "PS5 UnRAR payload for extracting homebrew archives",
-      "category": "Utilities & Tools",
+      "category": "Files & Saves",
       "author": "bizkut",
       "source": "https://github.com/bizkut/unrar-ps5/releases",
       "upstream_id": "unrar_ps5",
@@ -396,6 +396,26 @@
       "id": "psstats"
     },
     {
+      "key": "github.com/clippy95/vi.qssr",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "VI.QSSR.elf",
+          "version": "b12"
+        }
+      ],
+      "name": "VI.QSSR",
+      "description": "Quick Spectral Super Resolution for Grand Theft Auto VI on PS5.",
+      "category": "Games",
+      "author": "Clippy95",
+      "source": "https://github.com/clippy95/vi.qssr/releases",
+      "upstream_id": "vi.qssr",
+      "status": "active",
+      "id": "vi.qssr"
+    },
+    {
       "key": "github.com/consolecenterstudio/ps5-backup-center",
       "seen_in": [
         "atlas"
@@ -408,7 +428,7 @@
       ],
       "name": "ps5-backup-center",
       "description": "Back up, compare and sync PS5 games, saves, apps and DLC between two PS5s, USB drives, a NAS, and Switch / Switch 2 emulators — from the TV or any browser. Free, GPL-3.0, 19 languages.",
-      "category": "Utilities & Tools",
+      "category": "Files & Saves",
       "author": "consolecenterstudio",
       "source": "https://github.com/consolecenterstudio/ps5-backup-center/releases",
       "upstream_id": "ps5-backup-center",
@@ -442,8 +462,8 @@
       ],
       "hints": [
         {
-          "asset": "ps5-control-hub-v026.elf",
-          "version": "v0.26"
+          "asset": "ps5-control-hub-v029.elf",
+          "version": "v0.29"
         }
       ],
       "name": "PS5-Control-Hub",
@@ -468,7 +488,7 @@
       ],
       "name": "Haul",
       "description": "PS5 game storage and file manager for jailbroken consoles. See every game on every drive, move them safely between internal storage, M.2 and USB, back them up to your PC, clean up leftovers and remove languages you don't use. brewology forum: dang3rzone",
-      "category": "Utilities & Tools",
+      "category": "Files & Saves",
       "author": "dang3rzone",
       "source": "https://github.com/dang3rzone/haul/releases",
       "upstream_id": "haul",
@@ -488,7 +508,7 @@
       ],
       "name": "ProsperoSunshine",
       "description": "Native Sunshine-compatible Moonlight game-stream host for the PS5",
-      "category": "Utilities & Tools",
+      "category": "Networking & Servers",
       "author": "Darkatek7",
       "source": "https://github.com/darkatek7/prosperosunshine/releases",
       "upstream_id": "prosperosunshine",
@@ -765,7 +785,7 @@
       ],
       "name": "garlic-worker",
       "description": "Help decrypt, encrypt, and resign PS4/PS5 saves",
-      "category": "Utilities & Tools",
+      "category": "Files & Saves",
       "author": "earthonion",
       "source": "https://github.com/earthonion/garlic-worker/releases",
       "upstream_id": "garlic-worker",
@@ -804,7 +824,7 @@
         }
       ],
       "name": "remoteplay_unlock",
-      "category": "Utilities & Tools",
+      "category": "Networking & Servers",
       "author": "earthonion",
       "include_prereleases": true,
       "source": "https://github.com/earthonion/remoteplay_unlock/releases",
@@ -946,7 +966,7 @@
       "source": "https://github.com/edigax/ps5-litejb/releases",
       "upstream_id": "ps5-litejb",
       "overridden": {
-        "category": "Utilities & Tools"
+        "category": "Loaders"
       },
       "status": "active",
       "id": "ps5-litejb"
@@ -963,7 +983,7 @@
         }
       ],
       "name": "ps5-60FPS",
-      "category": "Utilities & Tools",
+      "category": "Games",
       "author": "eladharels",
       "source": "https://github.com/eladharels/ps5-60fps/releases",
       "upstream_id": "ps5-60fps",
@@ -986,7 +1006,7 @@
         }
       ],
       "name": "PS5-NetDis",
-      "category": "Utilities & Tools",
+      "category": "Monitoring & Debugging",
       "author": "eladharels",
       "source": "https://github.com/eladharels/ps5-netdis/releases",
       "upstream_id": "ps5-netdis",
@@ -1046,7 +1066,7 @@
       ],
       "name": "ps5-dualsense-overlay",
       "description": "On-screen DualSense controller overlay for a PS5 running homebrew. GPL-3.0 derivative of Common FPS for PS5.",
-      "category": "Utilities & Tools",
+      "category": "Monitoring & Debugging",
       "author": "erickdavestech",
       "source": "https://github.com/erickdavestech/ps5-dualsense-overlay/releases",
       "upstream_id": "ps5-dualsense-overlay",
@@ -1066,7 +1086,7 @@
       ],
       "name": "ps5-hud-dualsense-overlay",
       "description": "PS5 HUD and DualSense Controller Overlay: on-screen performance HUD and DualSense controller overlay for PS5 homebrew (educational)",
-      "category": "Utilities & Tools",
+      "category": "Monitoring & Debugging",
       "author": "erickdavestech",
       "source": "https://github.com/erickdavestech/ps5-hud-dualsense-overlay/releases",
       "upstream_id": "ps5-hud-dualsense-overlay",
@@ -1085,8 +1105,8 @@
           "version": "2.5B"
         },
         {
-          "asset": "etaHEN-2.5B.bin",
-          "version": "2.5B"
+          "asset": "etaHEN-3.0B.elf",
+          "version": "3.0B"
         }
       ],
       "name": "etaHEN",
@@ -1118,6 +1138,26 @@
       "upstream_id": "fgg-playpods",
       "status": "active",
       "id": "fgg-playpods"
+    },
+    {
+      "key": "github.com/flashierpeak/vimodloader",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "VImodloader-beta-0.36.elf",
+          "version": "beta-0.36"
+        }
+      ],
+      "name": "VIModLoader",
+      "description": "Runs PC mods for GTA VI on PS5, as they are. Beta.",
+      "category": "Games",
+      "author": "flashierpeak",
+      "source": "https://github.com/flashierpeak/vimodloader/releases",
+      "upstream_id": "vimodloader",
+      "status": "active",
+      "id": "vimodloader"
     },
     {
       "key": "github.com/gasb07/neoenabler",
@@ -1196,7 +1236,7 @@
       ],
       "name": "PS5-Game-Compressor",
       "description": "Standalone PS5 payload for compressing, unpacking, validating, and repairing ShadowMountPlus-mounted games",
-      "category": "Utilities & Tools",
+      "category": "Games",
       "author": "gcoding97",
       "source": "https://github.com/gcoding97/ps5-game-compressor/releases",
       "upstream_id": "ps5-game-compressor",
@@ -1262,12 +1302,12 @@
       ],
       "hints": [
         {
-          "asset": "gowithme.club_v1.6.1.elf",
-          "version": "v1.6.1"
+          "asset": "gowithme.club_v1.7.0.elf",
+          "version": "v1.7.0"
         }
       ],
       "name": "ps5-playtime-tracker",
-      "description": "PS5 playtime and trophy tracker for jailbroken consoles: hours played, sessions and trophies in PS5 and PS4 games, synced to your gowithme.club profile. No PSN required.",
+      "description": "PS5 playtime and trophy tracker for jailbroken consoles: hours played and sessions in PS5, PS4 and homebrew games, plus trophies, synced to your gowithme.club profile. No PSN required.",
       "category": "Utilities & Tools",
       "author": "gowithme-club",
       "source": "https://github.com/gowithme-club/ps5-playtime-tracker/releases",
@@ -1288,7 +1328,7 @@
       ],
       "name": "PS5_DevTools",
       "description": "Crash reports and memory graphs for homebrew on a jailbroken PS5: a resident payload that records every crash with backtraces and graphs each title's memory, with a dashboard on your network.",
-      "category": "Utilities & Tools",
+      "category": "Monitoring & Debugging",
       "author": "griches",
       "source": "https://github.com/griches/ps5_devtools/releases",
       "upstream_id": "ps5_devtools",
@@ -1308,7 +1348,7 @@
       ],
       "name": "CALLiONE",
       "description": "🎮 One PS5. One dashboard. System FPKGs, Kraken & ShadowMount — together in CALLiONE. By SirenaGoloviy.",
-      "category": "Utilities & Tools",
+      "category": "Games",
       "author": "grimmtroll2285-dot",
       "source": "https://github.com/grimmtroll2285-dot/callione/releases",
       "upstream_id": "callione",
@@ -1420,7 +1460,7 @@
       ],
       "name": "ps5-memcard",
       "description": "PS5 payload that mirrors every save to a USB drive under /memcard and imports them into any profile from a web page",
-      "category": "Utilities & Tools",
+      "category": "Files & Saves",
       "author": "heydemoura",
       "source": "https://github.com/heydemoura/ps5-memcard/releases",
       "upstream_id": "ps5-memcard",
@@ -1479,7 +1519,7 @@
       ],
       "name": "ViceTuner",
       "description": "Unlock FPS/FrameGen/VRR LFC and explore Vice City in a different way on jailbroken PS5, better than ever before [.elf]",
-      "category": "Utilities & Tools",
+      "category": "Games",
       "author": "HSgod",
       "source": "https://github.com/hsgod/vicetuner/releases",
       "upstream_id": "vicetuner",
@@ -1676,8 +1716,8 @@
       ],
       "name": "nexHEN",
       "description": "A homebrew enabler for PS4 and PS5 with various features built from the ground up thanks to open source projects.",
-      "category": "Utilities & Tools",
-      "author": "ItsJokerZz",
+      "category": "System & Jailbreak",
+      "author": "itsjokerzz",
       "source": "https://github.com/itsjokerzz/nexhen/releases",
       "upstream_id": "nexhen",
       "status": "active",
@@ -1843,6 +1883,25 @@
       "id": "ps5-dualsense-deadzone"
     },
     {
+      "key": "github.com/jamesst20/openleonidamenu",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "OpenLeonidaMenu-v0.8.0-7f296527.elf",
+          "version": "v0.8.0-menu"
+        }
+      ],
+      "name": "OpenLeonidaMenu",
+      "category": "Games",
+      "author": "jamesst20",
+      "source": "https://github.com/jamesst20/openleonidamenu/releases",
+      "upstream_id": "openleonidamenu",
+      "status": "active",
+      "id": "openleonidamenu"
+    },
+    {
       "key": "github.com/jinxcase000/zsshd",
       "seen_in": [
         "atlas"
@@ -1874,7 +1933,7 @@
         }
       ],
       "name": "PS5-Thermal-Doctor",
-      "category": "Utilities & Tools",
+      "category": "Monitoring & Debugging",
       "author": "jlozde",
       "source": "https://github.com/jlozde/ps5-thermal-doctor/releases",
       "upstream_id": "ps5-thermal-doctor",
@@ -1914,7 +1973,7 @@
       ],
       "name": "PS5-File-Explorer",
       "description": "Browser-based PS5 file explorer payload",
-      "category": "Utilities & Tools",
+      "category": "Files & Saves",
       "author": "juma-sayeh",
       "asset_pattern": "^file-explorer\\.elf$",
       "source": "https://github.com/juma-sayeh/ps5-file-explorer/releases",
@@ -1935,7 +1994,7 @@
       ],
       "name": "PS5Console",
       "description": "PS5 Console 一体化 PS5 本地控制中心，将游戏挂载、存档管理、USB 手柄兼容、FTP、风扇温控和 ELF 管理整合到一个 Payload 与 Web UI 中。  当前项目用于已具备 Payload 运行环境的 PS5。请仅处理你合法拥有的游戏与存档，并自行承担测试第三方 Payload、修改系统数据库和挂载镜像的风险。",
-      "category": "Networking & Servers",
+      "category": "Utilities & Tools",
       "author": "junleb",
       "source": "https://github.com/junleb/ps5console/releases",
       "upstream_id": "ps5-console",
@@ -1955,7 +2014,7 @@
       ],
       "name": "ps5-heatline",
       "description": "Live hardware and game-performance monitor for jailbroken PS5: temperatures, fan, power, clocks, CPU/RAM/storage and FPS metrics in a web dashboard on your local network.",
-      "category": "Utilities & Tools",
+      "category": "Monitoring & Debugging",
       "author": "junmoxiaoqiu",
       "source": "https://github.com/junmoxiaoqiu/ps5-heatline/releases",
       "upstream_id": "ps5-heatline",
@@ -2041,8 +2100,8 @@
       ],
       "hints": [
         {
-          "asset": "patchdl_0.3.20.elf",
-          "version": "v0.3.20"
+          "asset": "patchdl_0.3.21.elf",
+          "version": "v0.3.21"
         }
       ],
       "name": "ps5-patchdl",
@@ -2052,7 +2111,7 @@
       "source": "https://github.com/knutwurst/ps5-patchdl/releases",
       "upstream_id": "ps5-patchdl",
       "overridden": {
-        "category": "Utilities & Tools"
+        "category": "Games"
       },
       "status": "active",
       "id": "ps5-patchdl"
@@ -2090,7 +2149,7 @@
       ],
       "name": "LPZ-Framegen",
       "description": "Frame generation for PPSA38500 on a jailbroken PS5: 30 -> 60 FPS with MihawkGen + Guard and Lossless Scaling!",
-      "category": "Utilities & Tools",
+      "category": "Games",
       "author": "Lilpez",
       "source": "https://github.com/lilpez/lpz-framegen/releases",
       "upstream_id": "lpz-framegen",
@@ -2233,7 +2292,7 @@
       ],
       "name": "ps5-signal",
       "description": "PS5 background payload that plays beep tunes and LED colour patterns for homebrew, through a small HTTP API on 127.0.0.1",
-      "category": "Networking & Servers",
+      "category": "Utilities & Tools",
       "author": "Marice",
       "asset_pattern": "^ps5-signal\\.elf$",
       "source": "https://github.com/marice/ps5-signal/releases",
@@ -2370,7 +2429,7 @@
       "name": "Breeze",
       "description": "Custom fan curve for the PS5: a payload with a web panel and a home screen app. Live CPU and GPU temps, 24-hour history and presets.",
       "category": "Utilities & Tools",
-      "author": "MiladRTX",
+      "author": "miladrtx",
       "source": "https://github.com/miladrtx/breeze/releases",
       "upstream_id": "breeze",
       "status": "active",
@@ -2389,7 +2448,7 @@
       ],
       "name": "gta6-voice-loader",
       "description": "PS5 中文语音加载器 v0.9.26.1214.2：支持警讯/主角/其他语音独立开关，含源码、ELF、构建与 pack 工具。4.00–13.60 指定固件实验适配，详见兼容性说明。不含游戏或配音素材。",
-      "category": "Loaders",
+      "category": "Games",
       "author": "mixiaodiao",
       "source": "https://github.com/mixiaodiao/gta6-voice-loader/releases",
       "upstream_id": "gta6-voice-loader",
@@ -2456,11 +2515,11 @@
         },
         {
           "asset": "PSWloader.elf",
-          "version": "v1.4.22"
+          "version": "v1.4.4"
         },
         {
           "asset": "PSWloader.elf",
-          "version": "v1.4.22"
+          "version": "v1.4.4"
         }
       ],
       "name": "PSWloader",
@@ -2487,7 +2546,7 @@
       ],
       "name": "ShadowRipper",
       "description": "A PS5 homebrew ELF payload to rip game discs and installed titles to an exFAT USB drive with SHA-256 verification and a console-style web UI. Outputs mount-ready backups and burnable disc images for PC Blu-ray burners (PS5 drive is read-only).",
-      "category": "Utilities & Tools",
+      "category": "Games",
       "author": "Muhammad939",
       "source": "https://github.com/muhammad939/shadowripper/releases",
       "upstream_id": "shadowripper",
@@ -2637,7 +2696,7 @@
       ],
       "name": "ps5-aria2",
       "description": "aria2 for PS5",
-      "category": "Utilities & Tools",
+      "category": "Networking & Servers",
       "author": "owendswang",
       "source": "https://github.com/owendswang/ps5-aria2/releases",
       "upstream_id": "ps5-aria2",
@@ -2762,7 +2821,7 @@
       ],
       "name": "wfm-7zip-helper",
       "description": "A separate extraction helper based on 7zip for PS5 Web File Manager.",
-      "category": "Utilities & Tools",
+      "category": "Files & Saves",
       "author": "owendswang",
       "source": "https://github.com/owendswang/wfm-7zip-helper/releases",
       "upstream_id": "wfm-7-zip-helper",
@@ -2807,7 +2866,7 @@
       ],
       "hints": [
         {
-          "asset": "kstuff.elf",
+          "asset": "kstuff-ng-p2k-1.06.4.elf",
           "version": "v1.06-p2k.4"
         }
       ],
@@ -2863,7 +2922,7 @@
       ],
       "name": "ps5-hass-payload",
       "description": "PS5 payload (jailbroken consoles) that connects the console to Home Assistant: state, apps with covers, launch, play time, notifications, keep awake, rest mode, power off, fan threshold, SoC power, start and stop payloads",
-      "category": "Utilities & Tools",
+      "category": "Monitoring & Debugging",
       "author": "phynix88",
       "source": "https://github.com/phynix88/ps5-hass-payload/releases",
       "upstream_id": "ps5-hass-payload",
@@ -2883,7 +2942,7 @@
       ],
       "name": "pLinux5-NG",
       "description": "PS5 Linux for high FW's (8.xx, 9.xx, 10.xx, 11.xx, 12.xx, 13.xx)",
-      "category": "Utilities & Tools",
+      "category": "Loaders",
       "author": "pLabs5",
       "asset_pattern": "^pLinux5-NG\\.elf$",
       "source": "https://github.com/plabs5/plinux5-ng/releases",
@@ -2914,6 +2973,27 @@
       "upstream_id": "app-title",
       "status": "active",
       "id": "app-title"
+    },
+    {
+      "key": "github.com/prastegar/netblocker",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "netBlocker.elf",
+          "version": "v0.10.1"
+        }
+      ],
+      "name": "netblocker",
+      "description": "PS5 DNS filtering and network diagnostics",
+      "category": "Networking & Servers",
+      "author": "prastegar",
+      "include_prereleases": true,
+      "source": "https://github.com/prastegar/netblocker/releases",
+      "upstream_id": "netblocker",
+      "status": "active",
+      "id": "netblocker"
     },
     {
       "key": "github.com/ps5-linux/ps5-linux-loader",
@@ -3022,7 +3102,7 @@
       ],
       "name": "gdbsrv",
       "description": "A simple GDB server for jailbroken PS4s and PS5s",
-      "category": "Networking & Servers",
+      "category": "Monitoring & Debugging",
       "author": "ps5-payload-dev",
       "source": "https://github.com/ps5-payload-dev/gdbsrv/releases",
       "upstream_id": "gdbsrv-ps5",
@@ -3213,12 +3293,32 @@
         }
       ],
       "name": "fps-monitor-panel",
-      "category": "Utilities & Tools",
+      "category": "Monitoring & Debugging",
       "author": "rawalakshay",
       "source": "https://github.com/rawalakshay/fps-monitor-panel/releases",
       "upstream_id": "fps-monitor-panel",
       "status": "active",
       "id": "fps-monitor-panel"
+    },
+    {
+      "key": "github.com/rdx-sci01/ps5-questlamp",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "questLamp-v1.00.elf",
+          "version": "questLamp-stable"
+        }
+      ],
+      "name": "ps5-questLamp",
+      "description": "A native PlayStation 5 game information and statistics overlay",
+      "category": "Utilities & Tools",
+      "author": "rdx-sci01",
+      "source": "https://github.com/rdx-sci01/ps5-questlamp/releases",
+      "upstream_id": "ps5-questlamp",
+      "status": "active",
+      "id": "ps5-questlamp"
     },
     {
       "key": "github.com/reallesiedd/fileden",
@@ -3233,7 +3333,7 @@
       ],
       "name": "FileDen",
       "description": "File manager for jailbroken PS5: browse, copy, move, ZIP / 7z / RAR, game icons and a web UI, with PS5 system files protected.",
-      "category": "Utilities & Tools",
+      "category": "Files & Saves",
       "author": "reallesiedd",
       "source": "https://github.com/reallesiedd/fileden/releases",
       "upstream_id": "fileden",
@@ -3253,7 +3353,7 @@
       ],
       "name": "ps5-airplay",
       "description": "AirPlay screen-mirroring receiver for jailbroken PS5: mirror an iPhone, iPad or Mac to your TV with sound, as a payload (not official)",
-      "category": "Utilities & Tools",
+      "category": "Networking & Servers",
       "author": "rodri0x",
       "source": "https://github.com/rodri0x/ps5-airplay/releases",
       "upstream_id": "ps5-airplay",
@@ -3325,7 +3425,7 @@
       ],
       "name": "MemDBG",
       "description": "MemDBG is a high-performance memory debugging and inspection suite designed for PlayStation 4 and PlayStation 5 homebrew research environments.",
-      "category": "Utilities & Tools",
+      "category": "Monitoring & Debugging",
       "author": "seregonwar",
       "source": "https://github.com/seregonwar/memdbg/releases",
       "upstream_id": "memdbg",
@@ -3377,7 +3477,7 @@
       ],
       "name": "ChronicLoader-PS5-Payload",
       "description": "Payload Updater & autoload.txt manager",
-      "category": "Loaders",
+      "category": "Utilities & Tools",
       "author": "StonedModder",
       "source": "https://github.com/stonedmodder/chronicloader-ps5-payload/releases",
       "upstream_id": "chronicloader-ps5-payload",
@@ -3397,7 +3497,7 @@
       ],
       "name": "ps5-medic-ui-tool",
       "description": "PS5 Medic: check-up, plain-language diagnosis and safe repair for jailbroken PS5 consoles",
-      "category": "Utilities & Tools",
+      "category": "Monitoring & Debugging",
       "author": "strongt1me",
       "source": "https://github.com/strongt1me/ps5-medic-ui-tool/releases",
       "upstream_id": "ps5-medic-ui-tool",
@@ -3437,7 +3537,7 @@
       ],
       "name": "ps5-fgng",
       "description": "FGNG (FrameGen NextGeneration): frame generation for PS5 and PS5 Pro. 30 → 60, 40 → 120 and 60 → 120, set from the game's own menu or your phone.",
-      "category": "Utilities & Tools",
+      "category": "Games",
       "author": "Swordpdf",
       "asset_pattern": "^ps5-fg-ng-[0-9.]+\\.elf$",
       "source": "https://github.com/swordpdf/ps5-fgng/releases",
@@ -3518,8 +3618,8 @@
       ],
       "name": "007-First-Light-PS5",
       "description": "007 First Light online on a jailbroken PS5, with the whole backend inside the payload. No PC needed.",
-      "category": "Utilities & Tools",
-      "author": "theghostonline",
+      "category": "Games",
+      "author": "theghostonline1",
       "source": "https://github.com/theghostonline1/007-first-light-ps5/releases",
       "upstream_id": "007-first-light-ps5",
       "status": "active",
@@ -3539,7 +3639,7 @@
       "name": "Nuvio-PS5",
       "description": "Nuvio as a PS5 app, with a native 4K HDR player built for the console's own video hardware.",
       "category": "Utilities & Tools",
-      "author": "theghostonline",
+      "author": "theghostonline1",
       "source": "https://github.com/theghostonline1/nuvio-ps5/releases",
       "upstream_id": "nuvio-ps5",
       "status": "active",
@@ -3559,11 +3659,11 @@
       "name": "PS5-Game-Updater",
       "description": "Update your installed PS5 games in a few taps, on the console. Finds the newest official update for each game and installs it, and applies a backport when an update needs a newer firmware than yours. No PC needed.",
       "category": "Game Patches",
-      "author": "theghostonline",
+      "author": "theghostonline1",
       "source": "https://github.com/theghostonline1/ps5-game-updater/releases",
       "upstream_id": "ps5-game-updater",
       "overridden": {
-        "category": "Utilities & Tools"
+        "category": "Games"
       },
       "status": "active",
       "id": "ps5-game-updater-theghostonline1"
@@ -3581,7 +3681,7 @@
       ],
       "name": "PS5-LZ4-Compression",
       "description": "Shrink PS5 games on the console itself with LZ4 asset packs and .ffpfsc compression.",
-      "category": "Utilities & Tools",
+      "category": "Games",
       "author": "theghostonline",
       "source": "https://github.com/theghostonline1/ps5-lz4-compression/releases",
       "upstream_id": "ps5-lz4-compression",
@@ -3621,7 +3721,7 @@
       ],
       "name": "PS5Diag",
       "description": "Read-only PlayStation 5 hardware diagnostics, live system monitoring, and DxDiag-style reporting for jailbroken consoles.",
-      "category": "Utilities & Tools",
+      "category": "Monitoring & Debugging",
       "author": "tojala1998",
       "source": "https://github.com/tojala1998/ps5diag/releases",
       "upstream_id": "ps5diag",
@@ -3661,7 +3761,7 @@
       ],
       "name": "apr-emu-updater",
       "description": "PS5 payload that keeps APR Emu up to date on installed titles, from a web interface on the console.",
-      "category": "Utilities & Tools",
+      "category": "Games",
       "author": "tsuramatsu1",
       "source": "https://github.com/tsuramatsu1/apr-emu-updater/releases",
       "upstream_id": "apr-emu-updater",
@@ -3676,12 +3776,12 @@
       "hints": [
         {
           "asset": "ViceHUD-Native.elf",
-          "version": "v0.13.0"
+          "version": "v0.14.0"
         }
       ],
       "name": "ViceHUD-Native",
       "description": "Subtitle and HUD enhancement plugin for GTA VI on PS5.",
-      "category": "Utilities & Tools",
+      "category": "Games",
       "author": "vyouweiyou",
       "source": "https://github.com/vyouweiyou/vicehud-native/releases",
       "upstream_id": "vicehud-native",
@@ -3723,7 +3823,7 @@
       ],
       "name": "ps5-vicefx",
       "description": "ViceFX: FSR4 upscaling and frame generation for GTA VI on PS5 (fork of Swordpdf/ps5-mvfg)",
-      "category": "Utilities & Tools",
+      "category": "Games",
       "author": "windystrife",
       "source": "https://github.com/windystrife/ps5-vicefx/releases",
       "upstream_id": "ps5-vicefx",
@@ -3768,7 +3868,7 @@
       "source": "https://github.com/x-f1reball-x/elf-launcher/releases",
       "upstream_id": "elf-launcher",
       "overridden": {
-        "category": "Utilities & Tools"
+        "category": "Loaders"
       },
       "status": "active",
       "id": "elf-launcher"
@@ -3852,8 +3952,8 @@
       ],
       "hints": [
         {
-          "asset": "ps5cleanup_v1.9.elf",
-          "version": "v1.9"
+          "asset": "ps5cleanup_v2.0.elf",
+          "version": "v2.0"
         }
       ],
       "name": "PS5-Cleanup",
@@ -3879,7 +3979,7 @@
       ],
       "name": "BlackwireSMB",
       "description": "PS5 - PC SMB share.",
-      "category": "Utilities & Tools",
+      "category": "Networking & Servers",
       "author": "XXD3V3L0P3RXX",
       "include_prereleases": true,
       "source": "https://github.com/xxd3v3l0p3rxx/blackwiresmb/releases",
@@ -3958,6 +4058,26 @@
       "author": "zizc3",
       "status": "active",
       "id": "liveshell"
+    },
+    {
+      "key": "github.com/zizc3/vi-patch",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "vi-patch.elf",
+          "version": "v1.9.5"
+        }
+      ],
+      "name": "VI-Patch",
+      "description": "VI patches for PS5",
+      "category": "Games",
+      "author": "ZiZc3",
+      "source": "https://github.com/zizc3/vi-patch/releases",
+      "upstream_id": "vi-patch",
+      "status": "active",
+      "id": "vi-patch"
     },
     {
       "key": "theghostonline.dev/theghostonline/007-first-light-ps5",

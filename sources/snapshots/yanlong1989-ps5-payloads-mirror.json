@@ -105,8 +105,8 @@
       "name": "etaHEN",
       "description": "AIO HEN payload",
       "category": "System & Jailbreak",
-      "asset_hint": "etaHEN-2.5B.bin",
-      "version_hint": "2.5B"
+      "asset_hint": "etaHEN-3.0B.elf",
+      "version_hint": "3.0B"
     },
     {
       "key": "github.com/gasb07/neoenabler",
@@ -260,7 +260,7 @@
       "category": "Loaders",
       "asset_pattern": "^PSWloader\\.elf$",
       "asset_hint": "PSWloader.elf",
-      "version_hint": "v1.4.22"
+      "version_hint": "v1.4.4"
     },
     {
       "key": "github.com/notmaj0r/cheatrunner",

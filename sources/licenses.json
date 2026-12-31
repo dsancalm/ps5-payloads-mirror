@@ -48,6 +48,9 @@
   "github.com/chongchonghaoman/psstats": {
     "license": "MIT"
   },
+  "github.com/clippy95/vi.qssr": {
+    "license": "GPL-3.0"
+  },
   "github.com/consolecenterstudio/ps5-backup-center": {
     "license": "GPL-3.0"
   },
@@ -138,6 +141,9 @@
   "github.com/fggstore/fgg-playpods": {
     "license": "GPL-3.0"
   },
+  "github.com/flashierpeak/vimodloader": {
+    "license": "GPL-3.0"
+  },
   "github.com/gasb07/neoenabler": {
     "license": "GPL-3.0"
   },
@@ -223,6 +229,9 @@
   },
   "github.com/iziman127/ps5-dualsense-deadzone": {
     "license": "GPL-3.0"
+  },
+  "github.com/jamesst20/openleonidamenu": {
+    "license": "MIT"
   },
   "github.com/jinxcase000/zsshd": {
     "license": "MIT"
@@ -372,6 +381,10 @@
   "github.com/porhe911/app-title": {
     "license": "GPL-3.0"
   },
+  "github.com/prastegar/netblocker": {
+    "license": "NOASSERTION",
+    "warned": true
+  },
   "github.com/ps5-linux/ps5-linux-loader": {
     "license": "GPL-3.0"
   },
@@ -403,6 +416,9 @@
     "license": "GPL-3.0"
   },
   "github.com/rawalakshay/fps-monitor-panel": {
+    "license": "GPL-3.0"
+  },
+  "github.com/rdx-sci01/ps5-questlamp": {
     "license": "GPL-3.0"
   },
   "github.com/reallesiedd/fileden": {
@@ -497,5 +513,9 @@
   },
   "github.com/zizc3/liveshell": {
     "license": "GPL-3.0"
+  },
+  "github.com/zizc3/vi-patch": {
+    "license": "NONE",
+    "warned": true
   }
 }
