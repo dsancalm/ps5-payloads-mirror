@@ -69,7 +69,7 @@
       "category": "Files & Saves",
       "asset_pattern": "^garlic-savemgr\\.elf$",
       "asset_hint": "garlic-savemgr.elf",
-      "version_hint": "v2.0.20"
+      "version_hint": "v2.0.21"
     },
     {
       "key": "github.com/echostretch/kstuff-lite",
@@ -116,7 +116,7 @@
       "category": "Games",
       "asset_pattern": "^neo-manager\\.elf$",
       "asset_hint": "neo-manager.elf",
-      "version_hint": "v0.9.1"
+      "version_hint": "v0.9.2"
     },
     {
       "key": "github.com/gasb07/ps4mount",
@@ -296,8 +296,8 @@
       "name": "ps5upload",
       "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
       "category": "Networking & Servers",
-      "asset_hint": "ps5upload-14.0.23.elf",
-      "version_hint": "v14.0.23"
+      "asset_hint": "ps5upload-14.0.25.elf",
+      "version_hint": "v14.0.25"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",
@@ -379,8 +379,8 @@
       "description": "A toolkit for working with PS5 game dumps",
       "category": "Games",
       "asset_pattern": "^ps5-dump-forge-[^/]+-ps5\\.elf$",
-      "asset_hint": "ps5-dump-forge-0.7.3-ps5.elf",
-      "version_hint": "v0.7.3"
+      "asset_hint": "ps5-dump-forge-0.7.4-ps5.elf",
+      "version_hint": "v0.7.4"
     },
     {
       "key": "github.com/saawant12/orbit-play-ps5",

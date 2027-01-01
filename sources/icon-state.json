@@ -33,6 +33,12 @@
     "blob": "489764c955160a29a3c16e9aae7438db8b138064",
     "key": "9f9571b38f4c7b45c588af2b8496a74b7d64e99d6bed85fdcf3b2cabdb0ee62a"
   },
+  "github.com/andrew-dll/aniketoshen_2.0": {
+    "origin": "auto",
+    "path": "assets/logo.png",
+    "blob": "97a41381848e14fc29e969fb68abede39adf086b",
+    "key": "4fcdd71c6b05d78cb80866bec63a3053f3abd84227021d248899753968050bf9"
+  },
   "github.com/armanate/rdr2-60fps-runtime-patcher": {
     "origin": "fallback",
     "category": "Games",
@@ -151,8 +157,8 @@
   },
   "github.com/dsancalm/ps5-force-120hz": {
     "origin": "fallback",
-    "category": "Utilities & Tools",
-    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+    "category": "Games",
+    "key": "7c2aa06b8d763385383c585883efcb00902f50312dc0a20551839720ceeeaaa1"
   },
   "github.com/dsancalm/ps5-force-120hz#debug": {
     "origin": "fallback",
@@ -196,6 +202,12 @@
     "blob": "e0404b51b83d18b76c7f1ee4baf80853ea34aaf0",
     "key": "0d3df454bc963777aa32452d219168965291065a20b73db4ccdeaad4bd2d16a9"
   },
+  "github.com/eduruiz/ps5-home": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "fcdaa9a82cb30ac5bde9d0e6a202bc6838e1da5a",
+    "key": "0b8c98d5c3149643e53abfb400c630a57a27f11607d97d493a0c1139baeece8e"
+  },
   "github.com/eladharels/ps5-60fps": {
     "origin": "auto",
     "path": "fps60/assets/icon0.png",
@@ -233,7 +245,18 @@
     "origin": "upstream",
     "key": "6f211e808fe2ea7408186264fe3c7afe5f0d69b236bcb7d697f2ca48a8ddebcd"
   },
+  "github.com/fenix46/kstuff-ng-14.xx": {
+    "origin": "auto",
+    "path": ".github/assets/elkerninostuff-icon.jpg",
+    "blob": "3ed9ade72fdf0b4469a17c235c288d45ec5325a7",
+    "key": "8219e08453cd344fdf7a11a706509c23a2fd7a07457117e829b849d0614c7644"
+  },
   "github.com/fggstore/fgg-playpods": {
+    "origin": "fallback",
+    "category": "Utilities & Tools",
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+  },
+  "github.com/fiqiri-arifi/ps5-usb-vol-max": {
     "origin": "fallback",
     "category": "Utilities & Tools",
     "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
@@ -404,6 +427,12 @@
     "blob": "83e010de4f69ed0b797e8ab5baad8d090440f793",
     "key": "0197c1c11353304dbb69db2b1e7783bff114f8a34167207edb9b252b32f2938f"
   },
+  "github.com/jpemendonca/omnipad-ce": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "f6be43caa2526e1069863a7ccd963c197b23abaf",
+    "key": "ee32da74f39721f678dacac1bb1af9106d7b506bf465484979d7b3a778e755da"
+  },
   "github.com/juma-sayeh/ps5-file-explorer": {
     "origin": "auto",
     "path": "assets-app/icon0.png",
@@ -453,6 +482,24 @@
     "category": "Games",
     "key": "7c2aa06b8d763385383c585883efcb00902f50312dc0a20551839720ceeeaaa1"
   },
+  "github.com/lowbit/gt7-enhanced-edition": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "36a4bbbe531a5e41571ef92d6f4438fe3b64e9ce",
+    "key": "00cedc39b571ef9928a8564b3525e110a2795fe9ecd3d1dd01ff31841703692b"
+  },
+  "github.com/lowbit/leonida-enhanced-edition": {
+    "origin": "auto",
+    "path": "images/icon-pm.png",
+    "blob": "78ddf701d16ff0ef4b2f1a545755a2099a0c376a",
+    "key": "8522cdaa8cc66b5a1d59c58834fbc18061c7b5174c9a089318940cc93e98da7c"
+  },
+  "github.com/make-it-goddamn-work/ps5-home-recorder": {
+    "origin": "auto",
+    "path": "dist/PS5Recorder/sce_sys/icon0.png",
+    "blob": "65936287aa64c11729785803567d6a80027da7c8",
+    "key": "1bb98126be314b4577fb92913bcd6ec71640371a9fa8d4f5dd3661cc5733ff36"
+  },
   "github.com/maksio2019/ps5-spotify-card": {
     "origin": "fallback",
     "category": "Utilities & Tools",
@@ -462,6 +509,12 @@
     "origin": "fallback",
     "category": "Utilities & Tools",
     "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+  },
+  "github.com/manos555555/ps5-suite": {
+    "origin": "auto",
+    "path": "payload/ps5_icon.png",
+    "blob": "094d355088171d42eef0bf465b539c9dcc7a89dd",
+    "key": "20772210bee460ab39a9a31b07b0c362a94841f9e8917f62a748f894831d5bbd"
   },
   "github.com/marcelorsdd/openpsapp": {
     "origin": "auto",
@@ -519,6 +572,11 @@
     "category": "Games",
     "key": "7c2aa06b8d763385383c585883efcb00902f50312dc0a20551839720ceeeaaa1"
   },
+  "github.com/mjasadi72/ps5-wled-ambient": {
+    "origin": "fallback",
+    "category": "Utilities & Tools",
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+  },
   "github.com/mortyzip/keepawake": {
     "origin": "fallback",
     "category": "Utilities & Tools",
@@ -545,6 +603,12 @@
     "blob": "c206f0647ef6b6a7fede384295e0d034263a6f57",
     "key": "f14a9498cb306590ebc11ce3750463b92268668b26716c67c71529afdf52296e"
   },
+  "github.com/natedogg118/ps5-seqmgr": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "15531ee0ceb631b524e5cb2adb7acf07f70c0c61",
+    "key": "28897bc9cdc640b5025a367f008171d63b44e12b45aaf45b3c3c68699c336db6"
+  },
   "github.com/natkokrasevac/ps5-hltb": {
     "origin": "auto",
     "path": "src/Resources/app_icon.png",
@@ -561,6 +625,11 @@
     "path": "appicon/icon0.png",
     "blob": "3193c55379eb1784f94ec244ab32b4118ef6ca40",
     "key": "64596aaf75271263b835e633fc3c73636b908e61804069adbb22a458eca69edf"
+  },
+  "github.com/newheath/pbz-fg": {
+    "origin": "fallback",
+    "category": "Utilities & Tools",
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/notmaj0r/cheatrunner": {
     "origin": "upstream",
@@ -599,6 +668,11 @@
     "origin": "fallback",
     "category": "Files & Saves",
     "key": "83fe4ddea945f1dc600984d40f4f7634a8e22b9cff6bcef0718dc48152f1df80"
+  },
+  "github.com/p1c4ss0/guardian-ps5": {
+    "origin": "fallback",
+    "category": "Utilities & Tools",
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
   },
   "github.com/phantomptr/ps5upload": {
     "origin": "upstream",
@@ -752,6 +826,12 @@
     "origin": "fallback",
     "category": "Utilities & Tools",
     "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+  },
+  "github.com/techsociology/ps5_download_manager": {
+    "origin": "auto",
+    "path": "assets/icon0.png",
+    "blob": "faff68c3c8e5cc6a068fd705cc0a69ffd1bf8442",
+    "key": "6ef0a0c8294f06b85fb4f2fb9de4fce4b3edb84b3bb39f86db18d901f0f22502"
   },
   "github.com/theghostonline1/007-first-light-ps5": {
     "origin": "auto",

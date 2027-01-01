@@ -17,6 +17,9 @@
   "github.com/abhi245y/spotless": {
     "license": "GPL-3.0"
   },
+  "github.com/andrew-dll/aniketoshen_2.0": {
+    "license": "GPL-3.0"
+  },
   "github.com/armanate/rdr2-60fps-runtime-patcher": {
     "license": "NOASSERTION",
     "warned": true
@@ -115,6 +118,9 @@
   "github.com/edigax/ps5-litejb": {
     "license": "GPL-3.0"
   },
+  "github.com/eduruiz/ps5-home": {
+    "license": "GPL-3.0"
+  },
   "github.com/eladharels/ps5-60fps": {
     "license": "NONE",
     "warned": true
@@ -138,7 +144,13 @@
   "github.com/etahen/etahen": {
     "license": "GPL-3.0"
   },
+  "github.com/fenix46/kstuff-ng-14.xx": {
+    "license": "GPL-3.0"
+  },
   "github.com/fggstore/fgg-playpods": {
+    "license": "GPL-3.0"
+  },
+  "github.com/fiqiri-arifi/ps5-usb-vol-max": {
     "license": "GPL-3.0"
   },
   "github.com/flashierpeak/vimodloader": {
@@ -243,6 +255,9 @@
   "github.com/jpemendonca/bluebird": {
     "license": "GPL-3.0"
   },
+  "github.com/jpemendonca/omnipad-ce": {
+    "license": "GPL-3.0"
+  },
   "github.com/juma-sayeh/ps5-file-explorer": {
     "license": "NONE",
     "warned": true
@@ -273,10 +288,23 @@
   "github.com/lilpez/lpz-framegen": {
     "license": "GPL-3.0"
   },
+  "github.com/lowbit/gt7-enhanced-edition": {
+    "license": "GPL-3.0"
+  },
+  "github.com/lowbit/leonida-enhanced-edition": {
+    "license": "NONE",
+    "warned": true
+  },
+  "github.com/make-it-goddamn-work/ps5-home-recorder": {
+    "license": "GPL-3.0"
+  },
   "github.com/maksio2019/ps5-spotify-card": {
     "license": "MIT"
   },
   "github.com/mangoscango/ps5-account-tools": {
+    "license": "GPL-3.0"
+  },
+  "github.com/manos555555/ps5-suite": {
     "license": "GPL-3.0"
   },
   "github.com/marcelorsdd/openpsapp": {
@@ -312,6 +340,9 @@
   "github.com/mixiaodiao/gta6-voice-loader": {
     "license": "GPL-3.0"
   },
+  "github.com/mjasadi72/ps5-wled-ambient": {
+    "license": "GPL-3.0"
+  },
   "github.com/mortyzip/keepawake": {
     "license": "MIT"
   },
@@ -328,6 +359,9 @@
   "github.com/nakashiko/plancia": {
     "license": "GPL-3.0"
   },
+  "github.com/natedogg118/ps5-seqmgr": {
+    "license": "GPL-3.0"
+  },
   "github.com/natkokrasevac/ps5-hltb": {
     "license": "MIT"
   },
@@ -336,6 +370,9 @@
     "warned": true
   },
   "github.com/neokuze/ps5-tailscale": {
+    "license": "GPL-3.0"
+  },
+  "github.com/newheath/pbz-fg": {
     "license": "GPL-3.0"
   },
   "github.com/notmaj0r/cheatrunner": {
@@ -362,6 +399,9 @@
   "github.com/owendswang/wfm-7zip-helper": {
     "license": "NONE",
     "warned": true
+  },
+  "github.com/p1c4ss0/guardian-ps5": {
+    "license": "GPL-3.0"
   },
   "github.com/phantomptr/ps5upload": {
     "license": "GPL-3.0"
@@ -453,6 +493,9 @@
     "license": "GPL-3.0"
   },
   "github.com/techsociology/ps5_appcache_remove": {
+    "license": "GPL-3.0"
+  },
+  "github.com/techsociology/ps5_download_manager": {
     "license": "GPL-3.0"
   },
   "github.com/theghostonline1/007-first-light-ps5": {

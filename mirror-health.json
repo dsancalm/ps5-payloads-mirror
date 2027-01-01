@@ -1,10 +1,10 @@
 {
   "repository": "dsancalm/ps5-payloads-mirror",
-  "last_check": "2026-12-31T20:12:30+00:00",
-  "sources_total": 180,
+  "last_check": "2027-01-01T20:28:57+00:00",
+  "sources_total": 194,
   "sources_excluded": 12,
   "sources_failing_repeatedly": 0,
-  "payloads_published": 168,
+  "payloads_published": 182,
   "failed_last_run": 0,
   "failures": []
 }

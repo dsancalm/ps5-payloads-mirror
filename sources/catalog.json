@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01T07:37:38+00:00",
+  "generated": "2027-01-01T20:28:15+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -14,12 +14,12 @@
     {
       "upstream": "lucaszhongsj-ps5-payloads-atlas",
       "status": "ok",
-      "count": 165
+      "count": 181
     }
   ],
   "counts": {
-    "total": 180,
-    "active": 168,
+    "total": 194,
+    "active": 182,
     "excluded": 12
   },
   "sources": [
@@ -168,6 +168,26 @@
       "upstream_id": "spotless",
       "status": "active",
       "id": "spotless"
+    },
+    {
+      "key": "github.com/andrew-dll/aniketoshen_2.0",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "AniketosHEN.elf",
+          "version": "v2.1.3"
+        }
+      ],
+      "name": "AniketosHEN_2.0",
+      "description": "AniketosHEN 2.1 — Discord: https://discord.gg/xFGK9vnve6",
+      "category": "System & Jailbreak",
+      "author": "Andrew-dll",
+      "source": "https://github.com/andrew-dll/aniketoshen_2.0/releases",
+      "upstream_id": "aniketoshen_2.0",
+      "status": "active",
+      "id": "aniketoshen_2.0"
     },
     {
       "key": "github.com/armanate/rdr2-60fps-runtime-patcher",
@@ -703,22 +723,29 @@
     {
       "key": "github.com/dsancalm/ps5-force-120hz",
       "seen_in": [
+        "atlas",
         "manual"
       ],
-      "hints": [],
-      "source": "https://github.com/dsancalm/ps5-force-120hz/releases",
-      "id": "force-120hz",
-      "overridden": {
-        "name": null,
-        "description": null,
-        "asset_pattern": null
-      },
+      "hints": [
+        {
+          "asset": "120hz-force.elf",
+          "version": "v2.2.1"
+        }
+      ],
       "name": "Force-120Hz",
       "description": "Forces 120 Hz video output in PS5 games when the display supports it. Does nothing else; not compatible with ps-patch-system running at the same time.",
+      "category": "Games",
+      "author": "dsancalm",
+      "source": "https://github.com/dsancalm/ps5-force-120hz/releases",
+      "upstream_id": "ps5-force-120hz",
+      "id": "force-120hz",
+      "overridden": {
+        "name": "ps5-force-120hz",
+        "description": "Payload ELF independiente para PS5 (jailbreak) que solo fuerza 120Hz en juegos. Fork reducido de ps-patch-system (Apache-2.0).",
+        "asset_pattern": null
+      },
       "asset_pattern": "^120hz-force\\.elf$",
-      "status": "active",
-      "category": "Utilities & Tools",
-      "author": "dsancalm"
+      "status": "active"
     },
     {
       "key": "github.com/dsancalm/ps5-force-120hz#debug",
@@ -754,11 +781,11 @@
         },
         {
           "asset": "garlic-savemgr.elf",
-          "version": "v2.0.20"
+          "version": "v2.0.21"
         },
         {
           "asset": "garlic-savemgr.elf",
-          "version": "v2.0.20"
+          "version": "v2.0.21"
         }
       ],
       "name": "garlic-savemgr",
@@ -972,6 +999,26 @@
       "id": "ps5-litejb"
     },
     {
+      "key": "github.com/eduruiz/ps5-home",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5-home-v0.2.0.elf",
+          "version": "v0.2.0"
+        }
+      ],
+      "name": "ps5-home",
+      "description": "Automatically finds the web pages running on a jailbroken PS5 and lists them in one page, with icons and favorites, on your phone, PC or the console.",
+      "category": "Utilities & Tools",
+      "author": "Eduruiz",
+      "source": "https://github.com/eduruiz/ps5-home/releases",
+      "upstream_id": "ps5-home",
+      "status": "active",
+      "id": "ps5-home"
+    },
+    {
       "key": "github.com/eladharels/ps5-60fps",
       "seen_in": [
         "atlas"
@@ -1120,6 +1167,26 @@
       "id": "etahen"
     },
     {
+      "key": "github.com/fenix46/kstuff-ng-14.xx",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "kstuff.elf",
+          "version": "v0.2.0"
+        }
+      ],
+      "name": "kstuff-ng-14.xx",
+      "description": "PS5 14.xx kstuff-ng (history from mja00/kstuff-ng feat/14.00-no-tf)",
+      "category": "System & Jailbreak",
+      "author": "Fenix46",
+      "source": "https://github.com/fenix46/kstuff-ng-14.xx/releases",
+      "upstream_id": "kstuff-ng-14.xx",
+      "status": "active",
+      "id": "kstuff-ng-14.xx"
+    },
+    {
       "key": "github.com/fggstore/fgg-playpods",
       "seen_in": [
         "atlas"
@@ -1140,14 +1207,34 @@
       "id": "fgg-playpods"
     },
     {
+      "key": "github.com/fiqiri-arifi/ps5-usb-vol-max",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "usb_vol_max.elf",
+          "version": "v1.0.0"
+        }
+      ],
+      "name": "ps5-usb-vol-max",
+      "description": "PS5 payload that fixes quiet USB headsets and UAC1 DACs by raising FreeBSD /dev/mixer* playback channels from 75% to 100% (0 dB).",
+      "category": "Utilities & Tools",
+      "author": "Fiqiri-Arifi",
+      "source": "https://github.com/fiqiri-arifi/ps5-usb-vol-max/releases",
+      "upstream_id": "ps5-usb-vol-max",
+      "status": "active",
+      "id": "ps5-usb-vol-max"
+    },
+    {
       "key": "github.com/flashierpeak/vimodloader",
       "seen_in": [
         "atlas"
       ],
       "hints": [
         {
-          "asset": "VImodloader-beta-0.36.elf",
-          "version": "beta-0.36"
+          "asset": "VImodloader-beta-0.36.2.elf",
+          "version": "beta-0.36.2"
         }
       ],
       "name": "VIModLoader",
@@ -1173,11 +1260,11 @@
         },
         {
           "asset": "neo-manager.elf",
-          "version": "v0.9.1"
+          "version": "v0.9.2"
         },
         {
           "asset": "neo-manager.elf",
-          "version": "v0.9.1"
+          "version": "v0.9.2"
         }
       ],
       "name": "NeoEnabler",
@@ -1378,22 +1465,29 @@
     {
       "key": "github.com/hadobedo/ps5-freesync-vrr-unlock",
       "seen_in": [
+        "atlas",
         "manual"
       ],
-      "hints": [],
-      "source": "https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases",
-      "id": "freesync-vrr-unlock",
-      "overridden": {
-        "name": null,
-        "description": null,
-        "asset_pattern": null
-      },
+      "hints": [
+        {
+          "asset": "vrr-on.elf",
+          "version": "v1.3.9"
+        }
+      ],
       "name": "FreeSync VRR Unlock",
       "description": "Turns on VRR for FreeSync monitors over HDMI 2.0, also on firmware 5.00 and older, with built-in LFC. Memory only: a reboot undoes it.",
-      "asset_pattern": "^vrr-on\\.elf$",
-      "status": "active",
       "category": "Utilities & Tools",
-      "author": "hadobedo"
+      "author": "hadobedo",
+      "source": "https://github.com/hadobedo/ps5-freesync-vrr-unlock/releases",
+      "upstream_id": "ps5-freesync-vrr-unlock",
+      "id": "freesync-vrr-unlock",
+      "overridden": {
+        "name": "ps5-freesync-vrr-unlock",
+        "description": "Unlocks PS5 VRR for FreeSync monitors over HDMI 2.0(b) + VRR on FW 5.00 and older.",
+        "asset_pattern": null
+      },
+      "asset_pattern": "^vrr-on\\.elf$",
+      "status": "active"
     },
     {
       "key": "github.com/heni0xyz/ps5save",
@@ -1896,6 +1990,7 @@
       "name": "OpenLeonidaMenu",
       "category": "Games",
       "author": "jamesst20",
+      "asset_pattern": "^OpenLeonidaMenu-v[0-9.]+-[0-9a-f]+\\.elf$",
       "source": "https://github.com/jamesst20/openleonidamenu/releases",
       "upstream_id": "openleonidamenu",
       "status": "active",
@@ -1959,6 +2054,26 @@
       "upstream_id": "bluebird",
       "status": "active",
       "id": "bluebird"
+    },
+    {
+      "key": "github.com/jpemendonca/omnipad-ce",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "OmniPad-CE.elf",
+          "version": "v1.7.7"
+        }
+      ],
+      "name": "OmniPad-CE",
+      "description": "Play with Xbox, 8BitDo, Switch Pro and many other controllers on a jailbroken PS5. USB, 2.4 GHz dongles and Bluetooth via a USB adapter, as DualSense controllers.",
+      "category": "Utilities & Tools",
+      "author": "jpemendonca",
+      "source": "https://github.com/jpemendonca/omnipad-ce/releases",
+      "upstream_id": "omnipad-ce",
+      "status": "active",
+      "id": "omnipad-ce"
     },
     {
       "key": "github.com/juma-sayeh/ps5-file-explorer",
@@ -2100,8 +2215,8 @@
       ],
       "hints": [
         {
-          "asset": "patchdl_0.3.21.elf",
-          "version": "v0.3.21"
+          "asset": "patchdl_0.3.22.elf",
+          "version": "v0.3.22"
         }
       ],
       "name": "ps5-patchdl",
@@ -2157,6 +2272,66 @@
       "id": "lpz-framegen"
     },
     {
+      "key": "github.com/lowbit/gt7-enhanced-edition",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "gt7-ee.elf",
+          "version": "v1.2.0"
+        }
+      ],
+      "name": "gt7-enhanced-edition",
+      "description": "Gran Turismo 7 offline on a jailbroken PS5: online to offline career converter, fairer prizes, automatic backups. PS5 payload for GT7 1.71.",
+      "category": "Games",
+      "author": "lowbit",
+      "source": "https://github.com/lowbit/gt7-enhanced-edition/releases",
+      "upstream_id": "gt7-enhanced-edition",
+      "status": "active",
+      "id": "gt7-enhanced-edition"
+    },
+    {
+      "key": "github.com/lowbit/leonida-enhanced-edition",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "leonida-ee.elf",
+          "version": "v3.4.0"
+        }
+      ],
+      "name": "leonida-enhanced-edition",
+      "description": "GTA VI fixes and quality of life payload for jailbroken PS5. Only tested, working features.",
+      "category": "Games",
+      "author": "lowbit",
+      "source": "https://github.com/lowbit/leonida-enhanced-edition/releases",
+      "upstream_id": "leonida-enhanced-edition",
+      "status": "active",
+      "id": "leonida-enhanced-edition"
+    },
+    {
+      "key": "github.com/make-it-goddamn-work/ps5-home-recorder",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5-home-recorder.elf",
+          "version": "v1.0.0"
+        }
+      ],
+      "name": "ps5-home-recorder",
+      "description": "Full-screen PS5 recording from a payload - 15-60 fps with audio.",
+      "category": "Utilities & Tools",
+      "author": "fitzypopper",
+      "source": "https://github.com/make-it-goddamn-work/ps5-home-recorder/releases",
+      "upstream_id": "ps5-home-recorder",
+      "status": "active",
+      "id": "ps5-home-recorder"
+    },
+    {
       "key": "github.com/maksio2019/ps5-spotify-card",
       "seen_in": [
         "atlas"
@@ -2194,6 +2369,26 @@
       "upstream_id": "ps5-account-tools",
       "status": "active",
       "id": "ps5-account-tools"
+    },
+    {
+      "key": "github.com/manos555555/ps5-suite",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "ps5_suite_server.elf",
+          "version": "v8.3.4"
+        }
+      ],
+      "name": "PS5-Suite",
+      "description": "All-in-one companion for a jailbroken PS5: files, games, PKG install, Remote Play (Windows and Android), trophies, saves and monitoring. For Windows, Linux, macOS and Android. In 10 languages.",
+      "category": "Networking & Servers",
+      "author": "manos555555",
+      "source": "https://github.com/manos555555/ps5-suite/releases",
+      "upstream_id": "ps5-suite",
+      "status": "active",
+      "id": "ps5-suite"
     },
     {
       "key": "github.com/marcelorsdd/openpsapp",
@@ -2456,6 +2651,26 @@
       "id": "gta6-voice-loader"
     },
     {
+      "key": "github.com/mjasadi72/ps5-wled-ambient",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "WledAmbient-1.0.1-ps5.elf",
+          "version": "v1.0.1"
+        }
+      ],
+      "name": "ps5-wled-ambient",
+      "description": "Ambient light (ambilight) for a jailbroken PS5: captures the screen on the console and drives WLED over DDP — no PC in the loop",
+      "category": "Utilities & Tools",
+      "author": "MJAsadi72",
+      "source": "https://github.com/mjasadi72/ps5-wled-ambient/releases",
+      "upstream_id": "ps5-wled-ambient",
+      "status": "active",
+      "id": "ps5-wled-ambient"
+    },
+    {
       "key": "github.com/mortyzip/keepawake",
       "seen_in": [
         "atlas"
@@ -2560,8 +2775,8 @@
       ],
       "hints": [
         {
-          "asset": "plancia_v0.21.elf",
-          "version": "v0.21"
+          "asset": "plancia_v0.22.elf",
+          "version": "v0.22"
         }
       ],
       "name": "plancia",
@@ -2572,6 +2787,26 @@
       "upstream_id": "plancia",
       "status": "active",
       "id": "plancia"
+    },
+    {
+      "key": "github.com/natedogg118/ps5-seqmgr",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "seqmgr.elf",
+          "version": "v1.0.0"
+        }
+      ],
+      "name": "ps5-seqmgr",
+      "description": "Web-based payload sequencer, config editor, and game launcher for jailbroken PS5 consoles",
+      "category": "Utilities & Tools",
+      "author": "natedogg118",
+      "source": "https://github.com/natedogg118/ps5-seqmgr/releases",
+      "upstream_id": "ps5-seqmgr",
+      "status": "active",
+      "id": "ps5-seqmgr"
     },
     {
       "key": "github.com/natkokrasevac/ps5-hltb",
@@ -2631,6 +2866,26 @@
       "upstream_id": "ps5-tailscale-2",
       "status": "active",
       "id": "ps5-tailscale-2"
+    },
+    {
+      "key": "github.com/newheath/pbz-fg",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "pbz-fg-v0.4.3.elf",
+          "version": "v0.4.3"
+        }
+      ],
+      "name": "pbz-fg",
+      "description": "Frame Generation for Phantom Blade Zero on PS5 (built on ps5-fgng).",
+      "category": "Utilities & Tools",
+      "author": "newHeath",
+      "source": "https://github.com/newheath/pbz-fg/releases",
+      "upstream_id": "pbz-fg",
+      "status": "active",
+      "id": "pbz-fg"
     },
     {
       "key": "github.com/notmaj0r/cheatrunner",
@@ -2829,6 +3084,26 @@
       "id": "wfm-7-zip-helper"
     },
     {
+      "key": "github.com/p1c4ss0/guardian-ps5",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "Guardian.elf",
+          "version": "v2.2.2"
+        }
+      ],
+      "name": "Guardian-PS5",
+      "description": "On-console PS5 family dashboard with daily playtime limits, game approvals and optional suspension.",
+      "category": "Utilities & Tools",
+      "author": "p1c4ss0",
+      "source": "https://github.com/p1c4ss0/guardian-ps5/releases",
+      "upstream_id": "guardian-ps5",
+      "status": "active",
+      "id": "guardian-ps5"
+    },
+    {
       "key": "github.com/phantomptr/ps5upload",
       "seen_in": [
         "original",
@@ -2841,12 +3116,12 @@
           "version": "v14.0.23"
         },
         {
-          "asset": "ps5upload-14.0.23.elf",
-          "version": "v14.0.23"
+          "asset": "ps5upload-14.0.25.elf",
+          "version": "v14.0.25"
         },
         {
-          "asset": "ps5upload-14.0.23.elf",
-          "version": "v14.0.23"
+          "asset": "ps5upload-14.0.25.elf",
+          "version": "v14.0.25"
         }
       ],
       "name": "ps5upload",
@@ -2866,8 +3141,8 @@
       ],
       "hints": [
         {
-          "asset": "kstuff-ng-p2k-1.06.4.elf",
-          "version": "v1.06-p2k.4"
+          "asset": "kstuff-ng-p2k-1.06.5.elf",
+          "version": "v1.06-p2k.5"
         }
       ],
       "name": "kstuff-ng-p2k",
@@ -3241,12 +3516,12 @@
           "version": "v0.7.3"
         },
         {
-          "asset": "ps5-dump-forge-0.7.3-ps5.elf",
-          "version": "v0.7.3"
+          "asset": "ps5-dump-forge-0.7.4-ps5.elf",
+          "version": "v0.7.4"
         },
         {
-          "asset": "ps5-dump-forge-0.7.3-ps5.elf",
-          "version": "v0.7.3"
+          "asset": "ps5-dump-forge-0.7.4-ps5.elf",
+          "version": "v0.7.4"
         }
       ],
       "name": "ps5-dump-forge",
@@ -3604,6 +3879,26 @@
       "upstream_id": "ps5_appcache_remove",
       "status": "active",
       "id": "ps5_appcache_remove"
+    },
+    {
+      "key": "github.com/techsociology/ps5_download_manager",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "dlmgr_v0.1.1.elf",
+          "version": "v0.1.1"
+        }
+      ],
+      "name": "ps5_download_manager",
+      "description": "Web-based download manager payload for jailbroken PS5: queues, resume, multi-connection downloads and a link grabber.",
+      "category": "Utilities & Tools",
+      "author": "Techsociology",
+      "source": "https://github.com/techsociology/ps5_download_manager/releases",
+      "upstream_id": "ps5_download_manager",
+      "status": "active",
+      "id": "ps5_download_manager"
     },
     {
       "key": "github.com/theghostonline1/007-first-light-ps5",
