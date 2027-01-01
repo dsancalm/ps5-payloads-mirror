@@ -68,7 +68,7 @@
       "category": "Files & Saves",
       "icon_key": "2cc3ca2be798749bb50ba4dc2afcb00a321542352e95087aa89b0e53c9b3e2ed",
       "asset_hint": "garlic-savemgr.elf",
-      "version_hint": "v2.0.16"
+      "version_hint": "v2.0.20"
     },
     {
       "key": "github.com/echostretch/kstuff-lite",
@@ -111,8 +111,8 @@
       "description": "AIO HEN payload",
       "category": "System & Jailbreak",
       "icon_key": "6f211e808fe2ea7408186264fe3c7afe5f0d69b236bcb7d697f2ca48a8ddebcd",
-      "asset_hint": "etaHEN-2.5B.bin",
-      "version_hint": "2.5B"
+      "asset_hint": "etaHEN-3.0B.elf",
+      "version_hint": "3.0B"
     },
     {
       "key": "github.com/gasb07/neoenabler",
@@ -287,7 +287,7 @@
       "category": "Loaders",
       "icon_key": "332eb4f66315c3a1c74c98dac1ee0ca91783d4afb61854f2d0c83f107f2d0f65",
       "asset_hint": "PSWloader.elf",
-      "version_hint": "v1.4.22"
+      "version_hint": "v1.4.4"
     },
     {
       "key": "github.com/notmaj0r/cheatrunner",
@@ -331,8 +331,8 @@
       "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
       "category": "Networking & Servers",
       "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0",
-      "asset_hint": "ps5upload-14.0.21.elf",
-      "version_hint": "v14.0.21"
+      "asset_hint": "ps5upload-14.0.23.elf",
+      "version_hint": "v14.0.23"
     },
     {
       "key": "github.com/pharaoh2k/ps5debug-ng",

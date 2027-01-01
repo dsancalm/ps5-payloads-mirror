@@ -148,7 +148,7 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 | [ftpsrv](https://github.com/ps5-payload-dev/ftpsrv/releases) | `v0.23` | ps5-payload-dev | GPL-3.0 | del mirror original |
 | [ftpsrv-drakmor](https://github.com/drakmor/ftpsrv/releases) | `1.16.1-ng` | drakmor | GPL-3.0 | del mirror original |
 | [ftpsrv-streamextract](https://github.com/ruinelson/ftpsrv-streamextract/releases) | `1.0.1` | RuiNelson | GPL-3.0 | dibujo propio |
-| [garlic-savemgr](https://github.com/earthonion/garlic-savemgr/releases) | `v2.0.16` | earthonion | GPL-3.0 | del mirror original |
+| [garlic-savemgr](https://github.com/earthonion/garlic-savemgr/releases) | `v2.0.20` | earthonion | GPL-3.0 | del mirror original |
 | [garlic-worker](https://github.com/earthonion/garlic-worker/releases) | `v1.7.15` | earthonion | GPL-3.0 | dibujo propio |
 | [gdbsrv](https://github.com/ps5-payload-dev/gdbsrv/releases) | `v0.9` | ps5-payload-dev | GPL-3.0 | dibujo propio |
 | [ghostcontrol-8bitdo](https://github.com/kh-mitya/ghostcontrol-8bitdo/releases) | `v0.8.1` | kh-mitya | GPL-3.0 | de su repo |
@@ -209,8 +209,8 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 | [ps5-dump-forge](https://github.com/quer3q/ps5-dump-forge/releases) | `v0.7.3` | quer3q | GPL-3.0 | del mirror original |
 | [ps5-exporter](https://github.com/Marice/ps5-exporter/releases) | `v0.3.2` | marice | GPL-3.0 | del mirror original |
 | [ps5-fan-control](https://github.com/owendswang/ps5-fan-control/releases) | `v0.3` | owendswang | GPL-3.0 | dibujo propio |
-| [ps5-fgng](https://github.com/swordpdf/ps5-fgng/releases) | `v1.0.0` | Swordpdf | GPL-3.0 | dibujo propio |
-| [ps5-fgng (LSFG 4.0)](https://github.com/swordpdf/ps5-fgng/releases) | `v1.0.0` | swordpdf | GPL-3.0 | dibujo propio |
+| [ps5-fgng](https://github.com/swordpdf/ps5-fgng/releases) | `v1.0.1` | Swordpdf | GPL-3.0 | dibujo propio |
+| [ps5-fgng (LSFG 4.0)](https://github.com/swordpdf/ps5-fgng/releases) | `v1.0.1` | swordpdf | GPL-3.0 | dibujo propio |
 | [PS5-File-Explorer](https://github.com/juma-sayeh/ps5-file-explorer/releases) | `file-explorer-v0.2.1` | juma-sayeh | Sin licencia | de su repo |
 | [PS5-Game-Compressor](https://github.com/gcoding97/ps5-game-compressor/releases) | `v1.1.1` | gcoding97 | Sin licencia | de su repo |
 | [PS5-Game-Updater](https://github.com/theghostonline1/ps5-game-updater/releases) | `v1.1.2` | theghostonline1 | GPL-3.0 | de su repo |
@@ -232,7 +232,7 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 | [ps5-patchdl](https://github.com/knutwurst/ps5-patchdl/releases) | `v0.3.21` | knutwurst | GPL-3.0 | de su repo |
 | [ps5-payload-manager](https://github.com/corgan2222/ps5-payload-manager/releases) | `v0.7.8` | corgan2222 | GPL-3.0 | de su repo |
 | [ps5-playtime-tracker](https://github.com/gowithme-club/ps5-playtime-tracker/releases) | `v1.7.0` | gowithme-club | MIT | de su repo |
-| [ps5-questLamp](https://github.com/rdx-sci01/ps5-questlamp/releases) | `v0.2.0` | rdx-sci01 | GPL-3.0 | dibujo propio |
+| [ps5-questLamp](https://github.com/rdx-sci01/ps5-questlamp/releases) | `v0.3.4` | rdx-sci01 | GPL-3.0 | dibujo propio |
 | [ps5-signal](https://github.com/marice/ps5-signal/releases) | `v0.2.1` | Marice | GPL-3.0 | dibujo propio |
 | [ps5-smbd](https://github.com/Marice/ps5-smbd/releases) | `v0.3.0` | marice | GPL-3.0 | del mirror original |
 | [ps5-spotify-card](https://github.com/maksio2019/ps5-spotify-card/releases) | `v0.7.0` | maksio2019 | MIT | dibujo propio |
@@ -254,7 +254,7 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 | [PS5HomeScreenManager](https://github.com/lazyboy6791/ps5homescreenmanager/releases) | `v2.5` | lazyboy6791 | GPL-3.0 | de su repo |
 | [PS5Save](https://github.com/heni0xyz/PS5Save/releases) | `v4` | heni0xyz | GPL-3.0 | del mirror original |
 | [ps5tailscale](https://github.com/atreus04-gg/ps5tailscale/releases) | `v1.0.3-beta` | atreus04-gg | GPL-3.0 | de su repo |
-| [ps5upload](https://github.com/phantomptr/ps5upload/releases) | `v14.0.21` | phantomptr | GPL-3.0 | del mirror original |
+| [ps5upload](https://github.com/phantomptr/ps5upload/releases) | `v14.0.23` | phantomptr | GPL-3.0 | del mirror original |
 | [psstats](https://github.com/chongchonghaoman/psstats/releases) | `v0.3.4` | chongchonghaoman | MIT | de su repo |
 | [PSWloader](https://github.com/mr-Native/PSWloader/releases) | `v1.4.4` | mr-native | Desconocida | del mirror original |
 | [rdr2-60fps-runtime-patcher](https://github.com/armanate/rdr2-60fps-runtime-patcher/releases) | `v2.0` | armanate | Desconocida | dibujo propio |

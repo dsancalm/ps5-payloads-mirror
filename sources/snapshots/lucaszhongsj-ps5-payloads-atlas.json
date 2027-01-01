@@ -330,7 +330,7 @@
       "category": "Files & Saves",
       "author": "earthonion",
       "asset_hint": "garlic-savemgr.elf",
-      "version_hint": "v2.0.16"
+      "version_hint": "v2.0.20"
     },
     {
       "key": "github.com/earthonion/garlic-worker",
@@ -611,7 +611,7 @@
       "category": "Utilities & Tools",
       "author": "heydemoura",
       "asset_hint": "hltb.elf",
-      "version_hint": "v0.3.0"
+      "version_hint": "v0.3.1"
     },
     {
       "key": "github.com/heydemoura/ps5-memcard",
@@ -799,8 +799,8 @@
       "name": "OpenLeonidaMenu",
       "category": "Games",
       "author": "jamesst20",
-      "asset_hint": "OpenLeonidaMenu-v0.8.0-7f296527.elf",
-      "version_hint": "v0.8.0-menu"
+      "asset_hint": "OpenLeonidaMenu-v0.8.1-f03d22a82.elf",
+      "version_hint": "v0.8.1-menu"
     },
     {
       "key": "github.com/jinxcase000/zsshd",
@@ -1260,8 +1260,8 @@
       "description": "Send games, apps and homebrew to a jailbroken PS5, and manage the console from your computer, phone or browser.",
       "category": "Networking & Servers",
       "author": "phantomptr",
-      "asset_hint": "ps5upload-14.0.21.elf",
-      "version_hint": "v14.0.21"
+      "asset_hint": "ps5upload-14.0.23.elf",
+      "version_hint": "v14.0.23"
     },
     {
       "key": "github.com/pharaoh2k/kstuff-ng-p2k",
@@ -1460,8 +1460,8 @@
       "description": "A native PlayStation 5 game information and statistics overlay",
       "category": "Utilities & Tools",
       "author": "rdx-sci01",
-      "asset_hint": "questLamp-v1.00.elf",
-      "version_hint": "questLamp-stable"
+      "asset_hint": "questlamp_v0.3.4.elf",
+      "version_hint": "v0.3.4"
     },
     {
       "key": "github.com/reallesiedd/fileden",
@@ -1571,8 +1571,8 @@
       "description": "FGNG (FrameGen NextGeneration): frame generation for PS5 and PS5 Pro. 30 → 60, 40 → 120 and 60 → 120, set from the game's own menu or your phone.",
       "category": "Games",
       "author": "Swordpdf",
-      "asset_hint": "ps5-fg-ng-1.0.0.elf",
-      "version_hint": "v1.0.0",
+      "asset_hint": "ps5-fg-ng-1.0.1.elf",
+      "version_hint": "v1.0.1",
       "asset_pattern": "^ps5-fg-ng-[0-9.]+\\.elf$"
     },
     {

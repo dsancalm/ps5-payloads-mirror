@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T20:11:55+00:00",
+  "generated": "2027-01-01T07:37:38+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -750,15 +750,15 @@
       "hints": [
         {
           "asset": "garlic-savemgr.elf",
-          "version": "v2.0.16"
+          "version": "v2.0.20"
         },
         {
           "asset": "garlic-savemgr.elf",
-          "version": "v2.0.16"
+          "version": "v2.0.20"
         },
         {
           "asset": "garlic-savemgr.elf",
-          "version": "v2.0.16"
+          "version": "v2.0.20"
         }
       ],
       "name": "garlic-savemgr",
@@ -1101,8 +1101,8 @@
       ],
       "hints": [
         {
-          "asset": "etaHEN-2.5B.bin",
-          "version": "2.5B"
+          "asset": "etaHEN-3.0B.elf",
+          "version": "3.0B"
         },
         {
           "asset": "etaHEN-3.0B.elf",
@@ -1435,7 +1435,7 @@
       "hints": [
         {
           "asset": "hltb.elf",
-          "version": "v0.3.0"
+          "version": "v0.3.1"
         }
       ],
       "name": "ps5-hltb (heydemoura)",
@@ -1889,8 +1889,8 @@
       ],
       "hints": [
         {
-          "asset": "OpenLeonidaMenu-v0.8.0-7f296527.elf",
-          "version": "v0.8.0-menu"
+          "asset": "OpenLeonidaMenu-v0.8.1-f03d22a82.elf",
+          "version": "v0.8.1-menu"
         }
       ],
       "name": "OpenLeonidaMenu",
@@ -2511,7 +2511,7 @@
       "hints": [
         {
           "asset": "PSWloader.elf",
-          "version": "v1.4.22"
+          "version": "v1.4.4"
         },
         {
           "asset": "PSWloader.elf",
@@ -2837,16 +2837,16 @@
       ],
       "hints": [
         {
-          "asset": "ps5upload-14.0.21.elf",
-          "version": "v14.0.21"
+          "asset": "ps5upload-14.0.23.elf",
+          "version": "v14.0.23"
         },
         {
-          "asset": "ps5upload-14.0.21.elf",
-          "version": "v14.0.21"
+          "asset": "ps5upload-14.0.23.elf",
+          "version": "v14.0.23"
         },
         {
-          "asset": "ps5upload-14.0.21.elf",
-          "version": "v14.0.21"
+          "asset": "ps5upload-14.0.23.elf",
+          "version": "v14.0.23"
         }
       ],
       "name": "ps5upload",
@@ -3307,8 +3307,8 @@
       ],
       "hints": [
         {
-          "asset": "questLamp-v1.00.elf",
-          "version": "questLamp-stable"
+          "asset": "questlamp_v0.3.4.elf",
+          "version": "v0.3.4"
         }
       ],
       "name": "ps5-questLamp",
@@ -3531,8 +3531,8 @@
       ],
       "hints": [
         {
-          "asset": "ps5-fg-ng-1.0.0.elf",
-          "version": "v1.0.0"
+          "asset": "ps5-fg-ng-1.0.1.elf",
+          "version": "v1.0.1"
         }
       ],
       "name": "ps5-fgng",

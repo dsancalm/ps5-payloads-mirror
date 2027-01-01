@@ -342,16 +342,16 @@
   "etahen": {
     "id": "etahen",
     "version": "3.0B",
-    "filename": "etahen_3.0B.elf",
-    "checksum": "d8c353aadf78469b0cd1f7d77423b1c4922d971e3a64fdb8327be6777334b6e1",
-    "size": 4843344,
+    "filename": "etahen_3.0B_30494fec.elf",
+    "checksum": "30494fec48ce597016ee6b5dfb1d325d55aab5e0b93d0aa7d186a8a19923010d",
+    "size": 4886992,
     "last_update": "2026-12-31",
     "source_asset": "etaHEN-3.0B.elf",
     "source_direct": "https://github.com/etaHEN/etaHEN/releases/download/3.0B/etaHEN-3.0B.elf",
     "fingerprint": {
-      "asset_id": 979405636,
-      "size": 4843344,
-      "updated_at": "2026-12-31T17:48:06Z",
+      "asset_id": 980186868,
+      "size": 4886992,
+      "updated_at": "2026-12-31T20:58:23Z",
       "url": "https://github.com/etaHEN/etaHEN/releases/download/3.0B/etaHEN-3.0B.elf"
     },
     "prerelease": false
@@ -545,18 +545,18 @@
   },
   "garlic-savemgr": {
     "id": "garlic-savemgr",
-    "version": "v2.0.16",
-    "filename": "garlic-savemgr_v2.0.16.elf",
-    "checksum": "de64d5e7fca2d226114f93bde49c82c81d44f5457fa943c449943ed86ced3c24",
-    "size": 2570648,
-    "last_update": "2026-12-30",
+    "version": "v2.0.20",
+    "filename": "garlic-savemgr_v2.0.20.elf",
+    "checksum": "6d1679fd066813ef9d5defb1621b9fe57b311445efa66eafcd9fd8c695357a34",
+    "size": 2650632,
+    "last_update": "2027-01-01",
     "source_asset": "garlic-savemgr.elf",
-    "source_direct": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.16/garlic-savemgr.elf",
+    "source_direct": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.20/garlic-savemgr.elf",
     "fingerprint": {
-      "asset_id": 974726018,
-      "size": 2570648,
-      "updated_at": "2026-12-30T23:37:28Z",
-      "url": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.16/garlic-savemgr.elf"
+      "asset_id": 981567477,
+      "size": 2650632,
+      "updated_at": "2027-01-01T03:16:11Z",
+      "url": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.20/garlic-savemgr.elf"
     },
     "prerelease": false
   },
@@ -1616,35 +1616,35 @@
   },
   "ps5-fgng": {
     "id": "ps5-fgng",
-    "version": "v1.0.0",
-    "filename": "ps5-fgng_v1.0.0.elf",
-    "checksum": "9b79acc5b03b15d8e711c2a06d507e2817a5af99eeb4b23b517629880c884156",
-    "size": 1518800,
-    "last_update": "2026-12-19",
-    "source_asset": "ps5-fg-ng-1.0.0.elf",
-    "source_direct": "https://github.com/Swordpdf/ps5-fgng/releases/download/v1.0.0/ps5-fg-ng-1.0.0.elf",
+    "version": "v1.0.1",
+    "filename": "ps5-fgng_v1.0.1.elf",
+    "checksum": "b0c908816b1eb69a176b6e890b55debd07c4fa62d721468c072d7680b0b4ff22",
+    "size": 2210056,
+    "last_update": "2026-12-31",
+    "source_asset": "ps5-fg-ng-1.0.1.elf",
+    "source_direct": "https://github.com/Swordpdf/ps5-fgng/releases/download/v1.0.1/ps5-fg-ng-1.0.1.elf",
     "fingerprint": {
-      "asset_id": 907467073,
-      "size": 1518800,
-      "updated_at": "2026-12-19T19:50:28Z",
-      "url": "https://github.com/Swordpdf/ps5-fgng/releases/download/v1.0.0/ps5-fg-ng-1.0.0.elf"
+      "asset_id": 980449723,
+      "size": 2210056,
+      "updated_at": "2026-12-31T22:06:30Z",
+      "url": "https://github.com/Swordpdf/ps5-fgng/releases/download/v1.0.1/ps5-fg-ng-1.0.1.elf"
     },
     "prerelease": false
   },
   "ps5-fgng-lsfg4": {
     "id": "ps5-fgng-lsfg4",
-    "version": "v1.0.0",
-    "filename": "ps5-fgng-lsfg4_v1.0.0.elf",
-    "checksum": "14d3dd14358d66d9eb28c3e7163890781738f6af61247ebde5f914cb271929a0",
-    "size": 1535352,
-    "last_update": "2026-12-19",
-    "source_asset": "ps5-fg-ng-1.0.0-lsfg4.elf",
-    "source_direct": "https://github.com/Swordpdf/ps5-fgng/releases/download/v1.0.0/ps5-fg-ng-1.0.0-lsfg4.elf",
+    "version": "v1.0.1",
+    "filename": "ps5-fgng-lsfg4_v1.0.1.elf",
+    "checksum": "440004e937162c1edb1bcedadbc02d8006fed1320362539565e9eb4f8f8f025a",
+    "size": 2226968,
+    "last_update": "2026-12-31",
+    "source_asset": "ps5-fg-ng-1.0.1-lsfg4.elf",
+    "source_direct": "https://github.com/Swordpdf/ps5-fgng/releases/download/v1.0.1/ps5-fg-ng-1.0.1-lsfg4.elf",
     "fingerprint": {
-      "asset_id": 907467063,
-      "size": 1535352,
-      "updated_at": "2026-12-19T19:50:28Z",
-      "url": "https://github.com/Swordpdf/ps5-fgng/releases/download/v1.0.0/ps5-fg-ng-1.0.0-lsfg4.elf"
+      "asset_id": 980449740,
+      "size": 2226968,
+      "updated_at": "2026-12-31T22:06:30Z",
+      "url": "https://github.com/Swordpdf/ps5-fgng/releases/download/v1.0.1/ps5-fg-ng-1.0.1-lsfg4.elf"
     },
     "prerelease": false
   },
@@ -2007,18 +2007,18 @@
   },
   "ps5-questlamp": {
     "id": "ps5-questlamp",
-    "version": "v0.2.0",
-    "filename": "ps5-questlamp_v0.2.0.elf",
-    "checksum": "d3e7b7fb3af8156cb98d3a3cbd8937fa79e48d2ea3dc7cb97da1835879e0df6f",
+    "version": "v0.3.4",
+    "filename": "ps5-questlamp_v0.3.4.elf",
+    "checksum": "53641f8252d5afb511e5a78868b65a3505aa7f2f7311a9cbf6ab890e973d2dc9",
     "size": 1358520,
-    "last_update": "2026-12-31",
-    "source_asset": "questlamp_v0.2.0.elf",
-    "source_direct": "https://github.com/RDX-Sci01/ps5-questLamp/releases/download/v0.2.0/questlamp_v0.2.0.elf",
+    "last_update": "2027-01-01",
+    "source_asset": "questlamp_v0.3.4.elf",
+    "source_direct": "https://github.com/RDX-Sci01/ps5-questLamp/releases/download/v0.3.4/questlamp_v0.3.4.elf",
     "fingerprint": {
-      "asset_id": 979976513,
+      "asset_id": 981328584,
       "size": 1358520,
-      "updated_at": "2026-12-31T20:04:01Z",
-      "url": "https://github.com/RDX-Sci01/ps5-questLamp/releases/download/v0.2.0/questlamp_v0.2.0.elf"
+      "updated_at": "2027-01-01T02:11:28Z",
+      "url": "https://github.com/RDX-Sci01/ps5-questLamp/releases/download/v0.3.4/questlamp_v0.3.4.elf"
     },
     "prerelease": false
   },
@@ -2364,18 +2364,18 @@
   },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v14.0.21",
-    "filename": "ps5upload_v14.0.21.elf",
-    "checksum": "390b682c869a2cb849260e53b3c6bfdb977c2f93f4eb5e91f9ef0eb4f804b9f4",
-    "size": 13047824,
-    "last_update": "2026-12-31",
-    "source_asset": "ps5upload-14.0.21.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.21/ps5upload-14.0.21.elf",
+    "version": "v14.0.23",
+    "filename": "ps5upload_v14.0.23.elf",
+    "checksum": "2cc487c0492fe9c7d3a7ec2a248316f24e576c56d82c7159fcd8e1c21bcf0fae",
+    "size": 13068400,
+    "last_update": "2027-01-01",
+    "source_asset": "ps5upload-14.0.23.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.23/ps5upload-14.0.23.elf",
     "fingerprint": {
-      "asset_id": 975847467,
-      "size": 13047824,
-      "updated_at": "2026-12-31T04:08:24Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.21/ps5upload-14.0.21.elf"
+      "asset_id": 981468854,
+      "size": 13068400,
+      "updated_at": "2027-01-01T02:49:43Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.23/ps5upload-14.0.23.elf"
     },
     "prerelease": false
   },
