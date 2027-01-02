@@ -1,18 +1,18 @@
 {
   "007-first-light-ps5-theghostonline1": {
     "id": "007-first-light-ps5-theghostonline1",
-    "version": "v0.4.2",
-    "filename": "007-first-light-ps5-theghostonline1_v0.4.2.elf",
-    "checksum": "0bc2ba558cc7adfb2d0bd69e268c12125bacb3d2cfe9c7722e01d54da5eca60a",
-    "size": 1110032,
-    "last_update": "2026-12-27",
-    "source_asset": "bond-server-0.4.1.elf",
-    "source_direct": "https://github.com/theghostonline1/007-First-Light-PS5/releases/download/v0.4.2/bond-server-0.4.1.elf",
+    "version": "v0.5.0",
+    "filename": "007-first-light-ps5-theghostonline1_v0.5.0.elf",
+    "checksum": "4e7de9e1f796dd1bdf45b7d845722e685519160a4678d0bd79a1b1b7678b2eb8",
+    "size": 1183544,
+    "last_update": "2027-01-02",
+    "source_asset": "bond-server-0.5.0.elf",
+    "source_direct": "https://github.com/theghostonline1/007-First-Light-PS5/releases/download/v0.5.0/bond-server-0.5.0.elf",
     "fingerprint": {
-      "asset_id": 953376287,
-      "size": 1110032,
-      "updated_at": "2026-12-27T17:00:13Z",
-      "url": "https://github.com/theghostonline1/007-First-Light-PS5/releases/download/v0.4.2/bond-server-0.4.1.elf"
+      "asset_id": 987675755,
+      "size": 1183544,
+      "updated_at": "2027-01-02T04:43:56Z",
+      "url": "https://github.com/theghostonline1/007-First-Light-PS5/releases/download/v0.5.0/bond-server-0.5.0.elf"
     },
     "prerelease": false
   },
@@ -562,18 +562,18 @@
   },
   "garlic-savemgr": {
     "id": "garlic-savemgr",
-    "version": "v2.0.21",
-    "filename": "garlic-savemgr_v2.0.21.elf",
-    "checksum": "4cb5cd6b8f186c99cd5f6bfbdacdd1b33d09d80e8ccdd199c3c565b3b295c41a",
-    "size": 2650720,
-    "last_update": "2027-01-01",
+    "version": "v2.0.24",
+    "filename": "garlic-savemgr_v2.0.24.elf",
+    "checksum": "6a181249d904797ace50d6dc28d01043637118f670309bdaf086242ef8c09b39",
+    "size": 3131664,
+    "last_update": "2027-01-02",
     "source_asset": "garlic-savemgr.elf",
-    "source_direct": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.21/garlic-savemgr.elf",
+    "source_direct": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.24/garlic-savemgr.elf",
     "fingerprint": {
-      "asset_id": 982651980,
-      "size": 2650720,
-      "updated_at": "2027-01-01T08:22:42Z",
-      "url": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.21/garlic-savemgr.elf"
+      "asset_id": 986914757,
+      "size": 3131664,
+      "updated_at": "2027-01-02T01:21:46Z",
+      "url": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.24/garlic-savemgr.elf"
     },
     "prerelease": false
   },
@@ -664,18 +664,18 @@
   },
   "guardian-ps5": {
     "id": "guardian-ps5",
-    "version": "v2.2.2",
-    "filename": "guardian-ps5_v2.2.2.elf",
-    "checksum": "b1f16e4550ca89a81498062f01ab8b97ca2e8655c312e684cd6e94291b912889",
-    "size": 1776144,
-    "last_update": "2026-12-31",
+    "version": "v2.3.0",
+    "filename": "guardian-ps5_v2.3.0.elf",
+    "checksum": "52541a1283f9493be096a115e079d6645bfe4d42f3d57120bc51a99f97c2263c",
+    "size": 1809240,
+    "last_update": "2027-01-02",
     "source_asset": "Guardian.elf",
-    "source_direct": "https://github.com/p1c4ss0/Guardian-PS5/releases/download/v2.2.2/Guardian.elf",
+    "source_direct": "https://github.com/p1c4ss0/Guardian-PS5/releases/download/v2.3.0/Guardian.elf",
     "fingerprint": {
-      "asset_id": 979260249,
-      "size": 1776144,
-      "updated_at": "2026-12-31T17:14:57Z",
-      "url": "https://github.com/p1c4ss0/Guardian-PS5/releases/download/v2.2.2/Guardian.elf"
+      "asset_id": 988136241,
+      "size": 1809240,
+      "updated_at": "2027-01-02T06:46:43Z",
+      "url": "https://github.com/p1c4ss0/Guardian-PS5/releases/download/v2.3.0/Guardian.elf"
     },
     "prerelease": false
   },
@@ -1055,18 +1055,18 @@
   },
   "nexhen": {
     "id": "nexhen",
-    "version": "v1.50",
-    "filename": "nexhen_v1.50.elf",
-    "checksum": "90696a2dbda2ba57f0bdc970d88da053cec2b0da5e3f30972ebf9c6ad87caf04",
-    "size": 2338304,
-    "last_update": "2026-12-25",
+    "version": "v2.00",
+    "filename": "nexhen_v2.00.elf",
+    "checksum": "68c074a08ac87c850c8e875e790798c7efc0d2e5a5e39e26e298f558e4e0aa8e",
+    "size": 2544360,
+    "last_update": "2027-01-02",
     "source_asset": "nexHEN-PS5.elf",
-    "source_direct": "https://github.com/ItsJokerZz/nexHEN/releases/download/v1.50/nexHEN-PS5.elf",
+    "source_direct": "https://github.com/ItsJokerZz/nexHEN/releases/download/v2.00/nexHEN-PS5.elf",
     "fingerprint": {
-      "asset_id": 937570081,
-      "size": 2338304,
-      "updated_at": "2026-12-25T00:31:07Z",
-      "url": "https://github.com/ItsJokerZz/nexHEN/releases/download/v1.50/nexHEN-PS5.elf"
+      "asset_id": 987421622,
+      "size": 2544360,
+      "updated_at": "2027-01-02T03:34:59Z",
+      "url": "https://github.com/ItsJokerZz/nexHEN/releases/download/v2.00/nexHEN-PS5.elf"
     },
     "prerelease": false
   },
@@ -1157,18 +1157,18 @@
   },
   "openleonidamenu": {
     "id": "openleonidamenu",
-    "version": "v0.8.1-menu",
-    "filename": "openleonidamenu_v0.8.1-menu.elf",
-    "checksum": "8162cce0c0c7d6e8f9bb1ab5b58c80441ddc3098c2b109f1feacadf328d121b1",
-    "size": 6969032,
-    "last_update": "2026-12-31",
-    "source_asset": "OpenLeonidaMenu-v0.8.1-f03d22a82.elf",
-    "source_direct": "https://github.com/jamesst20/OpenLeonidaMenu/releases/download/v0.8.1-menu/OpenLeonidaMenu-v0.8.1-f03d22a82.elf",
+    "version": "v0.8.3-menu",
+    "filename": "openleonidamenu_v0.8.3-menu.elf",
+    "checksum": "15c590a9d68d272b67d9a3426bdfc4d0360528b38923fbab776f63fdf2f26e8e",
+    "size": 11115744,
+    "last_update": "2027-01-01",
+    "source_asset": "OpenLeonidaMenu-v0.8.3-08654e2.elf",
+    "source_direct": "https://github.com/jamesst20/OpenLeonidaMenu/releases/download/v0.8.3-menu/OpenLeonidaMenu-v0.8.3-08654e2.elf",
     "fingerprint": {
-      "asset_id": 979615937,
-      "size": 6969032,
-      "updated_at": "2026-12-31T18:36:25Z",
-      "url": "https://github.com/jamesst20/OpenLeonidaMenu/releases/download/v0.8.1-menu/OpenLeonidaMenu-v0.8.1-f03d22a82.elf"
+      "asset_id": 986365419,
+      "size": 11115744,
+      "updated_at": "2027-01-01T23:02:29Z",
+      "url": "https://github.com/jamesst20/OpenLeonidaMenu/releases/download/v0.8.3-menu/OpenLeonidaMenu-v0.8.3-08654e2.elf"
     },
     "prerelease": false
   },
@@ -1784,6 +1784,23 @@
     },
     "prerelease": false
   },
+  "ps5-fullscreen-enabler": {
+    "id": "ps5-fullscreen-enabler",
+    "version": "v0.1.4",
+    "filename": "ps5-fullscreen-enabler_v0.1.4.elf",
+    "checksum": "cc910f379a29226d7eb97247bc2625d4feca6972f9cc4b9e4c392e8fe5bc3858",
+    "size": 279808,
+    "last_update": "2027-01-02",
+    "source_asset": "resident-fullscreen-v0.1.4.elf",
+    "source_direct": "https://github.com/RDX-Sci01/ps5-fullscreen-enabler/releases/download/v0.1.4/resident-fullscreen-v0.1.4.elf",
+    "fingerprint": {
+      "asset_id": 987515113,
+      "size": 279808,
+      "updated_at": "2027-01-02T04:00:09Z",
+      "url": "https://github.com/RDX-Sci01/ps5-fullscreen-enabler/releases/download/v0.1.4/resident-fullscreen-v0.1.4.elf"
+    },
+    "prerelease": false
+  },
   "ps5-game-compressor": {
     "id": "ps5-game-compressor",
     "version": "v1.1.1",
@@ -1888,18 +1905,18 @@
   },
   "ps5-home": {
     "id": "ps5-home",
-    "version": "v0.2.0",
-    "filename": "ps5-home_v0.2.0.elf",
-    "checksum": "bcfbd471ddb7100462e3eaee7b7cb96106c4347449260da1eb9bd26480f5ae12",
-    "size": 311456,
-    "last_update": "2026-12-18",
-    "source_asset": "ps5-home-v0.2.0.elf",
-    "source_direct": "https://github.com/Eduruiz/ps5-home/releases/download/v0.2.0/ps5-home-v0.2.0.elf",
+    "version": "v0.2.1",
+    "filename": "ps5-home_v0.2.1.elf",
+    "checksum": "6279eadeb35aa2f0aca25bfd4e34237b1cf197777df0a76ec95d7f8090f73efa",
+    "size": 311832,
+    "last_update": "2027-01-02",
+    "source_asset": "ps5-home-v0.2.1.elf",
+    "source_direct": "https://github.com/Eduruiz/ps5-home/releases/download/v0.2.1/ps5-home-v0.2.1.elf",
     "fingerprint": {
-      "asset_id": 898569456,
-      "size": 311456,
-      "updated_at": "2026-12-18T00:31:15Z",
-      "url": "https://github.com/Eduruiz/ps5-home/releases/download/v0.2.0/ps5-home-v0.2.0.elf"
+      "asset_id": 987736589,
+      "size": 311832,
+      "updated_at": "2027-01-02T05:01:06Z",
+      "url": "https://github.com/Eduruiz/ps5-home/releases/download/v0.2.1/ps5-home-v0.2.1.elf"
     },
     "prerelease": false
   },
@@ -2602,35 +2619,35 @@
   },
   "ps5upload": {
     "id": "ps5upload",
-    "version": "v14.0.25",
-    "filename": "ps5upload_v14.0.25.elf",
-    "checksum": "a44529c230d455c837d1d706c5f3f2ea48ad5a2265906343bb185c9c41b9ec78",
-    "size": 13138088,
+    "version": "v14.0.26",
+    "filename": "ps5upload_v14.0.26.elf",
+    "checksum": "95654582521f1f68fe9ef1c757a7dae646bc9e15a91a1b37b04900908c9d5e39",
+    "size": 13139688,
     "last_update": "2027-01-01",
-    "source_asset": "ps5upload-14.0.25.elf",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.25/ps5upload-14.0.25.elf",
+    "source_asset": "ps5upload-14.0.26.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.26/ps5upload-14.0.26.elf",
     "fingerprint": {
-      "asset_id": 984166590,
-      "size": 13138088,
-      "updated_at": "2027-01-01T14:28:45Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.25/ps5upload-14.0.25.elf"
+      "asset_id": 986087296,
+      "size": 13139688,
+      "updated_at": "2027-01-01T21:53:18Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.26/ps5upload-14.0.26.elf"
     },
     "prerelease": false
   },
   "psstats": {
     "id": "psstats",
-    "version": "v0.3.4",
-    "filename": "psstats_v0.3.4.elf",
-    "checksum": "7cf59143a686e2ff1670615930d8c8b4463aafbdc931b60b25c3c7a4f71c1a55",
-    "size": 2950360,
-    "last_update": "2026-12-30",
+    "version": "v0.3.5",
+    "filename": "psstats_v0.3.5.elf",
+    "checksum": "4437e587077a9cd6bd3b8332740004109a4388da3760bb03a4801d0aa088712d",
+    "size": 3093875,
+    "last_update": "2027-01-02",
     "source_asset": "psstats-connect.elf",
-    "source_direct": "https://github.com/chongchonghaoman/psstats/releases/download/v0.3.4/psstats-connect.elf",
+    "source_direct": "https://github.com/chongchonghaoman/psstats/releases/download/v0.3.5/psstats-connect.elf",
     "fingerprint": {
-      "asset_id": 973287652,
-      "size": 2950360,
-      "updated_at": "2026-12-30T18:13:29Z",
-      "url": "https://github.com/chongchonghaoman/psstats/releases/download/v0.3.4/psstats-connect.elf"
+      "asset_id": 988041875,
+      "size": 3093875,
+      "updated_at": "2027-01-02T06:21:55Z",
+      "url": "https://github.com/chongchonghaoman/psstats/releases/download/v0.3.5/psstats-connect.elf"
     },
     "prerelease": false
   },
@@ -2977,18 +2994,18 @@
   },
   "wfm-7-zip-helper": {
     "id": "wfm-7-zip-helper",
-    "version": "v26.06-1",
-    "filename": "wfm-7-zip-helper_v26.06-1.elf",
-    "checksum": "d9ed8bfba5d674cb23ccbf51ac5c68248bc4e8439093ab68c33544b31115d03e",
+    "version": "v26.07-0",
+    "filename": "wfm-7-zip-helper_v26.07-0.elf",
+    "checksum": "a67e978de362eac5f0b368fe86c8bfe9c8c60c06c6af573791d21992723137f8",
     "size": 1181448,
-    "last_update": "2026-12-22",
-    "source_asset": "wfm-7zip-helper-v26.06-1.elf",
-    "source_direct": "https://github.com/owendswang/wfm-7zip-helper/releases/download/v26.06-1/wfm-7zip-helper-v26.06-1.elf",
+    "last_update": "2027-01-02",
+    "source_asset": "wfm-7zip-helper-v26.07-0.elf",
+    "source_direct": "https://github.com/owendswang/wfm-7zip-helper/releases/download/v26.07-0/wfm-7zip-helper-v26.07-0.elf",
     "fingerprint": {
-      "asset_id": 922997664,
+      "asset_id": 987720422,
       "size": 1181448,
-      "updated_at": "2026-12-22T17:38:25Z",
-      "url": "https://github.com/owendswang/wfm-7zip-helper/releases/download/v26.06-1/wfm-7zip-helper-v26.06-1.elf"
+      "updated_at": "2027-01-02T04:56:53Z",
+      "url": "https://github.com/owendswang/wfm-7zip-helper/releases/download/v26.07-0/wfm-7zip-helper-v26.07-0.elf"
     },
     "prerelease": false
   },

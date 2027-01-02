@@ -111,12 +111,12 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 `sources/manual/overrides.toml`. «Dibujo propio» es el de su categoría, con glifos de Lucide.
 
 <!-- LICENSES_START -->
-182 payloads, 25 de ellos sin licencia, con licencia desconocida o sin comprobar.
+183 payloads, 25 de ellos sin licencia, con licencia desconocida o sin comprobar.
 
 | Payload | Versión | Autor | Licencia | Logo |
 | --- | --- | --- | --- | --- |
 | [(Debug)-Force-120Hz](https://github.com/dsancalm/ps5-force-120hz/releases) | `v2.2.1` | dsancalm | Apache-2.0 | dibujo propio |
-| [007-First-Light-PS5](https://github.com/theghostonline1/007-first-light-ps5/releases) | `v0.4.2` | theghostonline1 | AGPL-3.0 | de su repo |
+| [007-First-Light-PS5](https://github.com/theghostonline1/007-first-light-ps5/releases) | `v0.5.0` | theghostonline1 | AGPL-3.0 | de su repo |
 | [AniketosHEN_2.0](https://github.com/andrew-dll/aniketoshen_2.0/releases) | `v2.1.3` | Andrew-dll | GPL-3.0 | de su repo |
 | [Any-Pad-ps5](https://codeberg.org/elmonomalva0/any-pad-ps5/releases) | `v0.9.5-beta` | elmonomalva0 | GPL-3.0-or-later | de su repo |
 | [AnyACE-PS5](https://github.com/blitzaceking-ux/anyace-ps5/releases) | `v0.9.3-beta` | blitzaceking-ux | GPL-3.0 | de su repo |
@@ -149,13 +149,13 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 | [ftpsrv](https://github.com/ps5-payload-dev/ftpsrv/releases) | `v0.23` | ps5-payload-dev | GPL-3.0 | del mirror original |
 | [ftpsrv-drakmor](https://github.com/drakmor/ftpsrv/releases) | `1.16.1-ng` | drakmor | GPL-3.0 | del mirror original |
 | [ftpsrv-streamextract](https://github.com/ruinelson/ftpsrv-streamextract/releases) | `1.0.1` | RuiNelson | GPL-3.0 | dibujo propio |
-| [garlic-savemgr](https://github.com/earthonion/garlic-savemgr/releases) | `v2.0.21` | earthonion | GPL-3.0 | del mirror original |
+| [garlic-savemgr](https://github.com/earthonion/garlic-savemgr/releases) | `v2.0.24` | earthonion | GPL-3.0 | del mirror original |
 | [garlic-worker](https://github.com/earthonion/garlic-worker/releases) | `v1.7.15` | earthonion | GPL-3.0 | dibujo propio |
 | [gdbsrv](https://github.com/ps5-payload-dev/gdbsrv/releases) | `v0.9` | ps5-payload-dev | GPL-3.0 | dibujo propio |
 | [ghostcontrol-8bitdo](https://github.com/kh-mitya/ghostcontrol-8bitdo/releases) | `v0.8.1` | kh-mitya | GPL-3.0 | de su repo |
 | [gt7-enhanced-edition](https://github.com/lowbit/gt7-enhanced-edition/releases) | `v1.2.0` | lowbit | GPL-3.0 | de su repo |
 | [gta6-voice-loader](https://github.com/mixiaodiao/gta6-voice-loader/releases) | `v0.9.26.1214.2` | mixiaodiao | GPL-3.0 | dibujo propio |
-| [Guardian-PS5](https://github.com/p1c4ss0/guardian-ps5/releases) | `v2.2.2` | p1c4ss0 | GPL-3.0 | dibujo propio |
+| [Guardian-PS5](https://github.com/p1c4ss0/guardian-ps5/releases) | `v2.3.0` | p1c4ss0 | GPL-3.0 | dibujo propio |
 | [Haul](https://github.com/dang3rzone/haul/releases) | `v2.4.3` | dang3rzone | GPL-3.0 | de su repo |
 | [HearBridge-PS5](https://github.com/x-f1reball-x/hearbridge-ps5/releases) | `v1.5.3` | x-f1reball-x | GPL-3.0 | de su repo |
 | [hush](https://github.com/disco-trooper/hush/releases) | `v1.1.1` | disco-trooper | GPL-3.0 | de su repo |
@@ -178,13 +178,13 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 | [nanoDNS](https://github.com/drakmor/nanoDNS/releases) | `0.4a` | drakmor | GPL-3.0 | del mirror original |
 | [NeoEnabler](https://github.com/gasb07/NeoEnabler/releases) | `v0.9.2` | gasb07 | GPL-3.0 | del mirror original |
 | [netblocker](https://github.com/prastegar/netblocker/releases) | `v0.10.1` | prastegar | Desconocida | de su repo |
-| [nexHEN](https://github.com/itsjokerzz/nexhen/releases) | `v1.50` | itsjokerzz | GPL-3.0 | de su repo |
+| [nexHEN](https://github.com/itsjokerzz/nexhen/releases) | `v2.00` | itsjokerzz | GPL-3.0 | de su repo |
 | [np-fake-signin](https://github.com/earthonion/np-fake-signin/releases) | `v1.5` | earthonion | Sin licencia | dibujo propio |
 | [Nuvio-PS5](https://github.com/theghostonline1/nuvio-ps5/releases) | `v1.9.2` | theghostonline1 | GPL-3.0 | de su repo |
 | [OmniPad-CE](https://github.com/jpemendonca/omnipad-ce/releases) | `v1.7.7` | jpemendonca | GPL-3.0 | de su repo |
 | [OmniPad-PS5](https://github.com/diegobarbosaa/omnipad-ps5/releases) | `v1.0.4-hotfix1` | diegobarbosaa | GPL-3.0 | dibujo propio |
 | [onionHEN](https://github.com/aydencharles/onionHEN/releases) | `v1.1.0` | aydencharles | Sin licencia | del mirror original |
-| [OpenLeonidaMenu](https://github.com/jamesst20/openleonidamenu/releases) | `v0.8.1-menu` | jamesst20 | MIT | dibujo propio |
+| [OpenLeonidaMenu](https://github.com/jamesst20/openleonidamenu/releases) | `v0.8.3-menu` | jamesst20 | MIT | dibujo propio |
 | [OpenPSApp](https://github.com/marcelorsdd/openpsapp/releases) | `v0.3.6` | marcelorsdd | GPL-3.0 | de su repo |
 | [orangehud](https://github.com/0xz3n0x/orangehud/releases) | `v1.2.0` | 0xz3n0x | GPL-3.0 | de su repo |
 | [orbit-play-ps5](https://github.com/saawant12/orbit-play-ps5/releases) | `v0.8.1` | saawant12 | AGPL-3.0 | del mirror original |
@@ -219,13 +219,14 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 | [ps5-fgng](https://github.com/swordpdf/ps5-fgng/releases) | `v1.0.1` | Swordpdf | GPL-3.0 | dibujo propio |
 | [ps5-fgng (LSFG 4.0)](https://github.com/swordpdf/ps5-fgng/releases) | `v1.0.1` | swordpdf | GPL-3.0 | dibujo propio |
 | [PS5-File-Explorer](https://github.com/juma-sayeh/ps5-file-explorer/releases) | `file-explorer-v0.2.1` | juma-sayeh | Sin licencia | de su repo |
+| [ps5-fullscreen-enabler](https://github.com/rdx-sci01/ps5-fullscreen-enabler/releases) | `v0.1.4` | rdx-sci01 | GPL-3.0 | dibujo propio |
 | [PS5-Game-Compressor](https://github.com/gcoding97/ps5-game-compressor/releases) | `v1.1.1` | gcoding97 | Sin licencia | de su repo |
 | [PS5-Game-Updater](https://github.com/theghostonline1/ps5-game-updater/releases) | `v1.1.2` | theghostonline1 | GPL-3.0 | de su repo |
 | [ps5-hass-payload](https://github.com/phynix88/ps5-hass-payload/releases) | `v0.4.2` | phynix88 | GPL-3.0 | dibujo propio |
 | [ps5-heatline](https://github.com/junmoxiaoqiu/ps5-heatline/releases) | `v0.1.1` | junmoxiaoqiu | GPL-3.0 | de su repo |
 | [ps5-hltb (heydemoura)](https://github.com/heydemoura/ps5-hltb/releases) | `v0.3.1` | heydemoura | GPL-3.0 | dibujo propio |
 | [PS5-HLTB (natkokrasevac)](https://github.com/natkokrasevac/ps5-hltb/releases) | `v1.3.1` | natkokrasevac | MIT | de su repo |
-| [ps5-home](https://github.com/eduruiz/ps5-home/releases) | `v0.2.0` | Eduruiz | GPL-3.0 | de su repo |
+| [ps5-home](https://github.com/eduruiz/ps5-home/releases) | `v0.2.1` | Eduruiz | GPL-3.0 | de su repo |
 | [ps5-home-recorder](https://github.com/make-it-goddamn-work/ps5-home-recorder/releases) | `v1.0.0` | fitzypopper | GPL-3.0 | de su repo |
 | [ps5-homeassistant](https://github.com/Marice/ps5-homeassistant/releases) | `v0.3.0` | marice | GPL-3.0 | del mirror original |
 | [ps5-hud-dualsense-overlay](https://github.com/erickdavestech/ps5-hud-dualsense-overlay/releases) | `v1.0.0` | erickdavestech | GPL-3.0 | dibujo propio |
@@ -268,8 +269,8 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 | [PS5HomeScreenManager](https://github.com/lazyboy6791/ps5homescreenmanager/releases) | `v2.5` | lazyboy6791 | GPL-3.0 | de su repo |
 | [PS5Save](https://github.com/heni0xyz/PS5Save/releases) | `v4` | heni0xyz | GPL-3.0 | del mirror original |
 | [ps5tailscale](https://github.com/atreus04-gg/ps5tailscale/releases) | `v1.0.3-beta` | atreus04-gg | GPL-3.0 | de su repo |
-| [ps5upload](https://github.com/phantomptr/ps5upload/releases) | `v14.0.25` | phantomptr | GPL-3.0 | del mirror original |
-| [psstats](https://github.com/chongchonghaoman/psstats/releases) | `v0.3.4` | chongchonghaoman | MIT | de su repo |
+| [ps5upload](https://github.com/phantomptr/ps5upload/releases) | `v14.0.26` | phantomptr | GPL-3.0 | del mirror original |
+| [psstats](https://github.com/chongchonghaoman/psstats/releases) | `v0.3.5` | chongchonghaoman | MIT | de su repo |
 | [PSWloader](https://github.com/mr-Native/PSWloader/releases) | `v1.4.4` | mr-native | Desconocida | del mirror original |
 | [rdr2-60fps-runtime-patcher](https://github.com/armanate/rdr2-60fps-runtime-patcher/releases) | `v2.0` | armanate | Desconocida | dibujo propio |
 | [RecompStore](https://github.com/elripalda/recompstore/releases) | `v4.0.3` | elripalda | GPL-3.0 | de su repo |
@@ -290,7 +291,7 @@ La columna «Logo» indica la procedencia de cada icono: del repo del payload, d
 | [websrv](https://github.com/ps5-payload-dev/websrv/releases) | `v0.34` | ps5-payload-dev | GPL-3.0 | del mirror original |
 | [WelcomeHub](https://github.com/hsgod/welcomehub/releases) | `v2.0.3` | hsgod | GPL-3.0 | dibujo propio |
 | [WelcomeHubActivator](https://github.com/ghost1372/WelcomeHubActivator/releases) | `v1.4.0` | ghost1372 | MIT | del mirror original |
-| [wfm-7zip-helper](https://github.com/owendswang/wfm-7zip-helper/releases) | `v26.06-1` | owendswang | Sin licencia | dibujo propio |
+| [wfm-7zip-helper](https://github.com/owendswang/wfm-7zip-helper/releases) | `v26.07-0` | owendswang | Sin licencia | dibujo propio |
 | [y2jb-update-blocker](https://github.com/epinorr/y2jb-update-blocker/releases) | `v1.0.2` | epinorr | GPL-3.0 | dibujo propio |
 | [YetAnotherControllerEnabler](https://github.com/megacadedev/yetanothercontrollerenabler/releases) | `v0.0.1` | megacadedev | GPL-3.0 | dibujo propio |
 | [ytps5-sponsorblock](https://github.com/mastershivnath007/ytps5-sponsorblock/releases) | `v1.4.0` | MasterShivnath007 | GPL-3.0 | de su repo |

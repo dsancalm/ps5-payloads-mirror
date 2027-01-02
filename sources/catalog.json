@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01T20:28:15+00:00",
+  "generated": "2027-01-02T07:03:10+00:00",
   "upstreams": [
     {
       "upstream": "itsPLK-ps5-payloads-mirror",
@@ -14,12 +14,12 @@
     {
       "upstream": "lucaszhongsj-ps5-payloads-atlas",
       "status": "ok",
-      "count": 181
+      "count": 182
     }
   ],
   "counts": {
-    "total": 194,
-    "active": 182,
+    "total": 195,
+    "active": 183,
     "excluded": 12
   },
   "sources": [
@@ -400,7 +400,7 @@
       "hints": [
         {
           "asset": "psstats-connect.elf",
-          "version": "v0.3.4"
+          "version": "v0.3.5"
         }
       ],
       "name": "psstats",
@@ -777,15 +777,15 @@
       "hints": [
         {
           "asset": "garlic-savemgr.elf",
-          "version": "v2.0.20"
+          "version": "v2.0.24"
         },
         {
           "asset": "garlic-savemgr.elf",
-          "version": "v2.0.21"
+          "version": "v2.0.24"
         },
         {
           "asset": "garlic-savemgr.elf",
-          "version": "v2.0.21"
+          "version": "v2.0.24"
         }
       ],
       "name": "garlic-savemgr",
@@ -1005,8 +1005,8 @@
       ],
       "hints": [
         {
-          "asset": "ps5-home-v0.2.0.elf",
-          "version": "v0.2.0"
+          "asset": "ps5-home-v0.2.1.elf",
+          "version": "v0.2.1"
         }
       ],
       "name": "ps5-home",
@@ -1256,7 +1256,7 @@
       "hints": [
         {
           "asset": "neo-manager.elf",
-          "version": "v0.9.1"
+          "version": "v0.9.2"
         },
         {
           "asset": "neo-manager.elf",
@@ -1805,7 +1805,7 @@
       "hints": [
         {
           "asset": "nexHEN-PS5.elf",
-          "version": "v1.50"
+          "version": "v2.00"
         }
       ],
       "name": "nexHEN",
@@ -1983,8 +1983,8 @@
       ],
       "hints": [
         {
-          "asset": "OpenLeonidaMenu-v0.8.1-f03d22a82.elf",
-          "version": "v0.8.1-menu"
+          "asset": "OpenLeonidaMenu-v0.8.3-08654e2.elf",
+          "version": "v0.8.3-menu"
         }
       ],
       "name": "OpenLeonidaMenu",
@@ -3070,8 +3070,8 @@
       ],
       "hints": [
         {
-          "asset": "wfm-7zip-helper-v26.06-1.elf",
-          "version": "v26.06-1"
+          "asset": "wfm-7zip-helper-v26.07-0.elf",
+          "version": "v26.07-0"
         }
       ],
       "name": "wfm-7zip-helper",
@@ -3091,7 +3091,7 @@
       "hints": [
         {
           "asset": "Guardian.elf",
-          "version": "v2.2.2"
+          "version": "v2.3.0"
         }
       ],
       "name": "Guardian-PS5",
@@ -3112,16 +3112,16 @@
       ],
       "hints": [
         {
-          "asset": "ps5upload-14.0.23.elf",
-          "version": "v14.0.23"
+          "asset": "ps5upload-14.0.26.elf",
+          "version": "v14.0.26"
         },
         {
-          "asset": "ps5upload-14.0.25.elf",
-          "version": "v14.0.25"
+          "asset": "ps5upload-14.0.26.elf",
+          "version": "v14.0.26"
         },
         {
-          "asset": "ps5upload-14.0.25.elf",
-          "version": "v14.0.25"
+          "asset": "ps5upload-14.0.26.elf",
+          "version": "v14.0.26"
         }
       ],
       "name": "ps5upload",
@@ -3512,8 +3512,8 @@
       ],
       "hints": [
         {
-          "asset": "ps5-dump-forge-0.7.3-ps5.elf",
-          "version": "v0.7.3"
+          "asset": "ps5-dump-forge-0.7.4-ps5.elf",
+          "version": "v0.7.4"
         },
         {
           "asset": "ps5-dump-forge-0.7.4-ps5.elf",
@@ -3574,6 +3574,26 @@
       "upstream_id": "fps-monitor-panel",
       "status": "active",
       "id": "fps-monitor-panel"
+    },
+    {
+      "key": "github.com/rdx-sci01/ps5-fullscreen-enabler",
+      "seen_in": [
+        "atlas"
+      ],
+      "hints": [
+        {
+          "asset": "resident-fullscreen-v0.1.4.elf",
+          "version": "v0.1.4"
+        }
+      ],
+      "name": "ps5-fullscreen-enabler",
+      "description": "Make PS5 web browser opens in fullscreen mode.",
+      "category": "Utilities & Tools",
+      "author": "rdx-sci01",
+      "source": "https://github.com/rdx-sci01/ps5-fullscreen-enabler/releases",
+      "upstream_id": "ps5-fullscreen-enabler",
+      "status": "active",
+      "id": "ps5-fullscreen-enabler"
     },
     {
       "key": "github.com/rdx-sci01/ps5-questlamp",
@@ -3907,8 +3927,8 @@
       ],
       "hints": [
         {
-          "asset": "bond-server-0.4.1.elf",
-          "version": "v0.4.2"
+          "asset": "bond-server-0.5.0.elf",
+          "version": "v0.5.0"
         }
       ],
       "name": "007-First-Light-PS5",

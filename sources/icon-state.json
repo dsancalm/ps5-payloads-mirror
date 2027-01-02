@@ -760,6 +760,11 @@
     "blob": "e2551633e5a64a9d28706175a2697e21657f7ac1",
     "key": "41c22c24db03070e0b596bee798dfbf7736abd72b23bb797c70c5634a420da39"
   },
+  "github.com/rdx-sci01/ps5-fullscreen-enabler": {
+    "origin": "fallback",
+    "category": "Utilities & Tools",
+    "key": "fdc6cb9152288c281489acb4e014cbfc8c5a135a5975805771efa47c5b6e8e4d"
+  },
   "github.com/rdx-sci01/ps5-questlamp": {
     "origin": "fallback",
     "category": "Utilities & Tools",
